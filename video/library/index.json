@@ -1,6 +1,6 @@
 {
  "generated": "build-library.mjs — ne pas éditer",
- "count": 184,
+ "count": 185,
  "items": [
   {
    "section": "templates",
@@ -1164,6 +1164,35 @@
    "hash": "d136ba3c31f2",
    "path": "assets/dominos-mesures/index.md",
    "preview": "assets/dominos-mesures/preview.mp4"
+  },
+  {
+   "section": "assets",
+   "slug": "duerp-essentiel",
+   "name": "Le DUERP, l'essentiel — capsule métro 2D courte (25 s), musique de fond retirée, document qui s'écrit, armoire à tiroirs, électrocardiogramme, calendrier de mise à jour, sans particules",
+   "description": "Capsule verticale 1080 × 1920 sur une voix d'origine dont la musique de fond a été retirée par séparation de sources (UVR MDX-Net Voc_FT en onnx), puis nettoyée et décalée de 2 s pour laisser la couverture. Habillage papier + ligne de métro à 6 stations, transitions gyrophare + carillon, rubalise, sans particules ni musique. Briques - `DuDoc` (feuille « Document unique » dont les lignes s'écrivent avec pastilles de risque et stylo, option battement de cœur), `DuSteps` (trois étapes grises qui s'allument une à une, flèches qui se tracent), `DuRank` (pastilles de risque qui tombent puis se rangent dans trois barres triées), `DuDrawer` (armoire dont le tiroir avale le document puis le rend), `DuPulse` (électrocardiogramme sur écran sombre + cœur), `DuCal` (douze mois qui se retournent, flèche de mise à jour qui tourne), `DuBig` (mot géant qui claque).",
+   "quand": "Capsule courte sur le DUERP, un document réglementaire « vivant », une obligation de mise à jour périodique ; toute démarche identifier / évaluer / hiérarchiser ; tout « ce n'est pas un document qu'on range dans un tiroir ».",
+   "component": "src/duerpEssentielMetro/DuerpEssentielMetro.tsx",
+   "demo": "Demo-DuerpEssentielMetro",
+   "audio": null,
+   "tags": [
+    "DUERP",
+    "document unique",
+    "évaluation des risques",
+    "hiérarchiser",
+    "mise à jour",
+    "obligation",
+    "prévention",
+    "séparation de sources",
+    "sans musique",
+    "sans particules",
+    "métro",
+    "gyrophare",
+    "2D",
+    "court"
+   ],
+   "hash": "3b90ac73985b",
+   "path": "assets/duerp-essentiel/index.md",
+   "preview": "assets/duerp-essentiel/preview.mp4"
   },
   {
    "section": "assets",
