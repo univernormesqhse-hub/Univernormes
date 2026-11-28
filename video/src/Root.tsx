@@ -322,6 +322,7 @@ import {SstIdealTerrainMetro, SST_IDEAL_TERRAIN_METRO_FRAMES} from './sstIdealTe
 import {QhseDangerStrategieMetro, QHSE_DANGER_STRATEGIE_METRO_FRAMES} from './qhseDangerStrategieMetro/QhseDangerStrategieMetro';
 import {PanneauxLangageMetro, PANNEAUX_LANGAGE_METRO_FRAMES} from './panneauxLangageMetro/PanneauxLangageMetro';
 import {DuerpEssentielMetro, DUERP_ESSENTIEL_METRO_FRAMES} from './duerpEssentielMetro/DuerpEssentielMetro';
+import {PermisDepotageMetro, PERMIS_DEPOTAGE_METRO_FRAMES} from './permisDepotageMetro/PermisDepotageMetro';
 import {BanniereFacebook, BANNIERE_FB_FRAMES} from './banniereFacebook/BanniereFacebook';
 import {CouvertureFacebook} from './couvertureFacebook/CouvertureFacebook';
 import {LigneInvisible, LIGNE_FRAMES} from './ligneInvisible/LigneInvisible';
@@ -664,6 +665,7 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="QhseDangerStrategieMetro" component={QhseDangerStrategieMetro} durationInFrames={QHSE_DANGER_STRATEGIE_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="PanneauxLangageMetro" component={PanneauxLangageMetro} durationInFrames={PANNEAUX_LANGAGE_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="DuerpEssentielMetro" component={DuerpEssentielMetro} durationInFrames={DUERP_ESSENTIEL_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
+  <Composition id="PermisDepotageMetro" component={PermisDepotageMetro} durationInFrames={PERMIS_DEPOTAGE_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="BanniereFacebook" component={BanniereFacebook} durationInFrames={BANNIERE_FB_FRAMES} fps={30} width={1640} height={720} />
   <Composition id="BanniereFacebook820" component={BanniereFacebook} durationInFrames={BANNIERE_FB_FRAMES} fps={30} width={820} height={360} />
   <Composition id="CouvertureFacebook" component={CouvertureFacebook} durationInFrames={1} fps={30} width={1640} height={856} defaultProps={{variant: 'A' as const, control: false, t: 1.3}} />
