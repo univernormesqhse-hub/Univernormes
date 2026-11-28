@@ -149,6 +149,7 @@ import {SstIdealTerrainMetro} from '../sstIdealTerrainMetro/SstIdealTerrainMetro
 import {QhseDangerStrategieMetro} from '../qhseDangerStrategieMetro/QhseDangerStrategieMetro';
 import {PanneauxLangageMetro} from '../panneauxLangageMetro/PanneauxLangageMetro';
 import {DuerpEssentielMetro} from '../duerpEssentielMetro/DuerpEssentielMetro';
+import {PermisDepotageMetro} from '../permisDepotageMetro/PermisDepotageMetro';
 
 // Aperçus de la librairie (library/<section>/<slug>/index.md → demo: Demo-<Slug>).
 const s = (sec: number) => Math.round(sec * FPS);
@@ -337,6 +338,7 @@ const DEMOS: {id: string; C: React.FC; at: number; dur: number}[] = [
   {id: 'Demo-QhseDangerStrategieMetro', C: QhseDangerStrategieMetro, at: 125.0, dur: 9.0},
   {id: 'Demo-PanneauxLangageMetro', C: PanneauxLangageMetro, at: 136.0, dur: 9.0},
   {id: 'Demo-DuerpEssentielMetro', C: DuerpEssentielMetro, at: 9.3, dur: 9.0},
+  {id: 'Demo-PermisDepotageMetro', C: PermisDepotageMetro, at: 105.3, dur: 9.0},
 ];
 
 export const LibraryDemos: React.FC = () => (
