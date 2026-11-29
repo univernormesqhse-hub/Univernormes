@@ -6969,52 +6969,97 @@ const AtS7: React.FC = () => {
     </>}
   </>;
 };
+/* bandeaux EXIGENCE : texte de référence de chaque règle énoncée */
+const AT_BANDS: [number, number, string, string, string][] = [
+  [25.2, 47.9, 'EXIGENCE', 'Code de la sécurité sociale, art. L411-1', "Définition de l'accident du travail"],
+  [49.4, 66.2, 'EXIGENCE', 'Code de la sécurité sociale, art. L411-2', 'Accident de trajet'],
+  [80.4, 84.0, 'EXIGENCE', 'Code de la sécurité sociale, art. R441-2', "Informer l'employeur sous 24 h"],
+  [84.2, 88.1, 'EXIGENCE', 'Code de la sécurité sociale, art. L441-6', 'Constat médical des lésions'],
+  [88.3, 94.6, 'EXIGENCE', 'Code de la sécurité sociale, art. R441-3', 'Déclaration par l\'employeur sous 48 h'],
+  [98.4, 104.9, 'EXIGENCE', 'Code de la sécurité sociale, art. L441-5', "Remise de la feuille d'accident"],
+  [105.0, 114.7, 'EXIGENCE', 'Code de la sécurité sociale, art. L431-1', 'Prise en charge des soins'],
+  [115.1, 134.1, 'EXIGENCE', 'Code de la sécurité sociale, art. L441-6', 'Certificat médical initial'],
+  [135.6, 200.7, 'EXIGENCE', 'Code du travail, art. L2312-13', 'Enquêtes du CSE après un accident'],
+  [221.2, 224.3, 'EXIGENCE', 'Code de la sécurité sociale, art. L434-2', "Rente d'incapacité permanente"],
+  [224.5, 231.8, 'EXIGENCE', 'Code de la sécurité sociale, art. L443-2', 'Rechute'],
+  [236.6, 246.6, 'EXIGENCE', 'Code de la sécurité sociale, art. L452-1', 'Faute inexcusable'],
+  [246.8, 258.0, 'JURISPRUDENCE', 'Cour de cassation, ch. soc., 28 février 2002', 'Conscience du danger + mesures absentes'],
+  [262.0, 270.3, 'EXIGENCE', 'Code de la sécurité sociale, art. L452-2', 'Majoration de la rente'],
+  [270.6, 280.6, 'EXIGENCE', 'Code de la sécurité sociale, art. L452-3', 'Réparation des autres préjudices'],
+  [288.1, 300.3, 'EXIGENCE', 'Code du travail, art. L4121-1 et L4121-2', 'Obligation de sécurité et prévention'],
+];
+const AtBands: React.FC = () => {
+  const t = useT();
+  const b = AT_BANDS.find(([a, e]) => t >= a && t < e);
+  if (!b) return null;
+  const [a, e, tag, src, sub] = b;
+  const k = prog(t, a, a + 0.45, easeOut), o = 1 - prog(t, e - 0.25, e);
+  const sh = ((t - a) % 4) / 4;
+  return <div style={{position: 'absolute', left: 40, top: 1508, width: 1000, height: 82, zIndex: 60, opacity: o, clipPath: `inset(0 ${100 - k * 100}% 0 0 round 16px)`}}>
+    <div style={{position: 'absolute', inset: 0, background: NAVY, borderRadius: 16, border: `4px solid ${NBK}`, boxShadow: `6px 6px 0 ${AT_Y}`, display: 'flex', alignItems: 'center', overflow: 'hidden'}}>
+      <div style={{height: '100%', padding: '0 18px', background: tag === 'JURISPRUDENCE' ? AT_O : AT_Y, display: 'flex', alignItems: 'center', gap: 8, fontFamily: MONO, fontWeight: 800, fontSize: 19, color: NBK, letterSpacing: 1}}><Ico n={tag === 'JURISPRUDENCE' ? 'Gavel' : 'Scale'} size={26} c={NBK} />{tag}</div>
+      <div style={{padding: '0 20px', display: 'flex', flexDirection: 'column', justifyContent: 'center', minWidth: 0}}>
+        <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: src.length > 40 ? 24 : 27, color: '#fff', whiteSpace: 'nowrap'}}>{src}</div>
+        <div style={{fontFamily: MONO, fontWeight: 700, fontSize: 17, color: '#9CC6FF', whiteSpace: 'nowrap', marginTop: 2}}>{sub}</div>
+      </div>
+      <div style={{position: 'absolute', top: 0, bottom: 0, width: 90, left: `${-15 + sh * 130}%`, background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent)', transform: 'skewX(-20deg)'}} />
+    </div>
+  </div>;
+};
 const Intro: React.FC = () => (
   <Out end={23.9}>
     <Heads h={[[2.0, ['Accident', 'du travail'], [1]], [8.3, ['Étape', 'par étape'], [1]], [13.2, ['Que', 'faire ?'], [1]], [18.6, ['Mieux vaut', 'être préparé'], [1]]]} />
     <Ph a={2.0} b={23.95}><AtIntro /></Ph>
+    <AtBands />
   </Out>
 );
 const S1: React.FC = () => (
   <Out end={48.1}>
     <Heads h={[[25.0, ['Ce que dit', 'la loi'], [1]], [31.6, ['Trois', 'conditions'], [1]]]} />
     <Ph a={25.0} b={48.15}><AtS1 /></Ph>
+    <AtBands />
   </Out>
 );
 const S2: React.FC = () => (
   <Out end={66.4}>
     <Heads h={[[49.2, ['Accident', 'de trajet'], [1]], [54.0, ["L'itinéraire", 'protégé'], [1]], [62.3, ['Le moindre', 'détour'], [1]]]} />
     <Ph a={49.2} b={66.45}><AtS2 /></Ph>
+    <AtBands />
   </Out>
 );
 const S3: React.FC = () => (
   <Out end={134.3}>
     <Heads h={[[67.5, ['Chaque minute', 'compte'], [1]], [79.5, ['Le trio', "d'urgence"], [1]], [94.8, ['La feuille', "d'accident"], [1]], [114.9, ['Le certificat', 'médical'], [1]]]} />
     <Ph a={67.5} b={134.35}><AtS3 /></Ph>
+    <AtBands />
   </Out>
 );
 const S4: React.FC = () => (
   <Out end={200.9}>
     <Heads h={[[135.4, ["L'enquête", 'du CSE'], [1]], [148.9, ['Comprendre,', 'pas punir'], [1]], [163.6, ['Les pouvoirs', "d'enquête"], [1]], [184.9, ['Le rapport', "d'enquête"], [1]]]} />
     <Ph a={135.4} b={200.95}><AtS4 /></Ph>
+    <AtBands />
   </Out>
 );
 const S5: React.FC = () => (
   <Out end={232.0}>
     <Heads h={[[202.0, ['Après', 'les soins'], [1]], [210.9, ['Trois', 'scénarios'], [1]]]} />
     <Ph a={202.0} b={232.05}><AtS5 /></Ph>
+    <AtBands />
   </Out>
 );
 const S6: React.FC = () => (
   <Out end={280.8}>
     <Heads h={[[233.1, ['Le cas le plus', 'sérieux'], [1]], [243.0, ['Faute', 'inexcusable'], [1]], [258.2, ['Si la justice', 'la reconnaît'], [1]], [270.5, ["D'autres", 'préjudices'], [1]]]} />
     <Ph a={233.1} b={280.85}><AtS6 /></Ph>
+    <AtBands />
   </Out>
 );
 const S7: React.FC = () => (
   <Out end={OUTRO_AT}>
     <Heads h={[[281.9, ['Au', 'final'], [1]], [287.9, ['Culture de', 'la prévention'], [1]]]} />
     <Ph a={281.9} b={OUTRO_AT}><AtS7 /></Ph>
+    <AtBands />
   </Out>
 );
 
