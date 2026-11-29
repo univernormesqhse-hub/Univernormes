@@ -17,7 +17,7 @@ import * as THREE from 'three';
 import {gridPts} from '../swotRecordMetro/SwotGL';
 import {textPts} from '../swotRecordMetro/SwotGL';
 import type {LucideIcon} from 'lucide-react';
-import {Bandage, Camera, ScanFace, ShieldOff, Stethoscope, Sun, Atom, Cable, CircleCheck, CircleDashed, Container, FileSearch, FileX, Fuel, GitMerge, MessageCircleQuestion, MessagesSquare, OctagonX, Pointer, ArrowLeftRight, Cigarette, Diamond, HelpCircle, Languages, PersonStanding, Shapes, Square, Utensils, Anchor, CircleAlert, Microscope, Coins, Clover, Dices, Gift, Bomb, Ghost, Skull, HeartCrack, Bone, Wallet, SquareCheck, ArrowDown, Weight, Wind, Gamepad2, BellOff, BatteryFull, Sofa, Mountain, Paintbrush, Folder, Waves, Cpu, Filter, Grid2x2, Printer, Undo2, Volume2, ShoppingCart, Gem, Key, ChartPie, Plane, Radar, Activity, ArrowRight, Package, Store as LStore, Rocket, Compass, Telescope, Snowflake, Shovel, Radiation, Crown, Hammer, KeyRound, Construction, Turtle, ScanEye, Car, Laptop, HeartPulse, Accessibility, Apple, Carrot, Wheat, Fish, Milk, Trash2, CircleHelp, TrainFront, Play, Music, CreditCard, Files, Trophy, Building2, Copy, Ruler, Tag as LTag, BrickWall, EyeOff, Shuffle, Swords, Droplet, Spline, Archive, Crosshair, Coffee, Unplug, Pencil, Drill, Smile, Palette, ListOrdered, Star, UtensilsCrossed, Truck, Award, BadgeCheck, Ban, Bell, BellRing, BookOpen, Briefcase, BriefcaseMedical, CalendarClock, CalendarDays, ChartColumn, ChartNoAxesCombined, Check as LCheck, CircleCheckBig, CircleX, ClipboardCheck, ClipboardList, Clock, DoorOpen, Droplets, Ear, Eye, Factory, Fan, FileText, FireExtinguisher, Flag, FlaskConical, FolderOpen, Footprints, Gauge, Gavel, Glasses, Globe, GraduationCap, Hand, HandHeart, HardHat, IdCard, Image as ImageIcon, Infinity as InfinityIcon, TrendingUp, TrendingDown, Dumbbell, CalendarSync, Cog, MessageCircle, Send, Phone, MousePointerClick, FileCheck, Stamp as StampIcon, Mic, History as HistoryIcon, Timer, RotateCcw, Brain, Hourglass, Repeat2, Sparkles, Calendar, Quote, Signpost, Heart, House, Video, Shield, Flame, Landmark, Scissors, Handshake, Thermometer, ChartGantt, CloudSun, ScanSearch, Unlink, Layers, Leaf, Lightbulb, Link, Navigation, ListChecks, Lock, LockOpen, Mail, MapPin, Megaphone, MessageCircleOff, MessageSquareText, Network, Newspaper, OctagonAlert, PenLine, Power, Presentation, Puzzle, Recycle, RefreshCw, Repeat, Route, Scale, ScrollText, Search, Settings2, ShieldAlert, ShieldCheck, Siren, Split, Sprout, Target, ThumbsUp, TriangleAlert, User, UserCheck, UserPlus, Users, VolumeX, Workflow, Wrench, Zap} from 'lucide-react';
+import {Bandage, Camera, FolderCheck, ScanFace, ShieldOff, Stethoscope, Sun, Atom, Cable, CircleCheck, CircleDashed, Container, FileSearch, FileX, Fuel, GitMerge, MessageCircleQuestion, MessagesSquare, OctagonX, Pointer, ArrowLeftRight, Cigarette, Diamond, HelpCircle, Languages, PersonStanding, Shapes, Square, Utensils, Anchor, CircleAlert, Microscope, Coins, Clover, Dices, Gift, Bomb, Ghost, Skull, HeartCrack, Bone, Wallet, SquareCheck, ArrowDown, Weight, Wind, Gamepad2, BellOff, BatteryFull, Sofa, Mountain, Paintbrush, Folder, Waves, Cpu, Filter, Grid2x2, Printer, Undo2, Volume2, ShoppingCart, Gem, Key, ChartPie, Plane, Radar, Activity, ArrowRight, Package, Store as LStore, Rocket, Compass, Telescope, Snowflake, Shovel, Radiation, Crown, Hammer, KeyRound, Construction, Turtle, ScanEye, Car, Laptop, HeartPulse, Accessibility, Apple, Carrot, Wheat, Fish, Milk, Trash2, CircleHelp, TrainFront, Play, Music, CreditCard, Files, Trophy, Building2, Copy, Ruler, Tag as LTag, BrickWall, EyeOff, Shuffle, Swords, Droplet, Spline, Archive, Crosshair, Coffee, Unplug, Pencil, Drill, Smile, Palette, ListOrdered, Star, UtensilsCrossed, Truck, Award, BadgeCheck, Ban, Bell, BellRing, BookOpen, Briefcase, BriefcaseMedical, CalendarClock, CalendarDays, ChartColumn, ChartNoAxesCombined, Check as LCheck, CircleCheckBig, CircleX, ClipboardCheck, ClipboardList, Clock, DoorOpen, Droplets, Ear, Eye, Factory, Fan, FileText, FireExtinguisher, Flag, FlaskConical, FolderOpen, Footprints, Gauge, Gavel, Glasses, Globe, GraduationCap, Hand, HandHeart, HardHat, IdCard, Image as ImageIcon, Infinity as InfinityIcon, TrendingUp, TrendingDown, Dumbbell, CalendarSync, Cog, MessageCircle, Send, Phone, MousePointerClick, FileCheck, Stamp as StampIcon, Mic, History as HistoryIcon, Timer, RotateCcw, Brain, Hourglass, Repeat2, Sparkles, Calendar, Quote, Signpost, Heart, House, Video, Shield, Flame, Landmark, Scissors, Handshake, Thermometer, ChartGantt, CloudSun, ScanSearch, Unlink, Layers, Leaf, Lightbulb, Link, Navigation, ListChecks, Lock, LockOpen, Mail, MapPin, Megaphone, MessageCircleOff, MessageSquareText, Network, Newspaper, OctagonAlert, PenLine, Power, Presentation, Puzzle, Recycle, RefreshCw, Repeat, Route, Scale, ScrollText, Search, Settings2, ShieldAlert, ShieldCheck, Siren, Split, Sprout, Target, ThumbsUp, TriangleAlert, User, UserCheck, UserPlus, Users, VolumeX, Workflow, Wrench, Zap} from 'lucide-react';
 import {AbsoluteFill, Audio, Img, random, staticFile} from 'remotion';
 import {Gate, TimeWarp} from '../anim';
 import {Captions} from '../components/Captions';
@@ -82,7 +82,7 @@ const VIO = '#6D4BD8';
 const GOLD = '#E0A100';
 const GLASS = '#BFD7EA';
 const MONO = '"JetBrains Mono", "IBM Plex Mono", "DejaVu Sans Mono", monospace';
-const OUTRO_AT = 300.6;
+const OUTRO_AT = 305.6;
 export const ACCIDENT_TRAVAIL_METRO_FRAMES = s(OUTRO_AT + 3.8);
 type TK = 'tube' | 'gyro' | 'loupe' | 'store' | 'none';
 type SX = {at: number; n: string; title: string; s: string; c: string; g: string; k: TK; lab: string};
@@ -98,7 +98,7 @@ const SECT: SX[] = [
 ];
 const SECTX = SECT;
 const sectIdx = (t: number) => SECT.reduce((k, x, i) => (t >= x.at ? i : k), -1);
-const ALLDONE = 300.3;
+const ALLDONE = 305.3;
 const Count: React.FC<{n: number; a: number; b: number; from?: number; dec?: number; suf?: string}> = ({n, a, b, from = 0, dec = 0, suf = ''}) => {
   const t = useT();
   const v = lerp(from, n, prog(t, a, b, easeOut));
@@ -593,7 +593,7 @@ const Flap: React.FC<{text: string; at: number; size: number; c: string}> = ({te
 
 
 /* Icônes au trait (lucide, esprit iconoir) pour une écriture « cabinet international » ; repli sur Fluent si absent. */
-const LUC: Record<string, LucideIcon> = {Bandage, Camera, ScanFace, ShieldOff, Stethoscope, Sun, Atom, Cable, CircleCheck, CircleDashed, Container, FileSearch, FileX, Fuel, GitMerge, MessageCircleQuestion, MessagesSquare, OctagonX, Pointer, ArrowLeftRight, Cigarette, Diamond, HelpCircle, Languages, PersonStanding, Shapes, Square, Utensils, ArrowRight, Anchor, CircleAlert, Microscope, Coins, Clover, Dices, Gift, Bomb, Ghost, Skull, HeartCrack, Bone, Wallet, SquareCheck, ArrowDown, Weight, Wind, Gamepad2, BellOff, BatteryFull, Sofa, Mountain, Paintbrush, Folder, Waves, Cpu, Filter, Grid2x2, Printer, Undo2, Volume2, ShoppingCart, Gem, Key, ChartPie, Plane, Radar, Heart, House, Video, Shield, Flame, Landmark, Scissors, Handshake, Thermometer, ChartGantt, CloudSun, ScanSearch, Unlink, Quote, Signpost, TrendingUp, TrendingDown, Dumbbell, CalendarSync, Cog, MessageCircle, Send, Phone, MousePointerClick, FileCheck, Stamp: StampIcon, Mic, History: HistoryIcon, Timer, RotateCcw, Brain, Hourglass, Repeat2, Sparkles, Calendar, DoorOpen, UserPlus, IdCard, Route, BriefcaseMedical, Newspaper, Presentation, Image: ImageIcon, Mail, Clock, Eye, Bell, BellRing, Sprout, ThumbsUp, HandHeart, Infinity: InfinityIcon, Flag, MapPin, Link, Puzzle, Split, User, Droplets, Lightbulb, Navigation, Activity, Ear, Siren, MessageSquareText, MessageCircleOff, VolumeX, Power, OctagonAlert, Fan, Megaphone, FlaskConical, LockOpen, Ban, Repeat, Zap, UserCheck, Network, BookOpen, Workflow, Search, FileText, CircleX, ChartColumn, FolderOpen, HardHat, TriangleAlert, Target, ClipboardList, ScrollText, Lock, ShieldAlert, FireExtinguisher, Wrench, Leaf, Factory, Scale, Recycle, Gavel, ShieldCheck, Globe, Layers, BadgeCheck, CalendarDays, PenLine, Gauge, RefreshCw, CalendarClock, ListChecks, Settings2, Award, GraduationCap, Briefcase, Users, ClipboardCheck, ChartNoAxesCombined, Glasses, Hand, Footprints, Check: LCheck, CircleCheckBig, Package, Store: LStore, Rocket, Compass, Telescope, Snowflake, Shovel, Radiation, Crown, Hammer, KeyRound, Construction, Turtle, ScanEye, Car, Laptop, HeartPulse, Accessibility, Apple, Carrot, Wheat, Fish, Milk, Trash2, CircleHelp, TrainFront, Play, Music, CreditCard, Files, Trophy, Building2, Copy, Ruler, Tag: LTag, BrickWall, EyeOff, Shuffle, Swords, Droplet, Spline, Archive, Crosshair, Coffee, Unplug, Pencil, Drill, Smile, Palette, ListOrdered, Star, UtensilsCrossed, Truck,
+const LUC: Record<string, LucideIcon> = {Bandage, Camera, FolderCheck, ScanFace, ShieldOff, Stethoscope, Sun, Atom, Cable, CircleCheck, CircleDashed, Container, FileSearch, FileX, Fuel, GitMerge, MessageCircleQuestion, MessagesSquare, OctagonX, Pointer, ArrowLeftRight, Cigarette, Diamond, HelpCircle, Languages, PersonStanding, Shapes, Square, Utensils, ArrowRight, Anchor, CircleAlert, Microscope, Coins, Clover, Dices, Gift, Bomb, Ghost, Skull, HeartCrack, Bone, Wallet, SquareCheck, ArrowDown, Weight, Wind, Gamepad2, BellOff, BatteryFull, Sofa, Mountain, Paintbrush, Folder, Waves, Cpu, Filter, Grid2x2, Printer, Undo2, Volume2, ShoppingCart, Gem, Key, ChartPie, Plane, Radar, Heart, House, Video, Shield, Flame, Landmark, Scissors, Handshake, Thermometer, ChartGantt, CloudSun, ScanSearch, Unlink, Quote, Signpost, TrendingUp, TrendingDown, Dumbbell, CalendarSync, Cog, MessageCircle, Send, Phone, MousePointerClick, FileCheck, Stamp: StampIcon, Mic, History: HistoryIcon, Timer, RotateCcw, Brain, Hourglass, Repeat2, Sparkles, Calendar, DoorOpen, UserPlus, IdCard, Route, BriefcaseMedical, Newspaper, Presentation, Image: ImageIcon, Mail, Clock, Eye, Bell, BellRing, Sprout, ThumbsUp, HandHeart, Infinity: InfinityIcon, Flag, MapPin, Link, Puzzle, Split, User, Droplets, Lightbulb, Navigation, Activity, Ear, Siren, MessageSquareText, MessageCircleOff, VolumeX, Power, OctagonAlert, Fan, Megaphone, FlaskConical, LockOpen, Ban, Repeat, Zap, UserCheck, Network, BookOpen, Workflow, Search, FileText, CircleX, ChartColumn, FolderOpen, HardHat, TriangleAlert, Target, ClipboardList, ScrollText, Lock, ShieldAlert, FireExtinguisher, Wrench, Leaf, Factory, Scale, Recycle, Gavel, ShieldCheck, Globe, Layers, BadgeCheck, CalendarDays, PenLine, Gauge, RefreshCw, CalendarClock, ListChecks, Settings2, Award, GraduationCap, Briefcase, Users, ClipboardCheck, ChartNoAxesCombined, Glasses, Hand, Footprints, Check: LCheck, CircleCheckBig, Package, Store: LStore, Rocket, Compass, Telescope, Snowflake, Shovel, Radiation, Crown, Hammer, KeyRound, Construction, Turtle, ScanEye, Car, Laptop, HeartPulse, Accessibility, Apple, Carrot, Wheat, Fish, Milk, Trash2, CircleHelp, TrainFront, Play, Music, CreditCard, Files, Trophy, Building2, Copy, Ruler, Tag: LTag, BrickWall, EyeOff, Shuffle, Swords, Droplet, Spline, Archive, Crosshair, Coffee, Unplug, Pencil, Drill, Smile, Palette, ListOrdered, Star, UtensilsCrossed, Truck,
   'agent-hse': UserCheck, danger: TriangleAlert, graphique: ChartNoAxesCombined, check: BadgeCheck, loupe: Search, chantier: HardHat, auditeur: ClipboardCheck, engrenage: Settings2, livres: BookOpen, outils: Wrench, dossier: FolderOpen};
 const Ico: React.FC<{n: string; size: number; c?: string}> = ({n, size, c = INK}) => { const L = LUC[n]; return L ? <L size={size} color={c} strokeWidth={1.9} /> : <F n={n} size={size} />; };
 
@@ -5851,9 +5851,9 @@ const SwInk: React.FC = () => {
 /* E10 — lucioles : points lumineux sur des courbes de Lissajous autour du centre (intro et final) */
 const SwFireflies: React.FC = () => {
   const t = useT();
-  const on = (t >= 300.1 && t < OUTRO_AT);
+  const on = (t >= 305.1 && t < OUTRO_AT);
   if (!on) return null;
-  const o = t < 4.5 ? prog(t, 2.6, 2.9) * (1 - prog(t, 4.2, 4.5)) : prog(t, 300.1, 300.3) * (1 - prog(t, OUTRO_AT - 0.2, OUTRO_AT));
+  const o = t < 4.5 ? prog(t, 2.6, 2.9) * (1 - prog(t, 4.2, 4.5)) : prog(t, 305.1, 305.3) * (1 - prog(t, OUTRO_AT - 0.2, OUTRO_AT));
   return <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, zIndex: 33, pointerEvents: 'none', opacity: o}}>{Array.from({length: 24}, (_, i) => { const p = i * 0.7; const x = 540 + Math.sin(t * (1.1 + (i % 4) * 0.2) + p) * (330 + (i % 5) * 20), y = 860 + Math.sin(t * (1.7 + (i % 3) * 0.25) + p * 1.3) * (360 + (i % 4) * 15); const g = 0.5 + 0.5 * Math.sin(t * 7 + i); return <g key={i}><circle cx={x} cy={y} r={14 * g + 6} fill={SW_C[i % 9]} opacity={0.18} /><circle cx={x} cy={y} r={4 + 2 * g} fill="#fff" stroke={SW_C[i % 9]} strokeWidth={2} /></g>; })}</svg>;
 };
 
@@ -6775,6 +6775,148 @@ const AtConditions: React.FC<{y: number; at: number; items: [number, string, str
     {fq > 0.5 && <g opacity={prog(t, fail! + 0.4, fail! + 0.8)}><circle cx={540} cy={y + 640} r={60} fill={AT_R} stroke="#fff" strokeWidth={6} /><text x={540} y={y + 664} textAnchor="middle" fontFamily={sansFont} fontWeight={900} fontSize={64} fill="#fff">?</text></g>}
   </AtSvg>;
 };
+/* ═════════════ Ingrédients « valeur ajoutée » : coût de l'erreur, écart d'audit, PDCA, question d'auditeur, preuve, quiz, criticité, fiche réflexe ═════════════ */
+/* 1 — compteur « coût de l'erreur » (montants vérifiés : CSS R471-3 + Code pénal 131-13 ; L471-1) */
+const AtCost: React.FC<{y: number; at: number; out?: number}> = ({y, at, out}) => {
+  const t = useT();
+  if (t < at || (out !== undefined && t > out + 0.3)) return null;
+  const k = Math.min(1.04, sp(t, at, 9, 12)), v = Math.round(750 * prog(t, at + 0.3, at + 1.4, easeOut));
+  return <div style={{position: 'absolute', left: 90, top: y, width: 900, zIndex: 9, opacity: atOut(t, out), transform: `scale(${k})`, transformOrigin: '50% 50%'}}>
+    <div style={{...nb('#fff', 6), borderColor: NBK, boxShadow: `8px 8px 0 ${AT_R}`, overflow: 'hidden'}}>
+      <div style={{background: AT_R, color: '#fff', fontFamily: MONO, fontWeight: 800, fontSize: 20, letterSpacing: 3, padding: '8px 18px', display: 'flex', alignItems: 'center', gap: 10}}><Ico n="Coins" size={24} c="#fff" />LE COÛT DE L'ERREUR</div>
+      <div style={{display: 'flex', alignItems: 'center', gap: 18, padding: '14px 20px'}}>
+        <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 76, color: AT_R, lineHeight: 1, whiteSpace: 'nowrap'}}>{v} €</div>
+        <div style={{fontFamily: sansFont, fontWeight: 800, fontSize: 23, color: INK, lineHeight: 1.2}}>d'amende maximum par infraction : déclaration ou feuille d'accident non faite</div>
+      </div>
+      <div style={{padding: '0 20px 12px', fontFamily: MONO, fontWeight: 700, fontSize: 15, color: '#5d6675', opacity: prog(t, at + 1.2, at + 1.6)}}>CSS, art. R471-3 (contravention de 4e classe) · Code pénal, art. 131-13</div>
+      <div style={{borderTop: `3px dashed ${NBK}`, padding: '10px 20px', fontFamily: sansFont, fontWeight: 800, fontSize: 21, color: INK, opacity: prog(t, at + 1.7, at + 2.1)}}>+ la CPAM peut réclamer à l'employeur <span style={{background: AT_Y, padding: '0 6px'}}>toutes les dépenses</span> liées à l'accident <span style={{fontFamily: MONO, fontSize: 15, color: '#5d6675'}}>· CSS, art. L471-1</span></div>
+    </div>
+  </div>;
+};
+/* 2 — tampon « écart d'audit » */
+const AtAudit: React.FC<{x: number; y: number; at: number; cls: string; clause: string; c?: string; rot?: number; out?: number}> = ({x, y, at, cls, clause, c = AT_R, rot = -9, out}) => {
+  const t = useT();
+  if (t < at || (out !== undefined && t > out + 0.3)) return null;
+  const q = prog(t, at, at + 0.22, easeIn), s = lerp(2.2, 1, q);
+  return <div style={{position: 'absolute', left: x - 330, top: y - 85, width: 660, zIndex: 30, opacity: Math.min(q * 1.4, 1) * atOut(t, out), transform: `rotate(${rot}deg) scale(${s})`}}>
+    <div style={{border: `9px double ${c}`, borderRadius: 16, padding: '10px 18px', background: 'rgba(255,255,255,0.88)', textAlign: 'center', boxShadow: '0 10px 30px rgba(0,0,0,0.2)'}}>
+      <div style={{fontFamily: MONO, fontWeight: 800, fontSize: 20, letterSpacing: 4, color: c}}>ÉCART D'AUDIT</div>
+      <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 48, color: c, lineHeight: 1.05}}>{cls}</div>
+      <div style={{fontFamily: MONO, fontWeight: 700, fontSize: 17, color: c}}>{clause}</div>
+    </div>
+  </div>;
+};
+/* 3 — fil rouge PDCA (haut gauche) + 10 contexte local + 9 badge de mise à jour */
+const AT_PDCA: [number, number][] = [[2.0, 0], [66.4, 1], [134.3, 2], [185.0, 3], [200.9, 2], [232.0, 3], [280.8, 3]];
+const AT_PDCA_L = [['P', 'PLANIFIER', AT_B], ['D', 'FAIRE', AT_G], ['C', 'VÉRIFIER', AT_O], ['A', 'AGIR', AT_R]] as const;
+const AtPdca: React.FC = () => {
+  const t = useT();
+  if (t < 2.0 || t > OUTRO_AT) return null;
+  let cur = 0, since = 2.0;
+  AT_PDCA.forEach(([at, q]) => { if (t >= at) { cur = q; since = at; } });
+  const pulse = 1 + 0.12 * Math.max(0, 1 - (t - since) / 0.6);
+  const [, lab, col] = AT_PDCA_L[cur];
+  const o = prog(t, 2.0, 2.5);
+  return <div style={{position: 'absolute', left: 54, top: 40, zIndex: 98, opacity: o, display: 'flex', alignItems: 'center', gap: 10, transform: 'scale(1.3)', transformOrigin: '0 0', background: 'rgba(255,255,255,0.85)', border: `3px solid ${NBK}`, borderRadius: 14, padding: '4px 12px 4px 6px', boxShadow: `4px 4px 0 ${col}`}}>
+    <svg width={62} height={62} viewBox="-42 -42 84 84" style={{transform: `scale(${pulse})`, filter: 'drop-shadow(2px 3px 0 rgba(0,0,0,0.3))'}}>
+      {AT_PDCA_L.map(([l, , c], i) => { const a0 = -90 + i * 90, a1 = a0 + 90, r = 38; const p = (a: number) => [Math.cos(a * Math.PI / 180) * r, Math.sin(a * Math.PI / 180) * r]; const [x0, y0] = p(a0), [x1, y1] = p(a1); const m = p(a0 + 45); return <g key={l}><path d={`M 0 0 L ${x0} ${y0} A ${r} ${r} 0 0 1 ${x1} ${y1} Z`} fill={i === cur ? c : '#E7E3D6'} stroke={NBK} strokeWidth={2.5} /><text x={m[0] * 0.58} y={m[1] * 0.58 + 6} textAnchor="middle" fontFamily={sansFont} fontWeight={900} fontSize={17} fill={i === cur ? '#fff' : '#8C8676'}>{l}</text></g>; })}
+      <circle r={9} fill="#fff" stroke={NBK} strokeWidth={2.5} />
+    </svg>
+    <div>
+      <div style={{fontFamily: MONO, fontWeight: 800, fontSize: 13, letterSpacing: 2, color: '#5d6675'}}>PDCA · ÉTAPE</div>
+      <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 22, color: col, lineHeight: 1}}>{lab}</div>
+      <div style={{marginTop: 5, display: 'flex', alignItems: 'center', gap: 6, fontFamily: MONO, fontWeight: 700, fontSize: 12, color: INK}}>
+        <span style={{display: 'inline-flex', width: 24, height: 15, border: `1.5px solid ${NBK}`}}><span style={{flex: 1, background: '#0055A4'}} /><span style={{flex: 1, background: '#fff'}} /><span style={{flex: 1, background: '#EF4135'}} /></span>DROIT FRANÇAIS
+      </div>
+    </div>
+  </div>;
+};
+const AtUpdated: React.FC<{at: number; out: number; y?: number}> = ({at, out, y = 1440}) => {
+  const t = useT();
+  if (t < at || t > out + 0.3) return null;
+  const k = Math.min(1.04, sp(t, at, 9, 12));
+  return <div style={{position: 'absolute', left: 0, width: 1080, top: y, zIndex: 9, display: 'flex', justifyContent: 'center', opacity: atOut(t, out)}}>
+    <div style={{...nb('#EFFBF6', 5), borderColor: NBK, boxShadow: `5px 5px 0 ${AT_G}`, padding: '8px 18px', display: 'flex', alignItems: 'center', gap: 10, transform: `scale(${k})`, fontFamily: sansFont, fontWeight: 800, fontSize: 21, color: INK}}><Ico n="BadgeCheck" size={28} c={AT_G} />Textes vérifiés en novembre 2026 · ISO 45001:2018 + Amd 1:2024</div>
+  </div>;
+};
+/* 4 — la question d'auditeur */
+const AtAsk: React.FC<{y: number; at: number; out: number; q: string; clause: string}> = ({y, at, out, q, clause}) => {
+  const t = useT();
+  if (t < at || t > out + 0.3) return null;
+  const k = Math.min(1.04, sp(t, at, 9, 12));
+  const n = Math.floor(q.length * prog(t, at + 0.3, at + 1.8));
+  return <div style={{position: 'absolute', left: 70, top: y, width: 940, zIndex: 12, opacity: atOut(t, out), transform: `scale(${k})`, transformOrigin: '10% 100%'}}>
+    <div style={{display: 'flex', alignItems: 'flex-end', gap: 14}}>
+      <div style={{width: 92, height: 92, borderRadius: 46, background: NAVY, border: `5px solid ${NBK}`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0}}><Ico n="ClipboardCheck" size={48} c={AT_Y} /></div>
+      <div style={{...nb('#FFF6D6', 6), borderColor: NBK, boxShadow: `7px 7px 0 ${NAVY}`, padding: '12px 20px', borderBottomLeftRadius: 0, flex: 1}}>
+        <div style={{fontFamily: MONO, fontWeight: 800, fontSize: 16, letterSpacing: 2, color: AT_B}}>CE QUE L'AUDITEUR VA VOUS DEMANDER</div>
+        <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 29, color: INK, lineHeight: 1.2, minHeight: 70}}>« {q.slice(0, n)}{n < q.length ? '' : ' »'}</div>
+        <div style={{fontFamily: MONO, fontWeight: 700, fontSize: 14, color: '#5d6675', marginTop: 4}}>{clause}</div>
+      </div>
+    </div>
+  </div>;
+};
+/* 6 — mini-quiz avec compte à rebours */
+const AtQuiz: React.FC<{at: number; go: number; ans: number; out: number}> = ({at, go, ans, out}) => {
+  const t = useT();
+  if (t < at || t > out + 0.3) return null;
+  const k = Math.min(1.04, sp(t, at, 9, 12)), rev = t >= ans;
+  const left = Math.max(0, Math.ceil(3 - (t - go)));
+  const opts: [string, string][] = [['A', '24 heures'], ['B', '48 heures'], ['C', '7 jours']];
+  return <div style={{position: 'absolute', left: 90, top: 470, width: 900, zIndex: 10, opacity: atOut(t, out), transform: `scale(${k})`}}>
+    <div style={{...nb('#fff', 6), borderColor: NBK, boxShadow: `8px 8px 0 ${AT_V}`, overflow: 'hidden'}}>
+      <div style={{background: AT_V, color: '#fff', padding: '10px 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontFamily: MONO, fontWeight: 800, fontSize: 22, letterSpacing: 3}}><span>MINI-QUIZ</span><span style={{fontSize: 16}}>RÉPONDEZ EN COMMENTAIRE</span></div>
+      <div style={{padding: '18px 24px 8px', fontFamily: sansFont, fontWeight: 900, fontSize: 36, color: INK, lineHeight: 1.18}}>L'employeur doit déclarer l'accident à l'Assurance maladie dans quel délai ?</div>
+      {opts.map(([l, v], i) => { const ok = rev && l === 'B', bad = rev && l !== 'B'; const kk = prog(t, at + 0.4 + i * 0.2, at + 0.7 + i * 0.2, easeOut); return <div key={l} style={{margin: '10px 24px', ...nb(ok ? AT_G : '#F5F3EC', 5), borderColor: NBK, display: 'flex', alignItems: 'center', gap: 16, padding: '10px 16px', opacity: kk * (bad ? 0.45 : 1), transform: `translateX(${(1 - kk) * -60}px) scale(${ok ? 1 + 0.04 * Math.sin(Math.min(1, (t - ans) / 0.3) * Math.PI) : 1})`}}>
+        <div style={{width: 50, height: 50, borderRadius: 25, background: ok ? '#fff' : NAVY, color: ok ? AT_G : '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: sansFont, fontWeight: 900, fontSize: 28}}>{l}</div>
+        <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 34, color: ok ? '#fff' : INK}}>{v}</div>
+        {ok && <div style={{marginLeft: 'auto'}}><Ico n="CircleCheck" size={40} c="#fff" /></div>}
+      </div>; })}
+      <div style={{height: 84, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 14}}>
+        {!rev && t >= go && <><div style={{width: 64, height: 64, borderRadius: 32, border: `6px solid ${AT_V}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: sansFont, fontWeight: 900, fontSize: 36, color: AT_V, transform: `scale(${1 + 0.15 * (1 - ((t - go) % 1))})`}}>{left}</div><div style={{fontFamily: MONO, fontWeight: 800, fontSize: 20, color: AT_V}}>À VOUS…</div></>}
+        {rev && <div style={{fontFamily: MONO, fontWeight: 800, fontSize: 19, color: AT_G}}>Réponse B · CSS, art. R441-3</div>}
+      </div>
+    </div>
+  </div>;
+};
+/* 7 — jauge de criticité (gravité × probabilité) */
+const AtRisk: React.FC<{y: number; at: number; good?: number; out?: number}> = ({y, at, good, out}) => {
+  const t = useT();
+  if (t < at || (out !== undefined && t > out + 0.3)) return null;
+  const k = Math.min(1.04, sp(t, at, 9, 12));
+  const g = good !== undefined ? prog(t, good, good + 1.2, easeInOut) : 0;
+  const v = lerp(0.9, 0.18, g) * prog(t, at + 0.2, at + 1.0, easeOut);
+  const c = interpolateColors(g, [0, 0.5, 1], [AT_R, AT_O, AT_G]);
+  return <div style={{position: 'absolute', left: 140, top: y, width: 800, zIndex: 11, opacity: atOut(t, out), transform: `scale(${k})`}}>
+    <div style={{...nb('#fff', 5), borderColor: NBK, boxShadow: `6px 6px 0 ${c}`, padding: '8px 14px', display: 'flex', alignItems: 'center', gap: 14}}>
+      <div style={{fontFamily: MONO, fontWeight: 800, fontSize: 15, lineHeight: 1.1, color: INK, width: 150}}>CRITICITÉ<br /><span style={{fontSize: 12, color: '#5d6675'}}>GRAVITÉ × PROBABILITÉ</span></div>
+      <div style={{flex: 1, height: 26, borderRadius: 13, border: `3px solid ${NBK}`, background: `linear-gradient(90deg, ${AT_G}, ${AT_Y}, ${AT_O}, ${AT_R})`, position: 'relative'}}>
+        <div style={{position: 'absolute', top: -9, left: `calc(${v * 100}% - 9px)`, width: 18, height: 38, borderRadius: 6, background: '#fff', border: `3px solid ${NBK}`}} />
+      </div>
+      <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 22, color: c, width: 150, textAlign: 'right'}}>{g > 0.5 ? 'MAÎTRISÉE' : 'ÉLEVÉE'}</div>
+    </div>
+  </div>;
+};
+/* 8 — fiche réflexe finale */
+const AtFiche: React.FC<{at: number}> = ({at}) => {
+  const t = useT();
+  if (t < at) return null;
+  const k = Math.min(1.03, sp(t, at, 9, 12));
+  const pts: [string, string, string][] = [['Prévenir l\'employeur dans les 24 h', 'CSS, art. R441-2', 'Phone'], ['Faire constater les lésions par un médecin', 'Certificat médical initial · CSS, art. L441-6', 'Stethoscope'], ['L\'employeur déclare dans les 48 h', 'CSS, art. R441-3', 'Send'], ['Feuille d\'accident remise à la victime', 'CSS, art. L441-5', 'FileText'], ['Enquête : comprendre les causes, pas punir', 'Code du travail, art. L2312-13 · ISO 45001 § 10.2', 'Search']];
+  return <div style={{position: 'absolute', left: 60, top: 420, width: 960, zIndex: 20, transform: `scale(${k})`}}>
+    <div style={{...nb('#fff', 7), borderColor: NBK, boxShadow: `10px 10px 0 ${NAVY}`, overflow: 'hidden'}}>
+      <div style={{background: NAVY, padding: '16px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
+        <div><div style={{fontFamily: MONO, fontWeight: 800, fontSize: 18, letterSpacing: 3, color: AT_Y}}>FICHE RÉFLEXE</div><div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 40, color: '#fff'}}>Accident du travail</div></div>
+        <Img src={staticFile(LOGO)} style={{height: 64, background: '#fff', borderRadius: 12, padding: 6}} />
+      </div>
+      {pts.map(([l, ref, ic], i) => { const kk = prog(t, at + 0.3 + i * 0.25, at + 0.6 + i * 0.25, easeOut); return <div key={i} style={{display: 'flex', alignItems: 'center', gap: 16, padding: '13px 22px', borderTop: i ? `2px dashed #C9C3B3` : 'none', opacity: kk, transform: `translateX(${(1 - kk) * 50}px)`}}>
+        <div style={{width: 54, height: 54, borderRadius: 27, background: [AT_R, AT_B, AT_O, AT_G, AT_V][i], border: `4px solid ${NBK}`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0}}><Ico n={ic} size={28} c="#fff" /></div>
+        <div><div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 29, color: INK, lineHeight: 1.15}}>{l}</div><div style={{fontFamily: MONO, fontWeight: 700, fontSize: 15, color: '#5d6675'}}>{ref}</div></div>
+      </div>; })}
+      <div style={{background: AT_Y, borderTop: `5px solid ${NBK}`, padding: '12px 22px', fontFamily: sansFont, fontWeight: 900, fontSize: 27, color: NBK, textAlign: 'center', opacity: prog(t, at + 1.8, at + 2.2)}}>Capturez cette fiche · écrivez « FICHE » en commentaire</div>
+    </div>
+  </div>;
+};
 const AtKitOpen: React.FC<{at: number; open: number}> = ({at, open}) => {
   const t = useT();
   if (t < at) return null;
@@ -6788,6 +6930,7 @@ const AtIntro: React.FC = () => {
       <AtLadderFall y={440} at={2.0} fall={2.6} out={8.1} />
       <AtCarScene y={930} at={2.3} brake={3.9} out={8.1} />
       {t >= 5.4 && <Stamp2 x={540} y={640} at={5.6} l="PAS DE PANIQUE" c={AT_G} fs={50} out={8.0} />}
+      <AtUpdated at={3.2} out={7.9} y={1270} />
     </>}
     {t >= 8.3 && t < 13.2 && <>
       <AtParcours y={430} at={8.4} flags={[[9.0, '1', 'Premières étapes'], [9.8, '2', "L'enquête du CSE"], [11.2, '3', 'Guérison ou séquelles'], [12.2, '4', 'Responsabilité employeur']]} />
@@ -6851,6 +6994,7 @@ const AtS3: React.FC = () => {
       {t < 98.3 && <>
         <PicFX src="incident/blessure-soins.jpg" x={140} y={470} w={800} h={440} at={94.9} mode="iris" tag="Le point clé pour la victime" c={AT_B} out={98.0} />
         <PopChip x={540} y={1000} at={98.0} l="Un document essentiel" c={NAVY} ic="FileText" fs={30} />
+        <AtCost y={1060} at={95.0} out={97.9} />
       </>}
       <AtSheet y={440} at={98.3} stamp={107.4} out={109.9} />
       {t < 109.9 && <>
@@ -6878,6 +7022,7 @@ const AtS4: React.FC = () => {
       <AtMagnifier y={420} at={135.5} path={[[135.5, 300, 760], [138.0, 720, 800], [141.0, 430, 940], [144.0, 780, 880], [148.5, 560, 720]]} />
       {t >= 144.7 && <VerbCard x={190} y={1120} w={700} at={144.9} c={AT_G} ic="Users" l="Le CSE" sub="COMITÉ SOCIAL ET ÉCONOMIQUE" />}
       {t < 144.7 && <PopChip x={540} y={1150} at={141.8} l="Un acteur incontournable" c={AT_G} ic="Star" fs={30} />}
+      <AtAsk y={1100} at={135.8} out={141.5} q="Montrez-moi l'analyse de cet accident : qui y a participé, quelles causes avez-vous retenues ?" clause="ISO 45001:2018 · § 10.2 et § 5.4" />
     </>}
     {t >= 148.9 && t < 163.6 && <>
       <div style={{position: 'absolute', left: 110, top: 470, width: 860, zIndex: 9, transform: `scale(${Math.min(1.04, sp(t, 149.0, 9, 11))})`, opacity: prog(t, 149.0, 149.3)}}>
@@ -6899,6 +7044,7 @@ const AtS4: React.FC = () => {
     </>}
     {t >= 184.9 && <>
       <AtReport y={420} at={185.0} strike={189.8} deep={191.9} acts={194.9} />
+      <AtAudit x={540} y={780} at={190.1} cls="NON-CONFORMITÉ MINEURE" clause="ISO 45001 § 10.2 · faits décrits, causes non analysées" c={AT_O} out={191.7} />
       {t >= 197.5 && <Stamp2 x={540} y={1300} at={197.7} l="UN OUTIL TRÈS PUISSANT" c={AT_G} fs={40} />}
     </>}
   </>;
@@ -6908,8 +7054,7 @@ const AtS5: React.FC = () => {
   return <>
     <Floaters icons={['HeartPulse', 'Bandage', 'Activity', 'FileText', 'Stethoscope', 'TrendingDown']} a={202.0} b={232.0} c={AT_V} />
     {t < 210.9 && <>
-      <PicFX src="siglesqse-gen/sante-hopital.jpg" x={140} y={470} w={800} h={400} at={202.1} mode="iris" tag="Après la phase de soins" c={AT_V} />
-      <PopChip x={540} y={920} at={206.1} l="Selon l'état de santé" c={AT_V} ic="HeartPulse" fs={30} out={209.6} />
+      <AtQuiz at={202.2} go={205.0} ans={208.0} out={209.5} />
       {t >= 209.6 && <Counter y={960} at={209.8} to={3} dur={0.5} label="SCÉNARIOS" />}
     </>}
     {t >= 210.9 && <>
@@ -6931,6 +7076,8 @@ const AtS6: React.FC = () => {
     </>}
     {t >= 243.0 && t < 258.2 && <>
       <AtMachine y={380} at={243.1} ghost={250.5} cross={251.3} />
+      <AtRisk y={440} at={243.4} out={257.8} />
+      <AtAudit x={540} y={880} at={251.5} cls="NON-CONFORMITÉ MAJEURE" clause="ISO 45001 § 8.1.2 · protection absente face à un danger connu" out={254.9} />
       <PopChip x={540} y={560} at={246.8} l="Conscience du danger" c={AT_R} ic="Eye" fs={30} out={252.8} />
       <PopChip x={540} y={1210} at={248.4} l="… ou aurait dû en avoir conscience" c={AT_O} ic="Brain" fs={26} out={252.8} />
       <PopChip x={540} y={1300} at={250.4} l="Mesures de protection absentes" c={AT_R} ic="ShieldOff" fs={26} out={252.8} />
@@ -6964,8 +7111,12 @@ const AtS7: React.FC = () => {
       <PopChip x={540} y={1070} at={286.2} l="… mais la vraie question ?" c={AT_R} ic="CircleHelp" fs={30} />
     </>}
     {t >= 287.9 && <>
-      <AtCulture y={420} at={288.0} flip={292.5} all={295.3} />
-      {t >= 298.7 && <Stamp2 x={540} y={760} at={298.9} l="LE VÉRITABLE ENJEU" c={AT_G} fs={50} />}
+      {t < 300.3 && <AtCulture y={460} at={288.0} flip={292.5} all={295.3} out={300.0} />}
+      <AtRisk y={400} at={288.4} good={292.6} out={300.0} />
+      <AtAsk y={1090} at={288.3} out={295.0} q="Comment les travailleurs sont-ils consultés et associés à la prévention ?" clause="ISO 45001:2018 · § 5.4" />
+      {t >= 298.7 && t < 300.3 && <Stamp2 x={540} y={760} at={298.9} l="LE VÉRITABLE ENJEU" c={AT_G} fs={50} out={300.0} />}
+      <AtFiche at={300.4} />
+      <AtUpdated at={301.2} out={305.4} y={1210} />
     </>}
   </>;
 };
@@ -6994,6 +7145,7 @@ const AT_BANDS: [number, number, AtRef[]][] = [
   [270.6, 280.6, [L(`${CSS}, art. L452-3`, 'Réparation des autres préjudices')]],
   [288.1, 300.3, [L('Code du travail, art. L4121-1 et L4121-2', 'Obligation de sécurité et principes de prévention'), I('5.1', 'Leadership et engagement'), I('5.4', 'Consultation et participation des travailleurs')]],
 ];
+const AT_PROOF: Record<number, string> = {80.4: "Trace datée de l'information de l'employeur", 88.3: 'Déclaration AT + preuve de date de réception', 98.4: "Copie de la feuille d'accident remise", 115.1: 'Certificat médical initial', 135.6: "Rapport d'enquête du CSE", 185.0: "Plan d'actions correctives et suivi", 246.8: 'Évaluation des risques à jour (DUERP)', 288.1: 'Comptes rendus de consultation des travailleurs'};
 const AT_TAGC: Record<string, string> = {EXIGENCE: AT_Y, JURISPRUDENCE: AT_O, 'ISO 45001': '#5EE0C8'};
 const AT_TAGI: Record<string, string> = {EXIGENCE: 'Scale', JURISPRUDENCE: 'Gavel', 'ISO 45001': 'ShieldCheck'};
 const AtBands: React.FC = () => {
@@ -7003,7 +7155,8 @@ const AtBands: React.FC = () => {
   const [a, e, refs] = b;
   const LH = 46, GAP = 6, BOT = 1612, n = refs.length;
   const o = 1 - prog(t, e - 0.25, e);
-  return <>{refs.map(([tag, src, sub], i) => {
+  const pf = AT_PROOF[a], pk = pf ? eo3((t - a - 0.6) / 0.4) : 0;
+  return <>{pf && <div style={{position: 'absolute', right: 30, top: BOT - n * (LH + GAP) - 44, zIndex: 72, opacity: o * pk, transform: `translateY(${(1 - pk) * 20}px)`, display: 'flex', alignItems: 'center', gap: 8, background: '#FFF6D6', border: `3px solid ${NBK}`, borderRadius: 10, padding: '4px 12px', boxShadow: `4px 4px 0 ${AT_G}`, fontFamily: sansFont, fontWeight: 800, fontSize: 18, color: INK}}><Ico n="FolderCheck" size={24} c={AT_G} /><span style={{fontFamily: MONO, fontSize: 13, color: AT_G, letterSpacing: 1}}>PREUVE À GARDER</span>{pf}</div>}{refs.map(([tag, src, sub], i) => {
     const k = eo3((t - a - i * 0.18) / 0.5);
     const sweep = prog(t, a + 0.4 + i * 0.18, a + 1.3 + i * 0.18, easeInOut);
     const top = BOT - (n - i) * (LH + GAP);
@@ -7145,8 +7298,8 @@ const CUES: Sfx[] = [
   ...SECT.filter((x) => x.k !== 'none').flatMap(trans), {at: ALLDONE, s: 'validation', v: 0.3},
   ...STATIONS.map((r) => ({at: r.at + 0.15, s: 'sfx/bell', v: 0.1})),
   ...[5.6, 46.4, 78.4, 93.8, 123.2, 132.8, 183.0, 197.7, 242.5, 255.4, 267.8, 298.9].map((at) => ({at, s: 'tampon', v: 0.32})),
-  ...[2.0, 2.3, 8.4, 13.3, 18.7, 22.2, 25.1, 30.7, 31.7, 49.3, 50.6, 54.1, 67.6, 79.6, 94.9, 98.3, 110.0, 113.5, 115.0, 135.5, 144.9, 154.4, 165.4, 171.0, 185.0, 202.1, 209.8, 211.0, 233.2, 236.6, 243.1, 258.3, 262.0, 266.0, 271.6, 273.5, 274.6, 282.0, 288.0].map((at) => ({at, s: 'sfx/swish', v: 0.18})),
-  ...pops([16.1, 19.2, 28.7, 33.5, 37.2, 43.4, 71.7, 73.3, 75.1, 98.0, 103.3, 105.1, 110.6, 118.4, 120.2, 141.8, 161.4, 162.6, 167.5, 168.5, 206.1, 222.6, 230.2, 246.8, 248.4, 250.4, 278.6, 279.5, 283.3, 286.2], 0.15),
+  ...[2.0, 2.3, 3.2, 8.4, 13.3, 18.7, 22.2, 25.1, 30.7, 31.7, 49.3, 50.6, 54.1, 67.6, 79.6, 94.9, 95.0, 98.3, 110.0, 113.5, 115.0, 135.5, 135.8, 144.9, 154.4, 165.4, 171.0, 185.0, 190.1, 202.2, 209.8, 211.0, 233.2, 236.6, 243.1, 243.4, 251.5, 258.3, 262.0, 266.0, 271.6, 273.5, 274.6, 282.0, 288.0, 288.3, 288.4, 300.4, 301.2].map((at) => ({at, s: 'sfx/swish', v: 0.18})),
+  ...pops([16.1, 19.2, 28.7, 33.5, 37.2, 43.4, 71.7, 73.3, 75.1, 98.0, 103.3, 105.1, 110.6, 118.4, 120.2, 141.8, 161.4, 162.6, 167.5, 168.5, 222.6, 230.2, 246.8, 248.4, 250.4, 278.6, 279.5, 283.3, 286.2], 0.15),
   ...[8.3, 13.2, 18.6, 31.6, 54.0, 62.3, 79.5, 94.8, 114.9, 148.9, 163.6, 184.9, 210.9, 243.0, 258.2, 270.5, 287.9].map((at) => ({at: at - 0.05, s: 'sfx/whoosh', v: 0.16})),
   ...[8.3, 13.2, 18.6, 31.6, 54.0, 62.3, 79.5, 94.8, 114.9, 148.9, 163.6, 184.9, 210.9, 243.0, 258.2, 270.5, 287.9].map((at) => ({at, s: 'gyro-tinte', v: 0.24, dur: 1.0})),
   {at: 2.6, s: 'sfx/swish', v: 0.25}, {at: 3.28, s: 'deep-hit', v: 0.4}, {at: 3.3, s: 'sfx/thud', v: 0.4},
@@ -7189,7 +7342,7 @@ export const AccidentTravailMetro: React.FC = () => (
     <Gate from={0} to={2.8}><KCover /></Gate>
     <Gate from={ALLDONE} to={OUTRO_AT + 0.3}><JCrtOff at={ALLDONE + 0.05} /></Gate>
     <Gate from={OUTRO_AT} to={9999}><AbsoluteFill style={{zIndex: 81}}><Outro at={OUTRO_AT} logo={LOGO} /></AbsoluteFill></Gate>
-    <AbsoluteFill style={{zIndex: 99}}><AtBands /></AbsoluteFill>
+    <AbsoluteFill style={{zIndex: 99}}><AtBands /><AtPdca /></AbsoluteFill>
     <AbsoluteFill style={{zIndex: 100}}><Gate from={0.05} to={OUTRO_AT - 0.1}><NeoCaptions captions={captions} /></Gate></AbsoluteFill>
     <SwBlinds />
     <BeaconFX times={[8.3, 13.2, 18.6, 31.6, 54.0, 62.3, 79.5, 94.8, 114.9, 148.9, 163.6, 184.9, 210.9, 243.0, 258.2, 270.5, 287.9]} />
