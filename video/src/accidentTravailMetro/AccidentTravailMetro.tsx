@@ -7001,21 +7001,22 @@ const AtBands: React.FC = () => {
   const b = AT_BANDS.find(([a, e]) => t >= a && t < e);
   if (!b) return null;
   const [a, e, refs] = b;
-  const LH = refs.length > 2 ? 47 : 52, H = refs.length * LH + 10, BOT = 1612;
+  const LH = 46, GAP = 6, BOT = 1612, n = refs.length;
   const o = 1 - prog(t, e - 0.25, e);
-  const sh = ((t - a) % 4) / 4;
-  return <div style={{position: 'absolute', left: 30, top: BOT - H, width: 1020, height: H, zIndex: 120, opacity: o}}>
-    <div style={{position: 'absolute', inset: 0, background: NAVY, borderRadius: 14, border: `4px solid ${NBK}`, boxShadow: `6px 6px 0 ${AT_Y}`, overflow: 'hidden', clipPath: `inset(0 ${100 - prog(t, a, a + 0.45, easeOut) * 100}% 0 0)`}}>
-      {refs.map(([tag, src, sub], i) => { const k = prog(t, a + 0.15 + i * 0.22, a + 0.5 + i * 0.22, easeOut); return <div key={i} style={{position: 'absolute', left: 0, right: 0, top: 3 + i * LH, height: LH, display: 'flex', alignItems: 'center', borderTop: i ? '2px solid rgba(255,255,255,0.15)' : 'none', opacity: k, transform: `translateX(${(1 - k) * -40}px)`}}>
-        <div style={{width: 196, height: LH - 8, marginLeft: 6, borderRadius: 8, background: AT_TAGC[tag], display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, fontFamily: MONO, fontWeight: 800, fontSize: tag === 'JURISPRUDENCE' ? 14 : 16, color: NBK, flexShrink: 0}}><Ico n={AT_TAGI[tag]} size={20} c={NBK} />{tag}</div>
-        <div style={{paddingLeft: 14, minWidth: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center'}}>
-          <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: refs.length > 2 ? 22 : 25, lineHeight: 1.05, color: '#fff', whiteSpace: 'nowrap'}}>{src}</div>
-          <div style={{fontFamily: MONO, fontWeight: 700, fontSize: refs.length > 2 ? 15 : 17, lineHeight: 1.1, color: '#9CC6FF', whiteSpace: 'nowrap'}}>{sub}</div>
-        </div>
-      </div>; })}
-      <div style={{position: 'absolute', top: 0, bottom: 0, width: 90, left: `${-15 + sh * 130}%`, background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.14), transparent)', transform: 'skewX(-20deg)'}} />
-    </div>
-  </div>;
+  return <>{refs.map(([tag, src, sub], i) => {
+    const k = eo3((t - a - i * 0.18) / 0.5);
+    const sweep = prog(t, a + 0.4 + i * 0.18, a + 1.3 + i * 0.18, easeInOut);
+    const top = BOT - (n - i) * (LH + GAP);
+    return <div key={i} style={{position: 'absolute', left: 30 - (1 - k) * 1100, top, width: 1020, height: LH, zIndex: 72, opacity: o, display: 'flex', alignItems: 'stretch', filter: 'drop-shadow(4px 4px 0 rgba(0,0,0,0.35))'}}>
+      <div style={{width: 22, flexShrink: 0, background: TP_STRIPES(8), borderRadius: '9px 0 0 9px', border: `3px solid ${NBK}`, borderRight: 'none'}} />
+      <div style={{flex: 1, minWidth: 0, background: NAVY, border: `3px solid ${NBK}`, borderLeft: 'none', borderRadius: '0 10px 10px 0', padding: '0 14px 0 12px', display: 'flex', alignItems: 'center', gap: 12, position: 'relative', overflow: 'hidden'}}>
+        <div style={{flexShrink: 0, background: AT_TAGC[tag], border: `2px solid ${NBK}`, borderRadius: 4, padding: '2px 8px', fontFamily: MONO, fontWeight: 800, fontSize: 15, letterSpacing: 2, color: NBK}}>{tag}</div>
+        <div style={{flexShrink: 0, fontFamily: sansFont, fontWeight: 700, fontSize: 17, color: '#E6ECF7', whiteSpace: 'nowrap'}}>{src}</div>
+        <div style={{minWidth: 0, fontFamily: sansFont, fontWeight: 900, fontSize: 18, color: '#fff', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'}}>{sub}</div>
+        <div style={{position: 'absolute', top: 0, bottom: 0, width: 80, left: -100 + sweep * 1200, background: 'linear-gradient(90deg, rgba(255,217,102,0), rgba(255,217,102,0.45), rgba(255,217,102,0))', transform: 'skewX(-20deg)'}} />
+      </div>
+    </div>;
+  })}</>;
 };
 const Intro: React.FC = () => (
   <Out end={23.9}>
