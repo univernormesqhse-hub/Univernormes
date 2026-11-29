@@ -1,6 +1,6 @@
 {
  "generated": "build-library.mjs — ne pas éditer",
- "count": 187,
+ "count": 188,
  "items": [
   {
    "section": "templates",
@@ -2792,6 +2792,46 @@
    "hash": "fc61ee7e4a0d",
    "path": "assets/pile-regles-qui-tombe/index.md",
    "preview": "assets/pile-regles-qui-tombe/preview.mp4"
+  },
+  {
+   "section": "assets",
+   "slug": "piliers-securite",
+   "name": "Les 10 piliers de la sécurité industrielle — capsule métro 2D (5 min 52), acteurs en photos réelles détourées, musique de fond retirée, bandeaux d'exigences vérifiés",
+   "description": "Capsule verticale 1080 × 1920 sur une voix d'origine dont la musique de fond a été retirée par séparation de sources (UVR MDX-Net Voc_FT en onnx), puis nettoyée. Même habillage que « Accident du travail » (papier, ligne de métro à 12 stations, transitions gyrophare, barrière et rubalise, roue PDCA, bandeaux d'exigences empilés, question d'auditeur, mini-quiz, écart d'audit, criticité, fiche réflexe), mais les personnages sont des photos réelles d'hommes et de femmes détourées. Briques nouvelles - `AtActor` (photo détourée posée sur un panneau coloré à rayures, bas coupé net par le panneau, tête qui déborde, contour blanc façon autocollant, ombre dure, respiration, entrée par la gauche / droite / le bas, humeur grise ou halo vert, bascule), `AtBust` (buste rond), `PiSteps` (rangées d'étapes numérotées avec buste photo), `PiPillars` (temple des 10 piliers en SVG semi-réaliste - socle en béton, colonnes inox qui montent une à une, chapiteaux colorés par famille, fronton « Sécurité industrielle », mise en valeur d'une famille), `PiEco` (écosystème de 10 nœuds reliés 4 / 3 / 3), `PiCards` (château de cartes qui s'effondre quand la carte « communication » est retirée), `PiClutter` (sol encombré - câbles, cartons, panneau danger), `PiExitSign` (panneau sortie de secours lumineux), `PiSplit` (risques silencieux contre risques signalés, avec acteurs gris / halo).",
+   "quand": "Capsule de sécurité industrielle, de prévention, d'EPI, de signalisation, d'urgences (incendie, évacuation, secours), de culture sécurité, de santé mentale ; toute capsule où l'on veut de « vrais » acteurs en photo détourée plutôt que des personnages dessinés.",
+   "component": "src/piliersSecuriteMetro/PiliersSecuriteMetro.tsx",
+   "demo": "Demo-PiliersSecuriteMetro",
+   "audio": null,
+   "tags": [
+    "sécurité industrielle",
+    "10 piliers",
+    "prévention proactive",
+    "EPI",
+    "signalisation",
+    "entretien",
+    "propreté",
+    "incendie",
+    "évacuation",
+    "premiers secours",
+    "formation",
+    "signalement",
+    "santé mentale",
+    "culture sécurité",
+    "photos détourées",
+    "acteurs réels",
+    "ISO 45001",
+    "ISO 45003",
+    "Code du travail",
+    "bandeaux",
+    "quiz",
+    "PDCA",
+    "métro",
+    "2D",
+    "sans musique"
+   ],
+   "hash": "3e61ce17a440",
+   "path": "assets/piliers-securite/index.md",
+   "preview": null
   },
   {
    "section": "assets",
