@@ -6771,7 +6771,7 @@ const AtConditions: React.FC<{y: number; at: number; items: [number, string, str
     {fq > 0.5 && <g opacity={prog(t, fail! + 0.4, fail! + 0.8)}><circle cx={540} cy={y + 640} r={60} fill={AT_R} stroke="#fff" strokeWidth={6} /><text x={540} y={y + 664} textAnchor="middle" fontFamily={sansFont} fontWeight={900} fontSize={64} fill="#fff">?</text></g>}
   </AtSvg>;
 };
-const PI_ACT: Record<string, string> = {A01: 'personnages/equipe-hse/coordonnateur.png', A02: 'personnages/superviseur.png', A03: 'personnages/equipe-hse/agent.png', A04: 'personnages/ingenieur.png', A05: 'personnages/ingenieur.png', A06: 'personnages/equipe-hse/agent.png', A07: 'personnages/equipe-hse/superviseur.png', A08: 'personnages/superviseur.png', A09: 'personnages/equipe-hse/coordonnateur.png', A10: 'personnages/ingenieur.png', A11: 'personnages/equipe-hse/responsable.png', A12: 'personnages/equipe-hse/superviseur.png', A13: 'personnages/equipe-hse/responsable.png', A14: 'personnages/equipe-hse/responsable.png', A15: 'personnages/equipe-hse/coordonnateur.png', A16: ''};
+const PI_ACT: Record<string, string> = {A01: 'piliers-acteurs/a01.png', A02: 'piliers-acteurs/a02.png', A03: 'piliers-acteurs/a03.png', A04: 'piliers-acteurs/a04.png', A05: 'piliers-acteurs/a05.png', A06: 'piliers-acteurs/a06.png', A07: 'piliers-acteurs/a07.png', A08: 'piliers-acteurs/a08.png', A09: 'piliers-acteurs/a09.png', A10: 'piliers-acteurs/a10.png', A11: 'piliers-acteurs/a11.png', A12: 'piliers-acteurs/a12.png', A13: 'piliers-acteurs/a13.png', A14: 'piliers-acteurs/a14.png', A15: 'piliers-acteurs/a15.png', A16: 'piliers-acteurs/a16.png'};
 /* ═════════════ Les 10 piliers — acteurs en photos réelles détourées + illustrations semi-réalistes ═════════════ */
 /* acteur : photo détourée posée sur un panneau coloré (le bas de la photo est coupé net par le bas du panneau, la tête déborde en haut) */
 const PI_PERSON: Record<string, {aL?: number; aR?: number; lean?: number; helmet?: boolean; hw?: boolean}> = {
@@ -6811,7 +6811,7 @@ const AtActor: React.FC<{id: string; x: number; y: number; w?: number; h?: numbe
 const AtBust: React.FC<{id: string; d: number; c: string}> = ({id, d, c}) => {
   const src = PI_ACT[id] ?? '';
   return <div style={{width: d, height: d, borderRadius: '50%', border: `5px solid ${NBK}`, background: `radial-gradient(circle at 35% 30%, #fff, ${c})`, overflow: 'hidden', flexShrink: 0, position: 'relative', boxShadow: `4px 4px 0 ${NBK}`}}>
-    {src ? <Img src={staticFile(src)} style={{position: 'absolute', left: '-15%', top: 0, width: '130%', height: '210%', objectFit: 'contain', objectPosition: '50% 0%'}} />
+    {src ? <Img src={staticFile(src)} style={{position: 'absolute', left: '-15%', top: 0, width: '130%', height: '300%', objectFit: 'contain', objectPosition: '50% 0%'}} />
       : <svg width={d} height={d} viewBox="0 0 200 200" style={{position: 'absolute', inset: 0}}><AtDefs /><AtPerson x={100} y={390} s={1.0} kind="worker" {...(PI_PERSON[id] ?? {})} /></svg>}
   </div>;
 };
@@ -7155,7 +7155,7 @@ const AtS2: React.FC = () => {
     <Floaters icons={['HardHat', 'TriangleAlert', 'Wrench', 'Sparkles', 'Glasses', 'Shield']} a={85.1} b={157.4} c={AT_B} />
     {t < 94.3 && <>
       <PiPillars y={380} at={85.2} hi={[0, 3]} />
-      <AtActor id="A01" x={540} y={1320} w={400} h={400} at={88.8} c={AT_B} label="Anticiper" />
+      <AtActor id="A01" x={540} y={1320} w={400} h={400} at={88.8} c={AT_B} label="Anticiper" z={10} />
       <PopChip x={540} y={980} at={89.7} l="Avant que le risque se matérialise" c={AT_B} ic="Telescope" fs={26} />
     </>}
     {t >= 94.3 && t < 106.4 && <>
@@ -7163,7 +7163,7 @@ const AtS2: React.FC = () => {
       <PiSteps y={460} rh={225} rows={[[98.4, '1', 'Équipement de protection individuelle', 'EPI', 'A02', AT_B], [100.4, '2', 'Signalisation visuelle', 'SANS FAILLE', 'A07', '#C99A00'], [102.4, '3', 'Entretien des machines', 'MILLIMÉTRÉ', 'A04', AT_O], [104.6, '4', 'Espaces de travail propres', 'RANGÉS ET DÉGAGÉS', 'A06', AT_G]]} />
     </>}
     {t >= 106.4 && t < 114.9 && <>
-      <AtActor id="A05" x={540} y={1180} w={460} h={560} at={106.5} c={AT_O} label="Le sol encombré" tilt={[110.0, 14]} />
+      <AtActor id="A05" x={540} y={1180} w={460} h={560} at={106.5} c={AT_O} label="Le sol encombré" />
       <PiClutter y={1100} at={109.9} />
       {t >= 111.6 && <Stamp2 x={540} y={540} at={111.8} l="PIRES TEMPS D'ARRÊT" c={AT_R} fs={46} />}
       <PopChip x={540} y={1330} at={113.3} l="Notre bouclier de base" c={AT_G} ic="Shield" fs={30} />
@@ -7288,9 +7288,7 @@ const AtS5: React.FC = () => {
         <Crossed x={140} y={460} w={800} at={316.8} strike={319.5} l="Cocher des cases pour plaire à un inspecteur" fs={38} />
         {t >= 320.3 && <VerbCard x={150} y={640} w={780} at={320.5} c={AT_O} ic="Sparkles" l="Incarner cette philosophie" sub="À CHAQUE INSTANT" />}
       </>}
-      <AtActor id="A01" x={200} y={1320} w={300} h={340} at={313.6} c={AT_G} />
-      <AtActor id="A02" x={540} y={1320} w={300} h={340} at={313.9} c={AT_B} />
-      <AtActor id="A12" x={880} y={1320} w={300} h={340} at={314.2} c={AT_O} />
+      <AtActor id="A16" x={540} y={1320} w={560} h={300} at={313.6} c={AT_G} label="Toute l'équipe" />
     </>}
     {t >= 323.1 && t < 343.0 && <>
       <VerbCard x={150} y={460} w={780} at={328.9} c="#7C8796" ic="ListChecks" l="Une simple liste de contrôles" sub="AUJOURD'HUI" />
@@ -7475,7 +7473,7 @@ const CUES: Sfx[] = [
   ...SECT.filter((x) => x.k !== 'none').flatMap(trans), {at: ALLDONE, s: 'validation', v: 0.3},
   ...STATIONS.map((r) => ({at: r.at + 0.15, s: 'sfx/bell', v: 0.1})),
   ...[36.3, 57.0, 74.2, 111.8, 156.1, 170.6, 188.4, 239.6, 248.4, 275.0, 299.8].map((at) => ({at, s: 'tampon', v: 0.32})),
-  ...[6.9, 8.0, 18.4, 21.0, 26.0, 26.9, 30.6, 39.4, 45.9, 47.2, 48.7, 51.8, 81.9, 88.8, 95.0, 106.5, 115.0, 123.7, 124.5, 130.4, 133.9, 135.6, 174.4, 181.6, 190.3, 196.0, 203.0, 206.1, 226.7, 251.8, 259.4, 268.8, 273.7, 283.9, 293.4, 305.6, 312.7, 313.6, 313.9, 314.2, 320.5, 328.9, 331.1, 335.3, 343.0].map((at) => ({at, s: 'sfx/swish', v: 0.18})),
+  ...[6.9, 8.0, 18.4, 21.0, 26.0, 26.9, 30.6, 39.4, 45.9, 47.2, 48.7, 51.8, 81.9, 88.8, 95.0, 106.5, 115.0, 123.7, 124.5, 130.4, 133.9, 135.6, 174.4, 181.6, 190.3, 196.0, 203.0, 206.1, 226.7, 251.8, 259.4, 268.8, 273.7, 283.9, 293.4, 305.6, 312.7, 313.6, 320.5, 328.9, 331.1, 335.3, 343.0].map((at) => ({at, s: 'sfx/swish', v: 0.18})),
   ...pops([20.4, 28.9, 32.8, 34.4, 58.8, 79.7, 89.7, 113.3, 127.9, 128.7, 162.7, 185.0, 185.8, 192.8, 193.7, 194.3, 195.3, 203.3, 203.5, 203.8, 209.8, 210.9, 212.3, 221.0, 264.1, 267.2, 285.0, 285.8, 287.5, 289.2, 335.3, 338.3, 341.3], 0.15),
   ...[10.2, 24.1, 36.8, 61.3, 74.1, 94.3, 106.4, 114.9, 130.3, 138.3, 172.2, 181.5, 187.5, 203.0, 206.0, 227.3, 241.1, 259.2, 277.7, 301.8, 316.7, 323.1].map((at) => ({at: at - 0.05, s: 'sfx/whoosh', v: 0.16})),
   ...[10.2, 24.1, 36.8, 61.3, 74.1, 94.3, 106.4, 114.9, 130.3, 138.3, 172.2, 181.5, 187.5, 203.0, 206.0, 227.3, 241.1, 259.2, 277.7, 301.8, 316.7, 323.1].map((at) => ({at, s: 'gyro-tinte', v: 0.24, dur: 1.0})),
