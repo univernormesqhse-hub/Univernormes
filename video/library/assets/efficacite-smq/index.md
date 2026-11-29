@@ -1,0 +1,13 @@
+---
+name: Mesurer l'efficacité du SMQ — capsule métro 2D (4 min 47), 5 KPI et 3 outils qualitatifs, acteurs en photos réelles détourées, musique de fond retirée, bandeaux ISO 9001 vérifiés
+section: assets
+slug: efficacite-smq
+description: Capsule verticale 1080 × 1920 sur une voix d'origine dont la musique de fond a été retirée par séparation de sources (UVR MDX-Net Voc_FT en onnx), puis nettoyée. Même habillage que « Bâtir l'édifice QHSE » (papier, ligne de métro à 12 stations, transitions gyrophare, barrière et rubalise, roue PDCA, bandeaux d'exigences empilés, question d'auditeur, mini-quiz, écart d'audit, preuve à garder, fiche réflexe) et mêmes acteurs en photos réelles détourées. Briques nouvelles - `SmCert` (certificat ISO 9001 encadré, accroché au mur et qui se balance), `SmDash` (tableau de bord de 5 tuiles KPI avec courbe de tendance qui se trace, alarme rouge clignotante sur deux tuiles, halo final - aucune valeur affichée), `SmQuote` (citation à surlignage jaune), `SmWhy` (carte « le quoi » avec histogramme et « 5 % » prononcé, contre carte « le pourquoi » avec grand point d'interrogation qui oscille), `SmIceberg` (iceberg - « KPI » émergé, causes cachées sous l'eau en pastilles, vagues animées), `SmBalance` (balance quantitatif / qualitatif en inox et laiton, plateaux histogramme et personnages, inclinaison pilotée par une liste d'instants).
+quand: Capsule sur la mesure de la performance, les indicateurs (KPI), le tableau de bord qualité, l'audit, la revue de direction, le retour d'expérience, l'équilibre quantitatif / qualitatif ; toute capsule ISO 9001 chapitre 9.
+component: src/efficaciteSmqMetro/EfficaciteSmqMetro.tsx
+demo: Demo-EfficaciteSmqMetro
+tags: [SMQ, ISO 9001, efficacité, KPI, indicateurs, tableau de bord, satisfaction client, non-conformités, réclamations, objectifs qualité, audit interne, revue de direction, retour d'expérience, quantitatif, qualitatif, iceberg, balance, certificat, photos détourées, acteurs réels, bandeaux, quiz, PDCA, métro, 2D, sans musique]
+---
+
+## Utilisation
+Composition `EfficaciteSmqMetro`. Acteurs `A01` à `A16` (`public/piliers-acteurs/`) et `B01` à `B07` (`public/edifice-acteurs/`). `SmCert` {y, at}. `SmDash` {y, ats: [5 instants], alarm?: [début, fin], glow?}. `SmQuote` {y, at, hl}. `SmWhy` {y, at, why, five}. `SmIceberg` {y, at, labs: [instant, libellé, couleur][]}. `SmBalance` {y, at, l, r, tilt: [instant, degrés][], ll, rl, lsub?, rsub?}. Les bandeaux `AT_BANDS` acceptent les étiquettes ISO 9001, ISO 10002, ISO 19011 et CERTIFICATION. Seuls les chiffres prononcés sont affichés (1 million, 2 axes, 5 KPI, 5 %, 3 outils).
