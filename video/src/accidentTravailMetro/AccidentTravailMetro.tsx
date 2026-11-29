@@ -6977,7 +6977,9 @@ const AT_BANDS: [number, number, string, string, string][] = [
   [88.3, 94.6, 'EXIGENCE', 'Code de la sécurité sociale, art. R441-3', 'Déclaration par l\'employeur sous 48 h'],
   [98.4, 104.9, 'EXIGENCE', 'Code de la sécurité sociale, art. L441-5', "Remise de la feuille d'accident"],
   [115.1, 134.1, 'EXIGENCE', 'Code de la sécurité sociale, art. L441-6', 'Certificat médical initial'],
-  [135.6, 200.7, 'EXIGENCE', 'Code du travail, art. L2312-13', 'Enquêtes du CSE après un accident'],
+  [135.6, 163.4, 'EXIGENCE', 'Code du travail, art. L2312-13', 'Enquêtes du CSE après un accident'],
+  [163.7, 184.7, 'NORME ISO', 'ISO 45001:2018, § 5.4', 'Consultation et participation des travailleurs'],
+  [185.0, 200.7, 'NORME ISO', 'ISO 45001:2018, § 10.2', 'Analyser l\'incident et mener l\'action corrective'],
   [224.5, 231.8, 'EXIGENCE', 'Code de la sécurité sociale, art. L443-2', 'Rechute'],
   [236.6, 246.6, 'EXIGENCE', 'Code de la sécurité sociale, art. L452-1', 'Faute inexcusable'],
   [246.8, 258.0, 'JURISPRUDENCE', 'Cass. soc., 28 février 2002, n° 00-10.051', 'Conscience du danger + mesures absentes'],
@@ -6994,7 +6996,7 @@ const AtBands: React.FC = () => {
   const sh = ((t - a) % 4) / 4;
   return <div style={{position: 'absolute', left: 40, top: 1508, width: 1000, height: 82, zIndex: 60, opacity: o, clipPath: `inset(0 ${100 - k * 100}% 0 0 round 16px)`}}>
     <div style={{position: 'absolute', inset: 0, background: NAVY, borderRadius: 16, border: `4px solid ${NBK}`, boxShadow: `6px 6px 0 ${AT_Y}`, display: 'flex', alignItems: 'center', overflow: 'hidden'}}>
-      <div style={{height: '100%', padding: '0 18px', background: tag === 'JURISPRUDENCE' ? AT_O : AT_Y, display: 'flex', alignItems: 'center', gap: 8, fontFamily: MONO, fontWeight: 800, fontSize: 19, color: NBK, letterSpacing: 1}}><Ico n={tag === 'JURISPRUDENCE' ? 'Gavel' : 'Scale'} size={26} c={NBK} />{tag}</div>
+      <div style={{height: '100%', padding: '0 18px', background: tag === 'JURISPRUDENCE' ? AT_O : tag === 'NORME ISO' ? '#5EE0C8' : AT_Y, display: 'flex', alignItems: 'center', gap: 8, fontFamily: MONO, fontWeight: 800, fontSize: 19, color: NBK, letterSpacing: 1}}><Ico n={tag === 'JURISPRUDENCE' ? 'Gavel' : tag === 'NORME ISO' ? 'ShieldCheck' : 'Scale'} size={26} c={NBK} />{tag}</div>
       <div style={{padding: '0 20px', display: 'flex', flexDirection: 'column', justifyContent: 'center', minWidth: 0}}>
         <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: src.length > 40 ? 24 : 27, color: '#fff', whiteSpace: 'nowrap'}}>{src}</div>
         <div style={{fontFamily: MONO, fontWeight: 700, fontSize: 17, color: '#9CC6FF', whiteSpace: 'nowrap', marginTop: 2}}>{sub}</div>
