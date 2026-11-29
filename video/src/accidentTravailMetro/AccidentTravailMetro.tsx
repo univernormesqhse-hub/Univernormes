@@ -1005,7 +1005,16 @@ const Ph: React.FC<{a: number; b: number; children: React.ReactNode}> = ({a, b, 
   const t = useT();
   if (t < a - 0.02 || t > b) return null;
   const o = pop(t, a, 0.35) * (1 - prog(t, b - 0.3, b, easeIn));
-  return <AbsoluteFill style={{opacity: o}}>{children}</AbsoluteFill>;
+  /* caméra : Ken Burns lent par séquence + petit zoom avant sur chaque impact */
+  const hs = SW_SCENE.filter((h) => h >= a - 0.05 && h <= b);
+  let h0 = a, h1 = b, idx = 0;
+  hs.forEach((h, i) => { if (t >= h) { h0 = h; idx = i; h1 = i + 1 < hs.length ? hs[i + 1] : b; } });
+  const kb = prog(t, h0, h1, easeInOut);
+  const dir = idx % 2 ? -1 : 1;
+  const punch = SW_IMPACT.reduce((m, at) => Math.max(m, t >= at && t < at + 0.7 ? Math.sin(Math.min(1, (t - at) / 0.12) * Math.PI / 2) * (1 - prog(t, at + 0.12, at + 0.7, easeOut)) : 0), 0);
+  const sc = 1 + 0.03 * kb + 0.035 * punch;
+  const tx = dir * lerp(-8, 8, kb), ty = lerp(6, -6, kb);
+  return <AbsoluteFill style={{opacity: o, transform: `translate(${tx}px, ${ty}px) scale(${sc})`, transformOrigin: '540px 900px'}}>{children}</AbsoluteFill>;
 };
 const TChip: React.FC<{at: number; l: string; c: string; fs?: number; ic?: string; fill?: boolean}> = ({at, l, c, fs = 32, ic, fill}) => {
   const t = useT();
