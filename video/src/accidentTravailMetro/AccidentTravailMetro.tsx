@@ -6974,16 +6974,13 @@ const AT_BANDS: [number, number, string, string, string][] = [
   [25.2, 47.9, 'EXIGENCE', 'Code de la sécurité sociale, art. L411-1', "Définition de l'accident du travail"],
   [49.4, 66.2, 'EXIGENCE', 'Code de la sécurité sociale, art. L411-2', 'Accident de trajet'],
   [80.4, 84.0, 'EXIGENCE', 'Code de la sécurité sociale, art. R441-2', "Informer l'employeur sous 24 h"],
-  [84.2, 88.1, 'EXIGENCE', 'Code de la sécurité sociale, art. L441-6', 'Constat médical des lésions'],
   [88.3, 94.6, 'EXIGENCE', 'Code de la sécurité sociale, art. R441-3', 'Déclaration par l\'employeur sous 48 h'],
   [98.4, 104.9, 'EXIGENCE', 'Code de la sécurité sociale, art. L441-5', "Remise de la feuille d'accident"],
-  [105.0, 114.7, 'EXIGENCE', 'Code de la sécurité sociale, art. L431-1', 'Prise en charge des soins'],
   [115.1, 134.1, 'EXIGENCE', 'Code de la sécurité sociale, art. L441-6', 'Certificat médical initial'],
   [135.6, 200.7, 'EXIGENCE', 'Code du travail, art. L2312-13', 'Enquêtes du CSE après un accident'],
-  [221.2, 224.3, 'EXIGENCE', 'Code de la sécurité sociale, art. L434-2', "Rente d'incapacité permanente"],
   [224.5, 231.8, 'EXIGENCE', 'Code de la sécurité sociale, art. L443-2', 'Rechute'],
   [236.6, 246.6, 'EXIGENCE', 'Code de la sécurité sociale, art. L452-1', 'Faute inexcusable'],
-  [246.8, 258.0, 'JURISPRUDENCE', 'Cour de cassation, ch. soc., 28 février 2002', 'Conscience du danger + mesures absentes'],
+  [246.8, 258.0, 'JURISPRUDENCE', 'Cass. soc., 28 février 2002, n° 00-10.051', 'Conscience du danger + mesures absentes'],
   [262.0, 270.3, 'EXIGENCE', 'Code de la sécurité sociale, art. L452-2', 'Majoration de la rente'],
   [270.6, 280.6, 'EXIGENCE', 'Code de la sécurité sociale, art. L452-3', 'Réparation des autres préjudices'],
   [288.1, 300.3, 'EXIGENCE', 'Code du travail, art. L4121-1 et L4121-2', 'Obligation de sécurité et prévention'],
@@ -7188,7 +7185,7 @@ export const AccidentTravailMetro: React.FC = () => (
     <AbsoluteFill style={{zIndex: 100}}><Gate from={0.05} to={OUTRO_AT - 0.1}><NeoCaptions captions={captions} /></Gate></AbsoluteFill>
     <SwBlinds />
     <BeaconFX times={[8.3, 13.2, 18.6, 31.6, 54.0, 62.3, 79.5, 94.8, 114.9, 148.9, 163.6, 184.9, 210.9, 243.0, 258.2, 270.5, 287.9]} />
-    <TapeFX events={[[24.1, 'tape'], [48.3, 'tape'], [66.6, 'tape'], [134.5, 'tape'], [201.1, 'tape'], [232.2, 'tape'], [281.0, 'tape']]} zones={[]} refs={[]} />
+    <TapeFX events={[[24.4, 'barrier'], [48.65, 'ribbon'], [66.9, 'barrier'], [134.85, 'ribbon'], [201.4, 'barrier'], [232.55, 'ribbon'], [281.3, 'barrier']]} zones={[]} refs={[]} />
     <SwNeon />
     <SwLaser />
     <SwSonar />
