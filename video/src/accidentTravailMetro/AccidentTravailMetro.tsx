@@ -6831,14 +6831,6 @@ const AtPdca: React.FC = () => {
     </div>
   </div>;
 };
-const AtUpdated: React.FC<{at: number; out: number; y?: number}> = ({at, out, y = 1440}) => {
-  const t = useT();
-  if (t < at || t > out + 0.3) return null;
-  const k = Math.min(1.04, sp(t, at, 9, 12));
-  return <div style={{position: 'absolute', left: 0, width: 1080, top: y, zIndex: 9, display: 'flex', justifyContent: 'center', opacity: atOut(t, out)}}>
-    <div style={{...nb('#EFFBF6', 5), borderColor: NBK, boxShadow: `5px 5px 0 ${AT_G}`, padding: '8px 18px', display: 'flex', alignItems: 'center', gap: 10, transform: `scale(${k})`, fontFamily: sansFont, fontWeight: 800, fontSize: 21, color: INK}}><Ico n="BadgeCheck" size={28} c={AT_G} />Textes vérifiés en novembre 2026 · ISO 45001:2018 + Amd 1:2024</div>
-  </div>;
-};
 /* 4 — la question d'auditeur */
 const AtAsk: React.FC<{y: number; at: number; out: number; q: string; clause: string}> = ({y, at, out, q, clause}) => {
   const t = useT();
@@ -6929,7 +6921,6 @@ const AtIntro: React.FC = () => {
       <AtLadderFall y={440} at={2.0} fall={2.6} out={8.1} />
       <AtCarScene y={930} at={2.3} brake={3.9} out={8.1} />
       {t >= 5.4 && <Stamp2 x={540} y={640} at={5.6} l="PAS DE PANIQUE" c={AT_G} fs={50} out={8.0} />}
-      <AtUpdated at={3.2} out={7.9} y={1270} />
     </>}
     {t >= 8.3 && t < 13.2 && <>
       <AtParcours y={430} at={8.4} flags={[[9.0, '1', 'Premières étapes'], [9.8, '2', "L'enquête du CSE"], [11.2, '3', 'Guérison ou séquelles'], [12.2, '4', 'Responsabilité employeur']]} />
@@ -7115,7 +7106,6 @@ const AtS7: React.FC = () => {
       <AtAsk y={1090} at={288.3} out={295.0} q="Comment les travailleurs sont-ils consultés et associés à la prévention ?" clause="ISO 45001:2018 · § 5.4" />
       {t >= 298.7 && t < 300.3 && <Stamp2 x={540} y={760} at={298.9} l="LE VÉRITABLE ENJEU" c={AT_G} fs={50} out={300.0} />}
       <AtFiche at={300.4} />
-      <AtUpdated at={301.2} out={305.4} y={1210} />
     </>}
   </>;
 };
@@ -7297,7 +7287,7 @@ const CUES: Sfx[] = [
   ...SECT.filter((x) => x.k !== 'none').flatMap(trans), {at: ALLDONE, s: 'validation', v: 0.3},
   ...STATIONS.map((r) => ({at: r.at + 0.15, s: 'sfx/bell', v: 0.1})),
   ...[5.6, 46.4, 78.4, 93.8, 123.2, 132.8, 183.0, 197.7, 242.5, 255.4, 267.8, 298.9].map((at) => ({at, s: 'tampon', v: 0.32})),
-  ...[2.0, 2.3, 3.2, 8.4, 13.3, 18.7, 22.2, 25.1, 30.7, 31.7, 49.3, 50.6, 54.1, 67.6, 79.6, 94.9, 95.0, 98.3, 110.0, 113.5, 115.0, 135.5, 135.8, 144.9, 154.4, 165.4, 171.0, 185.0, 190.1, 202.2, 209.8, 211.0, 233.2, 236.6, 243.1, 243.4, 251.5, 258.3, 262.0, 266.0, 271.6, 273.5, 274.6, 282.0, 288.0, 288.3, 288.4, 300.4, 301.2].map((at) => ({at, s: 'sfx/swish', v: 0.18})),
+  ...[2.0, 2.3, 8.4, 13.3, 18.7, 22.2, 25.1, 30.7, 31.7, 49.3, 50.6, 54.1, 67.6, 79.6, 94.9, 95.0, 98.3, 110.0, 113.5, 115.0, 135.5, 135.8, 144.9, 154.4, 165.4, 171.0, 185.0, 190.1, 202.2, 209.8, 211.0, 233.2, 236.6, 243.1, 243.4, 251.5, 258.3, 262.0, 266.0, 271.6, 273.5, 274.6, 282.0, 288.0, 288.3, 288.4, 300.4].map((at) => ({at, s: 'sfx/swish', v: 0.18})),
   ...pops([16.1, 19.2, 28.7, 33.5, 37.2, 43.4, 71.7, 73.3, 75.1, 98.0, 103.3, 105.1, 110.6, 118.4, 120.2, 141.8, 161.4, 162.6, 167.5, 168.5, 222.6, 230.2, 246.8, 248.4, 250.4, 278.6, 279.5, 283.3, 286.2], 0.15),
   ...[8.3, 13.2, 18.6, 31.6, 54.0, 62.3, 79.5, 94.8, 114.9, 148.9, 163.6, 184.9, 210.9, 243.0, 258.2, 270.5, 287.9].map((at) => ({at: at - 0.05, s: 'sfx/whoosh', v: 0.16})),
   ...[8.3, 13.2, 18.6, 31.6, 54.0, 62.3, 79.5, 94.8, 114.9, 148.9, 163.6, 184.9, 210.9, 243.0, 258.2, 270.5, 287.9].map((at) => ({at, s: 'gyro-tinte', v: 0.24, dur: 1.0})),
