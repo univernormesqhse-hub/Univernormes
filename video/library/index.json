@@ -1,6 +1,6 @@
 {
  "generated": "build-library.mjs — ne pas éditer",
- "count": 186,
+ "count": 187,
  "items": [
   {
    "section": "templates",
@@ -20,6 +20,44 @@
    "hash": "fba9c3dac057",
    "path": "templates/capsule-metro-condense/index.md",
    "preview": "templates/capsule-metro-condense/preview.mp4"
+  },
+  {
+   "section": "assets",
+   "slug": "accident-travail",
+   "name": "Accident du travail, que faire ? — capsule métro 2D (5 min 09), musique de fond retirée, illustrations semi-réalistes en SVG (chute d'échelle, voiture, itinéraire protégé, chronomètre, médecin, loupe, balance), sans particules",
+   "description": "Capsule verticale 1080 × 1920 sur une voix d'origine dont la musique de fond a été retirée par séparation de sources (UVR MDX-Net Voc_FT en onnx), puis nettoyée. Habillage papier + ligne de métro à 12 stations, transitions gyrophare + carillon, rubalise, sans particules ni musique. Toutes les illustrations sont dessinées en code avec la méthode du skill `illustration-semi-realiste-svg` (couches, matières en dégradés, ombres portées floues, reflets, lumière en haut à gauche). Briques - `AtDefs` (bibliothèque de matières - inox, chrome, caoutchouc, verre, peau, bleu de travail, blouse, costume, gilet HV, bois, laiton, papier, cuir, béton, asphalte), `AtPerson` (personnage semi-réaliste - ouvrier avec casque et gilet, médecin avec stéthoscope, responsable en costume ; bras orientables, plâtre, béquille, badge), `AtLadderFall` (chute d'échelle, seau qui tombe, flaque, impact), `AtCarScene` / `AtCarBody` (berline qui roule et freine), `AtRouteMap` (domicile → travail → repas, détour vers une course perso qui sort de la protection), `AtWatch` (chronomètre chromé), `AtTrio` (24 h · au plus vite · 48 h avec smartphone, stéthoscope, ordinateur), `AtSheet` (main qui tend la feuille d'accident, tampon 100 %), `AtWallet`, `AtDoctor` (médecin + certificat qui s'écrit + chaîne lésions ↔ accident), `AtMagnifier` (loupe qui grossit réellement la scène), `AtTeam`, `AtPowers` (cône, classeurs, témoins, appareil photo avec flash, mètre ruban, check-list), `AtReport`, `AtScenarios` (guérison, consolidation, rechute), `AtScale` (balance en laiton + marteau qui frappe), `AtMachine` (engrenages sans carter), `AtGauge`, `AtCulture` (réaction → prévention : gyrophare, trousse, casque, extincteur, équipe), `AtParcours`, `AtLaw`, `AtConditions` (trois socles dont un qui s'effondre).",
+   "quand": "Capsule sur l'accident du travail ou de trajet, la déclaration, les délais, la feuille d'accident, le certificat médical, l'enquête du CSE, la consolidation, la faute inexcusable, la culture de prévention ; toute capsule qui demande des illustrations « plus réalistes » sans crédits d'IA d'image.",
+   "component": "src/accidentTravailMetro/AccidentTravailMetro.tsx",
+   "demo": "Demo-AccidentTravailMetro",
+   "audio": null,
+   "tags": [
+    "accident du travail",
+    "accident de trajet",
+    "itinéraire protégé",
+    "déclaration",
+    "24 h",
+    "48 h",
+    "feuille d'accident",
+    "certificat médical",
+    "CSE",
+    "enquête",
+    "consolidation",
+    "rechute",
+    "faute inexcusable",
+    "prévention",
+    "semi-réaliste",
+    "SVG",
+    "illustration",
+    "séparation de sources",
+    "sans musique",
+    "sans particules",
+    "métro",
+    "gyrophare",
+    "2D"
+   ],
+   "hash": "d4372dcfe6fa",
+   "path": "assets/accident-travail/index.md",
+   "preview": null
   },
   {
    "section": "assets",
