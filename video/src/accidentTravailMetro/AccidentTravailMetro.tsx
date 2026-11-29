@@ -6913,7 +6913,6 @@ const AtFiche: React.FC<{at: number}> = ({at}) => {
         <div style={{width: 54, height: 54, borderRadius: 27, background: [AT_R, AT_B, AT_O, AT_G, AT_V][i], border: `4px solid ${NBK}`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0}}><Ico n={ic} size={28} c="#fff" /></div>
         <div><div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 29, color: INK, lineHeight: 1.15}}>{l}</div><div style={{fontFamily: MONO, fontWeight: 700, fontSize: 15, color: '#5d6675'}}>{ref}</div></div>
       </div>; })}
-      <div style={{background: AT_Y, borderTop: `5px solid ${NBK}`, padding: '12px 22px', fontFamily: sansFont, fontWeight: 900, fontSize: 27, color: NBK, textAlign: 'center', opacity: prog(t, at + 1.8, at + 2.2)}}>Capturez cette fiche · écrivez « FICHE » en commentaire</div>
     </div>
   </div>;
 };
