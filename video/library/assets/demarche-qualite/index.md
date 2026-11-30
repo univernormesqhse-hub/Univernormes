@@ -1,0 +1,13 @@
+---
+name: Les clés d'une démarche qualité réussie — capsule métro 2D (6 min 14), quatre étapes, acteurs en photos réelles détourées, musique de fond retirée, bandeaux ISO 9001 / ISO 9000 vérifiés
+section: assets
+slug: demarche-qualite
+description: Capsule verticale 1080 × 1920 sur une voix d'origine dont la musique de fond a été retirée par séparation de sources (UVR MDX-Net Voc_FT en onnx), puis nettoyée ; transcription Whisper turbo (sherpa-onnx) horodatée par alignement sur le zipformer FR. Même habillage que « Mesurer l'efficacité du SMQ » (papier, ligne de métro à 12 stations, transitions gyrophare, barrière et rubalise, roue PDCA, bandeaux d'exigences empilés, question d'auditeur, mini-quiz, écart d'audit, preuves à garder, fiche réflexe) et mêmes acteurs en photos réelles détourées. Briques nouvelles - `DqMountain` (montagne des quatre étapes, drapeaux qui se plantent, grimpeur qui avance), `DqLoop` (boucle d'amélioration à trois flèches qui tournent, verbes en pastilles), `DqGap` (objectifs fixés / pratiques quotidiennes, règle qui s'étire « le grand écart »), `DqPlanDoc` (planchette « plan d'action », lignes ressources / calendrier / actions cochées), `DqTablet` (tablette de procédures et courbe en temps réel, vieux classeur poussiéreux barré), `DqShare` (tableau de bord « secret » déverrouillé qui rayonne vers l'équipe).
+quand: Capsule sur la démarche qualité, l'état des lieux / diagnostic, le plan d'action, la conduite du changement, la digitalisation des procédures, la mesure des résultats, la communication des résultats, la certification ISO 9001.
+component: src/demarcheQualiteMetro/DemarcheQualiteMetro.tsx
+demo: Demo-DemarcheQualiteMetro
+tags: [démarche qualité, ISO 9001, ISO 9000, état des lieux, diagnostic, plan d'action, conduite du changement, procédures, digitalisation, mesure, communication, certification, amélioration continue, montagne, boucle, photos détourées, acteurs réels, bandeaux, quiz, PDCA, métro, 2D, sans musique]
+---
+
+## Utilisation
+Composition `DemarcheQualiteMetro`. Acteurs `A01` à `A16` (`public/piliers-acteurs/`) et `B01` à `B07` (`public/edifice-acteurs/`). `DqMountain` {y, at, flags: [4 instants], climb?: [instant, étape][], hl?}. `DqLoop` {y, at, labs: [instant, libellé, couleur][]}. `DqGap` {y, at, l, r, gap}. `DqPlanDoc` {y, at, rows: [instant, icône, libellé, sous-titre, couleur][]}. `DqTablet` {y, at, rows: instants[], binder, cross, live}. `DqShare` {y, at, open, share}. Les bandeaux `AT_BANDS` acceptent les étiquettes ISO 9001, ISO 9000 et CERTIFICATION. Seuls les nombres prononcés sont affichés (les quatre étapes).
