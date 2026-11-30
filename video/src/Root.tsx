@@ -327,6 +327,7 @@ import {PiliersSecuriteMetro, PILIERS_SECURITE_METRO_FRAMES} from './piliersSecu
 import {EdificeQhseMetro, EDIFICE_QHSE_METRO_FRAMES} from './edificeQhseMetro/EdificeQhseMetro';
 import {EfficaciteSmqMetro, EFFICACITE_SMQ_METRO_FRAMES} from './efficaciteSmqMetro/EfficaciteSmqMetro';
 import {DemarcheQualiteMetro, DEMARCHE_QUALITE_METRO_FRAMES} from './demarcheQualiteMetro/DemarcheQualiteMetro';
+import {Iso14001PrincipesMetro, ISO14001_PRINCIPES_METRO_FRAMES} from './iso14001PrincipesMetro/Iso14001PrincipesMetro';
 import {AccidentTravailMetro, ACCIDENT_TRAVAIL_METRO_FRAMES} from './accidentTravailMetro/AccidentTravailMetro';
 import {BanniereFacebook, BANNIERE_FB_FRAMES} from './banniereFacebook/BanniereFacebook';
 import {CouvertureFacebook} from './couvertureFacebook/CouvertureFacebook';
@@ -675,6 +676,7 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="EdificeQhseMetro" component={EdificeQhseMetro} durationInFrames={EDIFICE_QHSE_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="EfficaciteSmqMetro" component={EfficaciteSmqMetro} durationInFrames={EFFICACITE_SMQ_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="DemarcheQualiteMetro" component={DemarcheQualiteMetro} durationInFrames={DEMARCHE_QUALITE_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
+    <Composition id="Iso14001PrincipesMetro" component={Iso14001PrincipesMetro} durationInFrames={ISO14001_PRINCIPES_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="AccidentTravailMetro" component={AccidentTravailMetro} durationInFrames={ACCIDENT_TRAVAIL_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="BanniereFacebook" component={BanniereFacebook} durationInFrames={BANNIERE_FB_FRAMES} fps={30} width={1640} height={720} />
   <Composition id="BanniereFacebook820" component={BanniereFacebook} durationInFrames={BANNIERE_FB_FRAMES} fps={30} width={820} height={360} />

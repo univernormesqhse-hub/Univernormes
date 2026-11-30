@@ -5640,7 +5640,7 @@ const SwGrain: React.FC = () => {
 };
 
 /* T9 — mot-choc cinétique plein écran sur le verbe de chaque principe */
-const SW_SLAM: [number, string, string][] = [[40.3, 'NON', SwR], [156.7, 'NON', SwR], [218.5, 'NON', SwR]];
+const SW_SLAM: [number, string, string][] = [[37.4, 'NON', SwR], [54.0, 'NON', SwR], [89.0, 'NON', SwR], [193.5, 'NON', SwR], [214.6, 'NON', SwR], [314.3, 'NON', SwR]];
 const SwSlam: React.FC = () => {
   const t = useT();
   const ghost = SW_SLAM.find(([a]) => t >= a + 0.3 && t < a + 0.95);

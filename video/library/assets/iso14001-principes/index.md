@@ -1,0 +1,13 @@
+---
+name: Les 5 principes de l'ISO 14001 — capsule métro 2D (5 min 09), identifier, gérer, communiquer, intégrer, améliorer, acteurs en photos réelles détourées, musique de fond retirée, bandeaux ISO 14001 vérifiés
+section: assets
+slug: iso14001-principes
+description: Capsule verticale 1080 × 1920 sur une voix d'origine dont la musique de fond a été retirée par séparation de sources (UVR MDX-Net Voc_FT en onnx), puis nettoyée ; transcription Whisper turbo (sherpa-onnx) horodatée par alignement sur le zipformer FR. Même habillage que « Les clés d'une démarche qualité réussie » (papier, ligne de métro à 12 stations, transitions gyrophare, barrière et rubalise, roue PDCA, bandeaux d'exigences empilés, question d'auditeur, mini-quiz, écart d'audit, preuves à garder, fiche réflexe) et mêmes acteurs en photos réelles détourées. Briques nouvelles - `EnvPillars` (temple ISO 14001 à cinq colonnes qui montent, poussière qui s'envole, mise en avant d'une colonne), `EnvFootprint` (empreinte passée à la loupe, pastilles où / quand / comment), `EnvZones` (trois zones activité / produits / services, flèche du cycle de vie), `EnvShrink` (l'empreinte qui fond et verdit), `EnvWindow` (volets qui s'ouvrent vers l'extérieur), `EnvHub` (feuille au centre, services de l'entreprise reliés), `EnvLoop5` (boucle des cinq principes), `EnvDef` (définition à surlignage).
+quand: Capsule sur l'ISO 14001, le système de management environnemental, les aspects et impacts environnementaux, le cycle de vie, la communication environnementale, le greenwashing, l'intégration aux processus métier, l'amélioration continue de la performance environnementale.
+component: src/iso14001PrincipesMetro/Iso14001PrincipesMetro.tsx
+demo: Demo-Iso14001PrincipesMetro
+tags: [ISO 14001, environnement, SME, aspects environnementaux, impacts, cycle de vie, empreinte, communication externe, greenwashing, ISO 14021, intégration, amélioration continue, temple, boucle, photos détourées, acteurs réels, bandeaux, quiz, PDCA, métro, 2D, sans musique]
+---
+
+## Utilisation
+Composition `Iso14001PrincipesMetro`. Acteurs `A01` à `A16` (`public/piliers-acteurs/`) et `B01` à `B07` (`public/edifice-acteurs/`). `EnvPillars` {y, at, ats: [5 instants], subs?, hl?: [instant, colonne][], dust?}. `EnvFootprint` {y, at, labs: [instant, libellé, couleur][]}. `EnvZones` {y, ats: [3 instants], life}. `EnvShrink` {y, at, from, to}. `EnvWindow` {y, at, open}. `EnvHub` {y, at, nodes: [instant, libellé, icône][]}. `EnvLoop5` {y, at, labs: [instant, libellé][]}. `EnvDef` {y, at, hl: [3 instants]}. Les bandeaux `AT_BANDS` acceptent les étiquettes ISO 14001, ISO 14021 et CERTIFICATION. Seuls les nombres prononcés sont affichés (5 principes, 3 zones).
