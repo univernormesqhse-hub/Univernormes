@@ -338,6 +338,7 @@ import {RoleNormes, ROLENORMES_FRAMES} from './rolenormes/RoleNormes';
 import {RoleNormesCouverture} from './rolenormes/Couverture';
 
 import {LibraryDemos} from './library-demos';
+import {CouvertureTiktok, COUVERTURE_TIKTOK_FRAMES} from './couvertureTiktok/CouvertureTiktok';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -683,6 +684,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Iso14001PrincipesMetro" component={Iso14001PrincipesMetro} durationInFrames={ISO14001_PRINCIPES_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="Iso14001PrincipesMetro-TikTok" component={() => <TikTokFrame C={Iso14001PrincipesMetro} />} durationInFrames={ISO14001_PRINCIPES_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="Iso14001PrincipesMetro-YouTube" component={() => <YouTubeFrame C={Iso14001PrincipesMetro} title="ISO 14001 : les 5 principes" sub="IDENTIFIER · GÉRER · COMMUNIQUER · INTÉGRER · AMÉLIORER" sects={ENV_SECT} outro={ENV_OUTRO} />} durationInFrames={ISO14001_PRINCIPES_METRO_FRAMES} fps={FPS} width={1920} height={1080} />
+    <Composition id="CouvertureTiktok" component={CouvertureTiktok} durationInFrames={COUVERTURE_TIKTOK_FRAMES} fps={FPS} width={1920} height={1080} />
     <Composition id="ConformiteIcpeMetro" component={ConformiteIcpeMetro} durationInFrames={CONFORMITE_ICPE_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="ConformiteIcpeMetro-TikTok" component={() => <TikTokFrame C={ConformiteIcpeMetro} />} durationInFrames={CONFORMITE_ICPE_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="ConformiteIcpeMetro-YouTube" component={() => <YouTubeFrame C={ConformiteIcpeMetro} title="Conformité ICPE" sub="ENJEUX · RÉGIMES · AUDIT · PLAN D'ACTION" sects={ICPE_SECT} outro={ICPE_OUTRO} />} durationInFrames={CONFORMITE_ICPE_METRO_FRAMES} fps={FPS} width={1920} height={1080} />
