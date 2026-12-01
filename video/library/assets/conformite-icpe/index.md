@@ -1,0 +1,13 @@
+---
+name: Conformité ICPE — capsule métro 2D (5 min 22), enjeux et sanctions, trois régimes, checklist d'audit, plan d'action en cinq étapes, acteurs en photos réelles détourées, musique de fond retirée, bandeaux Code de l'environnement / ISO 14001 vérifiés
+section: assets
+slug: conformite-icpe
+description: Capsule verticale 1080 × 1920 sur une voix d'origine dont la musique de fond a été retirée par séparation de sources (UVR MDX-Net Voc_FT en onnx), puis nettoyée ; transcription Whisper turbo (sherpa-onnx) horodatée par alignement sur le zipformer FR. Même habillage que « Les 5 principes de l'ISO 14001 » (papier, ligne de métro à 12 stations, transitions gyrophare, barrière et rubalise, roue PDCA, bandeaux d'exigences empilés, question d'auditeur, mini-quiz, écart d'audit, preuves à garder, fiche réflexe) et mêmes acteurs en photos réelles détourées. Briques nouvelles - `IcpeFactory` (site industriel 2D, cheminées qui fument, cuves, clôture, pastilles « En règle ? / Sécurisé ? »), `IcpeQuote` (citation à surlignage), `IcpeAcronym` (sigle I-C-P-E en tuiles qui se déploie puis définition), `IcpeLevels` (marches déclaration / enregistrement / autorisation proportionnelles au danger), `IcpeChecklist` (obligations de base cochées, dernière ligne mise en avant), `IcpeGains` (cartes avec flèche de baisse des coûts et des primes).
+quand: Capsule sur les installations classées (ICPE), la réglementation environnementale industrielle ou agricole, les régimes de classement, les sanctions administratives et pénales, l'audit de conformité réglementaire, le plan d'actions correctives, la relation avec la DREAL.
+component: src/conformiteIcpeMetro/ConformiteIcpeMetro.tsx
+demo: Demo-ConformiteIcpeMetro
+tags: [ICPE, installations classées, Code de l'environnement, déclaration, enregistrement, autorisation, nomenclature, sanctions, mise en demeure, DREAL, conformité réglementaire, registre des déchets, ISO 14001, audit, plan d'action, photos détourées, acteurs réels, bandeaux, quiz, PDCA, métro, 2D, sans musique]
+---
+
+## Utilisation
+Composition `ConformiteIcpeMetro`. Acteurs `A01` à `A16` (`public/piliers-acteurs/`) et `B01` à `B07` (`public/edifice-acteurs/`). `IcpeFactory` {y, at, qs: [instant, libellé, couleur][]}. `IcpeQuote` {y, at, hl}. `IcpeAcronym` {y, at, words, def}. `IcpeLevels` {y, ats: [3 instants], extra?: [instant, libellé][]}. `IcpeChecklist` {y, at, rows: [instant, libellé, icône][], key5?}. `IcpeGains` {y, rows: [instant, libellé, sous-titre, icône, couleur][]}. Les bandeaux `AT_BANDS` acceptent les étiquettes CODE ENV., ISO 14001 et ARRÊTÉ. Seuls les nombres prononcés sont affichés (3 niveaux, 4 domaines, 5 étapes).
