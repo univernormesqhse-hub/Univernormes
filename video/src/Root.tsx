@@ -326,8 +326,8 @@ import {PermisDepotageMetro, PERMIS_DEPOTAGE_METRO_FRAMES} from './permisDepotag
 import {PiliersSecuriteMetro, PILIERS_SECURITE_METRO_FRAMES} from './piliersSecuriteMetro/PiliersSecuriteMetro';
 import {EdificeQhseMetro, EDIFICE_QHSE_METRO_FRAMES} from './edificeQhseMetro/EdificeQhseMetro';
 import {EfficaciteSmqMetro, EFFICACITE_SMQ_METRO_FRAMES} from './efficaciteSmqMetro/EfficaciteSmqMetro';
-import {DemarcheQualiteMetro, DEMARCHE_QUALITE_METRO_FRAMES} from './demarcheQualiteMetro/DemarcheQualiteMetro';
-import {Iso14001PrincipesMetro, ISO14001_PRINCIPES_METRO_FRAMES} from './iso14001PrincipesMetro/Iso14001PrincipesMetro';
+import {DemarcheQualiteMetro, DEMARCHE_QUALITE_METRO_FRAMES, FMT_SECT as DQ_SECT, FMT_OUTRO as DQ_OUTRO} from './demarcheQualiteMetro/DemarcheQualiteMetro';
+import {Iso14001PrincipesMetro, ISO14001_PRINCIPES_METRO_FRAMES, FMT_SECT as ENV_SECT, FMT_OUTRO as ENV_OUTRO} from './iso14001PrincipesMetro/Iso14001PrincipesMetro';
 import {ConformiteIcpeMetro, CONFORMITE_ICPE_METRO_FRAMES, FMT_SECT as ICPE_SECT, FMT_OUTRO as ICPE_OUTRO} from './conformiteIcpeMetro/ConformiteIcpeMetro';
 import {TikTokFrame, YouTubeFrame} from './components/FormatWrappers';
 import {AccidentTravailMetro, ACCIDENT_TRAVAIL_METRO_FRAMES} from './accidentTravailMetro/AccidentTravailMetro';
@@ -678,7 +678,11 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="EdificeQhseMetro" component={EdificeQhseMetro} durationInFrames={EDIFICE_QHSE_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="EfficaciteSmqMetro" component={EfficaciteSmqMetro} durationInFrames={EFFICACITE_SMQ_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="DemarcheQualiteMetro" component={DemarcheQualiteMetro} durationInFrames={DEMARCHE_QUALITE_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
+    <Composition id="DemarcheQualiteMetro-TikTok" component={() => <TikTokFrame C={DemarcheQualiteMetro} />} durationInFrames={DEMARCHE_QUALITE_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
+    <Composition id="DemarcheQualiteMetro-YouTube" component={() => <YouTubeFrame C={DemarcheQualiteMetro} title="Réussir sa démarche qualité" sub="ÉTAT DES LIEUX · PLAN · ACTIONS · MESURE" sects={DQ_SECT} outro={DQ_OUTRO} />} durationInFrames={DEMARCHE_QUALITE_METRO_FRAMES} fps={FPS} width={1920} height={1080} />
     <Composition id="Iso14001PrincipesMetro" component={Iso14001PrincipesMetro} durationInFrames={ISO14001_PRINCIPES_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
+    <Composition id="Iso14001PrincipesMetro-TikTok" component={() => <TikTokFrame C={Iso14001PrincipesMetro} />} durationInFrames={ISO14001_PRINCIPES_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
+    <Composition id="Iso14001PrincipesMetro-YouTube" component={() => <YouTubeFrame C={Iso14001PrincipesMetro} title="ISO 14001 : les 5 principes" sub="IDENTIFIER · GÉRER · COMMUNIQUER · INTÉGRER · AMÉLIORER" sects={ENV_SECT} outro={ENV_OUTRO} />} durationInFrames={ISO14001_PRINCIPES_METRO_FRAMES} fps={FPS} width={1920} height={1080} />
     <Composition id="ConformiteIcpeMetro" component={ConformiteIcpeMetro} durationInFrames={CONFORMITE_ICPE_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="ConformiteIcpeMetro-TikTok" component={() => <TikTokFrame C={ConformiteIcpeMetro} />} durationInFrames={CONFORMITE_ICPE_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="ConformiteIcpeMetro-YouTube" component={() => <YouTubeFrame C={ConformiteIcpeMetro} title="Conformité ICPE" sub="ENJEUX · RÉGIMES · AUDIT · PLAN D'ACTION" sects={ICPE_SECT} outro={ICPE_OUTRO} />} durationInFrames={CONFORMITE_ICPE_METRO_FRAMES} fps={FPS} width={1920} height={1080} />
