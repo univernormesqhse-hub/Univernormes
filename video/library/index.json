@@ -1,6 +1,6 @@
 {
  "generated": "build-library.mjs — ne pas éditer",
- "count": 196,
+ "count": 197,
  "items": [
   {
    "section": "templates",
@@ -1207,6 +1207,38 @@
    ],
    "hash": "670af91d137e",
    "path": "assets/definition-danger/index.md",
+   "preview": null
+  },
+  {
+   "section": "assets",
+   "slug": "definition-risque",
+   "name": "Le risque — capsule métro 2D courte (24 s), définition du risque (probabilité et gravité), pas de risque sans être humain exposé à un danger, acteurs en photos réelles détourées, musique de fond retirée, bandeaux ISO 45001:2018 / Code du travail vérifiés, fiche réflexe",
+   "description": "Capsule verticale 1080 × 1920 de 24 s sur une voix d'origine de 16 s dont la musique de fond a été retirée par séparation de sources (UVR MDX-Net Voc_FT en onnx), puis nettoyée ; transcription Whisper turbo (sherpa-onnx) horodatée par alignement sur le zipformer FR. Pendant de « Le danger » : même version courte de l'habillage métro (deux séquences, une transition gyrophare, ligne de métro à 4 stations, bandeaux, preuve à garder, fiche réflexe). Brique nouvelle - `RiskCombo` (carte Probabilité qui entre par la gauche, « & », carte Gravité qui entre par la droite, puis pastille « = LE RISQUE »).",
+   "quand": "Capsule courte sur la définition du risque SST, la différence entre danger et risque, la notion d'exposition, l'évaluation des risques et le document unique.",
+   "component": "src/definitionRisqueMetro/DefinitionRisqueMetro.tsx",
+   "demo": "Demo-DefinitionRisqueMetro",
+   "audio": null,
+   "tags": [
+    "risque",
+    "danger",
+    "exposition",
+    "probabilité",
+    "gravité",
+    "SST",
+    "ISO 45001",
+    "évaluation des risques",
+    "Code du travail",
+    "document unique",
+    "capsule courte",
+    "photos détourées",
+    "acteurs réels",
+    "bandeaux",
+    "métro",
+    "2D",
+    "sans musique"
+   ],
+   "hash": "5fc7f4ddfa9f",
+   "path": "assets/definition-risque/index.md",
    "preview": null
   },
   {
