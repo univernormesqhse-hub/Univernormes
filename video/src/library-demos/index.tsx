@@ -163,6 +163,7 @@ import {DefinitionDangerMetro} from '../definitionDangerMetro/DefinitionDangerMe
 import {DefinitionRisqueMetro} from '../definitionRisqueMetro/DefinitionRisqueMetro';
 import {ErreursDangerRisqueMetro} from '../erreursDangerRisqueMetro/ErreursDangerRisqueMetro';
 import {EvaluerRisquesEtapesMetro} from '../evaluerRisquesEtapesMetro/EvaluerRisquesEtapesMetro';
+import {AnalyseRisquesQhseMetro} from '../analyseRisquesQhseMetro/AnalyseRisquesQhseMetro';
 
 // Aperçus de la librairie (library/<section>/<slug>/index.md → demo: Demo-<Slug>).
 const s = (sec: number) => Math.round(sec * FPS);
@@ -365,6 +366,7 @@ const DEMOS: {id: string; C: React.FC; at: number; dur: number}[] = [
   {id: 'Demo-DefinitionRisqueMetro', C: DefinitionRisqueMetro, at: 2.0, dur: 8.0},
   {id: 'Demo-ErreursDangerRisqueMetro', C: ErreursDangerRisqueMetro, at: 25.0, dur: 9.0},
   {id: 'Demo-EvaluerRisquesEtapesMetro', C: EvaluerRisquesEtapesMetro, at: 32.2, dur: 8.0},
+  {id: 'Demo-AnalyseRisquesQhseMetro', C: AnalyseRisquesQhseMetro, at: 50.2, dur: 10.0},
 ];
 
 export const LibraryDemos: React.FC = () => (
