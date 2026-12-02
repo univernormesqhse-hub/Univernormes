@@ -1,6 +1,6 @@
 {
  "generated": "build-library.mjs — ne pas éditer",
- "count": 193,
+ "count": 194,
  "items": [
   {
    "section": "templates",
@@ -727,6 +727,47 @@
   },
   {
    "section": "assets",
+   "slug": "certification-iso9001",
+   "name": "La certification ISO 9001 — capsule métro 2D (6 min 20), approche processus, bénéfices cités, cinq étapes de la certification, exigences clés, préparation du projet, choix du certificateur et budget, acteurs en photos réelles détourées, musique de fond retirée, bandeaux ISO 9001 / ISO/IEC 17021-1 / COFRAC vérifiés",
+   "description": "Capsule verticale 1080 × 1920 sur une voix d'origine dont la musique de fond a été retirée par séparation de sources (UVR MDX-Net Voc_FT en onnx), puis nettoyée ; transcription Whisper turbo (sherpa-onnx) horodatée par alignement sur le zipformer FR. Même habillage que « Bâtir l'édifice QHSE » et « Conformité ICPE » (papier, ligne de métro à 12 stations, transitions gyrophare, barrière et rubalise, roue PDCA, bandeaux d'exigences empilés, question d'auditeur, mini-quiz, écart d'audit, preuves à garder, fiche réflexe) et mêmes acteurs en photos réelles détourées. Briques nouvelles - `CertFlow` (chaîne de valeur en pastilles reliées par des flèches qui se tracent), `CertStat` (grand chiffre prononcé qui compte, icône et légende), `CertCycle` (cycle de certification : certificat puis deux audits de surveillance, « un cycle continu »), `CertWheel` (roue de Deming détourée qui tourne, Plan / Do / Check / Act qui s'allument), `CertTranslate` (clause normative → action concrète sur le terrain), `CertBodies` (cartes d'organismes de certification qui glissent), `CertBudget` (fourchette budgétaire et pastilles), `CertSplit` (postes de dépense).",
+   "quand": "Capsule sur la certification ISO 9001 (ou toute certification de système de management), ses étapes (diagnostic, mise en place, audit interne, audit externe en deux étapes, certificat, surveillance), le rôle de la direction, le PDCA, les actions correctives, la préparation d'un projet qualité, le choix d'un organisme certificateur, le budget d'une démarche.",
+   "component": "src/certificationIso9001Metro/CertificationIso9001Metro.tsx",
+   "demo": "Demo-CertificationIso9001Metro",
+   "audio": null,
+   "tags": [
+    "ISO 9001",
+    "certification",
+    "SMQ",
+    "approche processus",
+    "audit interne",
+    "audit externe",
+    "COFRAC",
+    "ISO/IEC 17021-1",
+    "cycle de trois ans",
+    "audits de surveillance",
+    "leadership",
+    "PDCA",
+    "actions correctives",
+    "informations documentées",
+    "chef de projet",
+    "consultant",
+    "organisme certificateur",
+    "budget",
+    "roue de Deming",
+    "photos détourées",
+    "acteurs réels",
+    "bandeaux",
+    "quiz",
+    "métro",
+    "2D",
+    "sans musique"
+   ],
+   "hash": "967e13c20e0a",
+   "path": "assets/certification-iso9001/index.md",
+   "preview": null
+  },
+  {
+   "section": "assets",
    "slug": "charte-qualite-metro",
    "name": "La Charte Qualité — particules « CHARTE », document-charte fil rouge, plan de ligne du menu, dalle et première pierre, classeur « NON », échelle jusqu'au conseil, cible à trois flèches, diapason, tamis des engagements, coffre de la valeur, contrat replié en bulle, immeuble de verre, pièce qui se dédouble, projecteur prix → qualité, roue PDCA vivante, dix cases, lingots des règles d'or, arche et clé de voûte",
    "description": "Capsule métro à sept guichets (gyrophare, recherche qui ouvre « concrètement, à l'organisation ? », carrousel 3D d'images, images du dépôt) sur la charte qualité (voix d'origine complète, 5 min 08), palette `CqN` `CqG` `CqO` `CqR` `CqB` `CqT` `CqY` `CqV` `CqP` `CqK` `CqS`, seuls les chiffres prononcés sont affichés (2 minutes, 10 engagements). Le document « charte qualité » (`<CqDoc>` : bandeau marine, lignes qui s'écrivent, sceau vert, poussière, halo) sert de fil rouge. Techniques nouvelles — `<CqParticles>` particules qui s'assemblent en « CHARTE » (une couleur par lettre) ; `<CqRoadmap>` bulles de concepts floues qui se figent en jalons d'une route, jauge des standards ; `<CqBigQuestion>` point d'interrogation en briques qui tombent, ligne « de bout en bout » ; `<CqMenuLine>` feu de départ puis plan de ligne à cinq stations avec rame ; `<CqFoundation>` dalle coulée, charte posée comme première pierre, étages des standards ; `<CqDrawer>` feuille rangée, tiroir qui claque, tampon « NON » ; `<CqApproval>` document qui gravit l'échelle de l'organisation jusqu'au conseil d'administration, tampon « APPROUVÉ » ; `<CqTarget>` cible et trois flèches (normes, interne, clients) ; `<CqTone>` diapason dont les ondes accordent l'équipe ; `<CqSieve>` alerte puis tamis qui ne laisse passer que les engagements forts ; `<CqExclude>` exclusions barrées et éjectées ; `<CqPrinciple>` parchemin, cadre de confiance autour d'une poignée de main ; `<CqVault>` porte de coffre qui libère la valeur ; `<CqPaperwork>` avalanche de paperasse figée en pause ; `<CqWinners>` course des tours, trophée, moteur stratégique ; `<CqContract>` ampoule, contrat barré replié en bulle « l'expression d'un contrat » ; `<CqPromise>` mégaphone et promesse signée en direct ; `<CqGlass>` immeuble de verre transparent, concurrents opaques, chaîne de confiance ; `<CqSplit>` pièce d'or qui se dédouble interne / externe ; `<CqInternal>` trois cartes vivantes ; `<CqPriceShift>` projecteur qui glisse du prix vers le sceau qualité ; `<CqSpotlight>` photo sous le projecteur et mur de confiance ; `<CqReveal>` principes fantômes matérialisés puis affichés (navigateur, journal, emballage) ; `<CqLeap>` bond de géant, « ? » qui devient « ✓ », levier de croissance, œil de l'excellence ; `<CqGarage>` plan d'architecte ; `<CqTeams>` table ronde des métiers ; `<CqAlign>` flèches alignées sur l'étoile, rôles distribués, jauge ; `<CqMeans>` mains empilées, balance moyens / ambitions ; `<CqShelf>` poussière et toile d'araignée ; `<CqLiving>` électrocardiogramme, roue PDCA, loupe et viseur ; `<CqConcision>` marteau et ciseaux ; `<CqTen>` dix cases, « 10 » magique, engagement de trop, message dilué ; `<CqGolden>` lingots des règles d'or ; `<CqOneLine>` verre d'eau limpide, égalité « 1 engagement = 1 phrase », public qui comprend ; `<CqPunch>` pelote ignorée puis flèche qui frappe la cible ; `<CqArena>` arène de tours et drapeau qualité ; `<CqUnmute>` haut-parleur barré qui éclate en mégaphone ; `<CqKeystone>` arche montée pierre à pierre, charte en clé de voûte. `CqChip`, `CqPerson`, `CqDocMini` : utilitaires. Réutilise `SearchOpen`, `Ring3D`, `NBadge`, `JCrtOff`.",
@@ -929,7 +970,7 @@
     "2D",
     "sans musique"
    ],
-   "hash": "462b99e84b94",
+   "hash": "64a54e0874fe",
    "path": "assets/conformite-icpe/index.md",
    "preview": null
   },
@@ -1195,7 +1236,7 @@
     "2D",
     "sans musique"
    ],
-   "hash": "dd4ee427a3bd",
+   "hash": "6008a7426751",
    "path": "assets/demarche-qualite/index.md",
    "preview": null
   },
@@ -2069,7 +2110,7 @@
     "2D",
     "sans musique"
    ],
-   "hash": "0e34f35303c2",
+   "hash": "6d70e1746640",
    "path": "assets/iso14001-principes/index.md",
    "preview": null
   },
