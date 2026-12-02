@@ -1,0 +1,13 @@
+---
+name: Les 3 types de processus — capsule métro 2D (5 min 34), processus unité de base, définition entrées / activités / sorties, limites début / fin, réalisation, support, pilotage, matrice des critères, éditions 2026, acteurs en photos réelles détourées, musique de fond retirée, bandeaux ISO 9001:2026 / ISO 14001:2026 / ISO 9000:2026 vérifiés
+section: assets
+slug: trois-types-processus
+description: Capsule verticale 1080 × 1920 sur une voix d'origine dont la musique de fond a été retirée par séparation de sources (UVR MDX-Net Voc_FT en onnx), puis nettoyée ; transcription Whisper turbo (sherpa-onnx) horodatée par alignement sur le zipformer FR. Même habillage que « La certification ISO 9001 » (papier, ligne de métro à 12 stations, transitions gyrophare, barrière et rubalise, roue PDCA, bandeaux d'exigences empilés, question d'auditeur, mini-quiz, écart d'audit, preuves à garder, fiche réflexe) et mêmes acteurs en photos réelles détourées. Briques nouvelles - `ProcIO` (éléments d'entrée → activités corrélées qui tournent → éléments de sortie), `ProcLimits` (un processus encadré par les drapeaux DÉBUT et FIN), `ProcMap` (cartographie pilotage / réalisation en flèche du besoin à la satisfaction du client / support), `ProcMatrix` (les trois types croisés avec trois critères, cases cochées), `ProcRev` (badges ISO 9001 et ISO 14001 « 2026 ») ; `ProcFlow` et `ProcWheel` reprennent `CertFlow` et `CertWheel`.
+quand: Capsule sur l'approche processus, la cartographie des processus, les processus de réalisation (opérationnels), de support et de pilotage (management), la définition d'un processus, les éditions 2026 des normes ISO 9001 et ISO 14001.
+component: src/troisTypesProcessusMetro/TroisTypesProcessusMetro.tsx
+demo: Demo-TroisTypesProcessusMetro
+tags: [processus, approche processus, cartographie, processus de réalisation, processus opérationnels, processus de support, processus de pilotage, ISO 9001:2026, ISO 14001:2026, ISO 9000:2026, SMQ, roue de Deming, photos détourées, acteurs réels, bandeaux, quiz, métro, 2D, sans musique]
+---
+
+## Utilisation
+Composition `TroisTypesProcessusMetro`. Acteurs `A01` à `A16` (`public/piliers-acteurs/`) et `B01` à `B07` (`public/edifice-acteurs/`). `ProcIO` {y, at, mid, outAt}. `ProcLimits` {y, at, a, b} (drapeaux début / fin). `ProcMap` {y, ats: [réalisation, support, pilotage]}. `ProcMatrix` {y, at, cols: [3 instants]}. `ProcRev` {y, ats: [2 instants]}. `ProcFlow` et `ProcWheel` : mêmes props que `CertFlow` et `CertWheel`. Les bandeaux `AT_BANDS` acceptent les étiquettes ISO 9001, ISO 14001, ISO 9000 et ÉDITION. Seuls les nombres prononcés sont affichés (3 types, 2026).
