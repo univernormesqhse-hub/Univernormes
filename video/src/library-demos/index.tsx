@@ -159,6 +159,7 @@ import {Iso14001PrincipesMetro} from '../iso14001PrincipesMetro/Iso14001Principe
 import {ConformiteIcpeMetro} from '../conformiteIcpeMetro/ConformiteIcpeMetro';
 import {CertificationIso9001Metro} from '../certificationIso9001Metro/CertificationIso9001Metro';
 import {TroisTypesProcessusMetro} from '../troisTypesProcessusMetro/TroisTypesProcessusMetro';
+import {DefinitionDangerMetro} from '../definitionDangerMetro/DefinitionDangerMetro';
 
 // Aperçus de la librairie (library/<section>/<slug>/index.md → demo: Demo-<Slug>).
 const s = (sec: number) => Math.round(sec * FPS);
@@ -357,6 +358,7 @@ const DEMOS: {id: string; C: React.FC; at: number; dur: number}[] = [
   {id: 'Demo-ConformiteIcpeMetro', C: ConformiteIcpeMetro, at: 116.6, dur: 9.0},
   {id: 'Demo-CertificationIso9001Metro', C: CertificationIso9001Metro, at: 155.8, dur: 10.0},
   {id: 'Demo-TroisTypesProcessusMetro', C: TroisTypesProcessusMetro, at: 89.8, dur: 10.0},
+  {id: 'Demo-DefinitionDangerMetro', C: DefinitionDangerMetro, at: 11.8, dur: 8.0},
 ];
 
 export const LibraryDemos: React.FC = () => (
