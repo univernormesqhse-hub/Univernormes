@@ -8199,7 +8199,7 @@ const PGGauge: React.FC<{y: number; at: number; pAt: number; gAt: number; gHi: n
 const SevLadder: React.FC<{y: number; at: number; steps: [number, string, string][]; out?: number}> = ({y, at, steps, out}) => {
   const t = useT();
   if (t < at || (out !== undefined && t > out + 0.3)) return null;
-  const n = steps.length, gap = 860 / (n - 1);
+  const n = steps.length, gap = 700 / (n - 1);
   const last = steps.reduce((a, s, i) => (t >= s[0] ? i : a), -1);
   const fill = last < 0 ? 0 : Math.min(1, (last + prog(t, steps[last][0], steps[last][0] + 0.4)) / (n - 1));
   const cols = [AT_G, AT_Y, AT_O, AT_R];
@@ -8207,11 +8207,11 @@ const SevLadder: React.FC<{y: number; at: number; steps: [number, string, string
     <div style={{fontFamily: MONO, fontWeight: 800, fontSize: 22, letterSpacing: 4, color: AT_R, textAlign: 'center'}}>ÉCHELLE DE GRAVITÉ</div>
     <svg width={960} height={200} style={{position: 'absolute', left: 0, top: 40}}>
       <defs><linearGradient id="sevG" x1="0" x2="1"><stop offset="0" stopColor={AT_G} /><stop offset="0.5" stopColor={AT_O} /><stop offset="1" stopColor={AT_R} /></linearGradient></defs>
-      <rect x={50} y={80} width={860} height={26} rx={13} fill="#E2DCCB" stroke={NBK} strokeWidth={4} />
-      <rect x={50} y={80} width={860 * fill} height={26} rx={13} fill="url(#sevG)" stroke={NBK} strokeWidth={4} />
-      <path d="M 912 66 L 946 93 L 912 120 Z" fill={fill > 0.98 ? AT_R : '#C9C3B3'} stroke={NBK} strokeWidth={4} />
+      <rect x={130} y={80} width={700} height={26} rx={13} fill="#E2DCCB" stroke={NBK} strokeWidth={4} />
+      <rect x={130} y={80} width={700 * fill} height={26} rx={13} fill="url(#sevG)" stroke={NBK} strokeWidth={4} />
+      <path d="M 832 66 L 866 93 L 832 120 Z" fill={fill > 0.98 ? AT_R : '#C9C3B3'} stroke={NBK} strokeWidth={4} />
     </svg>
-    {steps.map(([sa, l, ic], i) => { const kk = t >= sa ? Math.min(1.1, sp(t, sa, 9, 11)) : 0; return <div key={i} style={{position: 'absolute', left: 50 + i * gap - 90, top: 60, width: 180, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10}}>
+    {steps.map(([sa, l, ic], i) => { const kk = t >= sa ? Math.min(1.1, sp(t, sa, 9, 11)) : 0; return <div key={i} style={{position: 'absolute', left: 130 + i * gap - 90, top: 60, width: 180, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10}}>
       <div style={{width: 120, height: 120, borderRadius: 60, background: kk > 0 ? cols[i % 4] : '#fff', border: `5px solid ${NBK}`, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${kk > 0 ? kk : 0.85})`, boxShadow: `5px 5px 0 ${NBK}`}}><Ico n={ic} size={58} c={kk > 0 ? '#fff' : '#9a9384'} /></div>
       <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 27, color: kk > 0 ? INK : '#B9B2A2', textAlign: 'center', lineHeight: 1.08}}>{l}</div>
     </div>; })}
@@ -8314,12 +8314,12 @@ const RiskGrid: React.FC<{y: number; at: number; cells: number; zones: number[];
         const ck = prog(t, cells + d * 0.12, cells + 0.3 + d * 0.12, easeOut);
         const za = zones[ZI(v)], zk = prog(t, za, za + 0.35, easeOut);
         const isQ = q && q[1] === pv && q[2] === gv, qk = isQ && t >= q[0] ? 1 + 0.08 * Math.sin((t - q[0]) * 8) : 0;
-        const bg = zk > 0 ? ZC(v) : '#fff';
-        return <div key={`${pv}-${gv}`} style={{position: 'absolute', left: cx(gv) + 4, top: cy(pv) + 4, width: cs - 8, height: cs - 8, borderRadius: 14, background: bg, border: `4px solid ${NBK}`, opacity: ck, transform: `scale(${lerp(0.5, 1, ck) * (qk || 1)})`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: sansFont, fontWeight: 900, fontSize: cs * 0.42, color: zk > 0 ? (ZC(v) === AT_Y ? NBK : '#fff') : '#9a9384', textShadow: zk > 0 && ZC(v) !== AT_Y ? `3px 3px 0 ${NBK}` : 'none', boxShadow: isQ && qk ? `0 0 0 8px ${AT_Y}` : 'none'}}>{isQ ? '?' : nums ? v : ''}</div>;
+        const bg = isQ ? '#FFF3B0' : zk > 0 ? ZC(v) : '#fff';
+        return <div key={`${pv}-${gv}`} style={{position: 'absolute', left: cx(gv) + 4, top: cy(pv) + 4, width: cs - 8, height: cs - 8, borderRadius: 14, background: bg, border: `4px solid ${NBK}`, opacity: ck, transform: `scale(${lerp(0.5, 1, ck) * (qk || 1)})`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: sansFont, fontWeight: 900, fontSize: cs * 0.42, color: isQ ? NBK : zk > 0 ? (ZC(v) === AT_Y ? NBK : '#fff') : '#9a9384', textShadow: !isQ && zk > 0 && ZC(v) !== AT_Y ? `3px 3px 0 ${NBK}` : 'none', boxShadow: isQ && qk ? `0 0 0 8px ${AT_Y}` : 'none'}}>{isQ ? '?' : nums ? v : ''}</div>;
       }))}
       {pins.map(([pa, pv, gv, lab], i) => { if (t < pa) return null; const kk = Math.min(1.1, sp(t, pa, 9, 11)), ring = ((t - pa) * 1.2) % 1; return <div key={i} style={{position: 'absolute', left: cx(gv), top: cy(pv), width: cs, height: cs, zIndex: 3}}>
         <div style={{position: 'absolute', inset: -10 - ring * 20, borderRadius: 22, border: `5px solid ${NBK}`, opacity: 1 - ring}} />
-        <div style={{position: 'absolute', left: cs / 2 - 130, top: -64, width: 260, display: 'flex', justifyContent: 'center', transform: `scale(${kk})`}}><span style={{...nb(NBK, 4), padding: '5px 14px', fontFamily: MONO, fontWeight: 800, fontSize: 19, color: '#fff', whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', gap: 8}}><Ico n="MapPin" size={22} c={AT_Y} />{lab}</span></div>
+        <div style={{position: 'absolute', left: cs / 2 - 130, top: -46, width: 260, display: 'flex', justifyContent: 'center', transform: `scale(${kk})`}}><span style={{...nb(NBK, 4), padding: '5px 14px', fontFamily: MONO, fontWeight: 800, fontSize: 19, color: '#fff', whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', gap: 8}}><Ico n="MapPin" size={22} c={AT_Y} />{lab}</span></div>
       </div>; })}
     </div>
     {legend && <div style={{display: 'flex', justifyContent: 'center', gap: 12, marginTop: 6}}>
@@ -8580,8 +8580,8 @@ const ErEnd: React.FC = () => {
     </>}
     {t >= 337.9 && t < 353.0 && <>
       <FinalCase y={440} at={338.0} sit={342.4} p={[347.04, 3]} g={[348.52, 4]} q={351.08} />
-      <RiskGrid y={790} at={344.9} cells={345.0} zones={[345.6, 345.75, 345.9, 346.05]} pAx={345.0} gAx={345.0} q={[348.6, 3, 4]} cs={110} legend={false} nums={false} />
-      {t >= 352.0 && <PopChip x={540} y={1330} at={352.2} l="Répondez en commentaire" c={AT_Y} ic="MessageCircle" fs={32} />}
+      <RiskGrid y={730} at={344.9} cells={345.0} zones={[345.6, 345.75, 345.9, 346.05]} pAx={345.0} gAx={345.0} q={[348.6, 3, 4]} cs={100} legend={false} nums={false} />
+      {t >= 352.0 && <PopChip x={540} y={1275} at={352.2} l="Répondez en commentaire" c={AT_Y} ic="MessageCircle" fs={32} />}
     </>}
     <AtFiche at={353.0} />
   </>;
