@@ -27,5 +27,5 @@ fi
 ffmpeg -v error -y -i "$COV" -i public/formats/papier-16x9.png -i public/formats/bordure-16x9.png -filter_complex "$F" -frames:v 1 "$O/couverture-$G-youtube.png"
 ffmpeg -v error -y -i "$IN" -loop 1 -i public/formats/papier-16x9.png -loop 1 -i public/formats/bordure-16x9.png -i "$O/couverture-$G-youtube.png" \
   -filter_complex "${F}[v]" -map "[v]" -map 0:a -map 3 -t "$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$IN")" \
-  -c:v:0 libx264 -preset slow -crf 22 -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:v:1 png -disposition:v:1 attached_pic -c:a copy -movflags +faststart "$O/$G-youtube.mp4"
+  -c:v:0 libx264 -preset slow -crf "${CRF:-22}" -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:v:1 png -disposition:v:1 attached_pic -c:a copy -movflags +faststart "$O/$G-youtube.mp4"
 echo "OK $G"
