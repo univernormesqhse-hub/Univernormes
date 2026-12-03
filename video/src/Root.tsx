@@ -341,6 +341,7 @@ import {QhseDefinitionMetro, QHSE_DEFINITION_METRO_FRAMES} from './qhseDefinitio
 import {ProcedureVsInstructionMetro, PROCEDURE_VS_INSTRUCTION_METRO_FRAMES} from './procedureVsInstructionMetro/ProcedureVsInstructionMetro';
 import {EvaluationRisquesCotationMetro, EVALUATION_RISQUES_COTATION_METRO_FRAMES} from './evaluationRisquesCotationMetro/EvaluationRisquesCotationMetro';
 import {AccidentTravailGraviteMetro, ACCIDENT_TRAVAIL_GRAVITE_METRO_FRAMES} from './accidentTravailGraviteMetro/AccidentTravailGraviteMetro';
+import {DocumentsManagerQhseMetro, DOCUMENTS_MANAGER_QHSE_METRO_FRAMES} from './documentsManagerQhseMetro/DocumentsManagerQhseMetro';
 import {TikTokFrame, YouTubeFrame} from './components/FormatWrappers';
 import {AccidentTravailMetro, ACCIDENT_TRAVAIL_METRO_FRAMES} from './accidentTravailMetro/AccidentTravailMetro';
 import {BanniereFacebook, BANNIERE_FB_FRAMES} from './banniereFacebook/BanniereFacebook';
@@ -710,6 +711,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ProcedureVsInstructionMetro" component={ProcedureVsInstructionMetro} durationInFrames={PROCEDURE_VS_INSTRUCTION_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="EvaluationRisquesCotationMetro" component={EvaluationRisquesCotationMetro} durationInFrames={EVALUATION_RISQUES_COTATION_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="AccidentTravailGraviteMetro" component={AccidentTravailGraviteMetro} durationInFrames={ACCIDENT_TRAVAIL_GRAVITE_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
+    <Composition id="DocumentsManagerQhseMetro" component={DocumentsManagerQhseMetro} durationInFrames={DOCUMENTS_MANAGER_QHSE_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="ConformiteIcpeMetro-TikTok" component={() => <TikTokFrame C={ConformiteIcpeMetro} />} durationInFrames={CONFORMITE_ICPE_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="ConformiteIcpeMetro-YouTube" component={() => <YouTubeFrame C={ConformiteIcpeMetro} title="Conformité ICPE" sub="ENJEUX · RÉGIMES · AUDIT · PLAN D'ACTION" sects={ICPE_SECT} outro={ICPE_OUTRO} />} durationInFrames={CONFORMITE_ICPE_METRO_FRAMES} fps={FPS} width={1920} height={1080} />
   <Composition id="AccidentTravailMetro" component={AccidentTravailMetro} durationInFrames={ACCIDENT_TRAVAIL_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
