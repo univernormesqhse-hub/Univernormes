@@ -33,8 +33,8 @@ import {NeoCaptions} from '../components/NeoCaptions';
 
 /**
  * « Danger vs risque selon l'ISO 45001 » — capsule métro 2D sur la voix d'origine (musique de fond retirée par séparation de sources).
- * Direction artistique autoréférentielle : la vidéo se fabrique sous vos yeux (viseur fixe et timecode, clap de scène,
- * cadres de construction, danger « const » / risque « let », compteur de mots du « mot pour mot », pansement arraché).
+ * Direction artistique autoréférentielle : la vidéo se fabrique sous vos yeux (cadres de construction,
+ * danger « const » / risque « let », compteur de mots du « mot pour mot », pansement arraché).
  * Définitions, formule R = P × G, quatre cas, trois erreurs, hiérarchie des contrôles, méthode en cinq étapes, conclusion.
  * Acteurs : photos réelles d'hommes et de femmes détourées (public/piliers-acteurs/, public/edifice-acteurs/).
  * Bandeaux ISO 45001:2018 (édition en vigueur) et Code du travail vérifiés. Seuls les nombres prononcés sont affichés.
@@ -7359,46 +7359,7 @@ const AtRisk: React.FC<{y: number; at: number; good?: number; out?: number}> = (
   </div>;
 };
 /* ═════════════ « Danger vs risque » — la vidéo se fabrique sous vos yeux (couche autoréférentielle) ═════════════ */
-/* viseur fixe + timecode, clap de scène, cadres de construction, code (const / let), compteur de mots */
-const DZ_SCN: [number, string][] = [[2.9, 'LE DANGER ET LE RISQUE'], [55.0, 'LA FORMULE'], [83.7, 'LES EXEMPLES'], [143.9, 'LES ERREURS'], [201.8, 'LA HIÉRARCHIE'], [261.5, 'LA MÉTHODE'], [310.3, 'LA CONCLUSION']];
-const dzTc = (t: number) => {
-  const f = Math.max(0, Math.floor(t * 30));
-  const p = (n: number) => String(n).padStart(2, '0');
-  return `${p(Math.floor(f / 108000))}:${p(Math.floor(f / 1800) % 60)}:${p(Math.floor(f / 30) % 60)}:${p(f % 30)}`;
-};
-const DirHud: React.FC = () => {
-  const t = useT();
-  const k = prog(t, 2.9, 3.6, easeOut) * (1 - prog(t, OUTRO_AT - 0.6, OUTRO_AT - 0.1, easeIn));
-  if (k <= 0.001) return null;
-  const si = DZ_SCN.reduce((a, x, i) => (t >= x[0] ? i : a), 0);
-  const [s0, name] = DZ_SCN[si];
-  const nx = si + 1 < DZ_SCN.length ? DZ_SCN[si + 1][0] : 9999;
-  const up = prog(t, nx - 0.55, nx - 0.15, easeOut) * (1 - prog(t, nx - 0.15, nx, easeIn));
-  const u = t - s0;
-  const bounce = u < 0.3 ? Math.sin((u / 0.3) * Math.PI) * 5 * (1 - u / 0.3) : 0;
-  const ang = -34 * up + bounce;
-  const fl = si > 0 ? 1 - prog(t, s0, s0 + 0.45) : 0;
-  const rec = Math.floor(t * 1.6) % 2 === 0;
-  const C = [[44, 404, 1, 1], [1036, 404, -1, 1], [44, 1388, 1, -1], [1036, 1388, -1, -1]];
-  return <div style={{position: 'absolute', inset: 0, opacity: k, pointerEvents: 'none'}}>
-    <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
-      {C.map(([x, y, sx, sy], i) => <path key={i} d={`M ${x} ${y + sy * 46} L ${x} ${y} L ${x + sx * 46} ${y}`} fill="none" stroke={NBK} strokeWidth={5} strokeLinecap="round" opacity={0.42} />)}
-      {[1 / 3, 2 / 3].map((f, i) => <g key={i} opacity={0.3}><line x1={44 + 992 * f} y1={404} x2={44 + 992 * f} y2={418} stroke={NBK} strokeWidth={3} /><line x1={44 + 992 * f} y1={1374} x2={44 + 992 * f} y2={1388} stroke={NBK} strokeWidth={3} /></g>)}
-    </svg>
-    <div style={{position: 'absolute', left: 62, top: 412, display: 'flex', alignItems: 'center', gap: 10, fontFamily: MONO, fontWeight: 800, fontSize: 17, letterSpacing: 2, color: '#3d4656'}}>
-      <div style={{width: 14, height: 14, borderRadius: 7, background: '#E0383E', opacity: rec ? 1 : 0.25, boxShadow: rec ? '0 0 8px #E0383E' : 'none'}} />REC <span style={{color: NBK}}>{dzTc(t)}</span>
-    </div>
-    <div style={{position: 'absolute', right: 62, top: 406, display: 'flex', alignItems: 'center', gap: 12, fontFamily: MONO, fontWeight: 800, fontSize: 17, letterSpacing: 2, color: '#3d4656'}}>
-      <span>SC {String(si + 1).padStart(2, '0')}/{String(DZ_SCN.length).padStart(2, '0')} · {name} · PRISE 1</span>
-      <svg width={44} height={36} viewBox="0 0 44 36" style={{overflow: 'visible'}}>
-        <rect x={2} y={13} width={40} height={21} rx={3} fill={NBK} />
-        {[0, 1, 2].map((j) => <rect key={j} x={8 + j * 12} y={19} width={7} height={3} fill="#fff" opacity={0.7} />)}
-        <g transform={`rotate(${ang} 3 12)`}><rect x={2} y={5} width={40} height={7} rx={2} fill={NBK} />{[0, 1, 2, 3].map((j) => <path key={j} d={`M ${7 + j * 10} 5 L ${12 + j * 10} 5 L ${9 + j * 10} 12 L ${4 + j * 10} 12 Z`} fill="#fff" />)}</g>
-      </svg>
-    </div>
-    {fl > 0.01 && <div style={{position: 'absolute', left: 44, top: 404, width: 992, height: 984, border: `6px solid ${AT_Y}`, borderRadius: 6, opacity: fl * 0.85, boxSizing: 'border-box'}} />}
-  </div>;
-};
+/* cadres de construction, code (const / let), compteur de mots */
 /* cadre de construction : la boîte de sélection d'un logiciel de mise en page, juste avant que l'élément ne se pose */
 const Blueprint: React.FC<{x: number; y: number; w: number; h: number; at: number; label: string; c?: string}> = ({x, y, w, h, at, label, c = '#1F5BD8'}) => {
   const t = useT();
@@ -8337,7 +8298,6 @@ const CUES: Sfx[] = [
   ...[77.52, 79.44].map((at) => ({at, s: 'soft-whoosh', v: 0.24, dur: 1})), {at: 82.3, s: 'validation', v: 0.3},
   {at: 13.2, s: 'sfx/whoosh', v: 0.26}, {at: 14.12, s: 'sfx/pop', v: 0.22}, ...[34.6, 35.0, 35.5, 35.95].map((at) => ({at, s: 'sfx/click', v: 0.24})),
   {at: 51.5, s: 'soft-whoosh', v: 0.24, dur: 1}, {at: 52.5, s: 'sfx/pop', v: 0.24}, {at: 323.76, s: 'sfx/pop', v: 0.24},
-  ...[55.0, 83.7, 143.9, 201.8, 261.5, 310.3].map((at) => ({at, s: 'sfx/click', v: 0.32})),
   ...[95.6, 113.3, 127.1, 139.8].map((at) => ({at, s: 'sfx/pop', v: 0.22})), {at: 152.0, s: 'sfx/thud', v: 0.26}, {at: 153.4, s: 'sfx/pop', v: 0.2},
   ...rep(145.6, 3, 0.75, 'sfx/click', 0.25), {at: 147.9, s: 'validation', v: 0.3},
   ...[213.0, 221.84, 230.0, 239.32, 248.44].map((at) => ({at, s: 'soft-whoosh', v: 0.24, dur: 1})), ...[219.96, 253.84].map((at) => ({at, s: 'tampon', v: 0.28})),
@@ -8367,7 +8327,6 @@ export const DangerVsRisqueMetro: React.FC = () => (
     <DpRing />
     {SECT.map((x, i) => { const C = TRANS[x.k]; return C ? <Gate key={x.n + i} from={x.at} to={x.at + 3.7 / TK}><TimeWarp.Provider value={{at: x.at, k: TK}}><C i={i} /></TimeWarp.Provider></Gate> : null; })}
     <Gate from={2.8} to={OUTRO_AT}><Metro /></Gate>
-    <AbsoluteFill style={{zIndex: 45, pointerEvents: 'none'}}><DirHud /></AbsoluteFill>
     <Gate from={0} to={OUTRO_AT}><Header /></Gate>
     <Gate from={0} to={2.8}><KCover /></Gate>
     <Gate from={ALLDONE} to={OUTRO_AT + 0.3}><JCrtOff at={ALLDONE + 0.05} /></Gate>
