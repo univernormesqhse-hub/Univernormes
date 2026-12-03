@@ -337,6 +337,7 @@ import {ErreursDangerRisqueMetro, ERREURS_DANGER_RISQUE_METRO_FRAMES} from './er
 import {EvaluerRisquesEtapesMetro, EVALUER_RISQUES_ETAPES_METRO_FRAMES} from './evaluerRisquesEtapesMetro/EvaluerRisquesEtapesMetro';
 import {AnalyseRisquesQhseMetro, ANALYSE_RISQUES_QHSE_METRO_FRAMES} from './analyseRisquesQhseMetro/AnalyseRisquesQhseMetro';
 import {DangerVsRisqueMetro, DANGER_VS_RISQUE_METRO_FRAMES} from './dangerVsRisqueMetro/DangerVsRisqueMetro';
+import {QhseDefinitionMetro, QHSE_DEFINITION_METRO_FRAMES} from './qhseDefinitionMetro/QhseDefinitionMetro';
 import {TikTokFrame, YouTubeFrame} from './components/FormatWrappers';
 import {AccidentTravailMetro, ACCIDENT_TRAVAIL_METRO_FRAMES} from './accidentTravailMetro/AccidentTravailMetro';
 import {BanniereFacebook, BANNIERE_FB_FRAMES} from './banniereFacebook/BanniereFacebook';
@@ -702,6 +703,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="EvaluerRisquesEtapesMetro" component={EvaluerRisquesEtapesMetro} durationInFrames={EVALUER_RISQUES_ETAPES_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="AnalyseRisquesQhseMetro" component={AnalyseRisquesQhseMetro} durationInFrames={ANALYSE_RISQUES_QHSE_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="DangerVsRisqueMetro" component={DangerVsRisqueMetro} durationInFrames={DANGER_VS_RISQUE_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
+    <Composition id="QhseDefinitionMetro" component={QhseDefinitionMetro} durationInFrames={QHSE_DEFINITION_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="ConformiteIcpeMetro-TikTok" component={() => <TikTokFrame C={ConformiteIcpeMetro} />} durationInFrames={CONFORMITE_ICPE_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="ConformiteIcpeMetro-YouTube" component={() => <YouTubeFrame C={ConformiteIcpeMetro} title="Conformité ICPE" sub="ENJEUX · RÉGIMES · AUDIT · PLAN D'ACTION" sects={ICPE_SECT} outro={ICPE_OUTRO} />} durationInFrames={CONFORMITE_ICPE_METRO_FRAMES} fps={FPS} width={1920} height={1080} />
   <Composition id="AccidentTravailMetro" component={AccidentTravailMetro} durationInFrames={ACCIDENT_TRAVAIL_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
