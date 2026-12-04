@@ -28,20 +28,25 @@ const Feutre: React.FC = () => (
   </svg>
 );
 
-/** La main (ou le feutre seul), pointe posée en (x, y). `main` : image PNG détourée, `pointe` : position de la pointe dans l'image (0–1). */
-export const Main: React.FC<{x: number; y: number; main?: string; pointe?: [number, number]; largeur?: number}> = ({x, y, main, pointe = [0.08, 0.05], largeur = 520}) => {
+/** Image de main détourée : `pointe` = position de la pointe du feutre (fractions 0–1), `ratio` = hauteur / largeur. */
+export type MainImg = string | {src: string; pointe: [number, number]; ratio: number; largeur?: number};
+
+/** La main (ou le feutre seul si aucune image), pointe posée en (x, y). */
+export const Main: React.FC<{x: number; y: number; main?: MainImg; pointe?: [number, number]; largeur?: number}> = ({x, y, main, pointe = [0.08, 0.05], largeur = 520}) => {
   const t = useT();
   const jx = Math.sin(t * 23) * 1.5;
   const jy = Math.cos(t * 19) * 1.5;
+  const m = typeof main === 'string' ? {src: main, pointe, ratio: 1.5, largeur} : main;
+  const w = m?.largeur ?? largeur;
   return (
     <div style={{position: 'absolute', left: x + jx, top: y + jy, zIndex: 20, pointerEvents: 'none'}}>
-      {main ? <Img src={staticFile(main)} style={{position: 'absolute', width: largeur, left: -pointe[0] * largeur, top: -pointe[1] * largeur * 1.5}} /> : <Feutre />}
+      {m ? <Img src={staticFile(m.src)} style={{position: 'absolute', width: w, left: -m.pointe[0] * w, top: -m.pointe[1] * w * m.ratio, filter: 'drop-shadow(0 18px 22px rgba(0,0,0,0.22))'}} /> : <Feutre />}
     </div>
   );
 };
 
 /** Étiquette orange + titre écrit lettre à lettre par la main. Renvoie aussi l'instant de fin d'écriture. */
-export const TitreEcrit: React.FC<{etiquette: string; lignes: string[]; at: number; lettresParSeconde?: number; taille?: number; main?: string; jusqua?: number; top?: number}> = ({etiquette, lignes, at, lettresParSeconde = 16, taille = 84, main, jusqua = Infinity, top = 200}) => {
+export const TitreEcrit: React.FC<{etiquette: string; lignes: string[]; at: number; lettresParSeconde?: number; taille?: number; main?: MainImg; jusqua?: number; top?: number}> = ({etiquette, lignes, at, lettresParSeconde = 16, taille = 84, main, jusqua = Infinity, top = 200}) => {
   const t = useT();
   const mesure = React.useMemo(() => {
     const ctx = document.createElement('canvas').getContext('2d')!;
@@ -90,7 +95,7 @@ const traits = (c: Chemin) => {
  * Dessin au trait tracé par la main, puis colorisé en diagonale.
  * trait / couleur : images de même taille (public/…), chemin : sortie de tools/trace-path.py.
  */
-export const Dessin: React.FC<{id: string; trait: string; couleur: string; chemin: Chemin; at: number; duree: number; couleurA?: number; x: number; y: number; largeur: number; main?: string}> = ({id, trait, couleur, chemin, at, duree, couleurA, x, y, largeur, main}) => {
+export const Dessin: React.FC<{id: string; trait: string; couleur: string; chemin: Chemin; at: number; duree: number; couleurA?: number; x: number; y: number; largeur: number; main?: MainImg}> = ({id, trait, couleur, chemin, at, duree, couleurA, x, y, largeur, main}) => {
   const t = useT();
   const segs = React.useMemo(() => traits(chemin), [chemin]);
   if (t < at) return null;

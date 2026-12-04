@@ -26,8 +26,8 @@ for nn in numeros:
     trait = os.path.join(pub, f'{nn}-trait.png')
     if not os.path.exists(trait):
         subprocess.run([sys.executable, '-I', os.path.join(outils, 'lineart.py'), couleur, trait], check=True)
-    else:
-        # version au trait fournie : noir sur blanc → noir sur transparent, à la taille de l'image en couleurs
+    elif Image.open(trait).mode != 'RGBA':
+        # version au trait fournie (noir sur blanc, sans transparence) → noir sur transparent, à la taille de l'image en couleurs
         t = Image.open(trait).convert('L').resize(Image.open(couleur).size, Image.LANCZOS)
         out = Image.new('RGBA', t.size, (17, 17, 17, 0))
         out.putalpha(t.point(lambda v: 255 - v))
