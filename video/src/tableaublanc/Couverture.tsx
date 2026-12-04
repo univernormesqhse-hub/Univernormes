@@ -54,7 +54,7 @@ const CouvDico: React.FC<CouvertureProps> = ({lignes, badge, accroche, images, m
         ))}
         <div style={{fontFamily: sansFont, fontWeight: 700, fontSize: 44, color: '#CFE0FF', marginTop: 24}}>{accroche}</div>
       </div>
-      <div style={{position: 'absolute', left: 60, right: 60, top: 800, display: 'flex', flexWrap: 'wrap', gap: 22, justifyContent: 'center'}}>
+      <div style={{position: 'absolute', left: mots.length === 9 ? 270 : 60, right: mots.length === 9 ? 270 : 60, top: 800, display: 'flex', flexWrap: 'wrap', gap: 22, justifyContent: 'center'}}>
         {mots.map((m, i) => {
           const p = prog(t, i * 0.04, 0.25 + i * 0.04, easeOut);
           return (
