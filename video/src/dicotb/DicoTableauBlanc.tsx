@@ -5,6 +5,7 @@ import {Sfx, SoundDesign} from '../prevention2/Cine';
 import {sansFont, s} from '../theme';
 import {Dessin, Main, MainImg, TB} from '../tableaublanc/TableauBlanc';
 import {CHEMINS} from './chemins';
+import {AvecCouverture, DUREE_COUVERTURE} from '../tableaublanc/Couverture';
 
 /**
  * « Dictionnaire de la prévention » (10 sigles, 40 s) refait au format tableau blanc (skill capsule-tableau-blanc),
@@ -30,7 +31,7 @@ const TEMPS: Temps[] = [
   {at: 32.8, fin: 36.6, sigle: 'PDCA', sens: ['Plan · Do', 'Check · Act']},
 ];
 const END = 40.4;
-export const DICOTB_FRAMES = s(END);
+export const DICOTB_FRAMES = s(END + DUREE_COUVERTURE);
 const ORANGE = TB.etiquette;
 const NAVY = '#0D2B6B';
 const VERT = '#2EA043';
@@ -218,7 +219,10 @@ const Fin: React.FC = () => {
 };
 
 export const DicoTableauBlanc: React.FC = () => (
-  <AbsoluteFill style={{background: TB.fond}}>
+  <AvecCouverture
+    couverture={{modele: 'dico', mots: ['QHSE', 'EPI', 'SST', 'DUERP', 'EPC', 'FDS', 'AT', 'RPS', 'HSE', 'PDCA'], lignes: ['Dictionnaire de', 'la *prévention*'], accroche: 'Les sigles QHSE à connaître', badge: '*10 sigles* en 40 secondes', images: ['dicotb/01-couleur.png', 'dicotb/04-couleur.png', 'dicotb/10-couleur.png']}}
+    cadre={<Cadre />}
+  >
     {TEMPS.map((t, i) => (
       <Sequence key={t.sigle} from={s(t.at)} durationInFrames={s(t.fin - t.at)} layout="none">
         <Sigle t={t} i={i} dernier={i === TEMPS.length - 1} />
@@ -227,10 +231,9 @@ export const DicoTableauBlanc: React.FC = () => (
     <Sequence from={s(36.6)} durationInFrames={s(END - 36.6)} layout="none">
       <Fin />
     </Sequence>
-    <Cadre />
     <Audio src={staticFile('dicotb/voix.m4a')} />
     <SoundDesign cues={SFX} />
-  </AbsoluteFill>
+  </AvecCouverture>
 );
 
 const SFX: Sfx[] = [

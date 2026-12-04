@@ -2,12 +2,14 @@ import React from 'react';
 import {s} from '../theme';
 import {CapsuleVoix, DonneesCapsule} from '../tableaublanc/CapsuleVoix';
 import {CHEMINS} from './chemins';
+import {DUREE_COUVERTURE} from '../tableaublanc/Couverture';
 
 /** « Norme ou standard ? » (27 s) au format tableau blanc, sur la voix d'origine ; débuts calés sur la transcription. */
 const D: DonneesCapsule = {
   dossier: 'normestd',
   rubrique: 'Norme ou standard ?',
   chemins: CHEMINS,
+  couverture: {modele: 'duel', mots: ['NORME', 'STANDARD'], lignes: ['Norme', 'ou *standard* ?'], accroche: 'Ce n’est pas la même chose !', badge: 'De jure *ou* de facto ?', images: ['normestd/02-couleur.png', 'normestd/03-couleur.png']},
   finAt: 23.3,
   fin: 26.6,
   temps: [
@@ -19,5 +21,5 @@ const D: DonneesCapsule = {
     {at: 21.0, fin: 23.3, titre: 'Personne', lignes: ['ne l’a imposé', '*officiellement*']},
   ],
 };
-export const NORMESTD_FRAMES = s(D.fin);
+export const NORMESTD_FRAMES = s(D.fin + DUREE_COUVERTURE);
 export const NormeStandard: React.FC = () => <CapsuleVoix d={D} />;

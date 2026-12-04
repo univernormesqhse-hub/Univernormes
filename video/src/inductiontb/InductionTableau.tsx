@@ -2,12 +2,14 @@ import React from 'react';
 import {s} from '../theme';
 import {CapsuleVoix, DonneesCapsule} from '../tableaublanc/CapsuleVoix';
 import {CHEMINS} from './chemins';
+import {DUREE_COUVERTURE} from '../tableaublanc/Couverture';
 
 /** « Induction ou sensibilisation HSE ? » (3 min 47) au format tableau blanc, sur la voix d'origine ; débuts calés sur la transcription. */
 const D: DonneesCapsule = {
   dossier: 'inductiontb',
   rubrique: 'Induction ou sensibilisation HSE ?',
   chemins: CHEMINS,
+  couverture: {modele: 'parcours', mots: ['1er jour', 'Tous les jours'], lignes: ['Induction', 'ou *sensibilisation* ?'], accroche: 'Deux démarches HSE à ne pas confondre', badge: '*4 différences* clés', images: ['inductiontb/04-couleur.png', 'inductiontb/09-couleur.png']},
   finAt: 223.2,
   fin: 226.8,
   temps: [
@@ -33,5 +35,5 @@ const D: DonneesCapsule = {
     {at: 213.5, fin: 223.2, titre: 'Autrement dit', lignes: ['L’induction pour', '*bien commencer*', 'La sensibilisation pour', '*rester vigilant*']},
   ],
 };
-export const INDUCTIONTB_FRAMES = s(D.fin);
+export const INDUCTIONTB_FRAMES = s(D.fin + DUREE_COUVERTURE);
 export const InductionTableau: React.FC = () => <CapsuleVoix d={D} />;

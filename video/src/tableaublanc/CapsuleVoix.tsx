@@ -5,6 +5,7 @@ import {Sfx, SoundDesign} from '../prevention2/Cine';
 import {sansFont, s} from '../theme';
 import {Cadre, Ecriture, Effaceur, MAIN, useMesure} from '../dicotb/DicoTableauBlanc';
 import {Chemin, Dessin, Main, TB} from './TableauBlanc';
+import {AvecCouverture, CouvertureProps} from './Couverture';
 
 /**
  * Moteur commun des capsules « tableau blanc sur voix d'origine » (skill capsule-tableau-blanc), au rendu identique au
@@ -14,7 +15,7 @@ import {Chemin, Dessin, Main, TB} from './TableauBlanc';
  * Fin : la devise s'écrit, le logo (dessin 99) se dessine et se colorise.
  */
 export type TempsCapsule = {at: number; fin: number; titre: string; lignes: string[]};
-export type DonneesCapsule = {dossier: string; rubrique: string; temps: TempsCapsule[]; finAt: number; fin: number; chemins: Record<string, Chemin>};
+export type DonneesCapsule = {dossier: string; rubrique: string; couverture: CouvertureProps; temps: TempsCapsule[]; finAt: number; fin: number; chemins: Record<string, Chemin>};
 const ORANGE = TB.etiquette;
 
 /** Trait orange ondulé tracé à main levée sous le titre. */
@@ -97,7 +98,7 @@ export const CapsuleVoix: React.FC<{d: DonneesCapsule}> = ({d}) => {
     ...d.temps.slice(0, -1).map((t) => ({at: t.fin - 0.34, s: 'soft-whoosh', v: 0.18})),
   ];
   return (
-    <AbsoluteFill style={{background: TB.fond}}>
+    <AvecCouverture couverture={d.couverture} cadre={<Cadre />}>
       {d.temps.map((t, i) => (
         <Sequence key={i} from={s(t.at)} durationInFrames={s(t.fin - t.at)} layout="none">
           <Temps t={t} i={i} n={d.temps.length} d={d} dernier={i === d.temps.length - 1} />
@@ -106,9 +107,8 @@ export const CapsuleVoix: React.FC<{d: DonneesCapsule}> = ({d}) => {
       <Sequence from={s(d.finAt)} durationInFrames={s(d.fin - d.finAt)} layout="none">
         <Fin d={d} />
       </Sequence>
-      <Cadre />
       <Audio src={staticFile(`${d.dossier}/voix.m4a`)} />
       <SoundDesign cues={sfx} />
-    </AbsoluteFill>
+    </AvecCouverture>
   );
 };

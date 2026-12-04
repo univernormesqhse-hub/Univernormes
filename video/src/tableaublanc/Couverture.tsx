@@ -1,0 +1,198 @@
+import React from 'react';
+import {AbsoluteFill, Img, Sequence, staticFile} from 'remotion';
+import {easeOut, prog, useT} from '../anim';
+import {sansFont, s} from '../theme';
+import {Effaceur, MAIN} from '../dicotb/DicoTableauBlanc';
+import {Main, TB} from './TableauBlanc';
+
+/**
+ * Couverture accrocheuse des capsules tableau blanc : bandeau « CAPSULE QHSE », titre géant écrit au feutre
+ * (passages *entre astérisques* en orange, soulignés à main levée), éventail de 3 illustrations façon
+ * post-it, pastille d'accroche et la main posée au bout du soulignement. Affichée au début de la vidéo
+ * (elle sert aussi de vignette), puis effacée d'un coup d'effaceur.
+ */
+export const DUREE_COUVERTURE = 1.2;
+const ORANGE = TB.etiquette;
+
+export type CouvertureProps = {lignes: string[]; badge: string; accroche: string; images: string[]; modele?: 'collage' | 'dico' | 'duel' | 'parcours'; mots?: string[]};
+
+const Ligne: React.FC<{texte: string; taille: number}> = ({texte, taille}) => {
+  const morceaux = texte.split('*');
+  return (
+    <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: taille, lineHeight: 1.02, color: TB.encre, letterSpacing: -2, textAlign: 'center', whiteSpace: 'nowrap'}}>
+      {morceaux.map((m, i) => (
+        <span key={i} style={i % 2 ? {color: ORANGE} : undefined}>
+          {m}
+        </span>
+      ))}
+    </div>
+  );
+};
+
+const NAVY = '#0D2B6B';
+const VERT = '#1F9D55';
+
+
+/** Zone blanche sous le logo (au-dessus de la courbe verte du cadre), pour garder le logo lisible sur fond coloré. */
+const ZoneLogo: React.FC = () => (
+  <svg width={1080} height={300} style={{position: 'absolute', left: 0, top: 0}}>
+    <path d="M 0 0 L 470 0 C 452 150 430 236 340 252 C 250 268 110 258 0 266 Z" fill="#fff" />
+  </svg>
+);
+
+/** Dictionnaire : fond marine, titre blanc, mosaïque de tuiles-sigles orange et blanches qui tombent. */
+const CouvDico: React.FC<CouvertureProps> = ({lignes, badge, accroche, images, mots = []}) => {
+  const t = useT();
+  return (
+    <AbsoluteFill style={{background: `radial-gradient(circle at 50% 35%, #173E8C, ${NAVY} 70%)`}}>
+    <ZoneLogo />
+      <div style={{position: 'absolute', left: 0, right: 0, top: 330, textAlign: 'center'}}>
+        {lignes.map((l, i) => (
+          <div key={i} style={{fontFamily: sansFont, fontWeight: 900, fontSize: 100, lineHeight: 1.02, color: '#fff', letterSpacing: -2}}>
+            {l.split('*').map((m, k) => <span key={k} style={k % 2 ? {color: '#FF8A5B'} : undefined}>{m}</span>)}
+          </div>
+        ))}
+        <div style={{fontFamily: sansFont, fontWeight: 700, fontSize: 44, color: '#CFE0FF', marginTop: 24}}>{accroche}</div>
+      </div>
+      <div style={{position: 'absolute', left: 60, right: 60, top: 800, display: 'flex', flexWrap: 'wrap', gap: 22, justifyContent: 'center'}}>
+        {mots.map((m, i) => {
+          const p = prog(t, i * 0.04, 0.25 + i * 0.04, easeOut);
+          return (
+            <div key={m} style={{background: i % 3 === 0 ? ORANGE : '#fff', color: i % 3 === 0 ? '#fff' : NAVY, fontFamily: sansFont, fontWeight: 900, fontSize: 64, padding: '18px 30px', borderRadius: 18, boxShadow: '0 10px 0 rgba(0,0,0,0.25)', transform: `rotate(${((i * 37) % 9) - 4}deg) translateY(${(1 - p) * -60}px)`, opacity: p}}>
+              {m}
+            </div>
+          );
+        })}
+      </div>
+      <div style={{position: 'absolute', left: 540, top: 1380, width: 330, height: 330, transform: 'translate(-50%, -50%) rotate(-4deg)', background: '#fff', borderRadius: 22, padding: 12, boxSizing: 'border-box', border: `6px solid ${ORANGE}`}}>
+        <Img src={staticFile(images[0])} style={{width: '100%', height: '100%', objectFit: 'contain'}} />
+      </div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1580, display: 'flex', justifyContent: 'center'}}>
+        <div style={{background: ORANGE, color: '#fff', fontFamily: sansFont, fontWeight: 900, fontSize: 42, padding: '14px 34px', borderRadius: 999}}>{badge.replace(/\*/g, '')}</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** Duel : écran coupé en deux (marine / orange), deux mots géants face à face, pastille VS au centre. */
+const CouvDuel: React.FC<CouvertureProps> = ({accroche, badge, images, mots = ['A', 'B']}) => (
+  <AbsoluteFill>
+    <div style={{position: 'absolute', left: 0, top: 0, bottom: 0, width: 540, background: NAVY}} />
+    <div style={{position: 'absolute', right: 0, top: 0, bottom: 0, width: 540, background: ORANGE}} />
+    <ZoneLogo />
+    <div style={{position: 'absolute', left: 0, right: 0, top: 330, textAlign: 'center', fontFamily: sansFont, fontWeight: 800, fontSize: 46, color: '#fff'}}>{accroche}</div>
+    {[0, 1].map((i) => (
+      <div key={i} style={{position: 'absolute', left: i ? 540 : 0, width: 540, top: 470, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+        <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 80, color: '#fff', letterSpacing: -1}}>{mots[i]}</div>
+        <div style={{marginTop: 50, width: 400, height: 400, background: '#fff', borderRadius: 24, padding: 12, boxSizing: 'border-box', transform: `rotate(${i ? 4 : -4}deg)`, boxShadow: '0 24px 40px rgba(0,0,0,0.3)'}}>
+          <Img src={staticFile(images[i])} style={{width: '100%', height: '100%', objectFit: 'contain'}} />
+        </div>
+      </div>
+    ))}
+    <div style={{position: 'absolute', left: 540, top: 1270, width: 210, height: 210, transform: 'translate(-50%, -50%)', borderRadius: '50%', background: '#fff', border: `12px solid ${TB.encre}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: sansFont, fontWeight: 900, fontSize: 96, color: TB.encre}}>VS</div>
+    <div style={{position: 'absolute', left: 0, right: 0, top: 1450, display: 'flex', justifyContent: 'center'}}>
+      <div style={{background: '#fff', color: TB.encre, fontFamily: sansFont, fontWeight: 900, fontSize: 48, padding: '16px 36px', borderRadius: 16, boxShadow: '0 12px 24px rgba(0,0,0,0.25)'}}>
+        {badge.split('*').map((m, k) => <span key={k} style={k % 2 ? {color: ORANGE} : undefined}>{m}</span>)}
+      </div>
+    </div>
+  </AbsoluteFill>
+);
+
+/** Parcours : fond vert, titre blanc, chemin en pointillés du premier jour (induction) au quotidien (sensibilisation). */
+const CouvParcours: React.FC<CouvertureProps> = ({lignes, accroche, badge, images, mots = ['', '']}) => (
+  <AbsoluteFill style={{background: `linear-gradient(165deg, #23B26A, ${VERT} 55%, #137A40)`}}>
+    <ZoneLogo />
+    <div style={{position: 'absolute', left: 0, right: 0, top: 320, textAlign: 'center'}}>
+      {lignes.map((l, i) => (
+        <div key={i} style={{fontFamily: sansFont, fontWeight: 900, fontSize: i ? 96 : 140, lineHeight: 1.02, color: '#fff', letterSpacing: -2}}>
+          {l.split('*').map((m, k) => <span key={k} style={k % 2 ? {color: '#FFE08A'} : undefined}>{m}</span>)}
+        </div>
+      ))}
+      <div style={{fontFamily: sansFont, fontWeight: 700, fontSize: 42, color: '#E6FFF0', marginTop: 20}}>{accroche}</div>
+    </div>
+    <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
+      <path d="M 250 1080 C 420 1350, 660 900, 830 1180" fill="none" stroke="#fff" strokeWidth={10} strokeDasharray="4 26" strokeLinecap="round" />
+    </svg>
+    {[0, 1].map((i) => (
+      <div key={i} style={{position: 'absolute', left: i ? 830 : 250, top: i ? 1150 : 1030, transform: `translate(-50%, -50%) rotate(${i ? 5 : -5}deg)`, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+        <div style={{background: TB.encre, color: '#fff', fontFamily: sansFont, fontWeight: 900, fontSize: 34, padding: '8px 22px', borderRadius: 999, marginBottom: 14}}>{mots[i]}</div>
+        <div style={{width: 380, height: 380, background: '#fff', borderRadius: 24, padding: 12, boxSizing: 'border-box', boxShadow: '0 24px 40px rgba(0,0,0,0.3)'}}>
+          <Img src={staticFile(images[i])} style={{width: '100%', height: '100%', objectFit: 'contain'}} />
+        </div>
+      </div>
+    ))}
+    <div style={{position: 'absolute', left: 0, right: 0, top: 1520, display: 'flex', justifyContent: 'center'}}>
+      <div style={{background: '#FFE08A', color: TB.encre, fontFamily: sansFont, fontWeight: 900, fontSize: 48, padding: '16px 36px', borderRadius: 16, transform: 'rotate(-1.5deg)'}}>{badge.replace(/\*/g, '')}</div>
+    </div>
+  </AbsoluteFill>
+);
+
+export const Couverture: React.FC<CouvertureProps> = (props) => {
+  if (props.modele === 'dico') return <CouvDico {...props} />;
+  if (props.modele === 'duel') return <CouvDuel {...props} />;
+  if (props.modele === 'parcours') return <CouvParcours {...props} />;
+  return <CouvCollage {...props} />;
+};
+
+const CouvCollage: React.FC<CouvertureProps> = ({lignes, badge, accroche, images}) => {
+  const t = useT();
+  const taille = Math.min(150, Math.floor(980 / (Math.max(...lignes.map((l) => l.replace(/\*/g, '').length)) * 0.62)));
+  const yTitre = 420;
+  const ySoul = yTitre + lignes.length * taille * 1.02 + 8;
+  const angles = [-9, 3, 10];
+  const yImg = ySoul + 470;
+  const pos: [number, number][] = [[250, yImg + 50], [540, yImg - 20], [830, yImg + 60]];
+  const pop = (i: number) => prog(t, 0.0 + i * 0.06, 0.25 + i * 0.06, easeOut);
+  return (
+    <AbsoluteFill style={{background: TB.fond}}>
+      {/* trame de tableau blanc très légère */}
+      <AbsoluteFill style={{backgroundImage: 'radial-gradient(#E9E6DF 1.4px, transparent 1.4px)', backgroundSize: '34px 34px', opacity: 0.8}} />
+      <div style={{position: 'absolute', left: 0, right: 0, top: 300, display: 'flex', justifyContent: 'center'}}>
+        <div style={{background: ORANGE, color: '#fff', fontFamily: sansFont, fontWeight: 900, fontSize: 34, letterSpacing: 6, padding: '12px 30px', borderRadius: 999, transform: 'rotate(-2deg)'}}>CAPSULE QHSE</div>
+      </div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: yTitre}}>
+        {lignes.map((l, i) => (
+          <Ligne key={i} texte={l} taille={taille} />
+        ))}
+      </div>
+      <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
+        <path d={`M 170 ${ySoul} C 380 ${ySoul + 16}, 650 ${ySoul - 10}, 910 ${ySoul + 10}`} fill="none" stroke={ORANGE} strokeWidth={14} strokeLinecap="round" />
+      </svg>
+      <div style={{position: 'absolute', left: 70, right: 70, top: ySoul + 44, textAlign: 'center', fontFamily: sansFont, fontWeight: 800, fontSize: accroche.length > 32 ? 40 : 46, lineHeight: 1.2, color: '#3A3A3A'}}>{accroche}</div>
+      {images.map((src, i) => {
+        const p = pop(i);
+        return (
+          <div key={src} style={{position: 'absolute', left: pos[i][0], top: pos[i][1], width: 380, height: 380, transform: `translate(-50%, -50%) rotate(${angles[i]}deg) scale(${0.85 + 0.15 * p})`, background: '#fff', borderRadius: 18, padding: 12, boxSizing: 'border-box', boxShadow: '0 22px 40px rgba(0,0,0,0.22)', border: '3px solid #111', zIndex: i === 1 ? 3 : 2}}>
+            <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'contain'}} />
+          </div>
+        );
+      })}
+      <div style={{position: 'absolute', left: 0, right: 0, top: yImg + 330, display: 'flex', justifyContent: 'center', zIndex: 4}}>
+        <div ref={undefined} style={{position: 'relative'}}>
+        <div style={{background: TB.encre, color: '#fff', fontFamily: sansFont, fontWeight: 900, fontSize: 40, padding: '16px 34px', borderRadius: 16, transform: 'rotate(1.5deg)', boxShadow: '0 12px 24px rgba(0,0,0,0.25)'}}>
+          {badge.split('*').map((m, i) => (
+            <span key={i} style={i % 2 ? {color: '#F2A07D'} : undefined}>
+              {m}
+            </span>
+          ))}
+        </div>
+        </div>
+      </div>
+      <Main x={800} y={yImg + 395} main={MAIN} />
+    </AbsoluteFill>
+  );
+};
+
+/** Affiche la couverture puis décale tout le contenu (voix comprise) de DUREE_COUVERTURE. */
+export const AvecCouverture: React.FC<{couverture: CouvertureProps; children: React.ReactNode; cadre?: React.ReactNode}> = ({couverture, children, cadre}) => (
+  <AbsoluteFill style={{background: TB.fond}}>
+    <Sequence from={s(DUREE_COUVERTURE)} layout="none">
+      {children}
+    </Sequence>
+    <Sequence durationInFrames={s(DUREE_COUVERTURE)} layout="none">
+      <Couverture {...couverture} />
+      <Effaceur at={DUREE_COUVERTURE - 0.34} />
+    </Sequence>
+    {cadre}
+  </AbsoluteFill>
+);
