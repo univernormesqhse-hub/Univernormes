@@ -29,6 +29,10 @@ for canal in flou.split():
 bords = bords.point(lambda v: 255 if v > seuil_bord else 0)
 
 alpha = ImageChops.lighter(noir, bords).filter(ImageFilter.GaussianBlur(0.5))
+# FIND_EDGES crée un faux cadre sur les bords de l'image : on l'efface
+cadre = Image.new('L', im.size, 0)
+cadre.paste(255, (3, 3, im.size[0] - 3, im.size[1] - 3))
+alpha = ImageChops.multiply(alpha, cadre)
 if im.getextrema()[3][0] < 255:  # garder transparent ce qui l'était (illustration détourée)
     alpha = ImageChops.multiply(alpha, im.getchannel('A'))
 

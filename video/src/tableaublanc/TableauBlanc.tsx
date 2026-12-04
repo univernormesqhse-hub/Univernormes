@@ -41,7 +41,7 @@ export const Main: React.FC<{x: number; y: number; main?: string; pointe?: [numb
 };
 
 /** Étiquette orange + titre écrit lettre à lettre par la main. Renvoie aussi l'instant de fin d'écriture. */
-export const TitreEcrit: React.FC<{etiquette: string; lignes: string[]; at: number; lettresParSeconde?: number; taille?: number; main?: string; jusqua?: number}> = ({etiquette, lignes, at, lettresParSeconde = 16, taille = 84, main, jusqua = Infinity}) => {
+export const TitreEcrit: React.FC<{etiquette: string; lignes: string[]; at: number; lettresParSeconde?: number; taille?: number; main?: string; jusqua?: number; top?: number}> = ({etiquette, lignes, at, lettresParSeconde = 16, taille = 84, main, jusqua = Infinity, top = 200}) => {
   const t = useT();
   const mesure = React.useMemo(() => {
     const ctx = document.createElement('canvas').getContext('2d')!;
@@ -55,11 +55,11 @@ export const TitreEcrit: React.FC<{etiquette: string; lignes: string[]; at: numb
   let reste = n;
   let mainPos: [number, number] | null = null;
   const x0 = 64;
-  const y0 = 200;
+  const y0 = top;
   const lh = taille * 1.08;
   return (
     <>
-      <div style={{position: 'absolute', left: x0, top: 120, fontFamily: sansFont, fontWeight: 800, fontSize: 40, color: TB.etiquette}}>{etiquette}</div>
+      {etiquette && <div style={{position: 'absolute', left: x0, top: 120, fontFamily: sansFont, fontWeight: 800, fontSize: 40, color: TB.etiquette}}>{etiquette}</div>}
       {lignes.map((l, i) => {
         const vis = Math.max(0, Math.min(l.length, reste));
         reste -= l.length;
