@@ -14,7 +14,7 @@ import {Main, TB} from './TableauBlanc';
 export const DUREE_COUVERTURE = 1.2;
 const ORANGE = TB.etiquette;
 
-export type CouvertureProps = {lignes: string[]; badge: string; accroche: string; images: string[]; modele?: 'collage' | 'dico' | 'duel' | 'parcours'; mots?: string[]};
+export type CouvertureProps = {lignes: string[]; badge: string; accroche: string; images: string[]; modele?: 'collage' | 'dico' | 'duel' | 'parcours' | 'metier'; mots?: string[]};
 
 const Ligne: React.FC<{texte: string; taille: number}> = ({texte, taille}) => {
   const morceaux = texte.split('*');
@@ -127,7 +127,45 @@ const CouvParcours: React.FC<CouvertureProps> = ({lignes, accroche, badge, image
   </AbsoluteFill>
 );
 
+
+/** Métier : fond anthracite, grosses tuiles-lettres Q H S E de 4 couleurs, portrait du métier si fourni. */
+const CouvMetier: React.FC<CouvertureProps> = ({lignes, accroche, badge, images, mots = []}) => {
+  const t = useT();
+  const couleurs = ['#2F6FDE', '#1FA67A', '#E0453A', '#F2A93B'];
+  return (
+    <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 30%, #3A4150, #1C2029 75%)'}}>
+      <ZoneLogo />
+      <div style={{position: 'absolute', left: 0, right: 0, top: 330, display: 'flex', justifyContent: 'center'}}>
+        <div style={{background: ORANGE, color: '#fff', fontFamily: sansFont, fontWeight: 900, fontSize: 34, letterSpacing: 5, padding: '10px 28px', borderRadius: 999}}>{accroche.toUpperCase()}</div>
+      </div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 430, textAlign: 'center', fontFamily: sansFont, fontWeight: 900, fontSize: 112, color: '#fff', letterSpacing: -2}}>{lignes[0]}</div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 590, display: 'flex', justifyContent: 'center', gap: 22}}>
+        {mots.map((m, i) => {
+          const p = prog(t, i * 0.06, 0.3 + i * 0.06, easeOut);
+          return (
+            <div key={m} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `translateY(${(1 - p) * -80}px) rotate(${(i % 2 ? 4 : -4) * (1 - p)}deg)`, opacity: p}}>
+              <div style={{width: 210, height: 230, borderRadius: 30, background: couleurs[i % 4], boxShadow: '0 16px 0 rgba(0,0,0,0.35)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: sansFont, fontWeight: 900, fontSize: 170, color: '#fff'}}>{m[0]}</div>
+              <div style={{marginTop: 26, fontFamily: sansFont, fontWeight: 800, fontSize: 30, color: '#fff'}}>{m}</div>
+            </div>
+          );
+        })}
+      </div>
+      {images[0] && (
+        <div style={{position: 'absolute', left: 540, top: 1270, width: 420, height: 420, transform: 'translate(-50%, -50%) rotate(-3deg)', background: '#fff', borderRadius: 26, padding: 14, boxSizing: 'border-box', border: `6px solid ${ORANGE}`}}>
+          <Img src={staticFile(images[0])} style={{width: '100%', height: '100%', objectFit: 'contain'}} />
+        </div>
+      )}
+      <div style={{position: 'absolute', left: 0, right: 0, top: images[0] ? 1530 : 1100, display: 'flex', justifyContent: 'center'}}>
+        <div style={{background: '#fff', color: '#1C2029', fontFamily: sansFont, fontWeight: 900, fontSize: 48, padding: '16px 36px', borderRadius: 16, transform: 'rotate(-1.5deg)'}}>
+          {badge.split('*').map((m, k) => <span key={k} style={k % 2 ? {color: ORANGE} : undefined}>{m}</span>)}
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 export const Couverture: React.FC<CouvertureProps> = (props) => {
+  if (props.modele === 'metier') return <CouvMetier {...props} />;
   if (props.modele === 'dico') return <CouvDico {...props} />;
   if (props.modele === 'duel') return <CouvDuel {...props} />;
   if (props.modele === 'parcours') return <CouvParcours {...props} />;
