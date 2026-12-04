@@ -35,8 +35,8 @@ const ORANGE = TB.etiquette;
 const NAVY = '#0D2B6B';
 const VERT = '#2EA043';
 
-/** Photo de main fournie (détourée sur fond magenta, avant-bras prolongé) : il monte du bas à droite, pointe du feutre en haut à gauche, comme un droitier au tableau. */
-const MAIN: MainImg = {src: 'dicotb/main.png', pointe: [0.0041, 0.0218], ratio: 1925 / 1211, largeur: 1250};
+/** Photo de main fournie (bras entier, détouré sur fond magenta) : il monte du bas à droite, pointe du feutre en haut à gauche, comme un droitier au tableau. */
+const MAIN: MainImg = {src: 'dicotb/main.png', pointe: [0.0058, 0.0219], ratio: 1098 / 688, largeur: 1050};
 
 /* ---------- Cadre de la vidéo d'origine, recréé en vectoriel ---------- */
 const Cadre: React.FC = () => (
