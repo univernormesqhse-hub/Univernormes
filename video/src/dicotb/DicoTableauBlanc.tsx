@@ -35,8 +35,8 @@ const ORANGE = TB.etiquette;
 const NAVY = '#0D2B6B';
 const VERT = '#2EA043';
 
-/** Photo de main fournie (détourée sur fond magenta) : avant-bras prolongé qui monte du bas à droite, presque vertical, pointe du feutre en haut à gauche. */
-const MAIN: MainImg = {src: 'dicotb/main.png', pointe: [0.0144, 0.003], ratio: 2495 / 1440, largeur: 1150};
+/** Photo de main fournie (détourée sur fond magenta, avant-bras prolongé) : il monte du bas à droite, pointe du feutre en haut à gauche, comme un droitier au tableau. */
+const MAIN: MainImg = {src: 'dicotb/main.png', pointe: [0.0041, 0.0218], ratio: 1925 / 1211, largeur: 1250};
 
 /* ---------- Cadre de la vidéo d'origine, recréé en vectoriel ---------- */
 const Cadre: React.FC = () => (
@@ -80,30 +80,47 @@ const useMesure = (taille: number) =>
     return (txt: string) => ctx.measureText(txt).width;
   }, [taille]);
 
-/** Texte centré écrit lettre à lettre ; les majuscules (initiales du sigle) peuvent ressortir en orange. */
+/**
+ * Texte centré écrit au feutre dans l'ordre naturel (ligne par ligne, de gauche à droite) : chaque lettre se dévoile
+ * progressivement de gauche à droite sous la pointe, qui monte et descend dans la lettre comme si elle la traçait.
+ * Les majuscules (initiales du sigle) peuvent ressortir en orange.
+ */
 const Ecriture: React.FC<{lignes: string[]; at: number; lps: number; taille: number; y: number; initiales?: boolean; couleur?: string}> = ({lignes, at, lps, taille, y, initiales, couleur = TB.encre}) => {
   const t = useT();
   const mesure = useMesure(taille);
   if (t < at) return null;
-  const n = Math.floor((t - at) * lps);
+  const avance = (t - at) * lps; // lettres écrites, avec la fraction de la lettre en cours
   const total = lignes.join('').length;
-  let reste = n;
+  let avant = 0;
   let pointe: [number, number] | null = null;
   const lh = taille * 1.12;
   return (
     <>
       {lignes.map((l, i) => {
-        const vis = Math.max(0, Math.min(l.length, reste));
-        reste -= l.length;
         const x0 = 540 - mesure(l) / 2;
-        if (n < total && vis > 0 && reste < 0) pointe = [x0 + mesure(l.slice(0, vis)), y + i * lh + taille * 0.8];
+        const ici = Math.max(0, Math.min(l.length, avance - avant));
+        const pleines = Math.floor(ici);
+        const frac = ici - pleines;
+        avant += l.length;
+        const enCours = avance < total && ici > 0 && ici < l.length;
+        const xLettre = x0 + mesure(l.slice(0, pleines));
+        const wLettre = pleines < l.length ? mesure(l.slice(0, pleines + 1)) - mesure(l.slice(0, pleines)) : 0;
+        if (enCours && l[pleines] !== ' ') {
+          // la pointe balaie la lettre en zigzag : haut → bas → haut, en avançant vers la droite
+          const zig = Math.abs(Math.sin(frac * Math.PI * 1.5));
+          pointe = [xLettre + wLettre * frac, y + i * lh + taille * (0.22 + 0.62 * zig)];
+        } else if (enCours) pointe = [xLettre + wLettre * frac, y + i * lh + taille * 0.75];
+        const style = (c: string) => (initiales && /[A-ZÀ-Ý]/.test(c) ? {color: ORANGE} : {});
         return (
           <div key={i} style={{position: 'absolute', left: x0, top: y + i * lh, fontFamily: sansFont, fontWeight: 900, fontSize: taille, color: couleur, whiteSpace: 'pre'}}>
-            {[...l.slice(0, vis)].map((c, k) => (
-              <span key={k} style={initiales && /[A-ZÀ-Ý]/.test(c) ? {color: ORANGE} : undefined}>
+            {[...l.slice(0, pleines)].map((c, k) => (
+              <span key={k} style={style(c)}>
                 {c}
               </span>
             ))}
+            {pleines < l.length && frac > 0 && (
+              <span style={{...style(l[pleines]), display: 'inline-block', clipPath: `inset(-20% ${(1 - frac) * 100}% -20% 0)`}}>{l[pleines]}</span>
+            )}
           </div>
         );
       })}
