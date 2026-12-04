@@ -3,6 +3,7 @@ import {SuperviseurHSE, TOTAL_FRAMES} from './SuperviseurHSE';
 import {FPS} from './theme';
 import {CategoriesEpi, CATEGORIESEPI_FRAMES} from './categoriesepi/CategoriesEpi';
 import {CategoriesEpiCouverture} from './categoriesepi/Couverture';
+import {TableauBlancDemo, TABLEAUBLANC_DEMO_FRAMES} from './tableaublanc/TableauBlanc';
 import {CartePaysDemo, CartePaysEuropeDemo, CartePaysMondeDemo} from './carte/CartePays';
 import {DemoMotion, DEMOMOTION_FRAMES} from './demomotion/DemoMotion';
 import {Negligences, NEGLIGENCES_FRAMES} from './negligences/Negligences';
@@ -241,6 +242,7 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="CategoriesEpi" component={CategoriesEpi} durationInFrames={CATEGORIESEPI_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="CategoriesEpiCouverture" component={CategoriesEpiCouverture} durationInFrames={1} fps={FPS} width={1080} height={1920} />
   <Composition id="PubIso14001Vertical" component={Pub14001Vertical} durationInFrames={PUB14001_FRAMES} fps={FPS} width={1080} height={1920} />
+  <Composition id="TableauBlancDemo" component={TableauBlancDemo} durationInFrames={TABLEAUBLANC_DEMO_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="CartePaysDemo" component={CartePaysDemo} durationInFrames={180} fps={FPS} width={1080} height={1920} />
   <Composition id="CartePaysMondeDemo" component={CartePaysMondeDemo} durationInFrames={150} fps={FPS} width={1080} height={1920} />
   <Composition id="CartePaysEuropeDemo" component={CartePaysEuropeDemo} durationInFrames={120} fps={FPS} width={1080} height={1920} />
