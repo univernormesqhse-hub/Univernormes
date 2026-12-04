@@ -9493,7 +9493,7 @@ const HexSix: React.FC<{y: number; at: number; center: string; c: string; items:
     <svg width={1000} height={790} style={{position: 'absolute', left: 0, top: 0}}>
       {items.map(([ia], i) => { const an = (-90 + i * 60) * Math.PI / 180, k = prog(t, ia - 0.1, ia + 0.4, easeOut); return <line key={i} x1={cx} y1={cy} x2={cx + Math.cos(an) * R * k} y2={cy + Math.sin(an) * R * k} stroke={c} strokeWidth={8} strokeDasharray="4 12" strokeLinecap="round" />; })}
     </svg>
-    <div style={{position: 'absolute', left: cx - 120, top: cy - 120, width: 240, height: 240, borderRadius: 120, ...nb(c, 8), borderColor: NBK, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', transform: `scale(${ck})`}}><Ico n="ShieldPlus" size={70} c="#fff" /><div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 50, color: '#fff'}}>{center}</div></div>
+    <div style={{position: 'absolute', left: cx - 120, top: cy - 120, width: 240, height: 240, ...nb(c, 8), borderRadius: 120, borderColor: NBK, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', transform: `scale(${ck})`}}><Ico n="ShieldPlus" size={70} c="#fff" /><div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 50, color: '#fff'}}>{center}</div></div>
     {items.map(([ia, l, ic], i) => {
       if (t < ia) return null;
       const an = (-90 + i * 60) * Math.PI / 180, k = Math.min(1.08, sp(t, ia, 10, 11));
@@ -9577,7 +9577,7 @@ const JurisMap: React.FC<{y: number; at: number; globe: number; pin: number; sta
       <svg width={40} height={60}><path d="M 20 58 C 20 58 2 30 2 20 A 18 18 0 0 1 38 20 C 38 30 20 58 20 58 Z" fill={AT_R} stroke={NBK} strokeWidth={4} /><circle cx={20} cy={20} r={7} fill="#fff" /></svg>
     </div>}
     {pk > 0.6 && <div style={{position: 'absolute', left: gx - 150, top: gy + R + 30, width: 300, display: 'flex', alignItems: 'center', gap: 12, ...nb('#fff', 5), borderColor: NBK, padding: '8px 14px', transform: `scale(${Math.min(1.05, sp(t, pin + 0.3, 10, 11))})`}}><BfFlag w={66} /><span style={{fontFamily: sansFont, fontWeight: 900, fontSize: 28, color: INK, lineHeight: 1.05}}>Burkina Faso ou ailleurs</span></div>}
-    {t >= stamp && <Stamp2 x={500} y={650} at={stamp} l="VÉRIFIER LA LOI LOCALE" c={AT_R} fs={44} />}
+    {t >= stamp && <Stamp2 x={500} y={730} at={stamp} l="VÉRIFIER LA LOI LOCALE" c={AT_R} fs={44} />}
   </div>;
 };
 /* 10 — escalier des capacités : chaque marche monte quand elle est citée */
@@ -9607,7 +9607,7 @@ const StairFive: React.FC<{y: number; at: number; c: string; steps: [number, str
 const ShieldBands: React.FC<{y: number; at: number; c: string; title: string; bands: [number, string, string, string][]; out?: number}> = ({y, at, c, title, bands, out}) => {
   const t = useT();
   if (!nxIn(t, at, out)) return null;
-  const n = bands.length, H = 760, W = 760, bh = (H - 120) / n;
+  const n = bands.length, H = 760, W = 760, bh = (H - 120 - 120) / n;
   const ok = t >= bands[n - 1][0] + 0.6 ? prog(t, bands[n - 1][0] + 0.6, bands[n - 1][0] + 1.2, easeOut) : 0;
   const clip = 'path("M 380 0 L 750 110 L 750 380 C 750 560 590 690 380 760 C 170 690 10 560 10 380 L 10 110 Z")';
   return <div style={{position: 'absolute', left: 160, top: y, width: W, height: H, zIndex: 8, opacity: atOut(t, out)}}>
@@ -9617,9 +9617,10 @@ const ShieldBands: React.FC<{y: number; at: number; c: string; title: string; ba
       {bands.map(([ba, l, ic, sub], i) => {
         const k = t >= ba ? sp(t, ba, 9, 12) : 0, dir = i % 2 ? 1 : -1;
         return <div key={i} style={{position: 'absolute', left: 0, top: 120 + i * bh, width: W, height: bh, background: i % 2 ? '#fff' : `${c}1F`, borderTop: `5px solid ${NBK}`, transform: `translateX(${(1 - Math.min(1, k)) * dir * W}px)`, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 18}}>
-          <Ico n={ic} size={46} c={c} /><div><div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 36, color: INK, lineHeight: 1}}>{l}</div><div style={{fontFamily: sansFont, fontWeight: 700, fontSize: 21, color: '#4A5263', marginTop: 4}}>{sub}</div></div>
+          <Ico n={ic} size={44} c={c} /><div><div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 34, color: INK, lineHeight: 1}}>{l}</div><div style={{fontFamily: sansFont, fontWeight: 700, fontSize: 20, color: '#4A5263', marginTop: 3}}>{sub}</div></div>
         </div>;
       })}
+      <div style={{position: 'absolute', left: 0, top: H - 120, width: W, height: 120, background: c, borderTop: `5px solid ${NBK}`, display: 'flex', justifyContent: 'center', paddingTop: 14, opacity: cl(ok * 2)}}><Ico n="ShieldCheck" size={56} c="#fff" /></div>
     </div>
     <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}><path d="M 380 0 L 750 110 L 750 380 C 750 560 590 690 380 760 C 170 690 10 560 10 380 L 10 110 Z" fill="none" stroke={NBK} strokeWidth={10} opacity={cl(ok * 1.2 + 0.25)} />{ok > 0 && <path d="M 380 0 L 750 110 L 750 380 C 750 560 590 690 380 760 C 170 690 10 560 10 380 L 10 110 Z" fill="none" stroke={AT_Y} strokeWidth={14} pathLength={1} strokeDasharray={`${ok} 1`} />}</svg>
   </div>;
@@ -9667,7 +9668,7 @@ const TwoLanes: React.FC<{y: number; at: number; a: [number, string, string, str
   return <div style={{position: 'absolute', left: 50, top: y, width: 980, height: 420, zIndex: 8, opacity: atOut(t, out)}}>
     {lane(a, 0)}{lane(b, 1)}
     {ck > 0 && <div style={{position: 'absolute', left: 490 - 210 * ck, top: 196 - 26, width: 420 * ck, height: 52, background: AT_R, border: `4px solid ${NBK}`, borderRadius: 26, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: MONO, fontWeight: 800, fontSize: 22, letterSpacing: 3, color: '#fff', whiteSpace: 'nowrap', overflow: 'hidden', boxShadow: `0 0 ${30 * fl}px ${10 * fl}px ${AT_R}99`}}>INTERVENTION CROISÉE</div>}
-    {sk > 0 && <div style={{position: 'absolute', left: 490 - 70, top: 196 - 90, width: 140, height: 170, transform: `scale(${sk})`}}><svg width={140} height={170} viewBox="0 0 190 230"><path d="M 95 8 L 178 40 L 178 112 C 178 168 140 204 95 222 C 50 204 12 168 12 112 L 12 40 Z" fill={AT_B} stroke={NBK} strokeWidth={9} /></svg><div style={{position: 'absolute', left: 0, top: 52, width: 140, textAlign: 'center', fontFamily: sansFont, fontWeight: 900, fontSize: 42, color: '#fff'}}>PDP</div></div>}
+    {sk > 0 && <div style={{position: 'absolute', left: 840, top: 196 - 85, width: 140, height: 170, transform: `scale(${sk})`}}><svg width={140} height={170} viewBox="0 0 190 230"><path d="M 95 8 L 178 40 L 178 112 C 178 168 140 204 95 222 C 50 204 12 168 12 112 L 12 40 Z" fill={AT_B} stroke={NBK} strokeWidth={9} /></svg><div style={{position: 'absolute', left: 0, top: 52, width: 140, textAlign: 'center', fontFamily: sansFont, fontWeight: 900, fontSize: 42, color: '#fff'}}>PDP</div></div>}
   </div>;
 };
 
@@ -9719,7 +9720,7 @@ const DpDuerp: React.FC = () => {
     </>}
     {t >= 70.6 && <>
       <PopChip x={540} y={490} at={70.7} l="Une application très concrète" c={AT_R} ic="Factory" fs={30} out={92.0} />
-      <SiteRadar y={570} at={72.7} src="siglesqse-gen/agroalimentaire.jpg" c={AT_R} tag="USINE AGROALIMENTAIRE · REPÉRAGE" pins={[[82.08, 'Brûlure (vapeur)', 'Flame', 0.22, 0.24], [83.88, 'Chute (sol mouillé)', 'Footprints', 0.6, 0.78], [85.44, 'Coupure (machine)', 'Scissors', 0.7, 0.3], [87.08, 'Produits chimiques', 'FlaskConical', 0.2, 0.62]]} out={92.0} h={600} />
+      <SiteRadar y={570} at={72.7} src="siglesqse-gen/agroalimentaire.jpg" c={AT_R} tag="USINE AGROALIMENTAIRE · REPÉRAGE" pins={[[82.08, 'Brûlure (vapeur)', 'Flame', 0.12, 0.2], [83.88, 'Chute (sol mouillé)', 'Footprints', 0.55, 0.84], [85.44, 'Coupure (machine)', 'Scissors', 0.86, 0.42], [87.08, 'Produits chimiques', 'FlaskConical', 0.12, 0.62]]} out={92.0} h={600} />
       {t >= 89.9 && <Stamp2 x={540} y={1290} at={90.12} l="CARTOGRAPHIÉ" c={AT_R} fs={56} out={92.0} />}
     </>}
   </>;
