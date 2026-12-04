@@ -9682,14 +9682,14 @@ const AheadLine: React.FC<{y: number; at: number; zone: number; src: number; acc
   if (!hzIn(t, at, out)) return null;
   const ak = prog(t, at, at + 0.8, easeOut), zk = prog(t, zone, zone + 0.6, easeOut), sk = t >= src ? Math.min(1.1, sp(t, src, 10, 10)) : 0;
   const rk = t >= react ? prog(t, react, react + 0.35, easeOut) : 0, pk = t >= proact ? 0.5 + 0.5 * Math.sin((t - proact) * 6) : 0;
-  return <div style={{position: 'absolute', left: 40, top: y, width: 1000, height: 560, zIndex: 8, opacity: atOut(t, out)}}>
-    <div style={{position: 'absolute', left: 0, top: 70, width: 480 * zk, height: 330, background: `${AT_G}26`, border: zk > 0.9 ? `4px dashed ${AT_G}` : 'none', borderRadius: 20, boxShadow: pk > 0 ? `0 0 ${40 * pk}px ${AT_G}` : 'none'}} />
-    <div style={{position: 'absolute', left: 520, top: 70, width: 480 * zk, height: 330, background: `${AT_R}1F`, border: zk > 0.9 ? `4px dashed ${AT_R}` : 'none', borderRadius: 20}} />
+  return <div style={{position: 'absolute', left: 60, top: y, width: 960, height: 560, zIndex: 8, opacity: atOut(t, out)}}>
+    <div style={{position: 'absolute', left: 0, top: 70, width: 450 * zk, height: 330, background: `${AT_G}26`, border: zk > 0.9 ? `4px dashed ${AT_G}` : 'none', borderRadius: 20, boxShadow: pk > 0 ? `0 0 ${40 * pk}px ${AT_G}` : 'none'}} />
+    <div style={{position: 'absolute', left: 490, top: 70, width: 450 * zk, height: 330, background: `${AT_R}1F`, border: zk > 0.9 ? `4px dashed ${AT_R}` : 'none', borderRadius: 20}} />
     {zk > 0.5 && <><div style={{position: 'absolute', left: 20, top: 90, ...hzTag('ANTICIPATION', AT_G)}}>{t >= proact ? 'PROACTIVITÉ' : 'ANTICIPATION'}</div><div style={{position: 'absolute', right: 20, top: 90, ...hzTag('RÉACTION', AT_R)}}>RÉACTION</div></>}
     {rk > 0 && <div style={{position: 'absolute', right: 10, top: 108, width: 230 * rk, height: 8, background: NBK, transform: 'rotate(-12deg)', transformOrigin: '100% 50%'}} />}
-    <svg width={1000} height={560} style={{position: 'absolute', left: 0, top: 0}}><line x1={20} y1={240} x2={20 + 940 * ak} y2={240} stroke={NBK} strokeWidth={10} strokeLinecap="round" />{ak > 0.95 && <polygon points="958,222 990,240 958,258" fill={NBK} />}</svg>
+    <svg width={1000} height={560} style={{position: 'absolute', left: 0, top: 0}}><line x1={10} y1={240} x2={10 + 900 * ak} y2={240} stroke={NBK} strokeWidth={10} strokeLinecap="round" />{ak > 0.95 && <polygon points="910,222 942,240 910,258" fill={NBK} />}</svg>
     {sk > 0 && <div style={{position: 'absolute', left: 170, top: 170, width: 140, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, transform: `scale(${sk})`}}><div style={{width: 130, height: 130, ...nb('#fff', 6), borderRadius: 65, borderColor: NBK, display: 'flex', alignItems: 'center', justifyContent: 'center'}}><Ico n="Search" size={70} c={AT_G} /></div><span style={hzTag('SOURCE', AT_G, 20)}>SOURCE</span></div>}
-    {acc.map(([aa, l, ic], i) => { if (t < aa) return null; const k = Math.min(1.1, sp(t, aa, 10, 10)); return <div key={i} style={{position: 'absolute', left: 600 + i * 190, top: 170, width: 170, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, transform: `scale(${k})`}}><div style={{width: 130, height: 130, ...nb(AT_R, 6), borderRadius: 65, borderColor: NBK, display: 'flex', alignItems: 'center', justifyContent: 'center'}}><Ico n={ic} size={66} c="#fff" /></div><span style={{...hzTag(l, NBK, 18)}}>{l}</span></div>; })}
+    {acc.map(([aa, l, ic], i) => { if (t < aa) return null; const k = Math.min(1.1, sp(t, aa, 10, 10)); return <div key={i} style={{position: 'absolute', left: 540 + i * 190, top: 170, width: 170, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, transform: `scale(${k})`}}><div style={{width: 130, height: 130, ...nb(AT_R, 6), borderRadius: 65, borderColor: NBK, display: 'flex', alignItems: 'center', justifyContent: 'center'}}><Ico n={ic} size={66} c="#fff" /></div><span style={{...hzTag(l, NBK, 18)}}>{l}</span></div>; })}
     {zk > 0.9 && <div style={{position: 'absolute', left: 0, right: 0, top: 440, display: 'flex', justifyContent: 'center', gap: 30, fontFamily: MONO, fontWeight: 800, fontSize: 22, letterSpacing: 3, color: INK}}><span style={{color: AT_G}}>◀ AVANT L'ACCIDENT</span><span style={{color: AT_R}}>APRÈS L'ACCIDENT ▶</span></div>}
   </div>;
 };
@@ -9735,7 +9735,7 @@ const SplitVs: React.FC<{y: number; at: number; neq: number; l: [number, string,
   if (!hzIn(t, at, out)) return null;
   const side = ([sa, ttl, sub, ic, ta, tag]: [number, string, string, string, number, string], x: number, c: string, dir: number) => {
     const k = t >= sa ? Math.min(1, sp(t, sa, 9, 12)) : 0, tk = t >= ta ? Math.min(1.1, sp(t, ta, 10, 10)) : 0;
-    return <div style={{position: 'absolute', left: x, top: 60, width: 400, height: 470, ...nb(k > 0 ? '#fff' : '#F1EEE6', 7), borderColor: k > 0 ? NBK : '#C9C3B3', boxShadow: k > 0 ? `9px 9px 0 ${c}` : 'none', transform: `translateX(${(1 - k) * dir * 120}px)`, opacity: Math.max(0.35, k), display: 'flex', flexDirection: 'column', alignItems: 'center', padding: 22, gap: 14, overflow: 'hidden'}}>
+    return <div style={{position: 'absolute', left: x, top: 60, width: 380, height: 470, ...nb(k > 0 ? '#fff' : '#F1EEE6', 7), borderColor: k > 0 ? NBK : '#C9C3B3', boxShadow: k > 0 ? `9px 9px 0 ${c}` : 'none', transform: `translateX(${(1 - k) * dir * 120}px)`, opacity: Math.max(0.35, k), display: 'flex', flexDirection: 'column', alignItems: 'center', padding: 22, gap: 14, overflow: 'hidden'}}>
       <div style={{...hzTag(tag, c, 22)}}>{tag}</div>
       <div style={{width: 150, height: 150, ...nb(c, 6), borderRadius: 75, borderColor: NBK, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: k}}><Ico n={ic} size={84} c="#fff" /></div>
       <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 36, color: INK, textAlign: 'center', lineHeight: 1.08, opacity: k}}>{ttl}</div>
@@ -9744,11 +9744,11 @@ const SplitVs: React.FC<{y: number; at: number; neq: number; l: [number, string,
   };
   const nk = t >= neq ? Math.min(1.15, sp(t, neq, 9, 8)) : 0, bk = block !== undefined && t >= block ? Math.min(1.1, sp(t, block, 9, 9)) : 0;
   const ar = prog(t, r[0] - 0.3, r[0] + 0.4, easeOut);
-  return <div style={{position: 'absolute', left: 40, top: y, width: 1000, height: 560, zIndex: 8, opacity: atOut(t, out)}}>
+  return <div style={{position: 'absolute', left: 50, top: y, width: 980, height: 560, zIndex: 8, opacity: atOut(t, out)}}>
     {side(l, 0, AT_R, -1)}{side(r, 600, AT_O, 1)}
-    {nk > 0 && bk === 0 && <div style={{position: 'absolute', left: 430, top: 120, width: 140, height: 140, ...nb(AT_Y, 7), borderRadius: 70, borderColor: NBK, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: sansFont, fontWeight: 900, fontSize: 100, color: INK, transform: `scale(${nk}) rotate(${(1 - Math.min(1, nk)) * 90}deg)`}}>≠</div>}
-    {ar > 0 && <svg width={1000} height={560} style={{position: 'absolute', left: 0, top: 0}}><line x1={410} y1={360} x2={410 + (bk > 0 ? 70 : 170) * ar} y2={360} stroke={NBK} strokeWidth={12} strokeLinecap="round" />{bk === 0 && ar > 0.95 && <polygon points="578,340 602,360 578,380" fill={NBK} />}</svg>}
-    {bk > 0 && <div style={{position: 'absolute', left: 440, top: 270, width: 120, height: 150, transform: `scale(${bk})`}}><svg width={120} height={150} viewBox="0 0 190 230"><path d="M 95 8 L 178 40 L 178 112 C 178 168 140 204 95 222 C 50 204 12 168 12 112 L 12 40 Z" fill={AT_G} stroke={NBK} strokeWidth={9} /><path d="M 55 112 L 85 142 L 140 82" fill="none" stroke="#fff" strokeWidth={16} strokeLinecap="round" strokeLinejoin="round" /></svg></div>}
+    {nk > 0 && bk === 0 && <div style={{position: 'absolute', left: 420, top: 120, width: 140, height: 140, ...nb(AT_Y, 7), borderRadius: 70, borderColor: NBK, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: sansFont, fontWeight: 900, fontSize: 100, color: INK, transform: `scale(${nk}) rotate(${(1 - Math.min(1, nk)) * 90}deg)`}}>≠</div>}
+    {ar > 0 && <svg width={1000} height={560} style={{position: 'absolute', left: 0, top: 0}}><line x1={392} y1={360} x2={392 + (bk > 0 ? 60 : 180) * ar} y2={360} stroke={NBK} strokeWidth={12} strokeLinecap="round" />{bk === 0 && ar > 0.95 && <polygon points="578,340 602,360 578,380" fill={NBK} />}</svg>}
+    {bk > 0 && <div style={{position: 'absolute', left: 430, top: 270, width: 120, height: 150, transform: `scale(${bk})`}}><svg width={120} height={150} viewBox="0 0 190 230"><path d="M 95 8 L 178 40 L 178 112 C 178 168 140 204 95 222 C 50 204 12 168 12 112 L 12 40 Z" fill={AT_G} stroke={NBK} strokeWidth={9} /><path d="M 55 112 L 85 142 L 140 82" fill="none" stroke="#fff" strokeWidth={16} strokeLinecap="round" strokeLinejoin="round" /></svg></div>}
   </div>;
 };
 /* 4 — barre des sept méthodes : sept pastilles, celle en cours s'allume et affiche son nom */
@@ -9756,9 +9756,9 @@ const MethodBar: React.FC<{y: number; a: number; b: number; ms: [number, string,
   const t = useT();
   if (t < a || t > b) return null;
   const cur = ms.filter((m) => t >= m[0]).length - 1, k = prog(t, a, a + 0.4, easeOut);
-  return <div style={{position: 'absolute', left: 40, top: y, width: 1000, height: 96, zIndex: 9, opacity: k * (1 - prog(t, b - 0.3, b)), display: 'flex', alignItems: 'center', gap: 10}}>
+  return <div style={{position: 'absolute', left: 60, top: y, width: 960, height: 96, zIndex: 9, opacity: k * (1 - prog(t, b - 0.3, b)), display: 'flex', alignItems: 'center', gap: 10}}>
     {ms.map(([ma, l, ic], i) => {
-      const on = i === cur, done = i < cur, w = on ? 1000 - 6 * 78 - 60 : 78;
+      const on = i === cur, done = i < cur, w = on ? 960 - 6 * 78 - 60 : 78;
       const pk = on ? prog(t, ma, ma + 0.45, easeOut) : 1;
       return <div key={i} style={{width: on ? lerp(78, w, pk) : 78, height: 78, flexShrink: 0, ...nb(on ? AT_B : done ? '#DCE8FF' : '#fff', 5), borderColor: NBK, display: 'flex', alignItems: 'center', gap: 12, padding: '0 14px', overflow: 'hidden'}}>
         <span style={{fontFamily: sansFont, fontWeight: 900, fontSize: 34, color: on ? '#fff' : INK, minWidth: 40, textAlign: 'center'}}>{done ? '✓' : i + 1}</span>
@@ -9775,9 +9775,9 @@ const MethodDeck: React.FC<{y: number; at: number; deal: number; cards: [string,
   return <div style={{position: 'absolute', left: 0, top: y, width: 1080, height: 760, zIndex: 9, opacity: atOut(t, out)}}>
     {cards.map(([l, ic], i) => {
       const a = deal + i * 0.18, q = t >= a ? sp(t, a, 8, 12) : 0, fl = prog(t, a + 0.25, a + 0.6, easeOut);
-      const ang = (i - (n - 1) / 2) * 11, x = 540 + (i - (n - 1) / 2) * 112, yy = 430 + Math.abs(i - (n - 1) / 2) * 22;
+      const ang = (i - (n - 1) / 2) * 5, x = 540 + (i - (n - 1) / 2) * 118, yy = 400 + Math.abs(i - (n - 1) / 2) * 14;
       const cx = lerp(540, x, Math.min(1, q)), cy = lerp(-300, yy, Math.min(1, q));
-      return <div key={i} style={{position: 'absolute', left: cx - 100, top: cy - 150, width: 200, height: 300, transform: `rotate(${ang * Math.min(1, q)}deg)`, transformOrigin: '50% 120%', perspective: 800, opacity: q > 0 ? 1 : 0}}>
+      return <div key={i} style={{position: 'absolute', left: cx - 82, top: cy - 140, width: 164, height: 280, transform: `rotate(${ang * Math.min(1, q)}deg)`, transformOrigin: '50% 50%', perspective: 800, opacity: q > 0 ? 1 : 0}}>
         <div style={{position: 'relative', width: '100%', height: '100%', transform: `rotateY(${180 - 180 * fl}deg)`, transformStyle: 'preserve-3d'}}>
           <div style={{position: 'absolute', inset: 0, ...nb('#fff', 6), borderColor: NBK, backfaceVisibility: 'hidden', display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '16px 10px', gap: 12}}>
             <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 56, color: AT_B, lineHeight: 1}}>{i + 1}</div><Ico n={ic} size={58} c={INK} />
@@ -9938,8 +9938,8 @@ const HazardWheel: React.FC<{y: number; at: number; fams: [number, string, strin
 const ChainTable: React.FC<{y: number; at: number; heads: [string, string, string]; rows: [[number, string, string], [number, string, string], [number, string, string]][]; out?: number}> = ({y, at, heads, rows, out}) => {
   const t = useT();
   if (!hzIn(t, at, out)) return null;
-  const C = [AT_B, AT_O, AT_R], W = 286;
-  return <div style={{position: 'absolute', left: 40, top: y, width: 1000, zIndex: 9, opacity: atOut(t, out)}}>
+  const C = [AT_B, AT_O, AT_R], W = 270;
+  return <div style={{position: 'absolute', left: 64, top: y, width: 952, zIndex: 9, opacity: atOut(t, out)}}>
     <div style={{display: 'flex', gap: 71, marginBottom: 18}}>{heads.map((h, i) => <div key={i} style={{width: W, textAlign: 'center', opacity: prog(t, at + i * 0.25, at + i * 0.25 + 0.3), ...hzTag(h, C[i], 20)}}>{h}</div>)}</div>
     {rows.map((row, r) => <div key={r} style={{display: 'flex', alignItems: 'center', marginBottom: 22}}>
       {row.map(([ca, l, ic], j) => {
@@ -9959,14 +9959,14 @@ const ChainTable: React.FC<{y: number; at: number; heads: [string, string, strin
 const RegisterBook: React.FC<{y: number; at: number; heads: [string, string, string]; rows: [[number, string, string], [number, string, string], [number, string, string]][]; out?: number}> = ({y, at, heads, rows, out}) => {
   const t = useT();
   if (!hzIn(t, at, out)) return null;
-  const k = Math.min(1.04, sp(t, at, 9, 12)), W = [360, 300, 260];
+  const k = Math.min(1.04, sp(t, at, 9, 12)), W = [340, 290, 240];
   let pen: [number, number] | null = null;
   const cells = rows.map((row, r) => row.map(([ca, l, ic], j) => {
     const p = prog(t, ca, ca + 0.7);
     if (t >= ca && p < 1) pen = [26 + W.slice(0, j).reduce((s, v) => s + v, 0) + 60 + p * (W[j] - 90), 120 + r * 140 + 60];
     return {l, ic, p, on: t >= ca, j, r};
   }));
-  return <div style={{position: 'absolute', left: 40, top: y, width: 1000, zIndex: 9, opacity: atOut(t, out), transform: `perspective(1400px) rotateX(${(1 - Math.min(1, k)) * 40}deg) scale(${k})`, transformOrigin: '50% 0%'}}>
+  return <div style={{position: 'absolute', left: 70, top: y, width: 940, zIndex: 9, opacity: atOut(t, out), transform: `perspective(1400px) rotateX(${(1 - Math.min(1, k)) * 40}deg) scale(${k})`, transformOrigin: '50% 0%'}}>
     <div style={{position: 'relative', ...nb('#FFFDF5', 8), borderColor: NBK, boxShadow: `10px 10px 0 ${AT_B}`, padding: '20px 26px 26px', backgroundImage: 'repeating-linear-gradient(0deg, transparent 0 69px, #C9D7E6 69px 71px)'}}>
       <div style={{position: 'absolute', left: -18, top: 40, bottom: 40, width: 22, display: 'flex', flexDirection: 'column', justifyContent: 'space-around'}}>{[0, 1, 2, 3, 4].map((i) => <div key={i} style={{width: 34, height: 14, borderRadius: 7, background: '#8A93A3', border: `3px solid ${NBK}`}} />)}</div>
       <div style={{display: 'flex', height: 80, alignItems: 'center', borderBottom: `5px solid ${NBK}`}}>{heads.map((h, i) => <div key={i} style={{width: W[i], fontFamily: MONO, fontWeight: 800, fontSize: 24, letterSpacing: 3, color: AT_B}}>{h}</div>)}</div>
@@ -9985,10 +9985,10 @@ const PrereqGate: React.FC<{y: number; at: number; open: number; out?: number}> 
   const t = useT();
   if (!hzIn(t, at, out)) return null;
   const k = Math.min(1.05, sp(t, at, 9, 12)), ok = prog(t, open, open + 0.6, easeOut), key = prog(t, at + 0.6, open, easeInOut);
-  const doc = (x: number, l: string, ic: string, c: string, dim: number) => <div style={{position: 'absolute', left: x, top: 60, width: 330, height: 420, ...nb('#fff', 7), borderColor: NBK, boxShadow: `9px 9px 0 ${c}`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 18, padding: 20, filter: `grayscale(${dim})`, opacity: 1 - dim * 0.4}}><Ico n={ic} size={96} c={c} /><div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 34, color: INK, textAlign: 'center', lineHeight: 1.08}}>{l}</div></div>;
+  const doc = (x: number, l: string, ic: string, c: string, dim: number) => <div style={{position: 'absolute', left: x, top: 60, width: 310, height: 420, ...nb('#fff', 7), borderColor: NBK, boxShadow: `9px 9px 0 ${c}`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 18, padding: 20, filter: `grayscale(${dim})`, opacity: 1 - dim * 0.4}}><Ico n={ic} size={96} c={c} /><div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 34, color: INK, textAlign: 'center', lineHeight: 1.08}}>{l}</div></div>;
   return <div style={{position: 'absolute', left: 40, top: y, width: 1000, height: 600, zIndex: 8, opacity: atOut(t, out), transform: `scale(${k})`}}>
     {doc(20, "Grille d'identification des dangers", 'ClipboardList', AT_B, 0)}
-    {doc(650, 'Document d\'évaluation des risques professionnels', 'FileWarning', AT_R, 1 - ok)}
+    {doc(630, 'Document d\'évaluation des risques professionnels', 'FileWarning', AT_R, 1 - ok)}
     <svg width={1000} height={600} style={{position: 'absolute', left: 0, top: 0}}><line x1={380} y1={270} x2={380 + 250 * key} y2={270} stroke={NBK} strokeWidth={10} strokeDasharray="20 14" strokeLinecap="round" /></svg>
     <div style={{position: 'absolute', left: 380 + 230 * key - 30, top: 230, transform: `rotate(${key * 90}deg)`}}><Ico n="Key" size={70} c={AT_Y} /></div>
     <div style={{position: 'absolute', left: 770, top: 200, width: 90, height: 120, transform: `translateY(${ok * -30}px)`, opacity: 1 - ok * 0.7}}><Ico n={ok > 0.5 ? 'LockOpen' : 'Lock'} size={90} c={ok > 0.5 ? AT_G : NBK} /></div>
@@ -10000,10 +10000,10 @@ const TriGates: React.FC<{y: number; at: number; gates: [number, string, string,
   const t = useT();
   if (!hzIn(t, at, out)) return null;
   const C = [AT_B, AT_O, AT_G];
-  return <div style={{position: 'absolute', left: 40, top: y, width: 1000, height: 760, zIndex: 8, opacity: atOut(t, out), display: 'flex', justifyContent: 'space-between'}}>
+  return <div style={{position: 'absolute', left: 64, top: y, width: 940, height: 760, zIndex: 8, opacity: atOut(t, out), display: 'flex', justifyContent: 'space-between'}}>
     {gates.map(([ga, l, ic, sub, sa, num], i) => {
       const k = t >= ga ? Math.min(1, sp(t, ga, 8, 12)) : 0, sk = t >= sa ? prog(t, sa, sa + 0.5, easeOut) : 0;
-      return <div key={i} style={{width: 310, height: 740, perspective: 1000}}>
+      return <div key={i} style={{width: 296, height: 740, perspective: 1000}}>
         <div style={{width: '100%', height: '100%', transform: `rotateX(${(1 - k) * 80}deg)`, transformOrigin: '50% 100%', ...nb(k > 0 ? '#fff' : '#F1EEE6', 7), borderColor: k > 0 ? NBK : '#C9C3B3', boxShadow: k > 0 ? `9px 9px 0 ${C[i]}` : 'none', overflow: 'hidden', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
           <div style={{width: '100%', height: 170, background: C[i], borderBottom: `5px solid ${NBK}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: sansFont, fontWeight: 900, fontSize: 130, color: '#fff', textShadow: `5px 5px 0 ${NBK}`}}>{num}</div>
           <div style={{marginTop: 34}}><Ico n={ic} size={96} c={C[i]} /></div>
@@ -10023,9 +10023,9 @@ const DominoChain: React.FC<{y: number; at: number; items: [string, string][]; c
     <div style={{position: 'absolute', left: 0, right: 0, top: 520, height: 10, background: NBK, borderRadius: 5}} />
     {items.map(([l, ic], i) => {
       const fa = fall + i * 0.35, f = t >= fa ? prog(t, fa, fa + 0.45, easeIn) : 0, cr = i === 0 && t >= crack;
-      return <div key={i} style={{position: 'absolute', left: 90 + i * 300, top: 130, width: 170, height: 390, transform: `rotate(${f * 72}deg)`, transformOrigin: '100% 100%', ...nb(cr ? '#FFE4E4' : '#fff', 7), borderColor: NBK, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 18, overflow: 'hidden'}}>
+      return <div key={i} style={{position: 'absolute', left: 40 + i * 250, top: 190, width: 160, height: 330, transform: `rotate(${f * (i === items.length - 1 ? 48 : 70)}deg)`, transformOrigin: '100% 100%', ...nb(cr ? '#FFE4E4' : '#fff', 7), borderColor: NBK, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 18, overflow: 'hidden'}}>
         <Ico n={ic} size={70} c={i === 0 ? AT_R : AT_B} /><div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 28, color: INK, writingMode: 'vertical-rl', transform: 'rotate(180deg)'}}>{l}</div>
-        {cr && <svg width={170} height={390} style={{position: 'absolute', left: 0, top: 0}}><path d="M 40 0 L 70 90 L 50 150 L 100 230 L 80 300 L 120 390" fill="none" stroke={AT_R} strokeWidth={8} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - prog(t, crack, crack + 0.5)} /></svg>}
+        {cr && <svg width={160} height={330} style={{position: 'absolute', left: 0, top: 0}}><path d="M 40 0 L 70 80 L 50 130 L 100 200 L 80 260 L 115 330" fill="none" stroke={AT_R} strokeWidth={8} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - prog(t, crack, crack + 0.5)} /></svg>}
       </div>;
     })}
     {t >= stamp && <Stamp2 x={500} y={70} at={stamp} l="ÉVALUATION FAUSSÉE" c={AT_R} fs={52} />}
@@ -10075,8 +10075,8 @@ const HzMeth: React.FC = () => {
     <MethodBar y={470} a={92.44} b={227.8} ms={[[92.44, 'Visite terrain', 'Footprints'], [110.48, 'Observer', 'Eye'], [129.56, 'Interroger', 'MessagesSquare'], [150.0, 'Accidents passés', 'RotateCcw'], [166.96, 'Machines', 'Cog'], [186.92, 'Produits chimiques', 'FlaskConical'], [208.56, 'Fréquences', 'CalendarClock']]} />
     {/* méthode 1 */}
     <LensReveal y={590} at={93.36} src="induction/briefing-atelier.jpg" tag="VISITE DE TERRAIN · CONDITIONS RÉELLES" h={600} out={110.3}
-      path={[[93.4, 0.2, 0.4], [97.76, 0.22, 0.5], [98.64, 0.5, 0.42], [99.52, 0.78, 0.5], [104.04, 0.3, 0.7], [105.28, 0.65, 0.3], [107.12, 0.45, 0.8], [108.44, 0.78, 0.62], [110.4, 0.78, 0.62]]}
-      pins={[[104.04, 'Équipement défectueux', 'Wrench', 0.3, 0.7], [105.28, 'Installation électrique', 'Zap', 0.65, 0.3], [107.12, 'Sol glissant', 'Droplets', 0.45, 0.8], [108.44, 'Stockage non conforme', 'Boxes', 0.78, 0.62]]} />
+      path={[[93.4, 0.2, 0.4], [97.76, 0.22, 0.5], [98.64, 0.5, 0.42], [99.52, 0.78, 0.5], [104.04, 0.14, 0.5], [105.28, 0.62, 0.22], [107.12, 0.4, 0.82], [108.44, 0.86, 0.62], [110.4, 0.86, 0.62]]}
+      pins={[[104.04, 'Équipement défectueux', 'Wrench', 0.12, 0.5], [105.28, 'Installation électrique', 'Zap', 0.62, 0.2], [107.12, 'Sol glissant', 'Droplets', 0.4, 0.85], [108.44, 'Stockage non conforme', 'Boxes', 0.88, 0.62]]} />
     {t >= 97.6 && t < 110.4 && <>
       <PopChip x={220} y={1250} at={97.76} l="Production" c={AT_B} ic="Factory" fs={28} out={110.3} />
       <PopChip x={540} y={1250} at={98.64} l="Ateliers" c={AT_B} ic="Wrench" fs={28} out={110.3} />
