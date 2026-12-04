@@ -36,10 +36,10 @@ const NAVY = '#0D2B6B';
 const VERT = '#2EA043';
 
 /** Photo de main fournie (bras entier, détouré sur fond magenta) : il monte du bas à droite, pointe du feutre en haut à gauche, comme un droitier au tableau. */
-const MAIN: MainImg = {src: 'dicotb/main.png', pointe: [0.0058, 0.0219], ratio: 1098 / 688, largeur: 1050};
+export const MAIN: MainImg = {src: 'dicotb/main.png', pointe: [0.0058, 0.0219], ratio: 1098 / 688, largeur: 1050};
 
 /* ---------- Cadre de la vidéo d'origine, recréé en vectoriel ---------- */
-const Cadre: React.FC = () => (
+export const Cadre: React.FC = () => (
   <AbsoluteFill style={{pointerEvents: 'none', zIndex: 30}}>
     {/* en-tête : bandeau marine à droite */}
     <svg width={1080} height={300} style={{position: 'absolute', left: 0, top: 0}}>
@@ -73,7 +73,7 @@ const Cadre: React.FC = () => (
 );
 
 /* ---------- Écriture au feutre ---------- */
-const useMesure = (taille: number) =>
+export const useMesure = (taille: number) =>
   React.useMemo(() => {
     const ctx = document.createElement('canvas').getContext('2d')!;
     ctx.font = `900 ${taille}px Montserrat`;
@@ -85,18 +85,26 @@ const useMesure = (taille: number) =>
  * progressivement de gauche à droite sous la pointe, qui monte et descend dans la lettre comme si elle la traçait.
  * Les majuscules (initiales du sigle) peuvent ressortir en orange.
  */
-const Ecriture: React.FC<{lignes: string[]; at: number; lps: number; taille: number; y: number; initiales?: boolean; couleur?: string}> = ({lignes, at, lps, taille, y, initiales, couleur = TB.encre}) => {
+export const Ecriture: React.FC<{lignes: string[]; at: number; lps: number; taille: number; y: number; initiales?: boolean; couleur?: string}> = ({lignes, at, lps, taille, y, initiales, couleur = TB.encre}) => {
   const t = useT();
   const mesure = useMesure(taille);
   if (t < at) return null;
   const avance = (t - at) * lps; // lettres écrites, avec la fraction de la lettre en cours
-  const total = lignes.join('').length;
+  const total = lignes.join('').replace(/\*/g, '').length;
   let avant = 0;
   let pointe: [number, number] | null = null;
   const lh = taille * 1.12;
   return (
     <>
-      {lignes.map((l, i) => {
+      {lignes.map((brute, i) => {
+        // balisage : les passages entre astérisques (*mot*) ressortent en orange
+        const orange: boolean[] = [];
+        let dedans = false;
+        for (const c of brute) {
+          if (c === '*') dedans = !dedans;
+          else orange.push(dedans);
+        }
+        const l = brute.replace(/\*/g, '');
         const x0 = 540 - mesure(l) / 2;
         const ici = Math.max(0, Math.min(l.length, avance - avant));
         const pleines = Math.floor(ici);
@@ -110,16 +118,16 @@ const Ecriture: React.FC<{lignes: string[]; at: number; lps: number; taille: num
           const zig = Math.abs(Math.sin(frac * Math.PI * 1.5));
           pointe = [xLettre + wLettre * frac, y + i * lh + taille * (0.22 + 0.62 * zig)];
         } else if (enCours) pointe = [xLettre + wLettre * frac, y + i * lh + taille * 0.75];
-        const style = (c: string) => (initiales && /[A-ZÀ-Ý]/.test(c) ? {color: ORANGE} : {});
+        const style = (c: string, k: number) => ((initiales && /[A-ZÀ-Ý]/.test(c)) || orange[k] ? {color: ORANGE} : {});
         return (
           <div key={i} style={{position: 'absolute', left: x0, top: y + i * lh, fontFamily: sansFont, fontWeight: 900, fontSize: taille, color: couleur, whiteSpace: 'pre'}}>
             {[...l.slice(0, pleines)].map((c, k) => (
-              <span key={k} style={style(c)}>
+              <span key={k} style={style(c, k)}>
                 {c}
               </span>
             ))}
             {pleines < l.length && frac > 0 && (
-              <span style={{...style(l[pleines]), display: 'inline-block', clipPath: `inset(-20% ${(1 - frac) * 100}% -20% 0)`}}>{l[pleines]}</span>
+              <span style={{...style(l[pleines], pleines), display: 'inline-block', clipPath: `inset(-20% ${(1 - frac) * 100}% -20% 0)`}}>{l[pleines]}</span>
             )}
           </div>
         );
@@ -130,7 +138,7 @@ const Ecriture: React.FC<{lignes: string[]; at: number; lps: number; taille: num
 };
 
 /** Ellipse tracée à main levée autour du sigle. */
-const Entourage: React.FC<{at: number; duree: number; cx: number; cy: number; rx: number; ry: number}> = ({at, duree, cx, cy, rx, ry}) => {
+export const Entourage: React.FC<{at: number; duree: number; cx: number; cy: number; rx: number; ry: number}> = ({at, duree, cx, cy, rx, ry}) => {
   const t = useT();
   if (t < at) return null;
   const p = prog(t, at, at + duree, easeInOut);
@@ -153,7 +161,7 @@ const Entourage: React.FC<{at: number; duree: number; cx: number; cy: number; rx
 };
 
 /** Coup d'effaceur : une brosse balaie le tableau de gauche à droite et efface tout. */
-const Effaceur: React.FC<{at: number; duree?: number}> = ({at, duree = 0.32}) => {
+export const Effaceur: React.FC<{at: number; duree?: number}> = ({at, duree = 0.32}) => {
   const t = useT();
   if (t < at) return null;
   const x = -260 + prog(t, at, at + duree, easeInOut) * 1600;

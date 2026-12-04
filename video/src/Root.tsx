@@ -3,6 +3,8 @@ import {SuperviseurHSE, TOTAL_FRAMES} from './SuperviseurHSE';
 import {FPS} from './theme';
 import {CategoriesEpi, CATEGORIESEPI_FRAMES} from './categoriesepi/CategoriesEpi';
 import {CategoriesEpiCouverture} from './categoriesepi/Couverture';
+import {NormeStandard, NORMESTD_FRAMES} from './normestd/NormeStandard';
+import {InductionHse, INDUCTIONHSE_FRAMES} from './inductionhse/InductionHse';
 import {DicoTableauBlanc, DICOTB_FRAMES} from './dicotb/DicoTableauBlanc';
 import {TableauBlancDemo, TABLEAUBLANC_DEMO_FRAMES} from './tableaublanc/TableauBlanc';
 import {CartePaysDemo, CartePaysEuropeDemo, CartePaysMondeDemo} from './carte/CartePays';
@@ -243,6 +245,8 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="CategoriesEpi" component={CategoriesEpi} durationInFrames={CATEGORIESEPI_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="CategoriesEpiCouverture" component={CategoriesEpiCouverture} durationInFrames={1} fps={FPS} width={1080} height={1920} />
   <Composition id="PubIso14001Vertical" component={Pub14001Vertical} durationInFrames={PUB14001_FRAMES} fps={FPS} width={1080} height={1920} />
+  <Composition id="NormeStandardTB" component={NormeStandard} durationInFrames={NORMESTD_FRAMES} fps={FPS} width={1080} height={1920} />
+  <Composition id="InductionHseTB" component={InductionHse} durationInFrames={INDUCTIONHSE_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="DicoTableauBlanc" component={DicoTableauBlanc} durationInFrames={DICOTB_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="TableauBlancDemo" component={TableauBlancDemo} durationInFrames={TABLEAUBLANC_DEMO_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="CartePaysDemo" component={CartePaysDemo} durationInFrames={180} fps={FPS} width={1080} height={1920} />
