@@ -1,0 +1,12 @@
+// Généré par tools/prepare-tableau.py : ne pas modifier à la main.
+import type {Chemin} from '../tableaublanc/TableauBlanc';
+import c01 from './01-chemin.json';
+import c02 from './02-chemin.json';
+import c03 from './03-chemin.json';
+import c04 from './04-chemin.json';
+import c05 from './05-chemin.json';
+import c06 from './06-chemin.json';
+import c07 from './07-chemin.json';
+import c08 from './08-chemin.json';
+import c99 from './99-chemin.json';
+export const CHEMINS: Record<string, Chemin> = {'01': c01 as Chemin, '02': c02 as Chemin, '03': c03 as Chemin, '04': c04 as Chemin, '05': c05 as Chemin, '06': c06 as Chemin, '07': c07 as Chemin, '08': c08 as Chemin, '99': c99 as Chemin};
