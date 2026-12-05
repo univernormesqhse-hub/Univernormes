@@ -3,6 +3,7 @@ import {SuperviseurHSE, TOTAL_FRAMES} from './SuperviseurHSE';
 import {FPS} from './theme';
 import {CategoriesEpi, CATEGORIESEPI_FRAMES} from './categoriesepi/CategoriesEpi';
 import {CategoriesEpiCouverture} from './categoriesepi/Couverture';
+import {NormesClimat, NORMESCLIMAT_FRAMES} from './normesclimat/NormesClimat';
 import {InductionCourte, INDUCTION2_FRAMES} from './induction2/InductionCourte';
 import {NeufPrincipes, PRINCIPES_FRAMES} from './principes/NeufPrincipes';
 import {ResponsableQhse, RESPQHSE_FRAMES} from './respqhse/ResponsableQhse';
@@ -249,6 +250,7 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="CategoriesEpiCouverture" component={CategoriesEpiCouverture} durationInFrames={1} fps={FPS} width={1080} height={1920} />
   <Composition id="PubIso14001Vertical" component={Pub14001Vertical} durationInFrames={PUB14001_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="InductionCourteTB" component={InductionCourte} durationInFrames={INDUCTION2_FRAMES} fps={FPS} width={1080} height={1920} />
+  <Composition id="NormesClimatTB" component={NormesClimat} durationInFrames={NORMESCLIMAT_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="NeufPrincipesTB" component={NeufPrincipes} durationInFrames={PRINCIPES_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="ResponsableQhseTB" component={ResponsableQhse} durationInFrames={RESPQHSE_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="NormeStandardTB" component={NormeStandard} durationInFrames={NORMESTD_FRAMES} fps={FPS} width={1080} height={1920} />

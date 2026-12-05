@@ -54,11 +54,11 @@ const CouvDico: React.FC<CouvertureProps> = ({lignes, badge, accroche, images, m
         ))}
         <div style={{fontFamily: sansFont, fontWeight: 700, fontSize: 44, color: '#CFE0FF', marginTop: 24}}>{accroche}</div>
       </div>
-      <div style={{position: 'absolute', left: mots.length === 9 ? 270 : 60, right: mots.length === 9 ? 270 : 60, top: 800, display: 'flex', flexWrap: 'wrap', gap: 22, justifyContent: 'center'}}>
+      <div style={{position: 'absolute', left: mots.length === 9 ? 270 : 60, right: mots.length === 9 ? 270 : 60, top: mots.some((m) => m.length > 9) ? 680 : 800, display: 'flex', flexWrap: 'wrap', gap: mots.some((m) => m.length > 9) ? 16 : 22, justifyContent: 'center'}}>
         {mots.map((m, i) => {
           const p = prog(t, i * 0.04, 0.25 + i * 0.04, easeOut);
           return (
-            <div key={m} style={{background: i % 3 === 0 ? ORANGE : '#fff', color: i % 3 === 0 ? '#fff' : NAVY, fontFamily: sansFont, fontWeight: 900, fontSize: 64, padding: '18px 30px', borderRadius: 18, boxShadow: '0 10px 0 rgba(0,0,0,0.25)', transform: `rotate(${((i * 37) % 9) - 4}deg) translateY(${(1 - p) * -60}px)`, opacity: p}}>
+            <div key={m} style={{background: i % 3 === 0 ? ORANGE : '#fff', color: i % 3 === 0 ? '#fff' : NAVY, fontFamily: sansFont, fontWeight: 900, fontSize: mots.some((m) => m.length > 9) ? 46 : 64, padding: mots.some((m) => m.length > 9) ? '12px 24px' : '18px 30px', borderRadius: 18, boxShadow: '0 10px 0 rgba(0,0,0,0.25)', transform: `rotate(${((i * 37) % 9) - 4}deg) translateY(${(1 - p) * -60}px)`, opacity: p}}>
               {m}
             </div>
           );
