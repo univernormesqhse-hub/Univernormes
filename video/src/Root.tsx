@@ -344,6 +344,7 @@ import {AccidentTravailGraviteMetro, ACCIDENT_TRAVAIL_GRAVITE_METRO_FRAMES} from
 import {DocumentsManagerQhseMetro, DOCUMENTS_MANAGER_QHSE_METRO_FRAMES} from './documentsManagerQhseMetro/DocumentsManagerQhseMetro';
 import {DuerpPdpPpspsMetro, DUERP_PDP_PPSPS_METRO_FRAMES} from './duerpPdpPpspsMetro/DuerpPdpPpspsMetro';
 import {IdentifierDangersMetro, IDENTIFIER_DANGERS_METRO_FRAMES} from './identifierDangersMetro/IdentifierDangersMetro';
+import {AuditChantierMetro, AUDIT_CHANTIER_METRO_FRAMES} from './auditChantierMetro/AuditChantierMetro';
 import {PromoParcoursIphoneDemo, DEMO_FRAMES as PROMO_PARCOURS_FRAMES} from './promoParcoursIphone/Demo';
 import {PromoParcoursIphoneLong, LONG_FRAMES as PROMO_PARCOURS_LONG_FRAMES} from './promoParcoursIphone/Long';
 import {PromoFormationQhse, PROMO_FORMATION_FRAMES} from './promoFormationQhse/PromoFormationQhse';
@@ -719,6 +720,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="DocumentsManagerQhseMetro" component={DocumentsManagerQhseMetro} durationInFrames={DOCUMENTS_MANAGER_QHSE_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="DuerpPdpPpspsMetro" component={DuerpPdpPpspsMetro} durationInFrames={DUERP_PDP_PPSPS_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="IdentifierDangersMetro" component={IdentifierDangersMetro} durationInFrames={IDENTIFIER_DANGERS_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
+    <Composition id="AuditChantierMetro" component={AuditChantierMetro} durationInFrames={AUDIT_CHANTIER_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="PromoParcoursIphoneDemo" component={PromoParcoursIphoneDemo} durationInFrames={PROMO_PARCOURS_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="PromoParcoursIphoneLong" component={PromoParcoursIphoneLong} durationInFrames={PROMO_PARCOURS_LONG_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="PromoFormationQhse" component={PromoFormationQhse} durationInFrames={PROMO_FORMATION_FRAMES} fps={FPS} width={1080} height={1920} />
