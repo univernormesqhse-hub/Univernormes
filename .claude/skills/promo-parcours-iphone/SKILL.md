@@ -1,6 +1,6 @@
 ---
 name: promo-parcours-iphone
-description: Crée une pub verticale courte (20–30 s, 9:16) au format « parcours client en 3 étapes sur iPhone ». Elle est tirée de l'analyse image par image d'une vidéo de référence, une pub d'agence de voyage. Le récit tient en trois verbes à point final rouge (« Rêve. / Réserve. / Pars. »), sur un fond pêche à taches floues, cadencé sur une musique à 120 BPM. Les plans s'enchaînent ainsi : écran de verrouillage et notifications, recul en maquette de téléphone, cartes photo éparpillées puis aspirées dans le téléphone, écran « reels » avec un cœur géant, destinations en plein cadre (lettres qui montent, barres de story, coordonnées), rideau rouge qui se rétracte en téléphone et en pilule de titre, calendrier et tap, confirmation et tampon géant, liste cochée, carte d'embarquement au QR scanné, trajet en pointillés, profil réseau social avec « Suivre », cercle tracé autour du logo, puis boucle parfaite vers la première image. Utiliser quand on demande « refais ces motions », une pub « comme la vidéo Abnego / voyage / iPhone », une promo de parcours client (découvrir → réserver → profiter), une pub d'offre, de formation, d'audit ou de service en 3 étapes, ou une vidéo « motion design UI iPhone » pour UNIVERSNORMES.
+description: Crée une pub verticale courte (20–30 s, 9:16) au format « parcours client en 3 étapes sur iPhone ». Elle est tirée de l'analyse image par image d'une vidéo de référence, une pub d'agence de voyage. Le récit tient en trois verbes à point final rouge (« Rêve. / Réserve. / Pars. »), sur un fond pêche à taches floues, cadencé sur une musique à 120 BPM. Les plans s'enchaînent ainsi : écran de verrouillage et notifications, recul en maquette de téléphone, cartes photo éparpillées puis aspirées dans le téléphone, écran « reels » avec un cœur géant, destinations en plein cadre (lettres qui montent, barres de story, coordonnées), rideau rouge qui se rétracte en téléphone et en pilule de titre, calendrier et tap, confirmation et tampon géant, liste cochée, carte d'embarquement au QR scanné, trajet en pointillés, profil réseau social avec « Suivre », cercle tracé autour du logo, puis boucle parfaite vers la première image. Couvre aussi la version longue (2 à 3 min, 4 actes) avec 17 effets de la même famille : îlot dynamique, chiffre à rouleau, cartes à swiper, carte et tournée, avant / après, discussion, agenda, documents vers dossier, horloge à volets, balayage laser, cartes retournées, tableau d'actions, anneau, diplôme et sceau, médaille, mur de téléphones. Utiliser quand on demande « refais ces motions », « prolonge / rallonge la pub à 2 minutes », une pub « comme la vidéo Abnego / voyage / iPhone », une promo de parcours client (découvrir → réserver → profiter), une pub d'offre, de formation, d'audit ou de service en 3 étapes, ou une vidéo « motion design UI iPhone » pour UNIVERSNORMES.
 ---
 
 # Pub « parcours client en 3 étapes sur iPhone »
@@ -159,3 +159,70 @@ Règles d'or :
 - [ ] Fond pêche à taches qui dérivent ; un seul accent ; sorties en flou de mise au point ; aucun plan immobile ni de plus de 3 s.
 - [ ] Coupes sur la grille de 0,25 s ; bruitage sur chaque mouvement ; −14 LUFS.
 - [ ] Aucune donnée inventée ; téléphone masqué ; aucune interface ni logo de plateforme imité.
+
+## 5. Version longue (2 à 3 min) : prolonger le format
+
+`references/Long.tsx` est une démo de 119 s, déclarée `PromoParcoursIphoneLong` dans `video/src/Root.tsx`. Elle utilise `references/kit2.tsx`, qui ajoute 17 effets de la même famille.
+
+### Méthode pour prolonger sans casser le style
+
+1. **Garder la grammaire.**
+   - Fond pêche, un seul accent, verbe + point rouge pour chaque acte.
+   - Téléphone au centre, ressorts courts, sorties en flou, coupes sur la grille de 0,25 s.
+   - Un plan dure 3 à 6 s, jamais plus.
+2. **Passer de 3 à 4 ou 5 actes**, chacun d'environ 25 s. Exemple : Repère → Planifie → **Audite** → Certifie.
+3. **Construire chaque acte** ainsi :
+   - un titre ;
+   - 4 à 5 plans de preuve, chacun montrant **un geste réel du parcours sur un écran** (choisir, échanger, recevoir, vérifier, valider) ;
+   - une sortie en flou.
+4. **Alterner les familles de plans** pour éviter la monotonie : écran de téléphone → plein cadre photo → objet graphique seul (carte, horloge, anneau, médaille) → téléphone.
+5. **Ajouter une accroche** de 8 s (îlot dynamique, phrase-promesse avec chiffre à rouleau) et une **fin** de 14 s (profil, mur de téléphones qui récapitule toute la vidéo, cercle du logo, boucle).
+
+### Minutage de la démo longue (secondes)
+
+| Temps | Acte | Plans |
+|---|---|---|
+| 0–8 | Accroche | Écran de verrouillage + **îlot dynamique** « Dans 2 h » ; recul en maquette ; « Ton audit en **4** étapes. » avec **chiffre à rouleau** ; pilule « 1 seul partenaire ». |
+| 8–34 | 1. Repère | Cartes photo aspirées → reels et cœur ; **pile de cartes à swiper** (« PRIORITAIRE ✓ » / « PLUS TARD ») ; 3 sites plein cadre ; **carte et tournée** (épingles qui tombent, pointillés) ; **comparateur avant / après** (gris « sans » → couleur « avec »). |
+| 34–62 | 2. Planifie | Rideau rouge, réservation, tampon et liste (version 25 s) ; **fil de discussion** (bulles, « en train d'écrire », PDF qui se télécharge) ; **agenda** (l'événement tombe dans son créneau, la cloche sonne) ; **documents qui volent dans un dossier** ; **horloge à volets** J-3 → J-0 → « C'est le jour. ». |
+| 62–90 | 3. Audite | **Balayage laser** sur une photo (points ✓ / !) ; **grille de cartes qui se retournent** (exigences : conforme / écart) ; **tableau d'actions** (À faire → En cours → Fait, main qui tire) ; **anneau de progression** → « Audit bouclé. » ; **chaîne de pilules** Écarts → Actions → Preuves. |
+| 90–105 | 4. Certifie | Billet au QR scanné ; **diplôme qui se déroule**, signature tracée, **sceau de cire** qui s'écrase avec secousse ; **médaille** qui pivote et brille ; « Ton prochain audit t'attend. » + trajet. |
+| 105–119,4 | Fin | Profil « Suivre » ; **mur de téléphones** (recul sur 9 écrans de la vidéo, puis plongée) ; cercle du logo ; fondu en boucle. |
+
+### Catalogue `kit2.tsx`
+
+| Effet | Composant | Ce qu'il raconte |
+|---|---|---|
+| Îlot dynamique | `DynamicIsland` | Une notification vivante, une urgence douce (« Dans 2 h »). |
+| Chiffre à rouleau | `SlotDigit` | Un nombre-promesse (« 4 étapes »), à n'utiliser que pour une donnée réelle ou structurelle. |
+| Pile à swiper | `SwipeDeck` | Choisir, prioriser, trier. |
+| Carte et tournée | `MapRoute` | Plusieurs lieux, un itinéraire. |
+| Comparateur avant / après | `SplitCompare` | La valeur ajoutée en un geste. |
+| Fil de discussion | `ChatThread` | L'échange avec le client, un document envoyé. |
+| Agenda | `CalendarDrop` | Une date bloquée, un rendez-vous. |
+| Documents → dossier | `DocsToFolder` | Collecter des pièces. |
+| Horloge à volets | `FlipCountdown` | L'attente, le jour J. |
+| Balayage laser | `ScanSweep` | Inspecter, contrôler sur le terrain. |
+| Cartes qui se retournent | `CardFlipGrid` | Le verdict exigence par exigence. |
+| Tableau d'actions | `KanbanMove` | Le passage du constat à l'action. |
+| Anneau de progression | `ProgressRing` | L'achèvement. |
+| Chaîne de pilules | `TrioFlow` | Une logique en 3 maillons. |
+| Diplôme et sceau | `CertificateSeal` | La reconnaissance officielle. |
+| Médaille | `MedalFlip` | La réussite. |
+| Mur de téléphones | `PhoneWall` | Le récapitulatif de tout le parcours avant la marque. |
+
+Règle de fond : les verdicts (conforme / écart), les dates et les libellés de la démo sont des **exemples illustratifs** à remplacer. Ne jamais afficher de résultat chiffré, de score ou de taux qui ne vienne pas de l'utilisateur.
+
+### Production de la version longue
+
+1. Copier `kit.tsx`, `kit2.tsx` et `Long.tsx` dans `video/src/<sujet>/`.
+2. Contrôler par lots de 2 ou 3 images fixes avec `NODE_OPTIONS=--max-old-space-size=7000`. Points de contrôle :
+   - une ligne de titre ne doit jamais passer sur deux lignes : réduire la taille plutôt (`whiteSpace: 'nowrap'`) ;
+   - un chiffre à rouleau doit s'arrêter net.
+3. Rendre avec `--concurrency=2`.
+4. Faire la version YouTube 16:9 :
+   - la vidéo verticale au centre (hauteur 1024) ;
+   - le papier `public/formats/papier-16x9.png` et la bordure barrière `public/formats/bordure-16x9.png` ;
+   - le titre à gauche, la marque à droite.
+
+   La chaîne ffmpeg type est dans le dépôt : `video/scripts/promo-parcours-youtube.sh`.
