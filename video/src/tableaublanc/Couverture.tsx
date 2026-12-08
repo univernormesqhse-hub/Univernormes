@@ -14,7 +14,7 @@ import {Main, TB} from './TableauBlanc';
 export const DUREE_COUVERTURE = 1.2;
 const ORANGE = TB.etiquette;
 
-export type CouvertureProps = {lignes: string[]; badge: string; accroche: string; images: string[]; modele?: 'collage' | 'dico' | 'duel' | 'parcours' | 'metier' | 'sigles'; mots?: string[]};
+export type CouvertureProps = {lignes: string[]; badge: string; accroche: string; images: string[]; modele?: 'collage' | 'dico' | 'duel' | 'parcours' | 'metier' | 'sigles' | 'roles'; mots?: string[]};
 
 const Ligne: React.FC<{texte: string; taille: number}> = ({texte, taille}) => {
   const morceaux = texte.split('*');
@@ -165,6 +165,7 @@ const CouvMetier: React.FC<CouvertureProps> = ({lignes, accroche, badge, images,
 };
 
 export const Couverture: React.FC<CouvertureProps> = (props) => {
+  if (props.modele === 'roles') return <CouvRoles {...props} />;
   if (props.modele === 'sigles') return <CouvSigles {...props} />;
   if (props.modele === 'metier') return <CouvMetier {...props} />;
   if (props.modele === 'dico') return <CouvDico {...props} />;
@@ -266,6 +267,43 @@ const CouvSigles: React.FC<CouvertureProps> = ({lignes, badge, accroche, images,
       </div>
       <div style={{position: 'absolute', left: 70, top: 1460}}>
         <div style={{background: NAVY, color: '#fff', fontFamily: sansFont, fontWeight: 900, fontSize: 44, padding: '16px 34px', borderRadius: 999, transform: 'rotate(-3deg)'}}>{badge.replace(/\*/g, '')}</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** Rôles : fond marine en diagonale, « 10 » géant jaune, liste numérotée des rôles en pastilles, illustration en vignette. */
+const CouvRoles: React.FC<CouvertureProps> = ({lignes, badge, accroche, images, mots = []}) => {
+  const t = useT();
+  const JAUNE = '#FFD23F';
+  return (
+    <AbsoluteFill style={{background: `linear-gradient(155deg, #1A4AA8, ${NAVY} 55%, #071A45)`}}>
+      <ZoneLogo />
+      <div style={{position: 'absolute', left: 60, top: 300, fontFamily: sansFont, fontWeight: 900, fontSize: 330, lineHeight: 1, color: JAUNE, letterSpacing: -14, textShadow: '0 14px 0 rgba(0,0,0,0.3)'}}>{mots.length}</div>
+      <div style={{position: 'absolute', left: 470, right: 50, top: 340}}>
+        {lignes.map((l, i) => (
+          <div key={i} style={{fontFamily: sansFont, fontWeight: 900, fontSize: 76, lineHeight: 1.04, color: '#fff', letterSpacing: -1}}>
+            {l.split('*').map((m, k) => <span key={k} style={k % 2 ? {color: JAUNE} : undefined}>{m}</span>)}
+          </div>
+        ))}
+        <div style={{fontFamily: sansFont, fontWeight: 700, fontSize: 36, color: '#CFE0FF', marginTop: 14}}>{accroche}</div>
+      </div>
+      <div style={{position: 'absolute', left: 60, top: 740, width: 600, display: 'flex', flexDirection: 'column', gap: 30}}>
+        {mots.map((m, i) => {
+          const p = prog(t, i * 0.02, 0.2 + i * 0.02, easeOut);
+          return (
+            <div key={m} style={{display: 'flex', alignItems: 'center', gap: 16, opacity: p, transform: `translateX(${(1 - p) * -80}px)`}}>
+              <div style={{width: 70, height: 70, borderRadius: 999, background: i % 2 ? '#fff' : ORANGE, color: i % 2 ? NAVY : '#fff', fontFamily: sansFont, fontWeight: 900, fontSize: 32, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{i + 1}</div>
+              <div style={{fontFamily: sansFont, fontWeight: 800, fontSize: 46, color: '#fff'}}>{m}</div>
+            </div>
+          );
+        })}
+      </div>
+      <div style={{position: 'absolute', left: 640, top: 1010, width: 400, height: 400, transform: 'rotate(4deg)', background: '#fff', borderRadius: 24, padding: 12, boxSizing: 'border-box', border: `7px solid ${JAUNE}`}}>
+        <Img src={staticFile(images[0])} style={{width: '100%', height: '100%', objectFit: 'contain'}} />
+      </div>
+      <div style={{position: 'absolute', left: 650, top: 1500}}>
+        <div style={{background: JAUNE, color: NAVY, fontFamily: sansFont, fontWeight: 900, fontSize: 40, padding: '14px 28px', borderRadius: 16, transform: 'rotate(-3deg)', width: 340, textAlign: 'center'}}>{badge.replace(/\*/g, '')}</div>
       </div>
     </AbsoluteFill>
   );
