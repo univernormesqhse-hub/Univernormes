@@ -172,6 +172,7 @@ import {AccidentTravailGraviteMetro} from '../accidentTravailGraviteMetro/Accide
 import {DocumentsManagerQhseMetro} from '../documentsManagerQhseMetro/DocumentsManagerQhseMetro';
 import {DuerpPdpPpspsMetro} from '../duerpPdpPpspsMetro/DuerpPdpPpspsMetro';
 import {IdentifierDangersMetro} from '../identifierDangersMetro/IdentifierDangersMetro';
+import {PromoParcoursIphoneDemo} from '../promoParcoursIphone/Demo';
 
 // Aperçus de la librairie (library/<section>/<slug>/index.md → demo: Demo-<Slug>).
 const s = (sec: number) => Math.round(sec * FPS);
@@ -383,6 +384,7 @@ const DEMOS: {id: string; C: React.FC; at: number; dur: number}[] = [
   {id: 'Demo-DocumentsManagerQhseMetro', C: DocumentsManagerQhseMetro, at: 88.0, dur: 22.0},
   {id: 'Demo-DuerpPdpPpspsMetro', C: DuerpPdpPpspsMetro, at: 205.8, dur: 16.0},
   {id: 'Demo-IdentifierDangersMetro', C: IdentifierDangersMetro, at: 237.0, dur: 25.0},
+  {id: 'Demo-PromoParcoursIphone', C: PromoParcoursIphoneDemo, at: 9.7, dur: 8.0},
 ];
 
 export const LibraryDemos: React.FC = () => (
