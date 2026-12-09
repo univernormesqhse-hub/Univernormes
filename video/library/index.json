@@ -1,6 +1,6 @@
 {
  "generated": "build-library.mjs — ne pas éditer",
- "count": 210,
+ "count": 211,
  "items": [
   {
    "section": "templates",
@@ -2741,6 +2741,33 @@
    "hash": "f8abb3c971fb",
    "path": "assets/jauge-compteur-100/index.md",
    "preview": "assets/jauge-compteur-100/preview.mp4"
+  },
+  {
+   "section": "assets",
+   "slug": "kit-cinema-2d",
+   "name": "Kit « cinéma 2D » — caméra virtuelle, site isométrique, engrenages, orbite, loupe, FLIP",
+   "description": "Dix-neuf techniques de motion design avancées, toutes en 2D, pilotées par le temps de la voix. Caméra virtuelle `CamWorld` qui survole un monde plus grand que le cadre (trajectoire lissée, zoom logarithmique, flou de bougé calculé sur la vitesse), plan de site isométrique `IsoSite` (bâtiments extrudés, périmètre en fourmis marchantes), engrenages `GearTrain` à rapports de dents réels et calage de phase, orbite en pseudo-profondeur `OrbitSystem` (la planète citée vient devant, satellites qui se déplient), loupe optique `Lens` (copie agrandie découpée dans un disque mobile), tableau trié en FLIP `RankSort`, carte de processus à flux `FlowRail` avec jeton, avant / après à poignée `SplitSlider`, forme qui se transforme `MorphBadge`, roue PDCA `CycleWheel`, entonnoir à feuilles `Funnel`, signature à la plume `Signature`, fléchette en parabole `TargetShot`, jeune pousse `SproutGrow`, tableau de bord qui se construit `DashBuild`, onde de choc `ShockRing`, volet liquide `WaveWipe`, tracé `InkPath`, typographie cinétique surlignée `HiliteText`.",
+   "quand": "Capsules longues qui demandent une mise en scène « haut de gamme » sur le modèle métro (méthode en étapes, déploiement d'un système, cartographie, parties intéressées, objectifs). À poser dans la zone de contenu (y 450–1340) ; ne remplace ni la bordure barrière, ni le métro, ni les bandeaux.",
+   "component": "src/cinemaKit/kit4.tsx",
+   "demo": "Demo-DeployerQhseCinema2D",
+   "audio": null,
+   "tags": [
+    "cinéma",
+    "caméra",
+    "isométrique",
+    "engrenages",
+    "orbite",
+    "loupe",
+    "flip",
+    "pdca",
+    "signature",
+    "entonnoir",
+    "métro",
+    "déploiement"
+   ],
+   "hash": "e56e821bf08b",
+   "path": "assets/kit-cinema-2d/index.md",
+   "preview": null
   },
   {
    "section": "assets",
