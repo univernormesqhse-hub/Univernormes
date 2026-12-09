@@ -100,7 +100,7 @@ export const ToggleList: React.FC<{over: string; title: string; items: {at: numb
         const k = ramp(t, it.at, it.at + 0.28, easeInOut), hap = t >= it.at && t < it.at + 0.2 ? Math.sin((t - it.at) * 120) * 3 : 0;
         return <div key={i} style={{display: 'flex', alignItems: 'center', gap: 18, padding: '22px 20px', borderTop: i ? '1px solid #E2E8F0' : undefined}}>
           <div style={{width: 64, height: 64, borderRadius: 16, background: it.c, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 34, color: '#fff', fontWeight: 900, flexShrink: 0}}>{it.icon}</div>
-          <div style={{flex: 1, minWidth: 0}}><div style={{fontSize: 30, fontWeight: 800, color: '#0F172A'}}>{it.label}</div><div style={{fontSize: 19, fontWeight: 600, color: '#64748B', lineHeight: 1.2}}>{it.sub}</div></div>
+          <div style={{flex: 1, minWidth: 0}}><div style={{fontSize: 26, fontWeight: 800, color: '#0F172A', lineHeight: 1.1}}>{it.label}</div><div style={{fontSize: 18, fontWeight: 600, color: '#64748B', lineHeight: 1.2}}>{it.sub}</div></div>
           <div style={{width: 92, height: 54, borderRadius: 27, background: `rgb(${lerp(203, 34, k)},${lerp(213, 197, k)},${lerp(225, 94, k)})`, position: 'relative', flexShrink: 0, transform: `translateX(${hap}px)`}}>
             <div style={{position: 'absolute', top: 4, left: 4 + 38 * k, width: 46, height: 46, borderRadius: 23, background: '#fff', boxShadow: '0 3px 8px rgba(0,0,0,0.25)'}} />
           </div>

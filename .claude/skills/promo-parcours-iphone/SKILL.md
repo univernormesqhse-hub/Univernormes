@@ -226,3 +226,20 @@ Règle de fond : les verdicts (conforme / écart), les dates et les libellés de
    - le titre à gauche, la marque à droite.
 
    La chaîne ffmpeg type est dans le dépôt : `video/scripts/promo-parcours-youtube.sh`.
+
+## 6. Kit 3 : catalogue des 100 motions iPhone, dans une capsule métro
+
+`references/kit3.tsx` (copie dans `video/src/promoParcoursIphone/kit3.tsx`) ajoute une famille d'effets par catégorie du catalogue des 100 motions :
+
+| Catégorie | Composants |
+|---|---|
+| Entrées et sorties | `dropPose` (n° 1, chute avec deux rebonds), `FaceIdUnlock` (n° 7), `HomeScreen` |
+| Gestes | `GhostTap` (n° 13-14), `ToggleList` (n° 21), `RiskSlider` (n° 23), `KeyboardType` (n° 24) |
+| Notifications | `Toast` succès / alerte critique (n° 31-32), `CountBadge` (n° 28) |
+| Parcours | `PhoneFan` + `LetterScreen` (n° 48, écrans en éventail) |
+| Transitions | `BrandWipe` (n° 61), `CircleReveal` (n° 60) |
+| Caméra et profondeur | `PopOut` (n° 75), `Glint` (n° 76) |
+| Données | `ActivityRings` (n° 82), `ScoreGauge` (n° 84, `hideValue` quand aucun chiffre n'est sourcé) |
+| Appel à l'action | `PressButton` (n° 91-92), `MarkerSlogan` (n° 99, police Patrick Hand) |
+
+Exemple complet sur le modèle à bordure barrière jaune et noire : `video/src/qhseIphoneMetro/QhseIphoneMetro.tsx` (« C'est quoi le QHSE ? »). Importer avec `import * as IP3 from '../promoParcoursIphone/kit3';` ; poser les écrans dans un téléphone de la zone de contenu (y 450 à 1340) et ne jamais afficher un chiffre que la voix ne donne pas.

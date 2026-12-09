@@ -10211,7 +10211,7 @@ const QiDem: React.FC = () => {
   return <>
     <Floaters icons={['Layers', 'ShieldCheck', 'Scale', 'TrendingUp', 'Smile', 'RefreshCw']} a={138.4} b={172.3} c={AT_O} />
     {t < 150.1 && <AtQuiz at={139.5} go={140.6} ans={147.7} out={149.9} q="Le QHSE, c'est surtout…" opts={[['A', 'Porter un casque'], ['B', 'Afficher des panneaux'], ['C', 'Une démarche globale']]} ok="C" refl="Bien au-delà des procédures" />}
-    {t >= 150.1 && t < 158.6 && <ShieldBands y={470} at={150.1} c={AT_O} title="LA DÉMARCHE PERMET DE" out={158.4} bands={[[151.3, 'Conformité', 'BadgeCheck', 'Des produits et services'], [153.8, 'Accidents', 'HardHat', 'Prévenir les accidents du travail'], [155.6, 'Santé', 'HeartPulse', 'Protéger la santé des travailleurs'], [157.5, 'Pollutions', 'Leaf', 'Prévenir les pollutions']]} />}
+    {t >= 150.1 && t < 158.6 && <ShieldBands y={470} at={150.1} c={AT_O} title="ELLE PERMET" out={158.4} bands={[[151.3, 'Conformité', 'BadgeCheck', 'Des produits et services'], [153.8, 'Accidents', 'HardHat', 'Prévenir les accidents du travail'], [155.6, 'Santé', 'HeartPulse', 'Protéger la santé des travailleurs'], [157.5, 'Pollutions', 'Leaf', 'Prévenir les pollutions']]} />}
     <IP3.BrandWipe at={158.3} box={BOX} colors={[NAVY, AT_G, AT_O]} />
     <IPh a={158.6} b={172.2} y={1050} w={300}><PlainScreen over="ELLE IMPOSE AUSSI" title="De respecter" c={AT_O} glint={159.2} /></IPh>
     {t >= 158.6 && t < 172.3 && <QWin a={158.6} b={172.1}>
@@ -10273,7 +10273,7 @@ const QiEnd: React.FC = () => {
       <PollCard y={470} at={245.4} q="Quel est le domaine le plus négligé en entreprise ?" opts={[[245.7, 0], [246.4, 1], [247.3, 2], [247.9, 3]]} cta={248.6} out={249.9} />
       {t >= 248.0 && <div style={{position: 'absolute', left: 540 - 320, top: 1200, zIndex: 12, opacity: 1 - prog(t, 249.6, 249.95)}}><IP3.PressButton at={248.0} press={249.1} text="Je réponds" done="Envoyé" c={AT_O} /></div>}
     </>}
-    <AtFiche at={250.0} />
+    {t < 256.4 && <AtFiche at={250.0} />}
     {t >= 256.0 && <div style={{position: 'absolute', left: 90, top: 640, width: 900, zIndex: 22, ...nb('#fff', 7), borderColor: NBK, boxShadow: `10px 10px 0 ${AT_O}`, padding: '40px 20px', transform: `scale(${Math.min(1.04, sp(t, 256.0, 9, 12))})`}}>
       <div style={{fontFamily: MONO, fontWeight: 800, fontSize: 22, letterSpacing: 4, color: AT_O, textAlign: 'center', marginBottom: 10}}>UNIVERSNORMES</div>
       <IP3.MarkerSlogan at={256.3} dur={2.2} lines={["Des normes aujourd'hui,", 'un avenir durable demain']} size={70} c={NAVY} under={AT_O} />
