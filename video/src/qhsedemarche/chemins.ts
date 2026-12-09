@@ -1,6 +1,16 @@
 // Généré par tools/prepare-tableau.py : ne pas modifier à la main.
 import type {Chemin} from '../tableaublanc/TableauBlanc';
+import c01 from './01-chemin.json';
+import c02 from './02-chemin.json';
+import c03 from './03-chemin.json';
+import c04 from './04-chemin.json';
+import c06 from './06-chemin.json';
+import c07 from './07-chemin.json';
+import c08 from './08-chemin.json';
 import c19 from './19-chemin.json';
+import c20 from './20-chemin.json';
+import c21 from './21-chemin.json';
+import c22 from './22-chemin.json';
 import c23 from './23-chemin.json';
 import c24 from './24-chemin.json';
 import c25 from './25-chemin.json';
@@ -13,4 +23,4 @@ import c31 from './31-chemin.json';
 import c32 from './32-chemin.json';
 import c33 from './33-chemin.json';
 import c99 from './99-chemin.json';
-export const CHEMINS: Record<string, Chemin> = {'19': c19 as Chemin, '23': c23 as Chemin, '24': c24 as Chemin, '25': c25 as Chemin, '26': c26 as Chemin, '27': c27 as Chemin, '28': c28 as Chemin, '29': c29 as Chemin, '30': c30 as Chemin, '31': c31 as Chemin, '32': c32 as Chemin, '33': c33 as Chemin, '99': c99 as Chemin};
+export const CHEMINS: Record<string, Chemin> = {'01': c01 as Chemin, '02': c02 as Chemin, '03': c03 as Chemin, '04': c04 as Chemin, '06': c06 as Chemin, '07': c07 as Chemin, '08': c08 as Chemin, '19': c19 as Chemin, '20': c20 as Chemin, '21': c21 as Chemin, '22': c22 as Chemin, '23': c23 as Chemin, '24': c24 as Chemin, '25': c25 as Chemin, '26': c26 as Chemin, '27': c27 as Chemin, '28': c28 as Chemin, '29': c29 as Chemin, '30': c30 as Chemin, '31': c31 as Chemin, '32': c32 as Chemin, '33': c33 as Chemin, '99': c99 as Chemin};
