@@ -90,7 +90,7 @@ export const GhostTap: React.FC<{at: number; x: number; y: number; r?: number; c
 };
 
 /* ───────── GESTES — 21. interrupteurs : chaque ligne bascule du gris au vert avec un petit retour haptique ───────── */
-export const ToggleList: React.FC<{over: string; title: string; items: {at: number; label: string; sub: string; icon: string; c: string}[]}> = ({over, title, items}) => {
+export const ToggleList: React.FC<{over: string; title: string; items: {at: number; label: string; sub: string; icon: React.ReactNode; c: string}[]}> = ({over, title, items}) => {
   const t = useT();
   return <div style={{position: 'absolute', inset: 0, background: '#F2F4F8', fontFamily: FONT, padding: '110px 26px 0'}}>
     <div style={{fontSize: 20, fontWeight: 800, letterSpacing: 3, color: '#64748B'}}>{over}</div>
@@ -220,7 +220,7 @@ export const CircleReveal: React.FC<{at: number; x: number; y: number; dur?: num
 };
 
 /* ───────── PROFONDEUR — 75. éléments qui jaillissent de l'écran (arcs + ombre qui s'élargit) ───────── */
-export const PopOut: React.FC<{x: number; y: number; items: {at: number; icon: string; label: string; dx: number; dy: number; c: string}[]}> = ({x, y, items}) => {
+export const PopOut: React.FC<{x: number; y: number; items: {at: number; icon: React.ReactNode; label: string; dx: number; dy: number; c: string}[]}> = ({x, y, items}) => {
   const t = useT(); const {fps} = useVideoConfig();
   return <>{items.map((it, i) => {
     if (t < it.at) return null;
@@ -257,7 +257,7 @@ export const ActivityRings: React.FC<{rings: {at: number; to: number; c: string;
 };
 
 /* ───────── DONNÉES — 84. jauge de score : l'aiguille balaie jusqu'au score, le chiffre défile ───────── */
-export const ScoreGauge: React.FC<{at: number; to: number; max?: number; label: string; size?: number; dur?: number}> = ({at, to, max = 100, label, size = 520, dur = 1.6}) => {
+export const ScoreGauge: React.FC<{at: number; to: number; max?: number; label: string; size?: number; dur?: number; hideValue?: boolean}> = ({at, to, max = 100, label, size = 520, dur = 1.6, hideValue = false}) => {
   const t = useT();
   const k = ramp(t, at, at + dur, easeInOut) * (to / max), R = size / 2 - 30, cx = size / 2, cy = size / 2 + 10;
   const ang = Math.PI * (1 - k), nx = cx + Math.cos(ang) * (R - 40), ny = cy - Math.sin(ang) * (R - 40);
@@ -267,7 +267,7 @@ export const ScoreGauge: React.FC<{at: number; to: number; max?: number; label: 
       <path d={arc(0, 0.34)} stroke="#EF4444" strokeWidth={34} fill="none" /><path d={arc(0.34, 0.67)} stroke="#F59E0B" strokeWidth={34} fill="none" /><path d={arc(0.67, 1)} stroke="#22C55E" strokeWidth={34} fill="none" />
       <line x1={cx} y1={cy} x2={nx} y2={ny} stroke="#0F172A" strokeWidth={12} strokeLinecap="round" /><circle cx={cx} cy={cy} r={20} fill="#0F172A" />
     </svg>
-    <div style={{position: 'absolute', left: 0, right: 0, top: size * 0.24, textAlign: 'center', fontWeight: 900, fontSize: size * 0.17, color: '#0F172A'}}>{Math.round(k * max)}<span style={{fontSize: size * 0.07, color: '#64748B'}}>/{max}</span></div>
+    {!hideValue && <div style={{position: 'absolute', left: 0, right: 0, top: size * 0.24, textAlign: 'center', fontWeight: 900, fontSize: size * 0.17, color: '#0F172A'}}>{Math.round(k * max)}<span style={{fontSize: size * 0.07, color: '#64748B'}}>/{max}</span></div>}
     <div style={{position: 'absolute', left: 0, right: 0, bottom: -6, textAlign: 'center', fontWeight: 800, fontSize: size * 0.06, color: '#475569'}}>{label}</div>
   </div>;
 };
