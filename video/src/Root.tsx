@@ -3,6 +3,7 @@ import {SuperviseurHSE, TOTAL_FRAMES} from './SuperviseurHSE';
 import {FPS} from './theme';
 import {CategoriesEpi, CATEGORIESEPI_FRAMES} from './categoriesepi/CategoriesEpi';
 import {CategoriesEpiCouverture} from './categoriesepi/Couverture';
+import {DangerRisque, DANGERRISQUE_FRAMES} from './dangerrisque/DangerRisque';
 import {Iso45001TB, ISO45001TB_FRAMES} from './iso45001tb/Iso45001TB';
 import {QhseDemarche, QHSEDEMARCHE_FRAMES} from './qhsedemarche/QhseDemarche';
 import {ResponsableHse, RESPONSABLEHSE_FRAMES} from './responsablehse/ResponsableHse';
@@ -259,6 +260,7 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="ResponsableHseTB" component={ResponsableHse} durationInFrames={RESPONSABLEHSE_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="QhseDemarcheTB" component={QhseDemarche} durationInFrames={QHSEDEMARCHE_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="Iso45001TB" component={Iso45001TB} durationInFrames={ISO45001TB_FRAMES} fps={FPS} width={1080} height={1920} />
+  <Composition id="DangerRisqueTB" component={DangerRisque} durationInFrames={DANGERRISQUE_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="NeufPrincipesTB" component={NeufPrincipes} durationInFrames={PRINCIPES_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="ResponsableQhseTB" component={ResponsableQhse} durationInFrames={RESPQHSE_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="NormeStandardTB" component={NormeStandard} durationInFrames={NORMESTD_FRAMES} fps={FPS} width={1080} height={1920} />
