@@ -14,7 +14,7 @@ import {Main, TB} from './TableauBlanc';
 export const DUREE_COUVERTURE = 1.2;
 const ORANGE = TB.etiquette;
 
-export type CouvertureProps = {lignes: string[]; badge: string; accroche: string; images: string[]; modele?: 'collage' | 'dico' | 'duel' | 'parcours' | 'metier' | 'sigles' | 'roles'; mots?: string[]};
+export type CouvertureProps = {lignes: string[]; badge: string; accroche: string; images: string[]; modele?: 'collage' | 'dico' | 'duel' | 'parcours' | 'metier' | 'sigles' | 'roles' | 'temple'; mots?: string[]};
 
 const Ligne: React.FC<{texte: string; taille: number}> = ({texte, taille}) => {
   const morceaux = texte.split('*');
@@ -165,6 +165,7 @@ const CouvMetier: React.FC<CouvertureProps> = ({lignes, accroche, badge, images,
 };
 
 export const Couverture: React.FC<CouvertureProps> = (props) => {
+  if (props.modele === 'temple') return <CouvTemple {...props} />;
   if (props.modele === 'roles') return <CouvRoles {...props} />;
   if (props.modele === 'sigles') return <CouvSigles {...props} />;
   if (props.modele === 'metier') return <CouvMetier {...props} />;
@@ -304,6 +305,48 @@ const CouvRoles: React.FC<CouvertureProps> = ({lignes, badge, accroche, images, 
       </div>
       <div style={{position: 'absolute', left: 650, top: 1500}}>
         <div style={{background: JAUNE, color: NAVY, fontFamily: sansFont, fontWeight: 900, fontSize: 40, padding: '14px 28px', borderRadius: 16, transform: 'rotate(-3deg)', width: 340, textAlign: 'center'}}>{badge.replace(/\*/g, '')}</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** Temple : fond crème, fronton marine portant le titre, 4 piliers colorés (une lettre + un mot chacun), socle, illustration en médaillon. */
+const CouvTemple: React.FC<CouvertureProps> = ({lignes, badge, accroche, images, mots = []}) => {
+  const t = useT();
+  const couleurs = ['#2F6FDE', '#1FA67A', '#E0453A', '#3E9B3A'];
+  const n = mots.length || 4;
+  const larg = 200, gap = (940 - n * larg) / (n - 1);
+  return (
+    <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 40%, #FFFDF6, #F1E9D6 80%)'}}>
+      <ZoneLogo />
+      <div style={{position: 'absolute', left: 0, right: 0, top: 300, textAlign: 'center', fontFamily: sansFont, fontWeight: 800, fontSize: 40, color: ORANGE}}>{accroche}</div>
+      <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
+        <polygon points="540,370 1030,640 50,640" fill={NAVY} />
+        <rect x={40} y={640} width={1000} height={36} fill="#0A2152" />
+        <rect x={40} y={1310} width={1000} height={40} fill="#0A2152" />
+        <rect x={10} y={1350} width={1060} height={40} fill={NAVY} />
+      </svg>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 470, textAlign: 'center'}}>
+        {lignes.map((l, i) => (
+          <div key={i} style={{fontFamily: sansFont, fontWeight: 900, fontSize: i ? 58 : 84, lineHeight: 1.05, color: '#fff', letterSpacing: -1}}>
+            {l.split('*').map((m, k) => <span key={k} style={k % 2 ? {color: '#FFD23F'} : undefined}>{m}</span>)}
+          </div>
+        ))}
+      </div>
+      {mots.map((m, i) => {
+        const p = prog(t, i * 0.05, 0.3 + i * 0.05, easeOut);
+        return (
+          <div key={m} style={{position: 'absolute', left: 70 + i * (larg + gap), top: 676 + (1 - p) * 634, width: larg, height: 634 * p, overflow: 'hidden', background: couleurs[i % 4], boxShadow: 'inset -18px 0 0 rgba(0,0,0,0.15)', display: 'flex', flexDirection: 'column', alignItems: 'center', paddingTop: 30, boxSizing: 'border-box'}}>
+            <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 150, lineHeight: 1, color: '#fff'}}>{m[0]}</div>
+            <div style={{fontFamily: sansFont, fontWeight: 800, fontSize: m.length > 10 ? 22 : 30, color: '#fff', marginTop: 10}}>{m}</div>
+          </div>
+        );
+      })}
+      <div style={{position: 'absolute', left: 540, top: 1470, width: 300, height: 300, transform: 'translate(-50%, 0) rotate(-3deg)', background: '#fff', borderRadius: 24, padding: 10, boxSizing: 'border-box', border: `6px solid ${ORANGE}`}}>
+        <Img src={staticFile(images[0])} style={{width: '100%', height: '100%', objectFit: 'contain'}} />
+      </div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1405, display: 'flex', justifyContent: 'center'}}>
+        <div style={{background: ORANGE, color: '#fff', fontFamily: sansFont, fontWeight: 900, fontSize: 40, padding: '12px 30px', borderRadius: 999, zIndex: 2}}>{badge.replace(/\*/g, '')}</div>
       </div>
     </AbsoluteFill>
   );
