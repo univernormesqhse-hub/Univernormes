@@ -28,4 +28,4 @@ const D: DonneesCapsule = {
   ],
 };
 export const DANGERRISQUE_FRAMES = s(D.fin + DUREE_COUVERTURE);
-export const DangerRisque: React.FC = () => <CapsuleVoix d={D} />;
+export const DangerRisqueTB: React.FC = () => <CapsuleVoix d={D} />;
