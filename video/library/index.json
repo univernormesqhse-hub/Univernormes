@@ -1,6 +1,6 @@
 {
  "generated": "build-library.mjs — ne pas éditer",
- "count": 215,
+ "count": 216,
  "items": [
   {
    "section": "templates",
@@ -2793,6 +2793,33 @@
    ],
    "hash": "e56e821bf08b",
    "path": "assets/kit-cinema-2d/index.md",
+   "preview": null
+  },
+  {
+   "section": "assets",
+   "slug": "kit-indicateurs-qualite",
+   "name": "Kit « indicateurs qualité » — jauge, couloir de trajectoire, données brutes, pont fait / résultat, radar à angle mort, triangle des dimensions, anneau de KPI, grille d'étapes",
+   "description": "Habillage premium sur fond studio blanc pour parler de mesure et de pilotage. `DialGauge` est une jauge à aiguille qui vit en permanence et peut « mourir » (indicateur stérile, passage en gris). `Corridor` fait suivre à un point une trajectoire de processus entre deux limites. `DataStream` fait défiler des colonnes de données brutes puis les fige. `FactBridge` relie un fait observable à un résultat attendu et verrouille un signe égal. `BlindRadar` balaie un radar dont un secteur noir, l'angle mort, s'élargit. `DimTriangle` fait tourner le triangle efficacité / efficience / adaptabilité pour amener la dimension active en haut, avec une bille qui cherche l'équilibre et une secousse sur « encaisser les chocs ». `KpiRing` extrude le segment du KPI actif, sans pourcentage. `StepGrid` allume six étapes en serpentin et peut mettre l'une d'elles en avant.",
+   "quand": "Capsules indicateurs, KPI, tableaux de bord, surveillance et mesure (ISO 9001 § 9.1), NF X50-171, déploiement d'indicateurs. Garder la bordure barrière, le métro et les bandeaux.",
+   "component": "src/cinemaKit/kit8.tsx",
+   "demo": "Demo-IndicateursQualite",
+   "audio": null,
+   "tags": [
+    "indicateur",
+    "kpi",
+    "tableau de bord",
+    "jauge",
+    "mesure",
+    "surveillance",
+    "iso 9001",
+    "nf x50-171",
+    "efficacité",
+    "efficience",
+    "adaptabilité",
+    "métro"
+   ],
+   "hash": "09fd63d96315",
+   "path": "assets/kit-indicateurs-qualite/index.md",
    "preview": null
   },
   {
