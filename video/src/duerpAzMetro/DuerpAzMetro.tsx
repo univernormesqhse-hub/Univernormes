@@ -10251,7 +10251,7 @@ const DzErrors: React.FC<{y: number; items: [number, string, string, string][]}>
       <QdIc n={ic} s={84} c={on ? NAVY : '#CBD5E1'} />
       <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 36, color: on ? INK : '#94A3B8', lineHeight: 1.1}}>{l}</div>
       <div style={{fontFamily: sansFont, fontWeight: 700, fontSize: 23, color: '#64748B', lineHeight: 1.15, opacity: on ? 1 : 0}}>{sub}</div>
-      {on && <div style={{position: 'absolute', right: 16, top: 14, width: 62, height: 62, borderRadius: 31, background: AT_R, border: `4px solid ${NBK}`, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${Math.min(1.12, sp(t, a + 0.3, 9, 10))})`}}><QdIc n="X" s={40} /></div>}
+      {on && <div style={{position: 'absolute', right: 16, top: 14, width: 62, height: 62, borderRadius: 31, background: AT_R, border: `4px solid ${NBK}`, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${Math.min(1.12, sp(t, a + 0.3, 9, 10))})`}}><QdIc n="CircleX" s={44} /></div>}
     </div>;
   })}</>;
 };
