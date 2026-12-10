@@ -350,6 +350,7 @@ import {DeployerQhseMetro, DEPLOYER_QHSE_METRO_FRAMES} from './deployerQhseMetro
 import {ProQhseZeroMetro, PRO_QHSE_ZERO_METRO_FRAMES} from './proQhseZeroMetro/ProQhseZeroMetro';
 import {AnalyseRisquesMetro, ANALYSE_RISQUES_METRO_FRAMES} from './analyseRisquesMetro/AnalyseRisquesMetro';
 import {DuerpPremiumMetro, DUERP_PREMIUM_METRO_FRAMES} from './duerpPremiumMetro/DuerpPremiumMetro';
+import {PdcaIso9001Metro, PDCA_ISO9001_METRO_FRAMES} from './pdcaIso9001Metro/PdcaIso9001Metro';
 import {PromoParcoursIphoneDemo, DEMO_FRAMES as PROMO_PARCOURS_FRAMES} from './promoParcoursIphone/Demo';
 import {PromoParcoursIphoneLong, LONG_FRAMES as PROMO_PARCOURS_LONG_FRAMES} from './promoParcoursIphone/Long';
 import {PromoFormationQhse, PROMO_FORMATION_FRAMES} from './promoFormationQhse/PromoFormationQhse';
@@ -731,6 +732,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ProQhseZeroMetro" component={ProQhseZeroMetro} durationInFrames={PRO_QHSE_ZERO_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="AnalyseRisquesMetro" component={AnalyseRisquesMetro} durationInFrames={ANALYSE_RISQUES_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="DuerpPremiumMetro" component={DuerpPremiumMetro} durationInFrames={DUERP_PREMIUM_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
+    <Composition id="PdcaIso9001Metro" component={PdcaIso9001Metro} durationInFrames={PDCA_ISO9001_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="PromoParcoursIphoneDemo" component={PromoParcoursIphoneDemo} durationInFrames={PROMO_PARCOURS_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="PromoParcoursIphoneLong" component={PromoParcoursIphoneLong} durationInFrames={PROMO_PARCOURS_LONG_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="PromoFormationQhse" component={PromoFormationQhse} durationInFrames={PROMO_FORMATION_FRAMES} fps={FPS} width={1080} height={1920} />
