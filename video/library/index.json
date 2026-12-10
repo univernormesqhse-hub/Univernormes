@@ -1,6 +1,6 @@
 {
  "generated": "build-library.mjs — ne pas éditer",
- "count": 217,
+ "count": 218,
  "items": [
   {
    "section": "templates",
@@ -1680,7 +1680,7 @@
     "erreurs",
     "métro"
    ],
-   "hash": "93fc023a30ed",
+   "hash": "0963a087acae",
    "path": "assets/dossier-duerp-construction/index.md",
    "preview": null
   },
@@ -2599,6 +2599,32 @@
    "hash": "0fe01a8042c6",
    "path": "assets/indicateurs-qhse/index.md",
    "preview": "assets/indicateurs-qhse/preview.mp4"
+  },
+  {
+   "section": "assets",
+   "slug": "inspection-terrain-loupe",
+   "name": "Inspection de terrain — loupe sur site isométrique, rail des 7 étapes, observation → risque, curseurs de critères, rapport, tableau de suivi, cinq erreurs",
+   "description": "Habillage premium sur fond studio blanc pour une méthode d'inspection. `K.Lens` balaie un site isométrique pendant que `InPins` épingle les anomalies une à une. `InSteps` est un rail de sept étapes numérotées qui sert de fil rouge : l'étape active grossit et pulse en rouge. `InMap` relie une observation à son risque par une flèche qui se trace. `InCriteria` fait glisser des curseurs vert-orange-rouge sans aucune valeur. `InReport` remplit un rapport d'inspection champ par champ. `InTracker` fait évoluer les statuts d'un tableau de suivi (à faire, en cours, réalisé, vérifié terrain). `InTeam` empile les rôles de l'équipe. `InErrors` allume cinq erreurs en grille.",
+   "quand": "Capsules inspection, visite de sécurité, ronde terrain, audit ou inspection, méthode en étapes, suivi d'actions correctives. Garder la bordure barrière, le métro et les bandeaux.",
+   "component": "src/inspectionSecuriteMetro/InspectionSecuriteMetro.tsx",
+   "demo": "Demo-InspectionTerrain",
+   "audio": null,
+   "tags": [
+    "inspection",
+    "terrain",
+    "loupe",
+    "anomalie",
+    "danger",
+    "risque",
+    "rapport",
+    "suivi",
+    "actions correctives",
+    "iso 45001",
+    "métro"
+   ],
+   "hash": "0e7c0108af61",
+   "path": "assets/inspection-terrain-loupe/index.md",
+   "preview": null
   },
   {
    "section": "assets",
