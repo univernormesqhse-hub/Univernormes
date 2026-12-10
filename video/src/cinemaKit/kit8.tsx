@@ -61,7 +61,7 @@ export const Corridor: React.FC<{x: number; y: number; w: number; h: number; at:
     </svg>
     <div style={{position: 'absolute', left: 0, top: -8, fontFamily: MONO4, fontWeight: 800, fontSize: 18, letterSpacing: 3, color: '#D7263D', opacity: draw}}>LIMITE HAUTE</div>
     <div style={{position: 'absolute', left: 0, bottom: -12, fontFamily: MONO4, fontWeight: 800, fontSize: 18, letterSpacing: 3, color: '#D7263D', opacity: draw}}>LIMITE BASSE</div>
-    {lock !== undefined && t >= lock && <div style={{position: 'absolute', right: 0, top: h / 2 - 40, transform: `scale(${Math.min(1.06, pop(t, lock, 30, 10, 170))})`}}><span style={{display: 'inline-block', background: '#14A35A', color: '#fff', border: `4px solid ${INK4}`, borderRadius: 14, padding: '8px 16px', fontFamily: ff, fontWeight: 900, fontSize: 28}}>Aucune dérive</span></div>}
+    {lock !== undefined && t >= lock && <div style={{position: 'absolute', right: 0, top: -76, transform: `scale(${Math.min(1.06, pop(t, lock, 30, 10, 170))})`}}><span style={{display: 'inline-block', background: '#14A35A', color: '#fff', border: `4px solid ${INK4}`, borderRadius: 14, padding: '8px 16px', fontFamily: ff, fontWeight: 900, fontSize: 28}}>Aucune dérive</span></div>}
   </div>;
 };
 
@@ -91,11 +91,11 @@ export const FactBridge: React.FC<{y: number; left: [number, string, string, str
   const locked = t >= lock;
   return <div style={{position: 'absolute', inset: 0, opacity: kitFade(t, out)}}>
     <svg width={1080} height={1920} style={{position: 'absolute'}}>
-      <path d={`M 440 ${y + 210} C 500 ${y + 120}, 580 ${y + 120}, 640 ${y + 210}`} fill="none" stroke={INK4} strokeWidth={8} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - k} />
-      <path d={`M 440 ${y + 230} C 500 ${y + 320}, 580 ${y + 320}, 640 ${y + 230}`} fill="none" stroke={INK4} strokeWidth={8} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - k} />
+      <path d={`M 460 ${y + 210} C 510 ${y + 120}, 570 ${y + 120}, 620 ${y + 210}`} fill="none" stroke={INK4} strokeWidth={8} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - k} />
+      <path d={`M 460 ${y + 230} C 510 ${y + 320}, 570 ${y + 320}, 620 ${y + 230}`} fill="none" stroke={INK4} strokeWidth={8} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - k} />
     </svg>
-    {card(left, 50, '#F28C28')}
-    {card(right, 650, '#1F5BD8')}
+    {card(left, 80, '#F28C28')}
+    {card(right, 620, '#1F5BD8')}
     {locked && <div style={{position: 'absolute', left: 490, top: y + 170, width: 100, height: 100, borderRadius: 50, background: '#FFD43B', border: `6px solid ${INK4}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: ff, fontWeight: 900, fontSize: 64, color: INK4, transform: `scale(${Math.min(1.1, pop(t, lock, 30, 9, 170))})`}}>=</div>}
   </div>;
 };

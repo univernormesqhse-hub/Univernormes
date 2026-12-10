@@ -10168,10 +10168,10 @@ const IxNone: React.FC<{y: number; items: [number, string, string][]}> = ({y, it
   return <>{items.map(([a, l, ic], i) => {
     const q = Math.min(1.05, sp(t, a - 0.4, 9, 12)), k = prog(t, a, a + 0.35, easeOut);
     if (q <= 0) return null;
-    return <div key={l} style={{position: 'absolute', left: 520, top: y + i * 150, width: 500, height: 120, ...nb('#fff', 5), borderColor: NBK, boxShadow: `6px 6px 0 ${AT_R}`, display: 'flex', alignItems: 'center', gap: 16, padding: '0 22px', transform: `scale(${q}) translateX(${(1 - Math.min(1, q)) * 200}px)`, opacity: lerp(1, 0.55, k), zIndex: 8}}>
+    return <div key={l} style={{position: 'absolute', left: 500, top: y + i * 150, width: 480, height: 120, ...nb('#fff', 5), borderColor: NBK, boxShadow: `6px 6px 0 ${AT_R}`, display: 'flex', alignItems: 'center', gap: 16, padding: '0 22px', transform: `scale(${q}) translateX(${(1 - Math.min(1, q)) * 200}px)`, opacity: lerp(1, 0.55, k), zIndex: 8}}>
       <QdIc n={ic} s={54} c={AT_R} /><span style={{fontFamily: sansFont, fontWeight: 900, fontSize: 36, color: INK}}>{l}</span>
-      <svg width={500} height={120} style={{position: 'absolute', left: 0, top: 0}}><line x1={20} y1={64} x2={20 + 460 * k} y2={56} stroke={AT_R} strokeWidth={10} strokeLinecap="round" /></svg>
-      <div style={{position: 'absolute', right: -18, top: -18, width: 56, height: 56, borderRadius: 28, background: AT_G, border: `4px solid ${NBK}`, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${Math.min(1.1, sp(t, a + 0.3, 9, 11))})`}}><QdIc n="Check" s={34} /></div>
+      <svg width={480} height={120} style={{position: 'absolute', left: 0, top: 0}}><line x1={20} y1={64} x2={20 + 440 * k} y2={56} stroke={AT_R} strokeWidth={10} strokeLinecap="round" /></svg>
+      <div style={{position: 'absolute', right: 6, top: -22, width: 56, height: 56, borderRadius: 28, background: AT_G, border: `4px solid ${NBK}`, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${Math.min(1.1, sp(t, a + 0.3, 9, 11))})`}}><QdIc n="Check" s={34} /></div>
     </div>;
   })}</>;
 };
@@ -10190,8 +10190,8 @@ const IxMiniGauges: React.FC<{y: number; at: number}> = ({y, at}) => {
     if (q <= 0) return null;
     const v = 0.3 + 0.15 * Math.sin(t * (1.3 + i * 0.4) + i) + 0.1 * Math.sin(t * 3.1 + i * 2);
     const a = Math.PI * (1 + v), cx = 120, cy = 110;
-    return <div key={i} style={{position: 'absolute', left: 60 + (i % 3) * 330, top: y + Math.floor(i / 3) * 210, width: 300, height: 180, ...nb('#fff', 4), borderColor: NBK, boxShadow: `5px 5px 0 ${AT_B}`, transform: `scale(${q})`, zIndex: 8}}>
-      <svg width={300} height={180} style={{position: 'absolute', left: 30}}><path d={`M ${cx - 90} ${cy} A 90 90 0 0 1 ${cx + 90} ${cy}`} fill="none" stroke="#E2E8F0" strokeWidth={22} /><path d={`M ${cx - 90} ${cy} A 90 90 0 0 1 ${cx + Math.cos(Math.PI * 1.55) * 90} ${cy + Math.sin(Math.PI * 1.55) * 90}`} fill="none" stroke={AT_G} strokeWidth={22} /><line x1={cx} y1={cy} x2={cx + Math.cos(a) * 78} y2={cy + Math.sin(a) * 78} stroke={NBK} strokeWidth={6} strokeLinecap="round" /><circle cx={cx} cy={cy} r={10} fill={AT_R} stroke={NBK} strokeWidth={3} /></svg>
+    return <div key={i} style={{position: 'absolute', left: 75 + (i % 3) * 315, top: y + Math.floor(i / 3) * 210, width: 290, height: 180, ...nb('#fff', 4), borderColor: NBK, boxShadow: `5px 5px 0 ${AT_B}`, transform: `scale(${q})`, zIndex: 8}}>
+      <svg width={290} height={180} style={{position: 'absolute', left: 25}}><path d={`M ${cx - 90} ${cy} A 90 90 0 0 1 ${cx + 90} ${cy}`} fill="none" stroke="#E2E8F0" strokeWidth={22} /><path d={`M ${cx - 90} ${cy} A 90 90 0 0 1 ${cx + Math.cos(Math.PI * 1.55) * 90} ${cy + Math.sin(Math.PI * 1.55) * 90}`} fill="none" stroke={AT_G} strokeWidth={22} /><line x1={cx} y1={cy} x2={cx + Math.cos(a) * 78} y2={cy + Math.sin(a) * 78} stroke={NBK} strokeWidth={6} strokeLinecap="round" /><circle cx={cx} cy={cy} r={10} fill={AT_R} stroke={NBK} strokeWidth={3} /></svg>
       <div style={{position: 'absolute', left: 0, right: 0, bottom: 10, textAlign: 'center', fontFamily: MONO, fontWeight: 800, fontSize: 16, letterSpacing: 2, color: '#64748B'}}>INDICATEUR INTERNE {i + 1}</div>
     </div>;
   })}</>;
@@ -10386,7 +10386,7 @@ const IxP4: React.FC = () => {
     </IxWin>
     <IxWin a={174.8} b={197.6}>
       <PopChip x={540} y={480} at={174.9} l="Équilibrer trois dimensions" c={NAVY} ic="Scale" fs={30} />
-      <K8.DimTriangle cx={540} cy={820} r={250} at={175.2} shake={194.8} ff={sansFont} dims={[[179.5, 'Efficacité', AT_B, <QdIc n="Target" s={80} />], [184.4, 'Efficience', AT_G, <QdIc n="Coins" s={80} />], [190.3, 'Adaptabilité', AT_O, <QdIc n="Waves" s={80} />]]} />
+      <K8.DimTriangle cx={540} cy={860} r={230} at={175.2} shake={194.8} ff={sansFont} dims={[[179.5, 'Efficacité', AT_B, <QdIc n="Target" s={80} />], [184.4, 'Efficience', AT_G, <QdIc n="Coins" s={80} />], [190.3, 'Adaptabilité', AT_O, <QdIc n="Waves" s={80} />]]} />
       <IxDetail y={1140} end={197.6} items={[[180.8, 'Efficacité', 'Le processus atteint son but', AT_B, 'Target'], [185.4, 'Efficience', 'Sans drainer les ressources', AT_G, 'Coins'], [191.4, 'Adaptabilité', 'Le test ultime : encaisser les chocs', AT_O, 'Waves']]} />
     </IxWin>
     <IxWin a={197.7} b={221.9}>
@@ -10431,7 +10431,7 @@ const IxEnd: React.FC = () => {
     </IxWin>
     <IxWin a={274.8} b={280.3}>
       <K.HiliteText x={50} y={470} w={980} align="center" fs={56} words={[[274.8, 'Un'], [274.9, 'indicateur'], [275.4, "n'existe"], [276.0, 'que'], [276.7, "s'il"], [276.9, 'provoque'], [277.4, 'une'], [277.6, 'décision']]} hl={['décision']} />
-      <K8.DialGauge cx={540} cy={1020} r={250} at={275.0} keys={[[275.0, 0.2], [277.4, 0.9]]} ff={sansFont} />
+      <K8.DialGauge cx={540} cy={1020} r={250} at={275.0} keys={[[275.0, 0.1], [277.4, 0.45]]} ff={sansFont} />
       <Stamp2 x={540} y={1140} at={277.6} l="DÉCISION" c={AT_R} fs={64} rot={-6} />
     </IxWin>
     <IxWin a={280.4} b={OUTRO_AT}>
