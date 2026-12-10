@@ -1,6 +1,6 @@
 {
  "generated": "build-library.mjs — ne pas éditer",
- "count": 212,
+ "count": 213,
  "items": [
   {
    "section": "templates",
@@ -2767,6 +2767,33 @@
    ],
    "hash": "e56e821bf08b",
    "path": "assets/kit-cinema-2d/index.md",
+   "preview": null
+  },
+  {
+   "section": "assets",
+   "slug": "kit-infographies-cinematiques",
+   "name": "Kit « infographies cinématiques » — plan de machine-outil, barrières, matrice de criticité, phases, anticipation, supervision",
+   "description": "Direction artistique corporate éditoriale et motion technique, sur fond studio blanc. `MachineBlueprint` dessine trait par trait le plan d'une machine-outil (cotes, aplats acier, broche qui tourne, table qui va-et-vient), puis hachure la zone dangereuse, pose des renvois DANGER / RISQUE, fait approcher une main et peut fermer un protecteur. `BarrierLayers` montre un flux de danger arrêté par des barrières qui s'interposent une à une. `RiskHeatmap` révèle une matrice en vague diagonale, balaie les axes probabilité et gravité et pose la formule. `PhasePipeline` allume des phases en chevrons sur un panneau marine avec jauge lumineuse. `AnticipationLine` projette un faisceau depuis « maintenant » qui neutralise l'accident à venir. `LiveMonitor` affiche une supervision en temps réel (courbe qui défile, alertes détectées puis maîtrisées). `KineticWord` écrit un mot-titre lettre à lettre avec soulignement.",
+   "quand": "Capsules risques / prévention / sécurité machine au rendu « présentation de direction » ; danger vs risque, démarche d'analyse, cotation, plan d'action, culture proactive. Garder la bordure barrière, le métro et les bandeaux.",
+   "component": "src/cinemaKit/kit6.tsx",
+   "demo": "Demo-AnalyseRisquesCinematique",
+   "audio": null,
+   "tags": [
+    "infographie",
+    "corporate",
+    "machine",
+    "danger",
+    "risque",
+    "matrice",
+    "criticité",
+    "barrières",
+    "prévention",
+    "anticipation",
+    "supervision",
+    "métro"
+   ],
+   "hash": "040d37aa7e4c",
+   "path": "assets/kit-infographies-cinematiques/index.md",
    "preview": null
   },
   {

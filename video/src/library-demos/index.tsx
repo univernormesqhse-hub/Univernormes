@@ -61,6 +61,7 @@ import {IsoQuinzeRouleau} from '../isoQuinzeRouleau/IsoQuinzeRouleau';
 import {AiprAtexMetro} from '../aiprAtexMetro/AiprAtexMetro';
 import {DeployerQhseMetro} from '../deployerQhseMetro/DeployerQhseMetro';
 import {ProQhseZeroMetro} from '../proQhseZeroMetro/ProQhseZeroMetro';
+import {AnalyseRisquesMetro} from '../analyseRisquesMetro/AnalyseRisquesMetro';
 import {MethodesRisquesMetro} from '../methodesRisquesMetro/MethodesRisquesMetro';
 import {ProgrammeQhseMetro} from '../programmeQhseMetro/ProgrammeQhseMetro';
 import {Iso45001Metro} from '../iso45001Metro/Iso45001Metro';
@@ -391,6 +392,7 @@ const DEMOS: {id: string; C: React.FC; at: number; dur: number}[] = [
   {id: 'Demo-AuditChantierMetro', C: AuditChantierMetro, at: 186.8, dur: 48.0},
   {id: 'Demo-DeployerQhseCinema2D', C: DeployerQhseMetro, at: 120.6, dur: 35.0},
   {id: 'Demo-ProQhseZeroPremium', C: ProQhseZeroMetro, at: 381.4, dur: 30.0},
+  {id: 'Demo-AnalyseRisquesCinematique', C: AnalyseRisquesMetro, at: 50.2, dur: 22.0},
 ];
 
 export const LibraryDemos: React.FC = () => (
