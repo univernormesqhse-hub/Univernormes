@@ -10131,7 +10131,7 @@ const DxCross: React.FC<{at: number; shield: number}> = ({at, shield}) => {
     <div style={{position: 'absolute', left: CX - 130, top: CY - 130, width: 260, height: 260, borderRadius: 130, background: `rgba(215,38,61,${0.15 + hot * 0.25})`, border: `6px dashed ${AT_R}`, opacity: 1 - sk * 0.6}} />
     {lane(false, AT_B, 7, 0.32)}
     {lane(true, AT_O, 6, 0.28)}
-    <div style={{position: 'absolute', left: CX + 60, top: CY - 470, ...nb('#fff', 4), borderColor: NBK, boxShadow: `5px 5px 0 ${AT_O}`, padding: '8px 14px', display: 'flex', alignItems: 'center', gap: 10, transform: `scale(${Math.min(1.05, sp(t, at + 0.3, 9, 12))})`}}><QdIc n="Wrench" s={40} c={AT_O} /><div><div style={{fontFamily: MONO, fontWeight: 800, fontSize: 16, letterSpacing: 2, color: AT_O}}>ENTREPRISE EXTÉRIEURE</div><div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 26, color: INK}}>Maintenance chaudière</div></div></div>
+    <div style={{position: 'absolute', left: CX + 60, top: CY - 430, ...nb('#fff', 4), borderColor: NBK, boxShadow: `5px 5px 0 ${AT_O}`, padding: '8px 14px', display: 'flex', alignItems: 'center', gap: 10, transform: `scale(${Math.min(1.05, sp(t, at + 0.3, 9, 12))})`}}><QdIc n="Wrench" s={40} c={AT_O} /><div><div style={{fontFamily: MONO, fontWeight: 800, fontSize: 16, letterSpacing: 2, color: AT_O}}>ENTREPRISE EXTÉRIEURE</div><div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 26, color: INK}}>Maintenance chaudière</div></div></div>
     <div style={{position: 'absolute', left: 60, top: CY + 60, ...nb('#fff', 4), borderColor: NBK, boxShadow: `5px 5px 0 ${AT_B}`, padding: '8px 14px', display: 'flex', alignItems: 'center', gap: 10, transform: `scale(${Math.min(1.05, sp(t, at + 7.0, 9, 12))})`}}><QdIc n="Users" s={40} c={AT_B} /><div><div style={{fontFamily: MONO, fontWeight: 800, fontSize: 16, letterSpacing: 2, color: AT_B}}>SALARIÉS DE L'USINE</div><div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 26, color: INK}}>Activités habituelles</div></div></div>
     {sk > 0 && <div style={{position: 'absolute', left: CX - 90, top: CY - 100, width: 180, height: 200, transform: `scale(${sk})`}}><svg width={180} height={200} viewBox="0 0 180 200"><path d="M 90 6 L 170 36 V 96 C 170 146 132 180 90 196 C 48 180 10 146 10 96 V 36 Z" fill={AT_G} stroke={NBK} strokeWidth={7} /><path d="M 52 102 L 80 130 L 132 72" fill="none" stroke="#fff" strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" /></svg></div>}
     {sk > 0 && <div style={{position: 'absolute', left: CX + 140, top: CY + 120, transform: `scale(${Math.min(1.06, sp(t, shield + 0.3, 9, 12))})`}}><span style={{...nb(AT_G, 5), borderColor: NBK, padding: '8px 16px', fontFamily: MONO, fontWeight: 800, fontSize: 22, color: '#fff', letterSpacing: 2}}>RISQUES ANTICIPÉS</span></div>}
@@ -10161,13 +10161,13 @@ const DX_ROWS: [number, string, string, string, string, string][] = [[242.8, 'DU
 const DxTable: React.FC<{at: number}> = ({at}) => {
   const t = useT();
   const q = Math.min(1.03, sp(t, at, 9, 12));
-  return <div style={{position: 'absolute', left: 40, top: 520, width: 1000, transform: `scale(${q})`, transformOrigin: '50% 0', zIndex: 8}}>
-    <div style={{display: 'grid', gridTemplateColumns: '230px 300px 470px', background: NAVY, borderRadius: '20px 20px 0 0', padding: '16px 0'}}>{['DOCUMENT', 'DOMAINE', 'OBJECTIF'].map((h) => <div key={h} style={{paddingLeft: 24, fontFamily: MONO, fontWeight: 800, fontSize: 22, letterSpacing: 4, color: AT_Y}}>{h}</div>)}</div>
+  return <div style={{position: 'absolute', left: 70, top: 520, width: 940, transform: `scale(${q})`, transformOrigin: '50% 0', zIndex: 8}}>
+    <div style={{display: 'grid', gridTemplateColumns: '220px 280px 440px', background: NAVY, borderRadius: '20px 20px 0 0', padding: '16px 0'}}>{['DOCUMENT', 'DOMAINE', 'OBJECTIF'].map((h) => <div key={h} style={{paddingLeft: 24, fontFamily: MONO, fontWeight: 800, fontSize: 22, letterSpacing: 4, color: AT_Y}}>{h}</div>)}</div>
     <div style={{background: '#fff', border: `5px solid ${NBK}`, borderTop: 'none', borderRadius: '0 0 20px 20px', boxShadow: `10px 10px 0 ${NAVY}`}}>
       {DX_ROWS.map(([a, d, dom, obj, c, ic], i) => {
         const k = prog(t, a, a + 0.5, easeOut);
         const on = DX_ROWS.filter(([b]) => t >= b).length - 1 === i;
-        return <div key={d} style={{display: 'grid', gridTemplateColumns: '230px 300px 470px', alignItems: 'center', minHeight: 170, borderTop: i ? '2px dashed #E2E8F0' : 'none', background: on ? `${c}12` : 'transparent', opacity: lerp(0.15, 1, k)}}>
+        return <div key={d} style={{display: 'grid', gridTemplateColumns: '220px 280px 440px', alignItems: 'center', minHeight: 170, borderTop: i ? '2px dashed #E2E8F0' : 'none', background: on ? `${c}12` : 'transparent', opacity: lerp(0.15, 1, k)}}>
           <div style={{display: 'flex', alignItems: 'center', gap: 12, paddingLeft: 20, transform: `translateX(${(1 - k) * -60}px)`}}><div style={{width: 64, height: 64, borderRadius: 16, background: c, display: 'flex', alignItems: 'center', justifyContent: 'center'}}><QdIc n={ic} s={38} /></div><span style={{fontFamily: sansFont, fontWeight: 900, fontSize: 36, color: c}}>{d}</span></div>
           <div style={{paddingLeft: 24, fontFamily: sansFont, fontWeight: 800, fontSize: 30, color: INK, opacity: prog(t, a + 0.3, a + 0.7)}}>{dom}</div>
           <div style={{paddingLeft: 24, paddingRight: 16, fontFamily: sansFont, fontWeight: 800, fontSize: 30, color: INK, lineHeight: 1.15, opacity: prog(t, a + 0.6, a + 1.0)}}>{obj}</div>
@@ -10183,7 +10183,7 @@ const DxVerbs: React.FC<{items: [number, string, string, string, string, string]
     const q = Math.min(1.05, sp(t, a, 9, 12));
     if (q <= 0) return null;
     const d0 = IP3.dropPose(t, a, 500);
-    return <div key={d} style={{position: 'absolute', left: 40 + i * 340, top: 600 + d0.dy, width: 320, height: 600, ...nb('#fff', 6), borderColor: NBK, boxShadow: `9px 9px 0 ${c}`, transform: `rotate(${d0.rot}deg)`, display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '30px 18px', gap: 18, zIndex: 8}}>
+    return <div key={d} style={{position: 'absolute', left: 60 + i * 330, top: 600 + d0.dy, width: 300, height: 600, ...nb('#fff', 6), borderColor: NBK, boxShadow: `9px 9px 0 ${c}`, transform: `rotate(${d0.rot}deg)`, display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '30px 18px', gap: 18, zIndex: 8}}>
       <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 52, color: c}}>{d}</div>
       <div style={{width: 130, height: 130, borderRadius: 65, background: c, border: `5px solid ${NBK}`, display: 'flex', alignItems: 'center', justifyContent: 'center'}}><QdIc n={ic} s={70} /></div>
       <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 46, color: INK}}>{v}</div>
@@ -10259,7 +10259,7 @@ const DxP2: React.FC = () => {
     </QdWin>}
     {t >= 119.0 && t < 140.1 && <K5.TickList x={60} y={480} w={960} at={119.0} out={140.0} ff={sansFont} rh={110} c={AT_B} title="Le plan de prévention permet de…" rows={[[123.8, 'Identifier les risques de coactivité'], [126.5, 'Définir des mesures communes'], [129.2, 'Répartir les responsabilités'], [132.9, 'Coordonner les interventions'], [135.4, 'Préciser les consignes de sécurité']]} />}
     {t >= 140.2 && <QdWin a={140.2} b={157.0}>
-      <PopChip x={540} y={470} at={140.3} l="Scénario : intervention croisée" c={NAVY} ic="Shuffle" fs={26} />
+      <PopChip x={250} y={480} at={140.3} l="Intervention croisée" c={NAVY} ic="Shuffle" fs={26} />
       <DxCross at={143.4} shield={153.0} />
       <AtAudit x={540} y={1250} at={155.0} out={156.9} cls="COACTIVITÉ NON ANALYSÉE" clause={AUDIT_CLAUSE} c={AT_R} />
     </QdWin>}
