@@ -354,6 +354,7 @@ import {PdcaIso9001Metro, PDCA_ISO9001_METRO_FRAMES} from './pdcaIso9001Metro/Pd
 import {IndicateursIso9001Metro, INDICATEURS_ISO9001_METRO_FRAMES} from './indicateursIso9001Metro/IndicateursIso9001Metro';
 import {DuerpAzMetro, DUERP_AZ_METRO_FRAMES} from './duerpAzMetro/DuerpAzMetro';
 import {InspectionSecuriteMetro, INSPECTION_SECURITE_METRO_FRAMES} from './inspectionSecuriteMetro/InspectionSecuriteMetro';
+import {InductionHseMetro, INDUCTION_HSE_METRO_FRAMES} from './inductionHseMetro/InductionHseMetro';
 import {PromoParcoursIphoneDemo, DEMO_FRAMES as PROMO_PARCOURS_FRAMES} from './promoParcoursIphone/Demo';
 import {PromoParcoursIphoneLong, LONG_FRAMES as PROMO_PARCOURS_LONG_FRAMES} from './promoParcoursIphone/Long';
 import {PromoFormationQhse, PROMO_FORMATION_FRAMES} from './promoFormationQhse/PromoFormationQhse';
@@ -739,6 +740,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="IndicateursIso9001Metro" component={IndicateursIso9001Metro} durationInFrames={INDICATEURS_ISO9001_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="DuerpAzMetro" component={DuerpAzMetro} durationInFrames={DUERP_AZ_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="InspectionSecuriteMetro" component={InspectionSecuriteMetro} durationInFrames={INSPECTION_SECURITE_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
+    <Composition id="InductionHseMetro" component={InductionHseMetro} durationInFrames={INDUCTION_HSE_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="PromoParcoursIphoneDemo" component={PromoParcoursIphoneDemo} durationInFrames={PROMO_PARCOURS_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="PromoParcoursIphoneLong" component={PromoParcoursIphoneLong} durationInFrames={PROMO_PARCOURS_LONG_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="PromoFormationQhse" component={PromoFormationQhse} durationInFrames={PROMO_FORMATION_FRAMES} fps={FPS} width={1080} height={1920} />
