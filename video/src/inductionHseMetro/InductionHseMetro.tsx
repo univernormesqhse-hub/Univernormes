@@ -10863,7 +10863,7 @@ export const InductionHseMetro: React.FC = () => (
     <SwChecker />
     <SwProgress />
     <AbsoluteFill style={{zIndex: 120}}><SwHazardFrame /></AbsoluteFill>
-    <Audio src={staticFile('voix-induction-hse-origine.m4a')} trimAfter={s(OUTRO_AT)} />
+    <Audio src={staticFile('voix-induction-hse-premium-origine.m4a')} trimAfter={s(OUTRO_AT)} />
     <SoundDesign cues={CUES.map((c) => (c.s === 'signature-marque' ? c : {...c, v: (c.v ?? 0.3) * SFX_GAIN}))} />
   </AbsoluteFill>
 );
