@@ -10126,7 +10126,7 @@ const IxVs: React.FC<{y: number; l: [number, string, string]; r: [number, string
       {good && t >= a + 0.4 && <div style={{position: 'absolute', right: -24, top: -24, width: 76, height: 76, borderRadius: 38, background: AT_Y, border: `5px solid ${NBK}`, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${Math.min(1.1, sp(t, a + 0.4, 9, 11))})`}}><QdIc n="Check" s={46} c={NBK} /></div>}
     </div>;
   };
-  return <>{card(l, false, 60)}{card(r, true, 580)}<div style={{position: 'absolute', left: 500, top: y + 220, width: 80, textAlign: 'center', fontFamily: sansFont, fontWeight: 900, fontSize: 56, color: NAVY, opacity: prog(t, r[0] - 0.3, r[0])}}>≠</div></>;
+  return <>{card(l, false, 70)}{card(r, true, 560)}<div style={{position: 'absolute', left: 490, top: y + 220, width: 80, textAlign: 'center', fontFamily: sansFont, fontWeight: 900, fontSize: 56, color: NAVY, opacity: prog(t, r[0] - 0.3, r[0])}}>≠</div></>;
 };
 /* pyramide des niveaux */
 const IxLevels: React.FC<{y: number; tiers: [number, string, string, string][]}> = ({y, tiers}) => {
@@ -10156,7 +10156,7 @@ const DzDoc: React.FC<{x: number; y: number; s?: number; at: number}> = ({x, y, 
   if (q <= 0) return null;
   const done = DZ_TABS.filter(([a]) => t >= a).length;
   return <div style={{position: 'absolute', left: x, top: y, width: 420, height: 540, transform: `scale(${q * s}) rotate(${Math.sin(t * 1.3) * 1.5}deg)`, transformOrigin: '50% 50%', zIndex: 8}}>
-    {DZ_TABS.map(([a, l, c], i) => { const on = t >= a, k = prog(t, a, a + 0.4, easeOut); return <div key={l} style={{position: 'absolute', left: 392, top: 40 + i * 78, width: 190 * (on ? 1 : 0.35), height: 64, borderRadius: '0 14px 14px 0', background: on ? c : '#E2E8F0', border: `4px solid ${NBK}`, display: 'flex', alignItems: 'center', paddingLeft: 26, fontFamily: sansFont, fontWeight: 900, fontSize: 20, color: '#fff', whiteSpace: 'nowrap', overflow: 'hidden', transform: `translateX(${(1 - k) * -40}px)`}}>{on ? l : ''}</div>; })}
+    {DZ_TABS.map(([a, l, c], i) => { const on = t >= a, k = prog(t, a, a + 0.4, easeOut); return <div key={l} style={{position: 'absolute', left: 404, top: 40 + i * 78, width: 200 * (on ? 1 : 0.35), height: 64, borderRadius: '0 14px 14px 0', background: on ? c : '#E2E8F0', border: `4px solid ${NBK}`, display: 'flex', alignItems: 'center', paddingLeft: 22, fontFamily: sansFont, fontWeight: 900, fontSize: 20, color: '#fff', whiteSpace: 'nowrap', overflow: 'hidden', transform: `translateX(${(1 - k) * -40}px)`}}>{on ? l : ''}</div>; })}
     <div style={{position: 'absolute', inset: 0, ...nb('#fff', 7), borderColor: NBK, boxShadow: `12px 12px 0 ${NAVY}`, padding: 30}}>
       <div style={{display: 'flex', alignItems: 'center', gap: 14}}><div style={{width: 74, height: 74, borderRadius: 18, background: AT_R, border: `4px solid ${NBK}`, display: 'flex', alignItems: 'center', justifyContent: 'center'}}><QdIc n="ClipboardList" s={44} /></div><div><div style={{fontFamily: MONO, fontWeight: 800, fontSize: 16, letterSpacing: 3, color: '#64748B'}}>DOCUMENT UNIQUE</div><div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 48, color: INK, lineHeight: 1}}>DUERP</div></div></div>
       {Array.from({length: 6}, (_, i) => { const on = i < done; return <div key={i} style={{display: 'flex', alignItems: 'center', gap: 12, marginTop: i ? 14 : 30}}><div style={{width: 34, height: 34, borderRadius: 17, background: on ? DZ_TABS[i][2] : '#F1F5F9', border: `3px solid ${on ? NBK : '#CBD5E1'}`, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{on && <QdIc n="Check" s={22} />}</div><div style={{height: 16, width: on ? 260 : 200, borderRadius: 8, background: on ? `${DZ_TABS[i][2]}66` : '#E2E8F0'}} /></div>; })}
@@ -10170,7 +10170,6 @@ const DzArch: React.FC<{y: number; at: number; key0: number}> = ({y, at, key0}) 
   const blocks = [[-4, 0], [-3, 1], [-2, 2], [-1, 2.6], [1, 2.6], [2, 2], [3, 1], [4, 0]];
   return <>{blocks.map(([i, h], j) => { const q = Math.min(1.05, sp(t, at + j * 0.06, 9, 12)); return <div key={j} style={{position: 'absolute', left: 540 + i * 100 - 50, top: y + 400 - h * 110, width: 96, height: 120, ...nb('#CBD5E1', 4), borderColor: NBK, boxShadow: `4px 4px 0 ${NBK}`, transform: `scale(${q})`, zIndex: 8}} />; })}
     {(() => { const k = prog(t, key0, key0 + 0.5, easeIn); const land = t >= key0 + 0.5; return <div style={{position: 'absolute', left: 540 - 70, top: lerp(y - 320, y + 400 - 3.1 * 110, k), width: 140, height: 150, ...nb(AT_R, 5), borderColor: NBK, boxShadow: `6px 6px 0 ${NBK}`, display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9, clipPath: 'polygon(0 0, 100% 0, 85% 100%, 15% 100%)'}}><QdIc n="ShieldCheck" s={70} />{land && <div />}</div>; })()}
-    {t >= key0 + 0.5 && <K.ShockRing at={key0 + 0.5} x={540} y={y + 140} c={AT_R} r={260} />}
   </>;
 };
 /* bulles de questions posées aux opérateurs */
@@ -10267,6 +10266,23 @@ const DzType: React.FC<{at: number; end: number; text: string; label: string; y?
     <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 46, color: INK, lineHeight: 1.18}}>{text.slice(0, n)}<span style={{opacity: n < text.length && Math.floor(t * 3) % 2 ? 1 : 0, color: c}}>|</span></div>
   </div>;
 };
+/* rail de A à Z : les lettres s'allument, le curseur porte la lettre courante */
+const DzRail: React.FC<{y: number; at: number; go: [number, number]}> = ({y, at, go}) => {
+  const t = useT();
+  if (t < at) return null;
+  const q = prog(t, at, at + 0.4);
+  const k = prog(t, go[0], go[1], easeInOut);
+  const L = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const X0 = 140, X1 = 940, X = lerp(X0, X1, k), cur = L[Math.min(25, Math.floor(k * 25.999))];
+  return <div style={{position: 'absolute', left: 0, top: y, width: 1080, height: 360, opacity: q, zIndex: 8}}>
+    <div style={{position: 'absolute', left: 0, right: 0, top: 0, textAlign: 'center', fontFamily: MONO, fontWeight: 800, fontSize: 24, letterSpacing: 4, color: '#64748B'}}>CONSTRUIRE LE DUERP</div>
+    {L.split('').map((c, i) => { const x = lerp(X0, X1, i / 25); const on = x <= X + 1; return <div key={c} style={{position: 'absolute', left: x - 14, top: 70, width: 28, textAlign: 'center', fontFamily: sansFont, fontWeight: 900, fontSize: 24, color: on ? (i === 25 ? AT_G : AT_B) : '#CBD5E1', transform: `translateY(${on ? -6 : 0}px)`}}>{c}</div>; })}
+    <div style={{position: 'absolute', left: X0, top: 150, width: X1 - X0, height: 34, borderRadius: 17, background: '#E2E8F0', border: `5px solid ${NBK}`, overflow: 'hidden'}}><div style={{width: `${k * 100}%`, height: '100%', background: `linear-gradient(90deg, ${AT_B}, ${AT_G})`}} /></div>
+    <div style={{position: 'absolute', left: X - 55, top: 112, width: 110, height: 110, borderRadius: 55, background: '#fff', border: `6px solid ${NBK}`, boxShadow: '0 10px 24px rgba(15,23,42,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: sansFont, fontWeight: 900, fontSize: 60, color: k >= 1 ? AT_G : AT_B}}>{cur}</div>
+    <div style={{position: 'absolute', left: 70, top: 250, width: 400, textAlign: 'left', fontFamily: sansFont, fontWeight: 900, fontSize: 30, color: INK}}>Le point de départ</div>
+    <div style={{position: 'absolute', left: 610, top: 250, width: 400, textAlign: 'right', fontFamily: sansFont, fontWeight: 900, fontSize: 30, color: k >= 1 ? AT_G : '#94A3B8'}}>Un DUERP utile</div>
+  </div>;
+};
 /* carte titre simple */
 const DzTile: React.FC<{x: number; y: number; w: number; h: number; at: number; c: string; ic: string; l: string; sub?: string; fill?: boolean}> = ({x, y, w, h, at, c, ic, l, sub, fill}) => {
   const t = useT();
@@ -10295,7 +10311,7 @@ const DzIntro: React.FC = () => {
     </IxWin>
     <IxWin a={12.7} b={18.1}>
       <K6.KineticWord x={0} y={470} w={1080} at={13.6} text="ÉTAPE PAR ÉTAPE" fs={84} under={`${AT_B}55`} ff={sansFont} />
-      <K5.ProgressRail y={640} at={14.0} go={[14.4, 17.4]} from="A" to="Z" title="CONSTRUIRE LE DUERP" ff={sansFont} />
+      <DzRail y={640} at={14.0} go={[14.4, 17.4]} />
       <PopChip x={540} y={1100} at={16.1} l="Un document véritablement utile" c={AT_G} ic="BadgeCheck" fs={30} />
     </IxWin>
     <IxWin a={18.2} b={24.8}>
@@ -10463,8 +10479,8 @@ const DzP5: React.FC = () => {
       <PopChip x={540} y={480} at={246.4} l="Une règle de réactivité pour tous" c={AT_R} ic="Zap" fs={28} />
       <DzTile x={60} y={580} w={470} h={380} at={250.0} c={AT_O} ic="Construction" l="Aménagement important" />
       <DzTile x={550} y={580} w={470} h={380} at={252.6} c={AT_R} ic="Siren" l="Accident" />
-      <Stamp2 x={540} y={1060} at={254.9} l="MISE À JOUR IMMÉDIATE" c={AT_R} fs={44} rot={-4} />
-      <AtAudit x={540} y={1240} at={255.6} out={257.5} cls="DUERP NON MIS À JOUR" clause={AUDIT_CLAUSE} c={AT_R} />
+      <Stamp2 x={540} y={1035} at={254.9} l="MISE À JOUR IMMÉDIATE" c={AT_R} fs={44} rot={-4} />
+      <AtAudit x={540} y={1275} at={255.6} out={257.5} cls="DUERP NON MIS À JOUR" clause={AUDIT_CLAUSE} c={AT_R} />
     </IxWin>
   </>;
 };
