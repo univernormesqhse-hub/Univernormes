@@ -1,6 +1,6 @@
 {
  "generated": "build-library.mjs — ne pas éditer",
- "count": 214,
+ "count": 215,
  "items": [
   {
    "section": "templates",
@@ -2820,6 +2820,33 @@
    ],
    "hash": "040d37aa7e4c",
    "path": "assets/kit-infographies-cinematiques/index.md",
+   "preview": null
+  },
+  {
+   "section": "assets",
+   "slug": "kit-outils-qualite-pdca",
+   "name": "Kit « outils qualité et PDCA dynamique » — tuiles de sigle, Ishikawa, Pareto, Gantt, carte de contrôle, aiguillage, niveaux, hélice, roue sur la pente",
+   "description": "Montage très rythmé (une sous-scène toutes les 4 à 6 s) sur fond studio blanc. `LetterTiles` retourne un sigle tuile par tuile et révèle le mot sous chaque lettre (PDCA, QQOQCP, 5M). `Fishbone` trace l'arête d'Ishikawa et fait jaillir les 5M. `Pareto` pousse des barres décroissantes et trace la courbe cumulée sans valeur chiffrée. `Gantt` étire un planning et fait avancer la ligne « aujourd'hui ». `ControlChart` imprime une carte de contrôle point par point jusqu'au signal statistique. `DecisionFork` fait descendre un jeton vers OUI (standardiser) ou NON (corriger). `NestedRings` emboîte système, processus et actions avec une mini-roue PDCA qui tourne dans chacun. `DnaHelix` fait tourner une double hélice Lean / Six Sigma autour du PDCA. `DemingRamp` fait gravir une pente à la roue PDCA avec une cale qui bloque chaque gain.",
+   "quand": "Capsules qualité / ISO 9001 / amélioration continue / résolution de problèmes à rythme rapide. Combiner avec une roue PDCA récurrente (fil rouge), `K.WaveWipe` entre sous-scènes et `K.CamWorld` pour une frise que la caméra parcourt. Garder la bordure barrière, le métro et les bandeaux.",
+   "component": "src/cinemaKit/kit7.tsx",
+   "demo": "Demo-PdcaIso9001Dynamique",
+   "audio": null,
+   "tags": [
+    "qualité",
+    "pdca",
+    "deming",
+    "iso 9001",
+    "ishikawa",
+    "pareto",
+    "gantt",
+    "carte de contrôle",
+    "lean",
+    "six sigma",
+    "dynamique",
+    "métro"
+   ],
+   "hash": "04b9b551eb86",
+   "path": "assets/kit-outils-qualite-pdca/index.md",
    "preview": null
   },
   {
