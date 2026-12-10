@@ -10145,7 +10145,7 @@ const PcCard: React.FC<{l: string; ic: string; c: string; sub?: string}> = ({l, 
   <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 34, color: INK, lineHeight: 1.1}}>{l}</div>
   {sub && <div style={{fontFamily: sansFont, fontWeight: 700, fontSize: 23, color: '#475569', lineHeight: 1.15}}>{sub}</div>}
 </div>;
-const pcDeal = (items: [number, string, string, string, string?][], y: number, h = 420) => { const W = 1000 / items.length; return items.map(([a, l, ic, c, sub], i) => ({at: a, x: 40 + i * W + W / 2, y: y + h / 2, w: W - 24, h, node: <PcCard l={l} ic={ic} c={c} sub={sub} />})); };
+const pcDeal = (items: [number, string, string, string, string?][], y: number, h = 420) => { const W = 960 / items.length; return items.map(([a, l, ic, c, sub], i) => ({at: a, x: 60 + i * W + W / 2, y: y + h / 2, w: W - 24, h, node: <PcCard l={l} ic={ic} c={c} sub={sub} />})); };
 /* les quatre phases détaillées : roue à gauche, carte de phase à droite, puces sous la carte */
 const PC_BUL: [number, number, string, string][] = [
   [90.4, 0, 'Basée sur les données', 'Database'], [91.4, 0, "Elle dicte l'action", 'ArrowRight'],
@@ -10161,8 +10161,8 @@ const PcPhases: React.FC = () => {
   const q = Math.min(1.05, sp(t, since, 9, 12));
   const buls = PC_BUL.filter(([, p]) => p === cur);
   return <>
-    <PcWheel cx={290} cy={720} r={200} at={88.6} keys={PC_KEYS} />
-    <div key={cur} style={{position: 'absolute', left: 540, top: 520, width: 500, height: 400, ...nb(c, 7), borderColor: NBK, boxShadow: `10px 10px 0 ${NBK}`, transform: `scale(${q}) rotate(${(1 - Math.min(1, q)) * 8}deg)`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', zIndex: 8}}>
+    <PcWheel cx={270} cy={720} r={185} at={88.6} keys={PC_KEYS} />
+    <div key={cur} style={{position: 'absolute', left: 525, top: 530, width: 480, height: 380, ...nb(c, 7), borderColor: NBK, boxShadow: `10px 10px 0 ${NBK}`, transform: `scale(${q}) rotate(${(1 - Math.min(1, q)) * 8}deg)`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', zIndex: 8}}>
       <div style={{fontFamily: MONO, fontWeight: 800, fontSize: 24, letterSpacing: 5, color: 'rgba(255,255,255,0.9)'}}>PHASE {cur + 1} / 4</div>
       <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 190, lineHeight: 0.95, color: '#fff', textShadow: `0 8px 0 rgba(0,0,0,0.22)`}}>{l}</div>
       <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 52, color: '#fff', letterSpacing: 2}}>{lab}</div>
@@ -10206,31 +10206,31 @@ const PcPlan: React.FC<{at: number; field: number}> = ({at, field}) => {
 const PcCompare: React.FC<{at: number; res: number}> = ({at, res}) => {
   const t = useT();
   const k1 = prog(t, at, at + 0.8, easeOut), k2 = prog(t, res, res + 1.0, easeOut);
-  const bar = (lab: string, ic: string, k: number, c: string, y: number, w: number) => <div style={{position: 'absolute', left: 60, top: y, width: 960}}>
+  const bar = (lab: string, ic: string, k: number, c: string, y: number, w: number) => <div style={{position: 'absolute', left: 70, top: y, width: 940}}>
     <div style={{display: 'flex', alignItems: 'center', gap: 12, fontFamily: sansFont, fontWeight: 900, fontSize: 38, color: INK, marginBottom: 12}}><QdIc n={ic} s={44} c={c} />{lab}</div>
-    <div style={{width: 960, height: 90, borderRadius: 45, background: '#EEF2F7', border: `5px solid ${NBK}`, overflow: 'hidden'}}><div style={{width: `${w * k * 100}%`, height: '100%', background: c}} /></div>
+    <div style={{width: 940, height: 90, borderRadius: 45, background: '#EEF2F7', border: `5px solid ${NBK}`, overflow: 'hidden'}}><div style={{width: `${w * k * 100}%`, height: '100%', background: c}} /></div>
   </div>;
   const hit = t >= res + 1.1;
   return <>
-    {bar('Objectif initial', 'Target', k1, PC_P, 560, 0.8)}
-    {bar('Résultat mesuré', 'ChartLine', k2, PC_C, 800, 0.8)}
-    <div style={{position: 'absolute', left: 60 + 960 * 0.8 - 3, top: 650, width: 6, height: 260, background: NBK, opacity: k1}} />
-    {hit && <div style={{position: 'absolute', left: 60 + 960 * 0.8 - 44, top: 950, transform: `scale(${Math.min(1.1, sp(t, res + 1.1, 9, 11))})`}}><div style={{width: 88, height: 88, borderRadius: 44, background: AT_Y, border: `5px solid ${NBK}`, display: 'flex', alignItems: 'center', justifyContent: 'center'}}><QdIc n="Equal" s={52} c={NBK} /></div></div>}
+    {bar('Objectif initial', 'Target', k1, PC_P, 620, 0.8)}
+    {bar('Résultat mesuré', 'ChartLine', k2, PC_C, 840, 0.8)}
+    <div style={{position: 'absolute', left: 70 + 940 * 0.8 - 3, top: 710, width: 6, height: 260, background: NBK, opacity: k1}} />
+    {hit && <div style={{position: 'absolute', left: 70 + 940 * 0.8 - 44, top: 990, transform: `scale(${Math.min(1.1, sp(t, res + 1.1, 9, 11))})`}}><div style={{width: 88, height: 88, borderRadius: 44, background: AT_Y, border: `5px solid ${NBK}`, display: 'flex', alignItems: 'center', justifyContent: 'center'}}><QdIc n="Equal" s={52} c={NBK} /></div></div>}
   </>;
 };
 /* frise des origines (sans dates affichées) : la caméra voyage de jalon en jalon */
 const PC_LIN: [number, number, string, string, string, string][] = [
-  [224.3, 300, 'Shewhart', 'Carte de contrôle statistique', 'ChartSpline', PC_P],
-  [229.5, 900, 'Deming', "Industrie japonaise : le cycle s'y systématise", 'Factory', PC_D],
-  [232.6, 1500, 'Ishikawa', "L'acronyme PDCA se diffuse", 'Type', PC_C],
-  [241.8, 2100, 'Normes ISO', 'Boucle de la qualité · ISO 9004', 'Award', PC_A],
+  [224.3, 400, 'Shewhart', 'Carte de contrôle statistique', 'ChartSpline', PC_P],
+  [229.5, 1200, 'Deming', "Industrie japonaise : le cycle s'y systématise", 'Factory', PC_D],
+  [232.6, 2000, 'Ishikawa', "L'acronyme PDCA se diffuse", 'Type', PC_C],
+  [241.8, 2800, 'Normes ISO', 'Boucle de la qualité · ISO 9004', 'Award', PC_A],
 ];
 const PcLineage: React.FC = () => {
   const t = useT();
   return <>
-    <K.CamWorld x={30} w={1020} y={470} h={780} at={221.2} bg="#F8FAFC" keys={[[221.2, 1200, 380, 0.42], [223.6, 1200, 380, 0.42], [224.4, 300, 380, 1.0], [228.8, 300, 380, 1.0], [229.6, 900, 380, 1.0], [232.0, 900, 380, 1.0], [232.7, 1500, 380, 1.0], [240.8, 1500, 380, 1.0], [241.6, 2100, 380, 1.0], [243.0, 2100, 380, 1.0], [243.9, 1200, 380, 0.42]]}>
-      <svg width={2400} height={800} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
-        <K.InkPath d="M 120 640 H 2280" at={221.6} dur={1.6} w={10} c={NBK} />
+    <K.CamWorld x={30} w={1020} y={470} h={780} at={221.2} bg="#F8FAFC" keys={[[221.2, 1600, 380, 0.31], [223.6, 1600, 380, 0.31], [224.4, 400, 380, 1.0], [228.8, 400, 380, 1.0], [229.6, 1200, 380, 1.0], [232.0, 1200, 380, 1.0], [232.7, 2000, 380, 1.0], [240.8, 2000, 380, 1.0], [241.6, 2800, 380, 1.0], [243.0, 2800, 380, 1.0], [243.9, 1600, 380, 0.31]]}>
+      <svg width={3200} height={800} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
+        <K.InkPath d="M 120 640 H 3080" at={221.6} dur={1.6} w={10} c={NBK} />
         {PC_LIN.map(([a, x], i) => <K.InkPath key={i} d={`M ${x} 640 V 560`} at={a - 0.3} dur={0.3} w={8} c={NBK} />)}
       </svg>
       {PC_LIN.map(([a, x, n, sub, ic, c]) => { const q = Math.min(1.05, sp(t, a, 9, 12)); return q > 0 ? <React.Fragment key={n}>
@@ -10251,7 +10251,7 @@ const PcNorms: React.FC<{at: number}> = ({at}) => {
   return <>{[['ISO 9001', 'Qualité', PC_P, 'BadgeCheck', 290.0], ['ISO 14001', 'Environnement', PC_D, 'Leaf', 288.9]].map(([n, s, c, ic, a], i) => {
     const q = Math.min(1.05, sp(t, a as number, 9, 12));
     const fl = Math.sin((t - at) * 2 + i) * 10;
-    return q > 0 ? <div key={n as string} style={{position: 'absolute', left: 90 + i * 480, top: 620 + fl, width: 420, height: 480, ...nb('#fff', 6), borderColor: NBK, boxShadow: `10px 10px 0 ${c}`, transform: `scale(${q}) rotate(${i ? 3 : -3}deg)`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 18, zIndex: 8}}>
+    return q > 0 ? <div key={n as string} style={{position: 'absolute', left: 90 + i * 480, top: 740 + fl, width: 420, height: 480, ...nb('#fff', 6), borderColor: NBK, boxShadow: `10px 10px 0 ${c}`, transform: `scale(${q}) rotate(${i ? 3 : -3}deg)`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 18, zIndex: 8}}>
       <div style={{width: 150, height: 150, borderRadius: 75, background: c as string, border: `5px solid ${NBK}`, display: 'flex', alignItems: 'center', justifyContent: 'center'}}><QdIc n={ic as string} s={84} /></div>
       <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 58, color: c as string}}>{n}</div>
       <div style={{fontFamily: MONO, fontWeight: 800, fontSize: 24, letterSpacing: 3, color: '#64748B'}}>{(s as string).toUpperCase()}</div>
@@ -10362,12 +10362,12 @@ const PcP1: React.FC = () => {
     <PcWin a={88.6} b={107.4}><PcPhases /></PcWin>
     {t >= 107.5 && t < 113.5 && <AtQuiz at={107.5} go={108.3} ans={111.4} out={113.1} q="Après la phase « Vérifier », quelle phase vient ?" opts={[['A', 'Planifier'], ['B', 'Agir'], ['C', 'Faire']]} ok="B" refl="Agir : standardiser ou corriger" />}
     <PcWin a={114.2} b={118.5}>
-      <K.SplitSlider y={480} h={720} at={114.2} sweep={[[114.2, 0.92], [115.4, 0.92], [116.4, 0.5], [117.4, 0.08]]} lt="CONCEPTION" rt="OPÉRATIONNEL" left={<div style={{position: 'absolute', inset: 0, background: '#EAF1FF', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 20}}><QdIc n="PencilRuler" s={170} c={PC_P} /><div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 56, color: PC_P}}>Planifier</div></div>} right={<div style={{position: 'absolute', inset: 0, background: '#E8F7EE', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 20}}><QdIc n="Factory" s={170} c={PC_D} /><div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 56, color: PC_D}}>Faire</div></div>} />
+      <K.SplitSlider y={480} h={720} at={114.2} sweep={[[114.2, 0.94], [115.6, 0.94], [116.2, 0.06]]} lt="CONCEPTION" rt="OPÉRATIONNEL" left={<div style={{position: 'absolute', inset: 0, background: '#EAF1FF', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 20}}><QdIc n="PencilRuler" s={170} c={PC_P} /><div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 56, color: PC_P}}>Planifier</div></div>} right={<div style={{position: 'absolute', inset: 0, background: '#E8F7EE', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 20}}><QdIc n="Factory" s={170} c={PC_D} /><div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 56, color: PC_D}}>Faire</div></div>} />
       <PopChip x={540} y={1260} at={115.4} l="La transition décisive" c={NAVY} ic="ArrowRightLeft" fs={30} />
     </PcWin>
     {t >= 118.6 && t < 126.7 && <>
       <K5.TickList x={60} y={480} w={960} at={118.6} out={126.6} ff={sansFont} rh={130} c={PC_P} title="Planifier : la direction…" rows={[[120.6, 'Détermine la politique qualité'], [122.5, 'Analyse le contexte'], [124.3, 'Fixe des indicateurs de performance précis']]} />
-      <AtActor id="A01" x={830} y={1340} w={300} h={460} at={119.9} c={PC_P} label="La direction" out={126.6} from="r" />
+      <AtActor id="A01" x={880} y={1350} w={260} h={360} at={119.9} c={PC_P} label="La direction" out={126.6} from="r" />
     </>}
     <PcWin a={126.7} b={132.9}>
       <K.HiliteText x={50} y={480} w={980} align="center" fs={54} words={[[126.7, 'La'], [127.0, 'validation'], [127.6, 'déclenche'], [128.8, "l'exécution"]]} hl={["l'exécution"]} />
@@ -10381,7 +10381,7 @@ const PcP1: React.FC = () => {
     <PcWin a={140.6} b={147.8}>
       <K6.KineticWord x={0} y={460} w={1080} at={140.9} text="VÉRIFIER" fs={100} under={`${PC_C}55`} ff={sansFont} />
       <PcCompare at={143.4} res={144.6} />
-      <PopChip x={540} y={1180} at={146.5} l="Elle dicte l'étape finale" c={PC_A} ic="ArrowBigRight" fs={30} />
+      <PopChip x={540} y={1210} at={146.5} l="Elle dicte l'étape finale" c={PC_A} ic="ArrowBigRight" fs={30} />
     </PcWin>
     <PcWin a={147.9} b={160.4}>
       <K7.DecisionFork y={440} at={147.9} q="Objectif atteint ?" yes={[149.7, 'Standardiser', 'Nouvelles procédures documentées']} no={[155.4, 'Corriger', 'Actions curatives ou correctives']} ff={sansFont} />
@@ -10405,7 +10405,7 @@ const PcP2: React.FC = () => {
     </PcWin>
     <PcWin a={176.5} b={180.6}>
       <PopChip x={540} y={480} at={176.6} l="Méthode QQOQCP" c={PC_P} ic="CircleHelp" fs={30} />
-      <K7.LetterTiles y={640} tw={150} ff={sansFont} items={[[177.7, 'Q', 'Qui ?', PC_P], [177.95, 'Q', 'Quoi ?', PC_D], [178.2, 'O', 'Où ?', PC_C], [178.45, 'Q', 'Quand ?', PC_A], [178.7, 'C', 'Comment ?', AT_V], [178.95, 'P', 'Pourquoi ?', AT_T]]} />
+      <K7.LetterTiles y={640} tw={136} ff={sansFont} items={[[177.7, 'Q', 'Qui ?', PC_P], [177.95, 'Q', 'Quoi ?', PC_D], [178.2, 'O', 'Où ?', PC_C], [178.45, 'Q', 'Quand ?', PC_A], [178.7, 'C', 'Comment ?', AT_V], [178.95, 'P', 'Pourquoi ?', AT_T]]} />
       <PopChip x={540} y={1180} at={179.4} l="Circonscrire le problème" c={NAVY} ic="Crosshair" fs={30} />
     </PcWin>
     <PcWin a={180.7} b={183.4}>
@@ -10421,11 +10421,11 @@ const PcP2: React.FC = () => {
       <K5.DealCards from={[540, 1400]} cards={pcDeal([[189.1, 'Solutions viables', 'Lightbulb', PC_D], [190.8, 'Responsabilités claires', 'UserCheck', PC_P], [193.0, 'Indicateurs de suivi', 'Gauge', PC_C]], 660, 460)} />
     </PcWin>
     <PcWin a={195.1} b={200.5}>
-      <K6.LiveMonitor x={40} y={480} w={1000} h={680} at={195.2} alerts={[196.6, 198.2]} ok={199.4} title="SURVEILLANCE" ff={sansFont} />
+      <K6.LiveMonitor x={60} y={480} w={960} h={680} at={195.2} alerts={[196.6, 198.2]} ok={199.4} title="SURVEILLANCE" ff={sansFont} />
       <PopChip x={540} y={1250} at={198.8} l="Des audits intransigeants" c={NAVY} ic="ClipboardCheck" fs={30} />
     </PcWin>
     <PcWin a={200.6} b={203.6}>
-      <K7.Gantt x={40} y={540} w={1000} at={200.6} ff={sansFont} rows={[["Plan d'action", 0.0, 0.35, PC_P], ['Formation', 0.2, 0.55, PC_D], ['Mise en œuvre', 0.3, 0.8, PC_C], ['Audit interne', 0.7, 0.95, PC_A]]} />
+      <K7.Gantt x={60} y={540} w={960} at={200.6} ff={sansFont} rows={[["Plan d'action", 0.0, 0.35, PC_P], ['Formation', 0.2, 0.55, PC_D], ['Mise en œuvre', 0.3, 0.8, PC_C], ['Audit interne', 0.7, 0.95, PC_A]]} />
     </PcWin>
     <PcWin a={203.7} b={209.5}>
       <K.DashBuild x={90} y={480} w={900} h={540} at={203.7} bars={[0.45, 0.6, 0.55, 0.75, 0.85]} line={[0.3, 0.45, 0.4, 0.65, 0.8]} ring={0.75} title="TABLEAU DE BORD DE PERFORMANCE" />
@@ -10449,7 +10449,7 @@ const PcP3: React.FC = () => {
     <PcWin a={221.2} b={244.4}><PcLineage /></PcWin>
     <PcWin a={244.5} b={254.2}>
       <PopChip x={540} y={480} at={244.6} l="La règle absolue de Deming" c={PC_D} ic="Quote" fs={30} />
-      <K7.ControlChart x={40} y={560} w={1000} h={640} at={245.0} signal={251.4} cause={252.3} ff={sansFont} />
+      <K7.ControlChart x={60} y={560} w={960} h={640} at={245.0} signal={251.4} cause={252.3} ff={sansFont} />
     </PcWin>
     <PcWin a={254.3} b={262.5}>
       <K6.KineticWord x={0} y={460} w={1080} at={256.6} text="DÉCISION" fs={92} under={`${PC_P}55`} ff={sansFont} />

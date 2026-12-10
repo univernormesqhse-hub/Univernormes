@@ -36,14 +36,14 @@ export const Fishbone: React.FC<{y: number; at: number; bones: [number, string][
   const t = useT();
   if (!kitVis(t, at, out)) return null;
   const sp = ramp(t, at, at + 0.6, easeInOut);
-  const X0 = 80, X1 = 820, CY = 330;
+  const X0 = 70, X1 = 790, CY = 330;
   return <div style={{position: 'absolute', left: 0, top: y, width: 1080, height: 680, opacity: kitFade(t, out)}}>
     <svg width={1080} height={680} style={{position: 'absolute'}}>
       <line x1={X0} y1={CY} x2={lerp(X0, X1, sp)} y2={CY} stroke={INK4} strokeWidth={10} strokeLinecap="round" />
       <path d={`M ${X1} ${CY} l -30 -20 v 40 Z`} fill={INK4} opacity={sp} />
       {bones.map(([a, l], i) => {
         const top = i % 2 === 0, col = Math.floor(i / 2);
-        const bx = 260 + col * 220, by = top ? CY - 200 : CY + 200;
+        const bx = 230 + col * 200, by = top ? CY - 200 : CY + 200;
         const k = ramp(t, a, a + 0.35, easeOut);
         return <g key={l}>
           <line x1={bx + 120} y1={CY} x2={lerp(bx + 120, bx, k)} y2={lerp(CY, by, k)} stroke={c} strokeWidth={7} strokeLinecap="round" />
@@ -53,11 +53,11 @@ export const Fishbone: React.FC<{y: number; at: number; bones: [number, string][
     </svg>
     {bones.map(([a, l], i) => {
       const top = i % 2 === 0, col = Math.floor(i / 2);
-      const bx = 260 + col * 220, by = top ? CY - 200 : CY + 200;
+      const bx = 230 + col * 200, by = top ? CY - 200 : CY + 200;
       const q = Math.min(1.08, pop(t, a + 0.2, 30, 10, 180));
       return <div key={l} style={{position: 'absolute', left: bx - 110, top: by + (top ? -64 : 14), width: 220, textAlign: 'center', transform: `scale(${q})`}}><span style={{display: 'inline-block', background: '#fff', border: `4px solid ${INK4}`, borderRadius: 12, padding: '5px 12px', fontFamily: ff, fontWeight: 900, fontSize: 24, color: INK4, boxShadow: `4px 4px 0 ${c}`, whiteSpace: 'nowrap'}}>{l}</span></div>;
     })}
-    <div style={{position: 'absolute', left: X1 + 10, top: CY - 70, width: 200, height: 140, borderRadius: 20, background: c, border: `5px solid ${INK4}`, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', fontFamily: ff, fontWeight: 900, fontSize: 28, color: '#fff', lineHeight: 1.1, padding: 10, transform: `scale(${Math.min(1.06, pop(t, at + 0.4, 30, 10, 170))})`}}>{effect}</div>
+    <div style={{position: 'absolute', left: X1 + 6, top: CY - 70, width: 190, height: 140, borderRadius: 20, background: c, border: `5px solid ${INK4}`, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', fontFamily: ff, fontWeight: 900, fontSize: 28, color: '#fff', lineHeight: 1.1, padding: 10, transform: `scale(${Math.min(1.06, pop(t, at + 0.4, 30, 10, 170))})`}}>{effect}</div>
   </div>;
 };
 
@@ -123,7 +123,7 @@ export const ControlChart: React.FC<{x: number; y: number; w: number; h: number;
       {Array.from({length: Math.min(shown, N - 3)}, (_, i) => { const out1 = i === N - 4; return <circle key={i} cx={px(i)} cy={py(val(i))} r={out1 ? 12 * Math.max(1, sk) : 8} fill={out1 && hit ? '#EF4444' : '#38BDF8'} stroke="#fff" strokeWidth={2} />; })}
       {hit && <circle cx={px(N - 4)} cy={py(val(N - 4))} r={30 + ((t - signal) % 1) * 40} fill="none" stroke="#EF4444" strokeWidth={4} opacity={1 - ((t - signal) % 1)} />}
     </svg>
-    {hit && <div style={{position: 'absolute', left: px(N - 4) - 190, top: py(val(N - 4)) - 110, transform: `scale(${sk})`}}><span style={{display: 'inline-block', background: '#EF4444', color: '#fff', borderRadius: 12, padding: '6px 14px', fontFamily: MONO4, fontWeight: 800, fontSize: 20, letterSpacing: 2}}>SIGNAL STATISTIQUE</span></div>}
+    {hit && <div style={{position: 'absolute', left: px(N - 4) - 330, top: py(val(N - 4)) + 26, transform: `scale(${sk})`}}><span style={{display: 'inline-block', background: '#EF4444', color: '#fff', borderRadius: 12, padding: '6px 14px', fontFamily: MONO4, fontWeight: 800, fontSize: 20, letterSpacing: 2}}>SIGNAL STATISTIQUE</span></div>}
     {t >= cause && <div style={{position: 'absolute', left: 0, right: 0, bottom: 18, textAlign: 'center', transform: `scale(${Math.min(1.06, pop(t, cause, 30, 10, 170))})`}}><span style={{display: 'inline-block', background: '#22C55E', color: '#052E16', borderRadius: 12, padding: '8px 18px', fontFamily: ff, fontWeight: 900, fontSize: 30}}>Trouver la cause, vite</span></div>}
   </div>;
 };
@@ -135,8 +135,8 @@ export const DecisionFork: React.FC<{y: number; at: number; q: string; yes: [num
   const DX = 540, DY = 190;
   const qk = Math.min(1.05, pop(t, at, 30, 10, 170));
   const yk = ramp(t, yes[0] - 0.6, yes[0], easeInOut), nk = ramp(t, no[0] - 0.6, no[0], easeInOut);
-  const tok = (k: number, side: number): [number, number] => k < 0.5 ? [DX, lerp(DY + 110, DY + 200, k * 2)] : [lerp(DX, DX + side * 300, (k - 0.5) * 2), lerp(DY + 200, DY + 330, (k - 0.5) * 2)];
-  const card = (k: number, side: number, [a, l, sub]: [number, string, string], c: string) => <div style={{position: 'absolute', left: DX + side * 300 - 200, top: DY + 360, width: 400, height: 260, borderRadius: 22, background: t >= a ? c : '#F8FAFC', border: `5px solid ${INK4}`, boxShadow: t >= a ? `8px 8px 0 ${INK4}` : 'none', transform: `scale(${t >= a ? Math.min(1.05, pop(t, a, 30, 10, 170)) : 0.94})`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8, padding: 20, textAlign: 'center', opacity: lerp(0.5, 1, k)}}>
+  const tok = (k: number, side: number): [number, number] => k < 0.5 ? [DX, lerp(DY + 110, DY + 200, k * 2)] : [lerp(DX, DX + side * 265, (k - 0.5) * 2), lerp(DY + 200, DY + 330, (k - 0.5) * 2)];
+  const card = (k: number, side: number, [a, l, sub]: [number, string, string], c: string) => <div style={{position: 'absolute', left: DX + side * 265 - 185, top: DY + 360, width: 370, height: 260, borderRadius: 22, background: t >= a ? c : '#F8FAFC', border: `5px solid ${INK4}`, boxShadow: t >= a ? `8px 8px 0 ${INK4}` : 'none', transform: `scale(${t >= a ? Math.min(1.05, pop(t, a, 30, 10, 170)) : 0.94})`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8, padding: 20, textAlign: 'center', opacity: lerp(0.5, 1, k)}}>
     <div style={{fontFamily: MONO4, fontWeight: 800, fontSize: 22, letterSpacing: 4, color: t >= a ? '#fff' : '#64748B'}}>{side < 0 ? 'OUI' : 'NON'}</div>
     <div style={{fontFamily: ff, fontWeight: 900, fontSize: 34, color: t >= a ? '#fff' : INK4, lineHeight: 1.1}}>{l}</div>
     <div style={{fontFamily: ff, fontWeight: 700, fontSize: 22, color: t >= a ? 'rgba(255,255,255,0.9)' : '#64748B'}}>{sub}</div>
@@ -144,8 +144,8 @@ export const DecisionFork: React.FC<{y: number; at: number; q: string; yes: [num
   const [tx, ty] = t < no[0] - 0.6 ? tok(yk, -1) : tok(nk, 1);
   return <div style={{position: 'absolute', left: 0, top: y, width: 1080, height: 700, opacity: kitFade(t, out)}}>
     <svg width={1080} height={700} style={{position: 'absolute'}}>
-      <path d={`M ${DX} ${DY + 110} V ${DY + 200} H ${DX - 300} V ${DY + 350}`} fill="none" stroke={yk > 0 ? '#14A35A' : '#CBD5E1'} strokeWidth={8} />
-      <path d={`M ${DX} ${DY + 200} H ${DX + 300} V ${DY + 350}`} fill="none" stroke={nk > 0 ? '#D7263D' : '#CBD5E1'} strokeWidth={8} />
+      <path d={`M ${DX} ${DY + 110} V ${DY + 200} H ${DX - 265} V ${DY + 350}`} fill="none" stroke={yk > 0 ? '#14A35A' : '#CBD5E1'} strokeWidth={8} />
+      <path d={`M ${DX} ${DY + 200} H ${DX + 265} V ${DY + 350}`} fill="none" stroke={nk > 0 ? '#D7263D' : '#CBD5E1'} strokeWidth={8} />
       {back !== undefined && t >= back && <path d={`M ${DX + 500} ${DY + 490} C ${DX + 520} ${DY + 120}, ${DX + 400} ${DY}, ${DX + 140} ${DY}`} fill="none" stroke="#D7263D" strokeWidth={6} strokeDasharray="14 10" strokeDashoffset={-t * 60} />}
     </svg>
     <div style={{position: 'absolute', left: DX - 150, top: DY - 110, width: 300, height: 220, transform: `scale(${qk})`}}>
@@ -201,7 +201,7 @@ export const DnaHelix: React.FC<{y: number; at: number; left: [number, string, s
       })}
     </svg>
     <div style={{position: 'absolute', left: CX - 80, top: H / 2 - 80, width: 160, height: 160, borderRadius: 80, background: '#fff', border: `6px solid ${INK4}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: ff, fontWeight: 900, fontSize: 40, color: INK4, boxShadow: '0 10px 30px rgba(0,0,0,0.15)', transform: `scale(${Math.min(1.05, pop(t, at + 0.3, 30, 10, 170))})`}}>PDCA</div>
-    {[left, right].map(([a, l, sub, c], i) => { const q = Math.min(1.06, pop(t, a, 30, 10, 170)); return q > 0 ? <div key={l} style={{position: 'absolute', left: i ? 760 : 30, top: 110, width: 290, transform: `scale(${q})`, background: '#fff', border: `5px solid ${INK4}`, borderRadius: 20, boxShadow: `7px 7px 0 ${c}`, padding: '18px 16px'}}>
+    {[left, right].map(([a, l, sub, c], i) => { const q = Math.min(1.06, pop(t, a, 30, 10, 170)); return q > 0 ? <div key={l} style={{position: 'absolute', left: i ? 775 : 45, top: 110, width: 260, transform: `scale(${q})`, background: '#fff', border: `5px solid ${INK4}`, borderRadius: 20, boxShadow: `7px 7px 0 ${c}`, padding: '18px 16px'}}>
       <div style={{fontFamily: ff, fontWeight: 900, fontSize: 34, color: c}}>{l}</div>
       <div style={{fontFamily: ff, fontWeight: 700, fontSize: 23, color: '#475569', lineHeight: 1.2, marginTop: 6}}>{sub}</div>
     </div> : null; })}
@@ -214,17 +214,18 @@ export const DemingRamp: React.FC<{y: number; at: number; steps: number[]; out?:
   const t = useT();
   if (!kitVis(t, at, out)) return null;
   const X0 = 80, Y0 = 700, X1 = 1000, Y1 = 160, R = 110;
-  let k = 0; steps.forEach((s, i) => { k = Math.max(k, (i + ramp(t, s, s + 1.0, easeInOut)) / steps.length * (t >= s ? 1 : 0)); });
-  const pos = (f: number) => [lerp(X0 + 120, X1 - 160, f), lerp(Y0 - 70, Y1 + 120, f)];
-  const [cx, cy] = pos(k * 0.85);
+  let k = 0; steps.forEach((st, i) => { if (t >= st) k = Math.max(k, (i + ramp(t, st, st + 1.0, easeInOut)) / steps.length); });
   const ang = Math.atan2(Y1 - Y0, X1 - X0);
-  const nx = -Math.sin(ang), ny = Math.cos(ang);
-  const roll = (k * 900);
+  const dx = Math.cos(ang), dy = Math.sin(ang), nx = dy, ny = -dx;
+  const surf = (f: number): [number, number] => { const x = lerp(X0 + 150, X1 - 180, f); return [x, Y0 + (x - X0) * Math.tan(ang)]; };
+  const pos = (f: number): [number, number] => { const [sx, sy] = surf(f); return [sx + nx * R, sy + ny * R]; };
+  const [cx, cy] = pos(k);
+  const roll = (k * (X1 - X0) / R) * 180 / Math.PI * 0.85;
   return <div style={{position: 'absolute', left: 0, top: y, width: 1080, height: 760, opacity: ramp(t, at, at + 0.4) * kitFade(t, out)}}>
     <svg width={1080} height={760} style={{position: 'absolute', overflow: 'visible'}}>
       <polygon points={`${X0},${Y0} ${X1},${Y1} ${X1},${Y0}`} fill="#E2E8F0" stroke={INK4} strokeWidth={6} />
       <text x={(X0 + X1) / 2 + 60} y={(Y0 + Y1) / 2 + 120} transform={`rotate(${ang * 180 / Math.PI} ${(X0 + X1) / 2 + 60} ${(Y0 + Y1) / 2 + 120})`} textAnchor="middle" fontFamily={MONO4} fontWeight={800} fontSize={24} letterSpacing={4} fill="#64748B">{slope}</text>
-      {steps.map((s, i) => { if (t < s + 1.0) return null; const [px, py] = pos(((i + 1) / steps.length) * 0.85); const bx = px - R * nx - 52 * Math.cos(ang), by = py - R * ny - 52 * Math.sin(ang); const q = Math.min(1, pop(t, s + 1.0, 30, 10, 180)); return <g key={i} transform={`translate(${bx} ${by}) rotate(${ang * 180 / Math.PI}) scale(${q})`}><polygon points="-40,0 40,0 40,-46" fill="#FFD43B" stroke={INK4} strokeWidth={5} /><text x={14} y={-10} textAnchor="middle" fontFamily={MONO4} fontWeight={800} fontSize={11} fill={INK4}>{wedge}</text></g>; })}
+      {steps.map((st, i) => { if (t < st + 1.0) return null; const [sx, sy] = surf((i + 1) / steps.length); const bx = sx - dx * (R * 0.75), by = sy - dy * (R * 0.75); const q = Math.min(1, pop(t, st + 1.0, 30, 10, 180)); return <g key={i} transform={`translate(${bx} ${by}) rotate(${ang * 180 / Math.PI}) scale(${q})`}><polygon points="-46,0 30,0 30,-50" fill="#FFD43B" stroke={INK4} strokeWidth={5} /></g>; })}
       <g transform={`translate(${cx} ${cy}) rotate(${roll})`}>
         <circle r={R} fill="#fff" stroke={INK4} strokeWidth={7} />
         {[['P', '#1F5BD8'], ['D', '#14A35A'], ['C', '#F28C28'], ['A', '#D7263D']].map(([l, c], i) => { const a0 = (i * 90 + 4) * Math.PI / 180, a1 = ((i + 1) * 90 - 4) * Math.PI / 180, am = ((i + 0.5) * 90) * Math.PI / 180; return <g key={l}><path d={`M 0 0 L ${Math.cos(a0) * (R - 6)} ${Math.sin(a0) * (R - 6)} A ${R - 6} ${R - 6} 0 0 1 ${Math.cos(a1) * (R - 6)} ${Math.sin(a1) * (R - 6)} Z`} fill={c} /><text x={Math.cos(am) * R * 0.55} y={Math.sin(am) * R * 0.55 + 14} textAnchor="middle" fontFamily={ff} fontWeight={900} fontSize={42} fill="#fff" transform={`rotate(${-roll} ${Math.cos(am) * R * 0.55} ${Math.sin(am) * R * 0.55})`}>{l}</text></g>; })}
