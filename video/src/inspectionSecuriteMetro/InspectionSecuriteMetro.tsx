@@ -10345,9 +10345,9 @@ const InMap: React.FC<{y: number; rows: [number, string, string, number, string,
     if (q <= 0) return null;
     const yy = y + i * 230;
     return <React.Fragment key={l}>
-      <div style={{position: 'absolute', left: 50, top: yy, width: 400, height: 180, ...nb('#fff', 5), borderColor: NBK, boxShadow: `6px 6px 0 ${NAVY}`, display: 'flex', alignItems: 'center', gap: 14, padding: '0 18px', transform: `scale(${q})`, zIndex: 8}}><QdIc n={ic} s={60} c={NAVY} /><span style={{fontFamily: sansFont, fontWeight: 900, fontSize: 30, color: INK, lineHeight: 1.1}}>{l}</span></div>
-      <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, zIndex: 7}}><line x1={460} y1={yy + 90} x2={lerp(460, 600, k)} y2={yy + 90} stroke={c} strokeWidth={10} strokeLinecap="round" />{k >= 1 && <path d={`M 600 ${yy + 70} L 630 ${yy + 90} L 600 ${yy + 110} Z`} fill={c} />}</svg>
-      {q2 > 0 && <div style={{position: 'absolute', left: 640, top: yy, width: 390, height: 180, ...nb(c, 5), borderColor: NBK, boxShadow: `6px 6px 0 ${NBK}`, display: 'flex', alignItems: 'center', gap: 14, padding: '0 18px', transform: `scale(${q2})`, zIndex: 8}}><QdIc n={ric} s={58} /><span style={{fontFamily: sansFont, fontWeight: 900, fontSize: 30, color: '#fff', lineHeight: 1.1}}>{r}</span></div>}
+      <div style={{position: 'absolute', left: 70, top: yy, width: 370, height: 180, ...nb('#fff', 5), borderColor: NBK, boxShadow: `6px 6px 0 ${NAVY}`, display: 'flex', alignItems: 'center', gap: 14, padding: '0 18px', transform: `scale(${q})`, zIndex: 8}}><QdIc n={ic} s={60} c={NAVY} /><span style={{fontFamily: sansFont, fontWeight: 900, fontSize: 30, color: INK, lineHeight: 1.1}}>{l}</span></div>
+      <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, zIndex: 7}}><line x1={450} y1={yy + 90} x2={lerp(450, 585, k)} y2={yy + 90} stroke={c} strokeWidth={10} strokeLinecap="round" />{k >= 1 && <path d={`M 585 ${yy + 70} L 612 ${yy + 90} L 585 ${yy + 110} Z`} fill={c} />}</svg>
+      {q2 > 0 && <div style={{position: 'absolute', left: 620, top: yy, width: 390, height: 180, ...nb(c, 5), borderColor: NBK, boxShadow: `6px 6px 0 ${NBK}`, display: 'flex', alignItems: 'center', gap: 14, padding: '0 18px', transform: `scale(${q2})`, zIndex: 8}}><QdIc n={ric} s={58} /><span style={{fontFamily: sansFont, fontWeight: 900, fontSize: 30, color: '#fff', lineHeight: 1.1}}>{r}</span></div>}
     </React.Fragment>;
   })}</>;
 };
@@ -10358,7 +10358,7 @@ const InCriteria: React.FC<{y: number; rows: [number, string, string, number][]}
     const q = prog(t, a, a + 0.35, easeOut);
     if (q <= 0) return null;
     const k = prog(t, a + 0.2, a + 1.1, easeInOut), pos = lerp(0.05, v, k) + Math.sin(t * 3 + i) * 0.015;
-    return <div key={l} style={{position: 'absolute', left: 60, top: y + i * 150, width: 960, opacity: q, transform: `translateX(${(1 - q) * 120}px)`, zIndex: 8}}>
+    return <div key={l} style={{position: 'absolute', left: 80, top: y + i * 150, width: 920, opacity: q, transform: `translateX(${(1 - q) * 120}px)`, zIndex: 8}}>
       <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 34, color: INK, marginBottom: 12}}>{l}</div>
       <div style={{position: 'relative', height: 26, borderRadius: 13, background: 'linear-gradient(90deg,#22C55E,#FACC15,#EF4444)', border: `4px solid ${NBK}`}}>
         <div style={{position: 'absolute', left: `calc(${pos * 100}% - 26px)`, top: -17, width: 52, height: 52, borderRadius: 26, background: '#fff', border: `5px solid ${NBK}`, boxShadow: `0 0 0 6px ${c}55`}} />
@@ -10388,8 +10388,8 @@ const InTracker: React.FC<{at: number; rows: [string, string, string, number[]][
   const t = useT();
   const q = Math.min(1.03, sp(t, at, 9, 12));
   if (q <= 0) return null;
-  const cols = '250px 260px 200px 230px';
-  return <div style={{position: 'absolute', left: 50, top: 500, width: 980, transform: `scale(${q})`, transformOrigin: '50% 0', zIndex: 8}}>
+  const cols = '240px 250px 200px 230px';
+  return <div style={{position: 'absolute', left: 70, top: 570, width: 940, transform: `scale(${q})`, transformOrigin: '50% 0', zIndex: 8}}>
     <div style={{display: 'grid', gridTemplateColumns: cols, background: NAVY, borderRadius: '20px 20px 0 0', padding: '14px 0'}}>{['ANOMALIE', 'ACTION', 'RESPONSABLE', 'STATUT'].map((h) => <div key={h} style={{paddingLeft: 18, fontFamily: MONO, fontWeight: 800, fontSize: 20, letterSpacing: 2, color: AT_Y}}>{h}</div>)}</div>
     <div style={{background: '#fff', border: `5px solid ${NBK}`, borderTop: 'none', borderRadius: '0 0 20px 20px', boxShadow: `10px 10px 0 ${AT_G}`}}>
       {rows.map(([an, ac, re, ts], i) => { let s = 0; ts.forEach((x, j) => { if (t >= x) s = j + 1; }); const [lab, c] = IN_ST[Math.min(3, s)]; const k = prog(t, at + 0.3 + i * 0.25, at + 0.7 + i * 0.25, easeOut); return <div key={an} style={{display: 'grid', gridTemplateColumns: cols, alignItems: 'center', minHeight: 120, borderTop: i ? '2px dashed #E2E8F0' : 'none', opacity: k}}>
@@ -10433,9 +10433,9 @@ const InIntro: React.FC = () => {
     <IxWin a={2.0} b={9.9}>
       <K6.KineticWord x={0} y={470} w={1080} at={2.0} text="INSPECTION" fs={120} under={`${AT_R}55`} ff={sansFont} />
       <PopChip x={540} y={640} at={3.4} l="Observer méthodiquement" c={NAVY} ic="Search" fs={32} />
-      <DzTile x={60} y={740} w={300} h={300} at={5.3} c={AT_B} ic="MapPin" l="Lieu de travail" />
-      <DzTile x={390} y={740} w={300} h={300} at={6.6} c={AT_O} ic="Cog" l="Équipements" />
-      <DzTile x={720} y={740} w={300} h={300} at={7.7} c={AT_T} ic="Factory" l="Installations" />
+      <DzTile x={70} y={740} w={290} h={300} at={5.3} c={AT_B} ic="MapPin" l="Lieu de travail" />
+      <DzTile x={395} y={740} w={290} h={300} at={6.6} c={AT_O} ic="Cog" l="Équipements" />
+      <DzTile x={720} y={740} w={290} h={300} at={7.7} c={AT_T} ic="Factory" l="Installations" />
       <PopChip x={540} y={1110} at={8.7} l="Et les pratiques des travailleurs" c={AT_G} ic="Users" fs={30} />
     </IxWin>
     <IxWin a={10.0} b={18.9}>
@@ -10509,9 +10509,9 @@ const InP2: React.FC = () => {
     </>}
     <IxWin a={135.4} b={146.7}>
       <InSteps y={470} at={135.4} cur={1} />
-      <DzTile x={60} y={650} w={300} h={260} at={140.4} c={AT_B} ic="Footprints" l="Sols" />
-      <DzTile x={390} y={650} w={300} h={260} at={141.0} c={AT_O} ic="Cog" l="Machines" />
-      <DzTile x={720} y={650} w={300} h={260} at={141.9} c={AT_Y} ic="Zap" l="Électricité" />
+      <DzTile x={70} y={650} w={290} h={260} at={140.4} c={AT_B} ic="Footprints" l="Sols" />
+      <DzTile x={395} y={650} w={290} h={260} at={141.0} c={AT_O} ic="Cog" l="Machines" />
+      <DzTile x={720} y={650} w={290} h={260} at={141.9} c={AT_Y} ic="Zap" l="Électricité" />
       <DzTile x={225} y={940} w={300} h={260} at={143.3} c={AT_R} ic="FireExtinguisher" l="Incendie" />
       <DzTile x={555} y={940} w={300} h={260} at={145.0} c={AT_G} ic="FlaskConical" l="Chimiques" />
     </IxWin>
@@ -10546,8 +10546,8 @@ const InP3: React.FC = () => {
     </IxWin>
     {t >= 195.8 && t < 210.0 && <AtQuiz at={195.8} go={197.0} ans={208.3} out={209.9} q="Une pièce mécanique en rotation, c'est…" opts={[['A', 'Un danger'], ['B', 'Un risque'], ['C', 'Un accident']]} ok="A" refl="Le danger peut provoquer un dommage" />}
     <IxWin a={210.0} b={225.9}>
-      <DzTile x={60} y={500} w={460} h={470} at={210.1} c={AT_O} ic="Cog" l="Danger" sub="La pièce en rotation : elle peut provoquer un dommage" />
-      <DzTile x={560} y={500} w={460} h={470} at={211.5} c={AT_R} ic="Hand" l="Risque" sub="Le happement de la main : l'exposition au danger" fill />
+      <DzTile x={70} y={500} w={450} h={470} at={210.1} c={AT_O} ic="Cog" l="Danger" sub="La pièce en rotation : elle peut provoquer un dommage" />
+      <DzTile x={560} y={500} w={450} h={470} at={211.5} c={AT_R} ic="Hand" l="Risque" sub="Le happement de la main : l'exposition au danger" fill />
       <div style={{position: 'absolute', left: 500, top: 690, width: 80, textAlign: 'center', fontFamily: sansFont, fontWeight: 900, fontSize: 70, color: NAVY, zIndex: 9, opacity: prog(t, 211.8, 212.2)}}>≠</div>
       <PopChip x={540} y={1080} at={217.6} l="Happement de la main" c={AT_R} ic="TriangleAlert" fs={30} />
       <PopChip x={540} y={1200} at={221.0} l="La distinction qui structure l'évaluation" c={NAVY} ic="Layers" fs={26} />
@@ -10651,8 +10651,8 @@ const InP5: React.FC = () => {
     </IxWin>
     <IxWin a={422.2} b={429.6}>
       <Stamp2 x={540} y={540} at={424.0} l="INSPECTION EXCEPTIONNELLE" c={AT_R} fs={44} rot={-4} />
-      <DzTile x={60} y={680} w={460} h={400} at={425.7} c={AT_R} ic="Siren" l="Après un accident" />
-      <DzTile x={560} y={680} w={460} h={400} at={427.2} c={AT_O} ic="Construction" l="Après une modification importante" />
+      <DzTile x={70} y={680} w={450} h={400} at={425.7} c={AT_R} ic="Siren" l="Après un accident" />
+      <DzTile x={560} y={680} w={450} h={400} at={427.2} c={AT_O} ic="Construction" l="Après une modification importante" />
     </IxWin>
     <IxWin a={429.7} b={434.9}>
       <K6.KineticWord x={0} y={560} w={1080} at={430.4} text="5 ERREURS" fs={150} under={`${AT_R}55`} ff={sansFont} />
