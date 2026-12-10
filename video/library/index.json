@@ -1,6 +1,6 @@
 {
  "generated": "build-library.mjs — ne pas éditer",
- "count": 213,
+ "count": 214,
  "items": [
   {
    "section": "templates",
@@ -2259,6 +2259,32 @@
    "hash": "5b103cd3545f",
    "path": "assets/feuille-de-route/index.md",
    "preview": "assets/feuille-de-route/preview.mp4"
+  },
+  {
+   "section": "assets",
+   "slug": "flux-croises-coactivite",
+   "name": "Flux croisés de coactivité, grue de chantier tracée et tableau comparatif à lignes révélées",
+   "description": "Trois motions de la capsule « DUERP, PDP et PPSPS » (version premium). `DxCross` fait circuler deux flux de pastilles (entreprise extérieure à la verticale, salariés de l'usine à l'horizontale) qui se croisent dans une zone rouge pulsante ; au mot « anticiper », un bouclier tombe sur le croisement et les pastilles s'arrêtent avant la zone. `DxCrane` trace une grue de chantier en treillis sur un site isométrique, flèche qui oscille et charge suspendue. `DxTable` révèle un tableau comparatif document / domaine / objectif ligne par ligne, la ligne citée surlignée.",
+   "quand": "Coactivité, plan de prévention, interférences entre entreprises, chantiers BTP, comparaisons de documents ou de dispositifs ; sur fond blanc avec le décor métro.",
+   "component": "src/duerpPremiumMetro/DuerpPremiumMetro.tsx",
+   "demo": "Demo-DuerpPremiumCoactivite",
+   "audio": null,
+   "tags": [
+    "coactivité",
+    "plan de prévention",
+    "PDP",
+    "PPSPS",
+    "DUERP",
+    "chantier",
+    "grue",
+    "tableau",
+    "comparaison",
+    "flux",
+    "métro"
+   ],
+   "hash": "d5cf3a940c51",
+   "path": "assets/flux-croises-coactivite/index.md",
+   "preview": null
   },
   {
    "section": "assets",
