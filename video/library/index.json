@@ -1,6 +1,6 @@
 {
  "generated": "build-library.mjs — ne pas éditer",
- "count": 211,
+ "count": 212,
  "items": [
   {
    "section": "templates",
@@ -2767,6 +2767,30 @@
    ],
    "hash": "e56e821bf08b",
    "path": "assets/kit-cinema-2d/index.md",
+   "preview": null
+  },
+  {
+   "section": "assets",
+   "slug": "kit-premium-fond-blanc",
+   "name": "Kit « premium » sur fond studio blanc — radar, liste cochée, curseur de progression, cartes distribuées",
+   "description": "Complément du kit « cinéma 2D » pour un rendu premium sur fond blanc. `WhiteStudioBg` remplace le papier crème doré (blanc pur, micro-grille gris perle qui défile, deux halos bleu et turquoise très légers, vignettage gris froid). `RadarChart` trace un radar à n axes dont les sommets jaillissent un à un avec ressort, polygone en dégradé, axe actif mis en valeur et légende « 01 / 07 ». `TickList` coche une liste (tracé de la coche, ligne surlignée, compteur n / total). `ProgressRail` fait glisser une poignée d'un libellé à l'autre sur une piste en dégradé. `DealCards` distribue des cartes depuis un paquet le long d'une trajectoire courbe avec ombre qui se pose.",
+   "quand": "Capsules longues demandées sur fond blanc ou « rendu premium » : qualités / compétences (radar), grilles d'auto-évaluation (liste cochée), passage d'un état à un autre (curseur), documents à produire (cartes distribuées). Garder la bordure barrière, le métro et les bandeaux.",
+   "component": "src/cinemaKit/kit5.tsx",
+   "demo": "Demo-ProQhseZeroPremium",
+   "audio": null,
+   "tags": [
+    "premium",
+    "fond blanc",
+    "radar",
+    "compétences",
+    "checklist",
+    "curseur",
+    "cartes",
+    "documents",
+    "métro"
+   ],
+   "hash": "3bcf643da2a3",
+   "path": "assets/kit-premium-fond-blanc/index.md",
    "preview": null
   },
   {
