@@ -10371,7 +10371,7 @@ const IhHse: React.FC<{y: number; ats: number[]; focus?: [number, number]}> = ({
     if (q <= 0) return null;
     const dim = f >= 0 && f !== i;
     const big = f === i ? 1 + 0.08 * prog(t, focus![1], focus![1] + 0.4, easeOut) : 1;
-    return <div key={L} style={{position: 'absolute', left: 60 + i * 330, top: y, width: 300, height: 400, ...nb(f === i ? c : '#fff', 7), borderColor: NBK, boxShadow: `10px 10px 0 ${f === i ? NBK : c}`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 10, transform: `scale(${q * big}) translateY(${(1 - Math.min(1, q)) * 160}px)`, opacity: dim ? 0.38 : 1, zIndex: f === i ? 9 : 8}}>
+    return <div key={L} style={{position: 'absolute', left: 85 + i * 315, top: y, width: 280, height: 400, ...nb(f === i ? c : '#fff', 7), borderColor: NBK, boxShadow: `10px 10px 0 ${f === i ? NBK : c}`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 10, transform: `scale(${q * big}) translateY(${(1 - Math.min(1, q)) * 160}px)`, opacity: dim ? 0.38 : 1, zIndex: f === i ? 9 : 8}}>
       <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 170, lineHeight: 0.9, color: f === i ? '#fff' : c, textShadow: `6px 6px 0 ${NBK}`}}>{L}</div>
       <QdIc n={ic} s={58} c={f === i ? '#fff' : c} />
       <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: l.length > 10 ? 30 : 38, color: f === i ? '#fff' : INK}}>{l}</div>
@@ -10398,7 +10398,7 @@ const IhPermit: React.FC<{x: number; y: number; at: number; rows: [number, strin
       <div style={{width: 54, height: 54, borderRadius: 12, border: `5px solid ${NBK}`, background: on ? AT_G : '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${on ? Math.min(1.15, sp(t, a, 9, 11)) : 1})`}}>{on && <QdIc n="Check" s={36} />}</div>
       <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 34, color: on ? INK : '#94A3B8', opacity: 0.4 + 0.6 * k, lineHeight: 1.1}}>{l}</div>
     </div>; })}
-    {t >= stamp && <div style={{position: 'absolute', right: 30, bottom: 26, transform: `rotate(-10deg) scale(${Math.max(1, 2.2 - 1.2 * prog(t, stamp, stamp + 0.22, easeIn))})`, opacity: prog(t, stamp, stamp + 0.12), border: `6px solid ${AT_G}`, borderRadius: 14, padding: '6px 16px', fontFamily: MONO, fontWeight: 800, fontSize: 30, letterSpacing: 3, color: AT_G, background: '#ffffffdd'}}>PERMIS</div>}
+    {t >= stamp && <div style={{position: 'absolute', right: 24, top: 10, transform: `rotate(-10deg) scale(${Math.max(1, 2.2 - 1.2 * prog(t, stamp, stamp + 0.22, easeIn))})`, opacity: prog(t, stamp, stamp + 0.12), border: `6px solid ${AT_G}`, borderRadius: 14, padding: '6px 16px', fontFamily: MONO, fontWeight: 800, fontSize: 30, letterSpacing: 3, color: AT_G, background: '#ffffffdd'}}>PERMIS</div>}
   </div>;
 };
 
@@ -10424,7 +10424,6 @@ const IhIntro: React.FC = () => {
     </IxWin>
     <IxWin a={17.5} b={24.5}>
       <IhGate y={470} at={17.6} close={19.2} />
-      <AtActor id="A05" x={170} y={1360} w={300} h={520} at={18.0} c={AT_B} from="l" />
       <Stamp2 x={540} y={1240} at={21.4} l="ÉTAPE OBLIGATOIRE" c={AT_R} fs={54} rot={-4} />
     </IxWin>
     <IxWin a={24.6} b={27.9}>
@@ -10464,10 +10463,10 @@ const IhP1: React.FC = () => {
       <PopChip x={540} y={900} at={61.7} l="Toute personne qui met un pied sur le site" c={AT_G} ic="Footprints" fs={28} />
     </IxWin>
     <IxWin a={63.6} b={71.2}>
-      <DzTile x={70} y={480} w={450} h={360} at={64.3} c={AT_B} ic="UserPlus" l="Nouvel employé" sub="Pour plusieurs années" />
-      <DzTile x={560} y={480} w={450} h={360} at={66.5} c={AT_O} ic="HardHat" l="Sous-traitant" sub="Quelques jours de mission" />
-      <DzTile x={70} y={880} w={450} h={360} at={69.0} c={AT_V} ic="IdCard" l="Visiteur" />
-      <DzTile x={560} y={880} w={450} h={360} at={70.4} c={AT_G} ic="GraduationCap" l="Stagiaire" />
+      <DzTile x={88} y={480} w={430} h={360} at={64.3} c={AT_B} ic="UserPlus" l="Nouvel employé" sub="Pour plusieurs années" />
+      <DzTile x={562} y={480} w={430} h={360} at={66.5} c={AT_O} ic="HardHat" l="Sous-traitant" sub="Quelques jours de mission" />
+      <DzTile x={88} y={880} w={430} h={360} at={69.0} c={AT_V} ic="IdCard" l="Visiteur" />
+      <DzTile x={562} y={880} w={430} h={360} at={70.4} c={AT_G} ic="GraduationCap" l="Stagiaire" />
     </IxWin>
     <IxWin a={71.3} b={75.3}>
       <Stamp2 x={540} y={560} at={71.4} l="PERSONNE N'Y COUPE" c={AT_R} fs={56} rot={-5} />
@@ -10492,14 +10491,14 @@ const IhP2: React.FC = () => {
     </IxWin>
     <IxWin a={91.5} b={95.3}>
       <IhPath y={470} at={91.5} cur={t >= 94.0 ? 1 : 0} />
-      <DzTile x={70} y={680} w={450} h={440} at={92.1} c={AT_R} ic="TriangleAlert" l="Informer" sub="Sur les risques du site" />
-      <DzTile x={560} y={680} w={450} h={440} at={94.5} c={AT_B} ic="BookOpen" l="Expliquer" sub="Les règles" />
+      <DzTile x={88} y={680} w={430} h={440} at={92.1} c={AT_R} ic="TriangleAlert" l="Informer" sub="Sur les risques du site" />
+      <DzTile x={562} y={680} w={430} h={440} at={94.5} c={AT_B} ic="BookOpen" l="Expliquer" sub="Les règles" />
     </IxWin>
     <IxWin a={95.4} b={100.2}>
       <IhPath y={470} at={95.4} cur={t >= 98.4 ? 3 : 2} />
       <PopChip x={540} y={680} at={95.8} l="Une étape très concrète" c={NAVY} ic="Hand" fs={28} />
-      <DzTile x={70} y={780} w={450} h={420} at={97.3} c={AT_O} ic="HardHat" l="Les équipements" sub="Présentés" />
-      <DzTile x={560} y={780} w={450} h={420} at={98.6} c={AT_R} ic="Siren" l="En cas d'urgence" sub="Quoi faire" />
+      <DzTile x={88} y={780} w={430} h={420} at={97.3} c={AT_O} ic="HardHat" l="Les équipements" sub="Présentés" />
+      <DzTile x={562} y={780} w={430} h={420} at={98.6} c={AT_R} ic="Siren" l="En cas d'urgence" sub="Quoi faire" />
     </IxWin>
     <IxWin a={100.3} b={104.9}>
       <IhPath y={470} at={100.3} cur={4} />
@@ -10520,8 +10519,10 @@ const IhP3: React.FC = () => {
     <IxWipes ts={[112.1, 115.5, 118.4, 122.5, 133.1, 139.9, 142.6, 148.8, 154.0, 159.6]} c={AT_R} />
     {t < 112.0 && <QdHero n="3" at={109.6} c={AT_R} words={[[109.8, 'Le'], [110.2, 'contenu']]} hl={['contenu']} over="PARTIE" />}
     {t >= 112.1 && t < 115.5 && <AtAsk y={470} at={112.1} out={115.4} q="Montrez-moi le contenu de votre induction et la preuve qu'elle a été suivie." clause={ASK_CLAUSE} />}
+    {t >= 112.1 && t < 115.5 && <AtActor id="A01" x={540} y={1330} w={340} h={520} at={112.6} c={AT_R} label="Prouver la formation" out={115.4} />}
     <IxWin a={115.5} b={118.3}>
-      <K6.KineticWord x={0} y={600} w={1080} at={115.7} text="LES FONDAMENTAUX" fs={100} under={`${AT_R}55`} ff={sansFont} />
+      <K6.KineticWord x={0} y={600} w={1080} at={115.7} text="LES FONDAMENTAUX" fs={84} under={`${AT_R}55`} ff={sansFont} />
+      <PopChip x={540} y={840} at={116.2} l="Le cœur de la formation" c={AT_R} ic="HeartPulse" fs={32} />
     </IxWin>
     <IxWin a={118.4} b={122.4}>
       <PopChip x={540} y={480} at={118.6} l="La vision d'ensemble" c={NAVY} ic="Globe" fs={30} />
@@ -10542,8 +10543,8 @@ const IhP3: React.FC = () => {
       <DzTile x={190} y={620} w={700} h={460} at={135.7} c={AT_O} ic="HardHat" l="Les EPI" sub="Équipements de protection individuelle, bien utilisés" fill />
     </IxWin>
     <IxWin a={139.9} b={142.5}>
-      <DzTile x={70} y={560} w={450} h={460} at={140.2} c={AT_R} ic="Siren" l="Une alarme retentit" sub="Que faire ?" />
-      <DzTile x={560} y={560} w={450} h={460} at={141.4} c={AT_G} ic="DoorOpen" l="Évacuer le site" sub="Par où ?" />
+      <DzTile x={88} y={560} w={430} h={460} at={140.2} c={AT_R} ic="Siren" l="Une alarme retentit" sub="Que faire ?" />
+      <DzTile x={562} y={560} w={430} h={460} at={141.4} c={AT_G} ic="DoorOpen" l="Évacuer le site" sub="Par où ?" />
     </IxWin>
     <IxWin a={142.6} b={148.7}>
       <Stamp2 x={540} y={540} at={142.9} l="POINT CRUCIAL" c={AT_R} fs={60} rot={-5} />
@@ -10556,8 +10557,8 @@ const IhP3: React.FC = () => {
       <PopChip x={540} y={1150} at={152.7} l="L'induction couvre aussi cet aspect" c={NAVY} ic="Check" fs={28} />
     </IxWin>
     <IxWin a={154.0} b={159.5}>
-      <DzTile x={70} y={520} w={450} h={500} at={154.6} c={AT_T} ic="Recycle" l="Tri et évacuation des déchets" />
-      <DzTile x={560} y={520} w={450} h={500} at={157.2} c={AT_G} ic="Trees" l="Protéger l'environnement autour" />
+      <DzTile x={88} y={520} w={430} h={500} at={154.6} c={AT_T} ic="Recycle" l="Tri et évacuation des déchets" />
+      <DzTile x={562} y={520} w={430} h={500} at={157.2} c={AT_G} ic="Trees" l="Protéger l'environnement autour" />
     </IxWin>
     <IxWin a={159.6} b={162.8}>
       <K6.KineticWord x={0} y={540} w={1080} at={160.4} text="360°" fs={220} under={`${AT_R}55`} ff={sansFont} />
@@ -10603,7 +10604,7 @@ const IhP5: React.FC = () => {
     </IxWin>
     <IxWin a={205.3} b={209.9}>
       <PopChip x={540} y={480} at={205.5} l="Au-delà du règlement" c={NAVY} ic="Scale" fs={30} />
-      <K6.KineticWord x={0} y={640} w={1080} at={208.8} text="UN IMPACT TRIPLE" fs={110} under={`${AT_G}55`} ff={sansFont} />
+      <K6.KineticWord x={0} y={640} w={1080} at={208.8} text="UN IMPACT TRIPLE" fs={84} under={`${AT_G}55`} ff={sansFont} />
     </IxWin>
     <IxWin a={210.0} b={223.7}>
       <IhImpact y={480} items={[[210.2, "Moins d'accidents", 'Le plus évident', 'TrendingDown', AT_R], [213.7, 'Une culture de sécurité renforcée', 'Tout le monde impliqué dès le premier jour', 'Users', AT_B], [220.3, 'La conformité avec la loi', "L'entreprise est en règle", 'Scale', AT_V]]} />
@@ -10611,8 +10612,8 @@ const IhP5: React.FC = () => {
     </IxWin>
     <IxWin a={223.8} b={237.4}>
       <PopChip x={540} y={480} at={224.4} l="Une exigence clé des grands standards" c={NAVY} ic="Globe" fs={28} />
-      <DzTile x={70} y={620} w={450} h={440} at={231.2} c={AT_R} ic="ShieldCheck" l="ISO 45001" sub="Santé et sécurité au travail" fill />
-      <DzTile x={560} y={620} w={450} h={440} at={234.8} c={AT_G} ic="Leaf" l="ISO 14001" sub="Management environnemental" fill />
+      <DzTile x={88} y={620} w={430} h={440} at={231.2} c={AT_R} ic="ShieldCheck" l="ISO 45001" sub="Santé et sécurité au travail" fill />
+      <DzTile x={562} y={620} w={430} h={440} at={234.8} c={AT_G} ic="Leaf" l="ISO 14001" sub="Management environnemental" fill />
     </IxWin>
     <IxWin a={237.5} b={240.1}>
       <Stamp2 x={540} y={600} at={237.8} l="UN GAGE DE SÉRIEUX" c={AT_G} fs={60} rot={-5} />
@@ -10699,7 +10700,7 @@ const W1: React.FC = () => (
 );
 const W2: React.FC = () => (
   <Out end={109.4}>
-    <Heads h={[[75.5, ["Partie 2", "Les objectifs"], [1]], [79.4, ["Cinq", "objectifs"], [1]], [88.4, ["Un vrai", "parcours"], [1]], [91.5, ["Informer", "et expliquer"], [1]], [95.4, ["Équiper", "et réagir"], [1]], [100.3, ["Responsa-", "biliser"], [1]], [105.0, ["Acteur de", "sa sécurité"], [1]]]} />
+    <Heads h={[[75.5, ["Partie 2", "Les objectifs"], [1]], [79.4, ["Cinq", "objectifs"], [1]], [88.4, ["Un vrai", "parcours"], [1]], [91.5, ["Informer", "et expliquer"], [1]], [95.4, ["Équiper", "et réagir"], [1]], [100.3, ["Chacun", "responsable"], [1]], [105.0, ["Acteur de", "sa sécurité"], [1]]]} />
     <Ph a={76.5} b={109.45}><IhP2 /></Ph>
   </Out>
 );
@@ -10723,7 +10724,7 @@ const W5: React.FC = () => (
 );
 const W6: React.FC = () => (
   <Out end={OUTRO_AT}>
-    <Heads h={[[257.7, ["Partie 6", "L'essentiel"], [1]], [261.4, ["La", "définition"], [1]], [268.6, ["Fiche", "réflexe"], [1]], [275.4, ["Réfléchissez-", "y"], [1]]]} />
+    <Heads h={[[257.7, ["Partie 6", "L'essentiel"], [1]], [261.4, ["La", "définition"], [1]], [268.6, ["Fiche", "réflexe"], [1]], [275.4, ["Une question", "essentielle"], [1]]]} />
     <Ph a={258.7} b={OUTRO_AT}><IhP6 /></Ph>
   </Out>
 );
@@ -10806,8 +10807,8 @@ const CUES: Sfx[] = [
   ...SECT.filter((x) => x.k !== 'none').flatMap(trans), {at: ALLDONE, s: 'validation', v: 0.3},
   ...STATIONS.map((r) => ({at: r.at + 0.15, s: 'sfx/bell', v: 0.1})),
   ...[7.9, 21.4, 71.4, 102.3, 142.9, 171.6, 237.8].map((at) => ({at, s: 'tampon', v: 0.32})),
-  ...[12.4, 17.6, 18.0, 34.4, 106.4, 108.2, 112.1, 167.3, 180.9, 190.0].map((at) => ({at, s: 'sfx/swish', v: 0.18})),
-  ...pops([10.6, 25.9, 30.4, 37.0, 58.1, 61.7, 95.8, 118.6, 122.7, 133.3, 146.6, 149.0, 152.7, 161.3, 165.4, 203.8, 205.5, 224.4, 238.6, 240.6, 255.4, 278.0], 0.15),
+  ...[12.4, 17.6, 34.4, 106.4, 108.2, 112.1, 112.6, 167.3, 180.9, 190.0].map((at) => ({at, s: 'sfx/swish', v: 0.18})),
+  ...pops([10.6, 25.9, 30.4, 37.0, 58.1, 61.7, 95.8, 116.2, 118.6, 122.7, 133.3, 146.6, 149.0, 152.7, 161.3, 165.4, 203.8, 205.5, 224.4, 238.6, 240.6, 255.4, 278.0], 0.15),
   ...[].map((at) => ({at, s: 'sfx/thud', v: 0.3})),
   ...[7.0, 10.5, 17.5, 24.6, 28.1, 30.1, 36.9, 42.6, 49.0, 58.0, 63.6, 71.3, 75.5, 79.4, 88.4, 91.5, 95.4, 100.3, 105.0, 109.5, 112.1, 115.5, 118.4, 122.5, 133.1, 139.9, 142.6, 148.8, 154.0, 159.6, 163.0, 165.2, 170.9, 176.8, 179.2, 190.0, 198.1, 200.0, 205.3, 210.0, 223.8, 237.5, 240.2, 244.3, 249.7, 257.7, 261.4, 268.6, 275.4].map((at) => ({at: at - 0.05, s: 'sfx/whoosh', v: 0.16})),
   ...[7.0, 10.5, 17.5, 24.6, 28.1, 30.1, 36.9, 42.6, 49.0, 58.0, 63.6, 71.3, 75.5, 79.4, 88.4, 91.5, 95.4, 100.3, 105.0, 109.5, 112.1, 115.5, 118.4, 122.5, 133.1, 139.9, 142.6, 148.8, 154.0, 159.6, 163.0, 165.2, 170.9, 176.8, 179.2, 190.0, 198.1, 200.0, 205.3, 210.0, 223.8, 237.5, 240.2, 244.3, 249.7, 257.7, 261.4, 268.6, 275.4].map((at) => ({at, s: 'gyro-tinte', v: 0.24, dur: 1.0})),

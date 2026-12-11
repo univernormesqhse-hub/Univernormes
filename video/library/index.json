@@ -1,6 +1,6 @@
 {
  "generated": "build-library.mjs — ne pas éditer",
- "count": 218,
+ "count": 219,
  "items": [
   {
    "section": "templates",
@@ -2599,6 +2599,31 @@
    "hash": "0fe01a8042c6",
    "path": "assets/indicateurs-qhse/index.md",
    "preview": "assets/indicateurs-qhse/preview.mp4"
+  },
+  {
+   "section": "assets",
+   "slug": "induction-hse-barriere",
+   "name": "Induction HSE — sigle H·S·E, barrière d'accès qui s'abaisse, parcours des cinq objectifs, permis de travail coché, trois impacts numérotés",
+   "description": "Habillage premium sur fond studio blanc pour un accueil sécurité. `IhHse` fait monter trois grandes lettres H, S et E (santé, sécurité, environnement), puis peut mettre l'une d'elles en avant et estomper les autres. `IhGate` abaisse une lisse rouge et blanche devant une zone d'activité, avec un feu qui clignote. `IhPath` est un parcours de cinq objectifs numérotés qui sert de fil rouge : l'objectif actif grossit et pulse. `IhPermit` coche une à une les connaissances requises avant un travail à chaud, puis appose un tampon « PERMIS ». `IhImpact` empile trois bénéfices numérotés.",
+   "quand": "Capsules accueil sécurité, induction HSE, nouvel arrivant, sous-traitants et prestataires, travail à chaud, permis de travail, sensibilisation. Garder la bordure barrière, le métro et les bandeaux.",
+   "component": "src/inductionHseMetro/InductionHseMetro.tsx",
+   "demo": "Demo-InductionBarriere",
+   "audio": null,
+   "tags": [
+    "induction",
+    "accueil",
+    "nouvel arrivant",
+    "sous-traitant",
+    "barrière",
+    "permis de travail",
+    "travail à chaud",
+    "sensibilisation",
+    "iso 45001",
+    "métro"
+   ],
+   "hash": "51426423a6a6",
+   "path": "assets/induction-hse-barriere/index.md",
+   "preview": null
   },
   {
    "section": "assets",
