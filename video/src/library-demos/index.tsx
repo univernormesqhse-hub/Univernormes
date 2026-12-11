@@ -69,6 +69,7 @@ import {DuerpAzMetro} from '../duerpAzMetro/DuerpAzMetro';
 import {InspectionSecuriteMetro} from '../inspectionSecuriteMetro/InspectionSecuriteMetro';
 import {InductionHseMetro} from '../inductionHseMetro/InductionHseMetro';
 import {OutilQhseChoixMetro} from '../outilQhseChoixMetro/OutilQhseChoixMetro';
+import {SignesCultureFaibleMetro} from '../signesCultureFaibleMetro/SignesCultureFaibleMetro';
 import {MethodesRisquesMetro} from '../methodesRisquesMetro/MethodesRisquesMetro';
 import {ProgrammeQhseMetro} from '../programmeQhseMetro/ProgrammeQhseMetro';
 import {Iso45001Metro} from '../iso45001Metro/Iso45001Metro';
@@ -407,6 +408,7 @@ const DEMOS: {id: string; C: React.FC; at: number; dur: number}[] = [
   {id: 'Demo-InspectionTerrain', C: InspectionSecuriteMetro, at: 38.6, dur: 14.0},
   {id: 'Demo-InductionBarriere', C: InductionHseMetro, at: 17.5, dur: 12.0},
   {id: 'Demo-BoiteOutilsQhse', C: OutilQhseChoixMetro, at: 43.5, dur: 12.0},
+  {id: 'Demo-CultureSecuriteSignes', C: SignesCultureFaibleMetro, at: 36.3, dur: 11.0},
 ];
 
 export const LibraryDemos: React.FC = () => (
