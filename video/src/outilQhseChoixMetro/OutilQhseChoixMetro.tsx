@@ -10300,7 +10300,7 @@ const DzTile: React.FC<{x: number; y: number; w: number; h: number; at: number; 
 /* lettres-tuiles qui montent une à une (Q · H · S · E) */
 const QtLetters: React.FC<{y: number; items: [number, string, string, string, string][]}> = ({y, items}) => {
   const t = useT();
-  const n = items.length, W = 230, G = 20, x0 = (1080 - n * W - (n - 1) * G) / 2;
+  const n = items.length, W = 212, G = 18, x0 = (1080 - n * W - (n - 1) * G) / 2;
   return <>{items.map(([a, L, l, ic, c], i) => {
     const q = Math.min(1.06, sp(t, a, 9, 12));
     if (q <= 0) return null;
@@ -10322,8 +10322,8 @@ const QtToolbox: React.FC<{cy: number; at: number; open: number}> = ({cy, at, op
     {QT_TOOLS.map(([l, ic, c], i) => {
       const a = open + 0.25 + i * 0.12, k = Math.min(1.08, sp(t, a, 8, 11));
       if (k <= 0) return null;
-      const ang = ((-160 + i * (140 / 7)) * Math.PI) / 180, R = 330;
-      const x = 540 + Math.cos(ang) * R * Math.min(1, k), y = cy - 40 + Math.sin(ang) * R * Math.min(1, k) * 0.95;
+      const ang = ((-172 + i * (164 / 7)) * Math.PI) / 180, R = 380;
+      const x = 540 + Math.cos(ang) * R * Math.min(1, k), y = cy - 70 + Math.sin(ang) * R * Math.min(1, k) * 0.5;
       return <div key={l} style={{position: 'absolute', left: x - 85, top: y - 42, width: 170, height: 84, ...nb(c, 4), borderColor: NBK, boxShadow: `5px 5px 0 ${NBK}`, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, transform: `scale(${Math.max(0.3, k)}) rotate(${(1 - Math.min(1, k)) * 40}deg) translateY(${Math.sin(t * 2.2 + i) * 4}px)`, zIndex: 9}}>
         <QdIc n={ic} s={30} /><span style={{fontFamily: sansFont, fontWeight: 900, fontSize: l.length > 6 ? 21 : 26, color: '#fff'}}>{l}</span>
       </div>;
@@ -10350,7 +10350,7 @@ const QtDesk: React.FC<{y: number; at: number; tidy?: number; purge?: number; gl
     <div style={{position: 'absolute', left: 40, top: 380, width: 40, height: 60, background: NBK, borderRadius: 6}} /><div style={{position: 'absolute', right: 40, top: 380, width: 40, height: 60, background: NBK, borderRadius: 6}} />
     {g > 0 && [0, 1, 2].map((i) => <div key={i} style={{position: 'absolute', left: 120 + i * 270, top: 30, width: 240, height: 320, borderRadius: 18, border: `4px dashed ${AT_G}`, opacity: g * 0.8}} />)}
     {QT_ITEMS.map(([ic, c, junk], i) => {
-      const h = (i * 97) % 100 / 100, h2 = (i * 53) % 100 / 100;
+      const h = ((i * 5 + 2) % 12) / 11, h2 = ((i * 7 + 3) % 5) / 4;
       const mx = 40 + h * 760, my = 30 + h2 * 260, mr = (h - 0.5) * 120;
       const s = junk ? -1 : slot++;
       const tx = s >= 0 ? 150 + (s % 3) * 270 + 40 : mx, ty = s >= 0 ? 60 + Math.floor(s / 3) * 95 : my;
@@ -10369,8 +10369,8 @@ const QtFive: React.FC<{y: number; at: number}> = ({y, at}) => {
   return <>{QT_5S.map(([jp, fr, ic, c], i) => {
     const a = at + i * 0.28, q = Math.min(1.06, sp(t, a, 9, 12));
     if (q <= 0) return null;
-    const x = 40 + i * 202;
-    return <div key={jp} style={{position: 'absolute', left: x, top: y + (i % 2) * 40, width: 190, height: 330, ...nb('#fff', 5), borderColor: NBK, boxShadow: `7px 7px 0 ${c}`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 10, transform: `scale(${q}) rotate(${(1 - Math.min(1, q)) * -20}deg)`, zIndex: 8}}>
+    const x = 66 + i * 192;
+    return <div key={jp} style={{position: 'absolute', left: x, top: y + (i % 2) * 40, width: 180, height: 330, ...nb('#fff', 5), borderColor: NBK, boxShadow: `7px 7px 0 ${c}`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 10, transform: `scale(${q}) rotate(${(1 - Math.min(1, q)) * -20}deg)`, zIndex: 8}}>
       <div style={{width: 70, height: 70, borderRadius: 35, background: c, border: `4px solid ${NBK}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: sansFont, fontWeight: 900, fontSize: 34, color: c === AT_Y ? NBK : '#fff'}}>{i + 1}</div>
       <QdIc n={ic} s={50} c={c === AT_Y ? '#B45309' : c} />
       <div style={{fontFamily: MONO, fontWeight: 800, fontSize: 19, color: '#64748B', letterSpacing: 1}}>{jp.toUpperCase()}</div>
@@ -10432,7 +10432,7 @@ const QtShield: React.FC<{cy: number; at: number; hit: number}> = ({cy, at, hit}
   const q = Math.min(1.05, sp(t, at, 9, 12));
   if (q <= 0) return null;
   return <div style={{position: 'absolute', left: 0, top: cy - 260, width: 1080, height: 520, zIndex: 8}}>
-    {[0, 1, 2, 3].map((i) => { const a = hit + i * 0.5, p = prog(t, a, a + 0.5, easeIn), b = prog(t, a + 0.5, a + 1.0, easeOut); if (p <= 0 || b >= 1) return null; const yy = 120 + i * 90; const x = b > 0 ? lerp(360, 40, b) : lerp(-80, 360, p); return <div key={i} style={{position: 'absolute', left: x, top: yy, transform: `rotate(${b > 0 ? -35 : 0}deg)`, opacity: 1 - b}}><QdIc n="Zap" s={60} c={AT_R} /></div>; })}
+    {[0, 1, 2, 3].map((i) => { const a = hit + i * 0.5, p = prog(t, a, a + 0.5, easeIn), b = prog(t, a + 0.5, a + 1.0, easeOut); if (p <= 0 || b >= 1) return null; const yy = 120 + i * 90; const x = b > 0 ? lerp(330, 110, b) : lerp(90, 330, p); return <div key={i} style={{position: 'absolute', left: x, top: yy, transform: `rotate(${b > 0 ? -35 : 0}deg)`, opacity: 1 - b}}><QdIc n="Zap" s={60} c={AT_R} /></div>; })}
     <svg width={340} height={420} viewBox="0 0 340 420" style={{position: 'absolute', left: 370, top: 50, transform: `scale(${q})`, overflow: 'visible'}}>
       <path d="M170 10 L320 70 L300 250 Q280 360 170 410 Q60 360 40 250 L20 70 Z" fill={AT_V} stroke={NBK} strokeWidth={10} />
       <path d="M170 50 L285 95 L268 245 Q252 335 170 372 Q88 335 72 245 L55 95 Z" fill="#fff" opacity={0.18} />
@@ -10487,7 +10487,7 @@ const QtIntro: React.FC = () => {
     </IxWin>
     <IxWin a={43.5} b={49.9}>
       <PopChip x={540} y={470} at={43.6} l="Une boîte à outils de haute précision" c={NAVY} ic="Wrench" fs={28} />
-      <QtToolbox cy={840} at={44.4} open={45.3} />
+      <QtToolbox cy={880} at={44.4} open={45.3} />
       <IxStrike x={540} y={1240} at={47.6} s={48.9} l="Un marteau pour visser" ic="Hammer" fs={36} />
     </IxWin>
     <IxWin a={50.0} b={52.6}>
@@ -10606,7 +10606,7 @@ const QtP4: React.FC = () => {
     </IxWin>
     <IxWin a={220.1} b={233.6}>
       <K6.KineticWord x={0} y={500} w={1080} at={220.6} text="DÉZOOMER" fs={140} under={`${AT_V}55`} ff={sansFont} />
-      <PopChip x={540} y={740} at={222.9} l="Prendre de la hauteur" c={NAVY} ic="Telescope" fs={30} />
+      <PopChip x={540} y={740} at={222.9} l="Une vision d'ensemble" c={NAVY} ic="Telescope" fs={30} />
       <PopChip x={540} y={860} at={226.5} l="Le contexte stratégique global" c={AT_B} ic="Building2" fs={30} />
       <Stamp2 x={540} y={1080} at={232.8} l="LE SWOT" c={AT_V} fs={80} rot={-5} />
     </IxWin>
@@ -10637,7 +10637,7 @@ const QtP5: React.FC = () => {
     </IxWin>
     <IxWin a={278.8} b={286.9}>
       <PopChip x={540} y={480} at={279.4} l="Embarquer toute l'organisation" c={NAVY} ic="Users" fs={30} />
-      <K6.KineticWord x={0} y={660} w={1080} at={282.3} text="AMÉLIORATION CONTINUE" fs={78} under={`${AT_B}55`} ff={sansFont} />
+      <K6.KineticWord x={0} y={660} w={1080} at={282.3} text="AMÉLIORATION CONTINUE" fs={66} under={`${AT_B}55`} ff={sansFont} />
       <QdChips items={[[284.4, 300, 900, 'Véritable', AT_G, 'BadgeCheck'], [285.2, 780, 900, 'Durable', AT_B, 'Repeat']]} fs={30} />
     </IxWin>
     <IxWin a={287.0} b={304.3}>
@@ -10672,8 +10672,8 @@ const QtP6: React.FC = () => {
       <PopChip x={540} y={1180} at={364.0} l="Partagez votre expérience en commentaire" c={AT_G} ic="MessageCircle" fs={28} />
     </IxWin>
     <IxWin a={368.0} b={OUTRO_AT}>
-      <K6.KineticWord x={0} y={560} w={1080} at={370.0} text="QUELLE MÉTHODE ?" fs={110} under={`${AT_O}55`} ff={sansFont} />
-      <QtToolbox cy={860} at={368.4} open={368.9} />
+      <K6.KineticWord x={0} y={470} w={1080} at={370.0} text="QUELLE MÉTHODE ?" fs={96} under={`${AT_O}55`} ff={sansFont} />
+      <QtToolbox cy={930} at={368.4} open={368.9} />
       <PopChip x={540} y={1240} at={372.4} l="Merci, et à très bientôt" c={NAVY} ic="Heart" fs={30} />
     </IxWin>
   </>;
