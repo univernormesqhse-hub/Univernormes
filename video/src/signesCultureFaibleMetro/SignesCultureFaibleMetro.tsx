@@ -10311,7 +10311,7 @@ const QsWatch: React.FC<{y: number; at: number; close: number}> = ({y, at, close
         <circle r={14} fill={NBK} transform={`translate(${Math.sin(t * 1.5) * 20} 0)`} />
         <path d={`M -112 0 Q 0 ${-80 + 160 * lid} 112 0 Q 0 -80 -112 0 Z`} fill="#CBD5E1" stroke={NBK} strokeWidth={8} />
       </svg>
-      <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 32, color: lid > 0.5 ? '#94A3B8' : INK}}>{lid > 0.5 ? 'Le manager tourne le dos' : 'Le manager regarde'}</div>
+      <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 26, textAlign: 'center', padding: '0 14px', color: lid > 0.5 ? '#94A3B8' : INK}}>{lid > 0.5 ? 'Le manager tourne le dos' : 'Le manager regarde'}</div>
     </div>
     <div style={{position: 'absolute', left: 520, top: 30, width: 470, height: 380, borderRadius: 30, ...nb('#fff', 6), borderColor: NBK, boxShadow: `9px 9px 0 ${lid > 0.5 ? AT_R : AT_G}`, padding: '24px 28px'}}>
       <div style={{fontFamily: MONO, fontWeight: 800, fontSize: 20, letterSpacing: 2, color: '#64748B', marginBottom: 14}}>LE TRAVAILLEUR</div>
@@ -10414,7 +10414,7 @@ const QsList: React.FC<{y: number; ats: number[]}> = ({y, ats}) => {
   let cur = -1; ats.forEach((a, i) => { if (t >= a) cur = i; });
   return <>{QS_SIGNS.map(([l, ic, c], i) => {
     const on = t >= ats[i], act = i === cur, q = on ? Math.min(1.05, sp(t, ats[i], 9, 12)) : 1;
-    return <div key={l} style={{position: 'absolute', left: 70, top: y + i * 150, width: 940, height: 128, ...nb(on ? '#fff' : '#F8FAFC', 6), borderColor: on ? NBK : '#CBD5E1', boxShadow: on ? `8px 8px 0 ${c}` : 'none', display: 'flex', alignItems: 'center', gap: 20, padding: '0 24px', opacity: on ? (act ? 1 : 0.78) : 0.35, transform: `scale(${act ? q * 1.02 : 0.98})`, zIndex: act ? 9 : 8}}>
+    return <div key={l} style={{position: 'absolute', left: 85, top: y + i * 150, width: 910, height: 128, ...nb(on ? '#fff' : '#F8FAFC', 6), borderColor: on ? NBK : '#CBD5E1', boxShadow: on ? `8px 8px 0 ${c}` : 'none', display: 'flex', alignItems: 'center', gap: 20, padding: '0 24px', opacity: on ? (act ? 1 : 0.78) : 0.35, transform: `scale(${act ? q * 1.02 : 0.98})`, zIndex: act ? 9 : 8}}>
       <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 64, color: on ? c : '#CBD5E1', width: 56, textAlign: 'center', textShadow: on ? `3px 3px 0 ${NBK}` : 'none'}}>{i + 1}</div>
       <div style={{width: 80, height: 80, borderRadius: 40, background: on ? c : '#E2E8F0', border: `4px solid ${NBK}`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0}}><QdIc n={ic} s={44} /></div>
       <span style={{fontFamily: sansFont, fontWeight: 900, fontSize: 34, color: on ? INK : '#94A3B8', lineHeight: 1.1}}>{l}</span>
@@ -10564,7 +10564,7 @@ const QsP5: React.FC = () => {
     {t < 184.5 && <QdHero n="5" at={176.8} c={AT_G} words={[[181.0, 'La'], [181.2, 'sécurité'], [182.4, 'en'], [182.6, 'option']]} hl={['option']} over="SIGNE" />}
     <IxWin a={184.6} b={190.2}>
       <PopChip x={540} y={480} at={186.5} l="Concrètement" c={NAVY} ic="Search" fs={30} />
-      <K6.KineticWord x={0} y={640} w={1080} at={187.6} text="L'ÉCHEC PROGRAMMÉ" fs={92} under={`${AT_R}55`} ff={sansFont} />
+      <K6.KineticWord x={0} y={640} w={1080} at={187.6} text="L'ÉCHEC PROGRAMMÉ" fs={78} under={`${AT_R}55`} ff={sansFont} />
       <PopChip x={540} y={880} at={189.0} l="Dès la conception" c={AT_R} ic="PencilRuler" fs={30} />
     </IxWin>
     <IxWin a={190.3} b={202.1}>
