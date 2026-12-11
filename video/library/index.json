@@ -1,6 +1,6 @@
 {
  "generated": "build-library.mjs — ne pas éditer",
- "count": 219,
+ "count": 220,
  "items": [
   {
    "section": "templates",
@@ -615,6 +615,31 @@
    "hash": "adea88002136",
    "path": "assets/besoin-outil-flip/index.md",
    "preview": "assets/besoin-outil-flip/preview.mp4"
+  },
+  {
+   "section": "assets",
+   "slug": "boite-outils-qhse",
+   "name": "Boîte à outils QHSE — boîte qui s'ouvre en éventail, poste de travail rangé par la 5S, roue QQOQCCP, montagne de problèmes, barres 20/80, bouclier AMDEC, matrice SWOT",
+   "description": "Habillage premium sur fond studio blanc pour présenter des outils qualité. `QtToolbox` ouvre une boîte à outils rouge d'où jaillissent huit étiquettes d'outils en éventail. `QtDesk` montre un poste en désordre, range les outils dans trois zones, fait s'envoler le superflu puis éclaire le poste. `QtFive` aligne les cinq S (japonais et français). `QtWheel7` allume les sept questions du QQOQCCP rayon par rayon. `QtMountain` empile une montagne de problèmes à côté d'une jauge de ressources qui se vide. `QtSplit` remplit deux barres 20 % / 80 %. `QtShield` trace un bouclier où rebondissent les défaillances. `QtSwot` ouvre les quatre cases d'une matrice SWOT. `QtLetters` fait monter des lettres-tuiles (Q, H, S, E).",
+   "quand": "Capsules outils qualité, boîte à outils QHSE, 5S, QQOQCCP, Pareto, AMDEC, SWOT, choix de méthode. Garder la bordure barrière, le métro et les bandeaux.",
+   "component": "src/outilQhseChoixMetro/OutilQhseChoixMetro.tsx",
+   "demo": "Demo-BoiteOutilsQhse",
+   "audio": null,
+   "tags": [
+    "outils qualité",
+    "boîte à outils",
+    "5s",
+    "qqoqccp",
+    "ishikawa",
+    "pareto",
+    "amdec",
+    "swot",
+    "pdca",
+    "métro"
+   ],
+   "hash": "98aa86fe8553",
+   "path": "assets/boite-outils-qhse/index.md",
+   "preview": null
   },
   {
    "section": "assets",
