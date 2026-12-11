@@ -10598,10 +10598,10 @@ const GvIntro: React.FC = () => {
   return <>
     <Floaters icons={['Bone', 'Gauge', 'HeartPulse', 'Bandage', 'Scale', 'Skull']} a={0.24} b={7.8} c={NAVY} />
     <IxWin a={2.0} b={7.8}>
-      <K6.KineticWord x={0} y={470} w={1080} at={2.0} text="GRAVITÉ" fs={160} under={`${AT_R}55`} ff={sansFont} />
-      <HrGauge cx={297} cy={900} r={170} at={2.3} keys={[[2.3, 0.1], [3.4, 0.5]]} label="PROBABILITÉ ✓" id="gi1" c={AT_B} />
-      <HrGauge cx={782} cy={900} r={170} at={3.8} keys={[[3.8, 0.05], [6.4, 0.88]]} label="GRAVITÉ" id="gi2" c={AT_R} />
-      <PopChip x={540} y={700} at={4.1} l="Le deuxième critère fondamental" c={NAVY} ic="Layers" fs={28} />
+      <K6.KineticWord x={0} y={450} w={1080} at={2.0} text="GRAVITÉ" fs={150} under={`${AT_R}55`} ff={sansFont} />
+      <PopChip x={540} y={660} at={4.1} l="Le deuxième critère fondamental" c={NAVY} ic="Layers" fs={28} />
+      <HrGauge cx={297} cy={960} r={170} at={2.3} keys={[[2.3, 0.1], [3.4, 0.5]]} label="PROBABILITÉ ✓" id="gi1" c={AT_B} />
+      <HrGauge cx={782} cy={960} r={170} at={3.8} keys={[[3.8, 0.05], [6.4, 0.88]]} label="GRAVITÉ" id="gi2" c={AT_R} />
     </IxWin>
   </>;
 };
