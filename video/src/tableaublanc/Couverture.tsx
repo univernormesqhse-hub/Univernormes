@@ -354,9 +354,13 @@ const CouvTemple: React.FC<CouvertureProps> = ({lignes, badge, accroche, images,
 };
 
 /** Grille : le tableau récapitulatif en miniature, fond marine, 4 lignes colorées « norme = domaine ». */
-const COULEURS_GRILLE = ['#2F6FDB', '#2E9B3E', '#E8772E', '#8A4FD0'];
+export const COULEURS_GRILLE = ['#2F6FDB', '#2E9B3E', '#E8772E', '#8A4FD0'];
+/** palette des tableaux à 9 normes */
+export const COULEURS_9 = ['#2F6FDB', '#2E9B3E', '#E8772E', '#C0392B', '#16A085', '#C98A00', '#34495E', '#C2185B', '#8A4FD0'];
 const CouvGrille: React.FC<CouvertureProps> = ({lignes, badge, accroche, mots = []}) => {
   const t = useT();
+  const dense = mots.length > 5;
+  const pal = dense ? COULEURS_9 : COULEURS_GRILLE;
   return (
     <AbsoluteFill style={{background: `radial-gradient(circle at 50% 35%, #173E8C, ${NAVY} 70%)`}}>
       <ZoneLogo />
@@ -368,19 +372,19 @@ const CouvGrille: React.FC<CouvertureProps> = ({lignes, badge, accroche, mots = 
         ))}
         <div style={{fontFamily: sansFont, fontWeight: 700, fontSize: 42, color: '#CFE0FF', marginTop: 20}}>{accroche}</div>
       </div>
-      <div style={{position: 'absolute', left: 70, right: 70, top: 760, background: '#fff', borderRadius: 26, padding: '26px 30px', boxShadow: '0 16px 0 rgba(0,0,0,0.25)', transform: 'rotate(-1.5deg)'}}>
+      <div style={{position: 'absolute', left: 70, right: 70, top: dense ? 700 : 760, background: '#fff', borderRadius: 26, padding: dense ? '14px 26px' : '26px 30px', boxShadow: '0 16px 0 rgba(0,0,0,0.25)', transform: 'rotate(-1.5deg)'}}>
         {mots.map((m, i) => {
           const [norme, sens] = m.split('|');
-          const p = prog(t, 0.05 + i * 0.06, 0.3 + i * 0.06, easeOut);
+          const p = prog(t, 0.03 + i * (dense ? 0.025 : 0.06), (dense ? 0.15 : 0.3) + i * (dense ? 0.025 : 0.06), easeOut);
           return (
-            <div key={i} style={{display: 'flex', alignItems: 'center', gap: 22, padding: '20px 0', borderTop: i ? '3px dashed #D5D5D0' : 'none', opacity: p, transform: `translateX(${(1 - p) * -40}px)`}}>
-              <div style={{background: COULEURS_GRILLE[i % 4], color: '#fff', fontFamily: sansFont, fontWeight: 900, fontSize: 50, padding: '10px 20px', borderRadius: 14, whiteSpace: 'nowrap', minWidth: 300, textAlign: 'center'}}>{norme}</div>
-              <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 38, color: TB.encre, lineHeight: 1.1}}>= {sens}</div>
+            <div key={i} style={{display: 'flex', alignItems: 'center', gap: 22, padding: dense ? '9px 0' : '20px 0', borderTop: i ? '3px dashed #D5D5D0' : 'none', opacity: p, transform: `translateX(${(1 - p) * -40}px)`}}>
+              <div style={{background: pal[i % pal.length], color: '#fff', fontFamily: sansFont, fontWeight: 900, fontSize: dense ? 32 : 50, padding: dense ? '6px 14px' : '10px 20px', borderRadius: 14, whiteSpace: 'nowrap', minWidth: dense ? 290 : 300, textAlign: 'center'}}>{norme}</div>
+              <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: dense ? 30 : 38, color: TB.encre, lineHeight: 1.1}}>= {sens}</div>
             </div>
           );
         })}
       </div>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 1600, display: 'flex', justifyContent: 'center'}}>
+      <div style={{position: 'absolute', left: 0, right: 0, top: dense ? 1640 : 1600, display: 'flex', justifyContent: 'center'}}>
         <div style={{background: ORANGE, color: '#fff', fontFamily: sansFont, fontWeight: 900, fontSize: 42, padding: '14px 34px', borderRadius: 999}}>{badge.replace(/\*/g, '')}</div>
       </div>
     </AbsoluteFill>
