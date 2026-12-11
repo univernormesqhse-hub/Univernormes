@@ -86,7 +86,7 @@ export const useMesure = (taille: number) =>
  * progressivement de gauche à droite sous la pointe, qui monte et descend dans la lettre comme si elle la traçait.
  * Les majuscules (initiales du sigle) peuvent ressortir en orange.
  */
-export const Ecriture: React.FC<{lignes: string[]; at: number; lps: number; taille: number; y: number; initiales?: boolean; couleur?: string}> = ({lignes, at, lps, taille, y, initiales, couleur = TB.encre}) => {
+export const Ecriture: React.FC<{lignes: string[]; at: number; lps: number; taille: number; y: number; initiales?: boolean; couleur?: string; x?: number}> = ({lignes, at, lps, taille, y, initiales, couleur = TB.encre, x}) => {
   const t = useT();
   const mesure = useMesure(taille);
   if (t < at) return null;
@@ -106,7 +106,7 @@ export const Ecriture: React.FC<{lignes: string[]; at: number; lps: number; tail
           else orange.push(dedans);
         }
         const l = brute.replace(/\*/g, '');
-        const x0 = 540 - mesure(l) / 2;
+        const x0 = x ?? 540 - mesure(l) / 2;
         const ici = Math.max(0, Math.min(l.length, avance - avant));
         const pleines = Math.floor(ici);
         const frac = ici - pleines;

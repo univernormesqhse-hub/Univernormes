@@ -14,7 +14,7 @@ import {AvecCouverture, CouvertureProps} from './Couverture';
  * *astérisques* en orange), puis l'illustration NN-couleur.png (si elle existe) est tracée et colorisée.
  * Fin : la devise s'écrit, le logo (dessin 99) se dessine et se colorise.
  */
-export type TempsCapsule = {at: number; fin: number; titre: string; lignes: string[]};
+export type TempsCapsule = {at: number; fin: number; titre: string; lignes: string[]; /** numéro d'illustration si différent du rang */ image?: string};
 export type DonneesCapsule = {dossier: string; rubrique: string; couverture: CouvertureProps; temps: TempsCapsule[]; finAt: number; fin: number; chemins: Record<string, Chemin>;
   /** voix très rapide (temps de 1,5 à 3 s) : écriture et tracé accélérés sur les temps courts */
   rapide?: boolean};
@@ -43,7 +43,7 @@ const Soulignement: React.FC<{at: number; duree: number; x0: number; x1: number;
 
 const longueur = (l: string) => l.replace(/\*/g, '').length;
 
-const Temps: React.FC<{t: TempsCapsule; i: number; n: number; d: DonneesCapsule; dernier: boolean}> = ({t, i, n, d, dernier}) => {
+export const Temps: React.FC<{t: TempsCapsule; i: number; n: number; d: DonneesCapsule; dernier: boolean}> = ({t, i, n, d, dernier}) => {
   const duree = t.fin - t.at;
   const court = !!d.rapide && duree < 3.2;
   const lpsTitre = court ? 32 : 15;
@@ -60,7 +60,8 @@ const Temps: React.FC<{t: TempsCapsule; i: number; n: number; d: DonneesCapsule;
   const nbLettres = t.lignes.map(longueur).reduce((a, b) => a + b, 0);
   const lps = court ? Math.max(55, nbLettres / Math.max(0.3, (duree - debutLignes) * 0.3)) : Math.max(24, nbLettres / Math.max(0.6, (duree - debutLignes) * 0.38));
   const debutDessin = debutLignes + nbLettres / lps + 0.1;
-  const chemin = d.chemins[nn];
+  const im = t.image ?? nn;
+  const chemin = d.chemins[im];
   // illustration : dans l'espace restant au-dessus du pied de page
   const yDessin = yLignes + t.lignes.length * tailleLignes * 1.12 + 40;
   const taille = Math.min(720, 1730 - yDessin);
@@ -75,14 +76,14 @@ const Temps: React.FC<{t: TempsCapsule; i: number; n: number; d: DonneesCapsule;
       <Soulignement at={finTitre} duree={court ? 0.15 : 0.32} x0={540 - largeurTitre / 2 - 10} x1={540 + largeurTitre / 2 + 10} y={ySoul} />
       {t.lignes.length > 0 && <Ecriture lignes={t.lignes} at={debutLignes} lps={lps} taille={tailleLignes} y={yLignes} />}
       {chemin && taille > 260 && (
-        <Dessin id={`${d.dossier}${nn}`} trait={`${d.dossier}/${nn}-trait.png`} couleur={`${d.dossier}/${nn}-couleur.png`} chemin={chemin} at={debutDessin} duree={dureeDessin} couleurA={debutDessin + dureeDessin + 0.05} x={540 - taille / 2} y={yDessin} largeur={taille} main={MAIN} />
+        <Dessin id={`${d.dossier}${im}`} trait={`${d.dossier}/${im}-trait.png`} couleur={`${d.dossier}/${im}-couleur.png`} chemin={chemin} at={debutDessin} duree={dureeDessin} couleurA={debutDessin + dureeDessin + 0.05} x={540 - taille / 2} y={yDessin} largeur={taille} main={MAIN} />
       )}
       {!dernier && <Effaceur at={duree - 0.34} />}
     </AbsoluteFill>
   );
 };
 
-const Fin: React.FC<{d: DonneesCapsule}> = ({d}) => {
+export const Fin: React.FC<{d: DonneesCapsule}> = ({d}) => {
   const chemin = d.chemins['99'];
   return (
     <AbsoluteFill style={{background: TB.fond}}>

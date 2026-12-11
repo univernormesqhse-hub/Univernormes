@@ -14,7 +14,7 @@ import {Main, TB} from './TableauBlanc';
 export const DUREE_COUVERTURE = 1.2;
 const ORANGE = TB.etiquette;
 
-export type CouvertureProps = {lignes: string[]; badge: string; accroche: string; images: string[]; modele?: 'collage' | 'dico' | 'duel' | 'parcours' | 'metier' | 'sigles' | 'roles' | 'temple'; mots?: string[]};
+export type CouvertureProps = {lignes: string[]; badge: string; accroche: string; images: string[]; modele?: 'collage' | 'dico' | 'duel' | 'parcours' | 'metier' | 'sigles' | 'roles' | 'temple' | 'grille'; mots?: string[]};
 
 const Ligne: React.FC<{texte: string; taille: number}> = ({texte, taille}) => {
   const morceaux = texte.split('*');
@@ -165,6 +165,7 @@ const CouvMetier: React.FC<CouvertureProps> = ({lignes, accroche, badge, images,
 };
 
 export const Couverture: React.FC<CouvertureProps> = (props) => {
+  if (props.modele === 'grille') return <CouvGrille {...props} />;
   if (props.modele === 'temple') return <CouvTemple {...props} />;
   if (props.modele === 'roles') return <CouvRoles {...props} />;
   if (props.modele === 'sigles') return <CouvSigles {...props} />;
@@ -347,6 +348,40 @@ const CouvTemple: React.FC<CouvertureProps> = ({lignes, badge, accroche, images,
       </div>
       <div style={{position: 'absolute', left: 0, right: 0, top: 1405, display: 'flex', justifyContent: 'center'}}>
         <div style={{background: ORANGE, color: '#fff', fontFamily: sansFont, fontWeight: 900, fontSize: 40, padding: '12px 30px', borderRadius: 999, zIndex: 2}}>{badge.replace(/\*/g, '')}</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** Grille : le tableau récapitulatif en miniature, fond marine, 4 lignes colorées « norme = domaine ». */
+const COULEURS_GRILLE = ['#2F6FDB', '#2E9B3E', '#E8772E', '#8A4FD0'];
+const CouvGrille: React.FC<CouvertureProps> = ({lignes, badge, accroche, mots = []}) => {
+  const t = useT();
+  return (
+    <AbsoluteFill style={{background: `radial-gradient(circle at 50% 35%, #173E8C, ${NAVY} 70%)`}}>
+      <ZoneLogo />
+      <div style={{position: 'absolute', left: 0, right: 0, top: 320, textAlign: 'center'}}>
+        {lignes.map((l, i) => (
+          <div key={i} style={{fontFamily: sansFont, fontWeight: 900, fontSize: 104, lineHeight: 1.02, color: '#fff', letterSpacing: -2}}>
+            {l.split('*').map((m, k) => <span key={k} style={k % 2 ? {color: '#FF8A5B'} : undefined}>{m}</span>)}
+          </div>
+        ))}
+        <div style={{fontFamily: sansFont, fontWeight: 700, fontSize: 42, color: '#CFE0FF', marginTop: 20}}>{accroche}</div>
+      </div>
+      <div style={{position: 'absolute', left: 70, right: 70, top: 760, background: '#fff', borderRadius: 26, padding: '26px 30px', boxShadow: '0 16px 0 rgba(0,0,0,0.25)', transform: 'rotate(-1.5deg)'}}>
+        {mots.map((m, i) => {
+          const [norme, sens] = m.split('|');
+          const p = prog(t, 0.05 + i * 0.06, 0.3 + i * 0.06, easeOut);
+          return (
+            <div key={i} style={{display: 'flex', alignItems: 'center', gap: 22, padding: '20px 0', borderTop: i ? '3px dashed #D5D5D0' : 'none', opacity: p, transform: `translateX(${(1 - p) * -40}px)`}}>
+              <div style={{background: COULEURS_GRILLE[i % 4], color: '#fff', fontFamily: sansFont, fontWeight: 900, fontSize: 50, padding: '10px 20px', borderRadius: 14, whiteSpace: 'nowrap', minWidth: 300, textAlign: 'center'}}>{norme}</div>
+              <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 38, color: TB.encre, lineHeight: 1.1}}>= {sens}</div>
+            </div>
+          );
+        })}
+      </div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1600, display: 'flex', justifyContent: 'center'}}>
+        <div style={{background: ORANGE, color: '#fff', fontFamily: sansFont, fontWeight: 900, fontSize: 42, padding: '14px 34px', borderRadius: 999}}>{badge.replace(/\*/g, '')}</div>
       </div>
     </AbsoluteFill>
   );
