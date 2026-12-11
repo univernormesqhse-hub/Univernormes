@@ -10316,7 +10316,7 @@ const HrFloor: React.FC<{x?: number; y: number; w?: number; at: number; wet?: nu
         <radialGradient id={`${id}eau`} cx="0.4" cy="0.35" r="0.75"><stop offset="0" stopColor="#e6f3fb" stopOpacity="0.95" /><stop offset="0.55" stopColor="#9cc3dc" stopOpacity="0.8" /><stop offset="1" stopColor="#5f8fb0" stopOpacity="0.65" /></radialGradient>
         <linearGradient id={`${id}jaune`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#fff1a6" /><stop offset="0.4" stopColor="#f5c518" /><stop offset="1" stopColor="#a87a00" /></linearGradient>
         <filter id={`${id}flou`} x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="10" /></filter>
-        <clipPath id={`${id}belt`}><rect x={60} y={176} width={780} height={34} /></clipPath>
+        <clipPath id={`${id}belt`}><rect x={60} y={0} width={780} height={210} /></clipPath>
       </defs>
       <rect x={0} y={0} width={900} height={300} fill={`url(#${id}mur)`} />
       {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={40 + i * 180} y={40} width={120} height={80} rx={6} fill="#dbe6ee" stroke="#9fb0bc" strokeWidth={3} />)}
@@ -10398,7 +10398,7 @@ const HrDie: React.FC<{x: number; y: number; s: number; n: number; at: number; r
   const k = prog(t, at, at + roll, easeOut);
   const face = k < 1 ? 1 + (Math.floor((t - at) * 14) % 6) : n;
   const rot = (1 - k) * 540 + (k >= 1 ? -6 : 0), bounce = Math.abs(Math.sin(k * Math.PI * 2.5)) * (1 - k) * 120;
-  return <div style={{position: 'absolute', left: x - (1 - k) * 160, top: y - bounce, width: s, height: s, transform: `rotate(${rot}deg)`, zIndex: 8}}>
+  return <div style={{position: 'absolute', left: x - (1 - k) * 160, top: y - bounce, width: s, height: s, transform: `rotate(${rot}deg)`, zIndex: 11}}>
     <svg width={s} height={s * 1.2} viewBox="-60 -60 120 144" style={{overflow: 'visible'}}>
       <defs>
         <linearGradient id={`${id}iv`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ffffff" /><stop offset="0.55" stopColor="#ece7dc" /><stop offset="1" stopColor="#bdb6a6" /></linearGradient>
@@ -10530,7 +10530,7 @@ const HrP1: React.FC = () => {
     <IxWin a={30.1} b={38.8}>
       <PopChip x={540} y={470} at={30.2} l="Prenons un exemple : une usine" c={NAVY} ic="Factory" fs={30} />
       <HrFloor y={560} at={31.4} wet={32.9} id="hf1" />
-      <AtActor id="A05" x={800} y={1230} w={260} h={420} at={35.7} c={AT_B} label="Passe souvent" from="r" />
+      <AtActor id="A05" x={830} y={1250} w={240} h={400} at={35.7} c={AT_B} label="Passe souvent" from="r" z={12} />
       <PopChip x={380} y={1240} at={37.8} l="Il peut glisser et tomber" c={AT_R} ic="TriangleAlert" fs={28} />
     </IxWin>
     <IxWin a={38.9} b={45.4}>
@@ -10590,12 +10590,12 @@ const HrP4: React.FC = () => {
       <PopChip x={540} y={1240} at={124.3} l="Deux situations distinctes" c={AT_R} ic="Split" fs={30} />
     </IxWin>
     <IxWin a={127.0} b={146.4}>
-      <HrFloor x={40} y={480} w={480} at={127.1} wet={127.6} big={0.45} id="hfa" />
-      <HrTag x={40} y={800} w={480} at={127.4} tag="SITUATION A" l="Sol rarement mouillé, passage occasionnel" c="#22C55E" />
-      <HrGauge cx={280} cy={1150} r={130} at={130.8} keys={[[130.8, 0.05], [134.4, 0.25]]} label="1 OU 2" id="hga" c="#16A34A" />
-      <HrFloor x={560} y={480} w={480} at={137.1} wet={137.6} big={1.25} id="hfb" />
-      <HrTag x={560} y={800} w={480} at={137.4} tag="SITUATION B" l="Sol constamment mouillé, passages réguliers" c="#EF4444" />
-      <HrGauge cx={800} cy={1150} r={130} at={142.5} keys={[[142.5, 0.3], [145.0, 0.78]]} label="3 OU 4" id="hgb" c="#DC2626" />
+      <HrFloor x={75} y={480} w={445} at={127.1} wet={127.6} big={0.45} id="hfa" />
+      <HrTag x={75} y={790} w={445} at={127.4} tag="SITUATION A" l="Sol rarement mouillé, passage occasionnel" c="#22C55E" />
+      <HrGauge cx={297} cy={1150} r={130} at={130.8} keys={[[130.8, 0.05], [134.4, 0.25]]} label="1 OU 2" id="hga" c="#16A34A" />
+      <HrFloor x={560} y={480} w={445} at={137.1} wet={137.6} big={1.25} id="hfb" />
+      <HrTag x={560} y={790} w={445} at={137.4} tag="SITUATION B" l="Sol constamment mouillé, passages réguliers" c="#EF4444" />
+      <HrGauge cx={782} cy={1150} r={130} at={142.5} keys={[[142.5, 0.3], [145.0, 0.78]]} label="3 OU 4" id="hgb" c="#DC2626" />
     </IxWin>
     <IxWin a={146.5} b={153.5}>
       <PopChip x={540} y={480} at={146.6} l="La différence est-elle claire ?" c={NAVY} ic="CircleHelp" fs={30} />
@@ -10620,17 +10620,17 @@ const HrP5: React.FC = () => {
     </IxWin>
     <IxWin a={172.4} b={191.8}>
       <HrGauge cx={290} cy={720} r={200} at={172.6} keys={[[172.6, 0.1], [174.7, 0.7]]} label="PROBABILITÉ" id="hgp" c={AT_B} />
-      <HrTag x={50} y={1000} w={470} at={177.4} tag="LA QUESTION" l="« Est-ce que cela peut arriver ? »" c={AT_B} />
+      <HrTag x={75} y={1000} w={445} at={177.4} tag="LA QUESTION" l="« Est-ce que cela peut arriver ? »" c={AT_B} />
       <PopChip x={290} y={1200} at={179.7} l="Une chute fréquente" c={AT_B} ic="Repeat" fs={24} />
       <HrGauge cx={790} cy={720} r={200} at={181.5} keys={[[181.5, 0.1], [183.7, 0.85]]} label="GRAVITÉ" id="hgg" c={AT_R} />
-      <HrTag x={560} y={1000} w={470} at={185.8} tag="LA QUESTION" l="« Si cela arrive, quelles conséquences ? »" c={AT_R} />
+      <HrTag x={560} y={1000} w={445} at={185.8} tag="LA QUESTION" l="« Si cela arrive, quelles conséquences ? »" c={AT_R} />
       <PopChip x={790} y={1200} at={189.6} l="Une fracture grave" c={AT_R} ic="Bone" fs={24} />
     </IxWin>
     <IxWin a={191.9} b={208.2}>
       <PopChip x={540} y={470} at={192.0} l="Un autre exemple : l'installation électrique" c={NAVY} ic="Zap" fs={28} />
       <HrPanel x={60} y={560} at={193.8} spark={199.4} id="hp1" />
-      <HrTag x={500} y={600} w={520} at={196.8} tag="PROBABILITÉ" l="La possibilité de subir un accident électrique" c={AT_B} />
-      <HrTag x={500} y={830} w={520} at={200.9} tag="GRAVITÉ" l="Les conséquences possibles de cet accident" c={AT_R} />
+      <HrTag x={490} y={600} w={500} at={196.8} tag="PROBABILITÉ" l="La possibilité de subir un accident électrique" c={AT_B} />
+      <HrTag x={490} y={830} w={500} at={200.9} tag="GRAVITÉ" l="Les conséquences possibles de cet accident" c={AT_R} />
       <QdChips items={[[204.4, 760, 1060, 'Brûlure', AT_O, 'Flame'], [205.1, 760, 1150, 'Électrisation grave', AT_R, 'Zap'], [206.2, 760, 1240, 'Électrocution', NBK, 'Skull']]} fs={26} />
     </IxWin>
   </>;
