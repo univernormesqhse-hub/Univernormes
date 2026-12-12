@@ -1,6 +1,6 @@
 {
  "generated": "build-library.mjs — ne pas éditer",
- "count": 223,
+ "count": 224,
  "items": [
   {
    "section": "templates",
@@ -2915,6 +2915,34 @@
    "hash": "f8abb3c971fb",
    "path": "assets/jauge-compteur-100/index.md",
    "preview": "assets/jauge-compteur-100/preview.mp4"
+  },
+  {
+   "section": "assets",
+   "slug": "journee-qhse-camera",
+   "name": "Journée QHSE « top 1 » — caméra (travelling + micro-zooms), lumière et soleil de la journée, horloge murale, GPS du QHSE, carnet de bord, rayons X, balance à trois plateaux, pages qui tournent et tampon encreur, tableau magnétique, contre-champ, chantier en parallaxe",
+   "description": "Boîte à outils « premium top 1 » sur fond studio blanc. `CamWin` remplace `IxWin` et ajoute un léger travelling avant, un panoramique et des micro-zooms calés sur les mots forts (`punch`). `DayLight` teinte l'ambiance et fait traverser un soleil diffus du matin au soir. `HdClock` est une horloge murale chromée dont les aiguilles tournent vers l'heure dite. `JrMap` est un plan d'usine vu de dessus où le repère « QHSE » voyage de zone en zone en laissant une trace. `JrAgenda` est un carnet à spirale dont chaque créneau s'écrit puis se coche. `JrXray` balaie une machine semi-réaliste d'une bande « rayons X » qui révèle câble abîmé et angle mort. `JrTri` est une balance à trois plateaux qui oscille puis se stabilise. `JrDocs` tourne les pages d'un classeur puis écrase un tampon encreur à l'encre irrégulière. `JrBoard` colle des post-it aimantés avec ombre et rebond. `JrBubble` tape une bulle de dialogue pour un contre-champ entre deux acteurs. `PxSite` est un chantier en trois plans de parallaxe (immeubles, grue, barrières). `JrBomb` et `JrDesk` sont des objets semi-réalistes (bombe à mèche, bureau du cliché).",
+   "quand": "Capsules métier, journée type, chronologie, inspection, documentation, sensibilisation, audits ; toute capsule qui doit viser le plus haut niveau de motion design. Garder la bordure barrière, le métro et les bandeaux.",
+   "component": "src/quotidienQhseMetro/QuotidienQhseMetro.tsx",
+   "demo": "Demo-JourneeQhseCamera",
+   "audio": null,
+   "tags": [
+    "journée",
+    "métier qhse",
+    "horloge",
+    "caméra",
+    "parallaxe",
+    "rayons x",
+    "gps",
+    "carnet",
+    "tampon",
+    "tableau",
+    "contre-champ",
+    "semi-réaliste",
+    "métro"
+   ],
+   "hash": "7d5c0575e3ac",
+   "path": "assets/journee-qhse-camera/index.md",
+   "preview": null
   },
   {
    "section": "assets",
