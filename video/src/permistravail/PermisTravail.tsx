@@ -12,7 +12,7 @@ const D: DonneesCapsule = {
   finAt: 238.2, fin: 241.6,
   temps: [
     {at: 1.8, fin: 7.1, titre: 'Opérations à *risques*', lignes: ['on pourrait croire', 'à de la simple *paperasse*']},
-    {at: 7.3, fin: 12.3, titre: 'Pas du *tout* !', lignes: ['c’est la ligne de fond de la', '*sécurité industrielle*']},
+    {at: 7.3, fin: 12.3, titre: 'Pas du *tout* !', lignes: ['c’est la ligne de fond de la', '*sécurité industrielle*'], image: '31'},
     {at: 12.5, fin: 17.4, titre: 'Dompter un *danger brut*', lignes: ['grâce à des protocoles', '*super stricts*']},
     {at: 17.6, fin: 22.9, titre: 'Une zone *sous contrôle*', lignes: ['un environnement périlleux', 'pour des travaux *complexes*']},
     {at: 23.1, fin: 30.6, titre: 'Les *permis de travail*', lignes: ['encadrent les opérations à risques', 'le mot-clé : *encadrer*']},
