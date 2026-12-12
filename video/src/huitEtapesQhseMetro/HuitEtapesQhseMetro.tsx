@@ -10804,7 +10804,7 @@ const EnRoad: React.FC<{y: number; at: number; stops: [number, string, string, s
   const t = useT();
   const q = Math.min(1.04, sp(t, at, 9, 12));
   if (q <= 0) return null;
-  const P = (k: number) => { const xx = 120 + k * 840, yy = 560 - k * 440 + Math.sin(k * Math.PI * 2) * 70; return [xx, yy]; };
+  const P = (k: number) => { const xx = 200 + k * 680, yy = 560 - k * 440 + Math.sin(k * Math.PI * 2) * 70; return [xx, yy]; };
   const d = Array.from({length: 41}).map((_, i) => { const [a, b] = P(i / 40); return `${i ? 'L' : 'M'} ${a} ${b}`; }).join(' ');
   let car = 0; stops.forEach(([a], i) => { if (t >= a) car = Math.max(car, (i + prog(t, a, a + 0.8, easeInOut)) / Math.max(1, stops.length - 1) - 0.0001); });
   const [carX, carY] = P(Math.min(1, car / 1));
@@ -10815,7 +10815,7 @@ const EnRoad: React.FC<{y: number; at: number; stops: [number, string, string, s
       <path d={d} stroke="#FACC15" strokeWidth={6} fill="none" strokeDasharray="26 22" />
       <g transform={`translate(${carX} ${carY})`}><circle r={30} fill={AT_R} stroke="#fff" strokeWidth={6} /><text y={8} textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontWeight={900} fontSize={22} fill="#fff">Q</text></g>
     </svg>
-    {stops.map(([a, n, l, c], i) => { const [sx, sy] = P(i / (stops.length - 1)); const k = Math.min(1.08, sp(t, a, 9, 12)); if (k <= 0) return null; const up = i % 2 === 0; return <div key={l} style={{position: 'absolute', left: sx - 120, top: up ? sy - 210 : sy + 50, width: 240, textAlign: 'center', transform: `scale(${k})`, transformOrigin: up ? '50% 100%' : '50% 0'}}>
+    {stops.map(([a, n, l, c], i) => { const [sx, sy] = P(i / (stops.length - 1)); const k = Math.min(1.08, sp(t, a, 9, 12)); if (k <= 0) return null; const up = i % 2 === 0; return <div key={l} style={{position: 'absolute', left: Math.min(830, Math.max(10, sx - 120)), top: up ? sy - 210 : sy + 50, width: 240, textAlign: 'center', transform: `scale(${k})`, transformOrigin: up ? '50% 100%' : '50% 0'}}>
       <div style={{...nb(c, 5), borderColor: NBK, boxShadow: `6px 6px 0 ${NBK}`, padding: '10px 12px', color: '#fff'}}><div style={{fontFamily: MONO, fontWeight: 800, fontSize: 18, letterSpacing: 2}}>PHASE {n}</div><div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 26, lineHeight: 1.1}}>{l}</div></div>
     </div>; })}
   </div>;
@@ -10857,7 +10857,7 @@ const EnSmart: React.FC<{y: number; at: number; keys: [string, string, number | 
   const t = useT();
   const q = Math.min(1.04, sp(t, at, 9, 12));
   if (q <= 0) return null;
-  return <>{keys.map(([L, l, a, c], i) => { const on = a !== null && t >= a; const k = on ? Math.min(1.12, sp(t, a as number, 9, 11)) : 1; return <div key={L} style={{position: 'absolute', left: 70 + i * 192, top: y, width: 170, height: 230, ...nb(on ? c : '#F1F5F9', 6), borderColor: on ? NBK : '#CBD5E1', boxShadow: on ? `8px 8px 0 ${NBK}` : 'none', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', transform: `scale(${q * k})`, zIndex: 8}}>
+  return <>{keys.map(([L, l, a, c], i) => { const on = a !== null && t >= a; const k = on ? Math.min(1.12, sp(t, a as number, 9, 11)) : 1; return <div key={L} style={{position: 'absolute', left: 108 + i * 176, top: y, width: 160, height: 230, ...nb(on ? c : '#F1F5F9', 6), borderColor: on ? NBK : '#CBD5E1', boxShadow: on ? `8px 8px 0 ${NBK}` : 'none', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', transform: `scale(${q * k})`, zIndex: 8}}>
     <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 110, lineHeight: 0.9, color: on ? '#fff' : '#CBD5E1', textShadow: on ? `4px 4px 0 ${NBK}` : 'none'}}>{L}</div>
     <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 20, color: on ? '#fff' : '#94A3B8', marginTop: 8, textAlign: 'center', padding: '0 6px'}}>{l}</div>
   </div>; })}</>;
@@ -10881,7 +10881,7 @@ const EnBalance: React.FC<{y: number; at: number; l: [number, string, string]; r
           {t >= (a as number) && <g transform={`translate(${X} 300) rotate(${-tilt})`}><rect x={-110} y={-56} width={220} height={60} rx={14} fill={c as string} stroke={NBK} strokeWidth={4} /><text x={0} y={-16} textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontWeight={900} fontSize={26} fill="#fff">{lab as string}</text></g>}</g>; })}
       </g>
       <circle cx={540} cy={140} r={22} fill="url(#enbP)" stroke="#713f12" strokeWidth={3} />
-      {g > 0 && <g opacity={g}><path d="M 960 230 L 960 470" stroke={AT_R} strokeWidth={6} strokeDasharray="12 8" /><path d="M 945 245 L 960 225 L 975 245 M 945 455 L 960 475 L 975 455" stroke={AT_R} strokeWidth={6} fill="none" /><text x={985} y={360} fontFamily="Arial, Helvetica, sans-serif" fontWeight={900} fontSize={30} fill={AT_R}>ÉCART</text></g>}
+      {g > 0 && <g opacity={g}><path d="M 960 230 L 960 470" stroke={AT_R} strokeWidth={6} strokeDasharray="12 8" /><path d="M 945 245 L 960 225 L 975 245 M 945 455 L 960 475 L 975 455" stroke={AT_R} strokeWidth={6} fill="none" /><text x={945} y={540} textAnchor="end" fontFamily="Arial, Helvetica, sans-serif" fontWeight={900} fontSize={30} fill={AT_R}>ÉCART</text></g>}
     </svg>
   </div>;
 };
@@ -11088,17 +11088,17 @@ const EnP4: React.FC = () => {
       <PopChip x={540} y={720} at={228.7} l="Étape 6 · un contrôle strict" c={NAVY} ic="Gauge" fs={30} />
     </CamWin>
     <CamWin a={231.4} b={236.1} punch={[233.7]}>
-      <HrGauge cx={200} cy={720} r={125} at={231.5} keys={[[231.5, 0.1], [233.0, 0.7]]} label="SÉCURITÉ" id="eg5" c={AT_R} />
-      <HrGauge cx={540} cy={720} r={125} at={231.8} keys={[[231.8, 0.1], [233.4, 0.5]]} label="QUALITÉ" id="eg6" c={AT_B} />
-      <HrGauge cx={880} cy={720} r={125} at={232.1} keys={[[232.1, 0.1], [233.8, 0.35]]} label="ENVIRONNEMENT" id="eg7" c={AT_G} />
+      <HrGauge cx={215} cy={720} r={115} at={231.5} keys={[[231.5, 0.1], [233.0, 0.7]]} label="SÉCURITÉ" id="eg5" c={AT_R} />
+      <HrGauge cx={540} cy={720} r={115} at={231.8} keys={[[231.8, 0.1], [233.4, 0.5]]} label="QUALITÉ" id="eg6" c={AT_B} />
+      <HrGauge cx={865} cy={720} r={115} at={232.1} keys={[[232.1, 0.1], [233.8, 0.35]]} label="ENVIRONNEMENT" id="eg7" c={AT_G} />
       <PopChip x={540} y={480} at={231.9} l="La performance, lue dans les indicateurs" c={NAVY} ic="TrendingUp" fs={26} />
     </CamWin>
     <CamWin a={236.2} b={240.5} punch={[238.7, 240.0]}>
       <PopChip x={540} y={470} at={236.5} l="Des audits internes : les processus à la loupe" c={NAVY} ic="Search" fs={26} />
       <K.Lens x={30} y={560} w={1020} h={560} at={236.4} r={140} zoom={1.8} path={[[236.6, 200, 280], [238.0, 520, 280], [240.0, 820, 280]]}>
         <div style={{position: 'absolute', inset: 0, background: '#F8FAFC', borderRadius: 24}}>
-          {['Achats', 'Production', 'Maintenance', 'Expédition'].map((l, i) => <div key={l} style={{position: 'absolute', left: 40 + i * 245, top: 220, width: 200, height: 120, borderRadius: 14, background: i === 2 && t >= 239.4 ? '#FDECEE' : '#fff', border: `4px solid ${i === 2 && t >= 239.4 ? AT_R : NBK}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: sansFont, fontWeight: 900, fontSize: 26, color: INK}}>{l}</div>)}
-          {[0, 1, 2].map((i) => <div key={i} style={{position: 'absolute', left: 245 + i * 245, top: 270, width: 40, height: 20, background: NBK, clipPath: 'polygon(0 30%, 70% 30%, 70% 0, 100% 50%, 70% 100%, 70% 70%, 0 70%)'}} />)}
+          {['Achats', 'Production', 'Maintenance', 'Expédition'].map((l, i) => <div key={l} style={{position: 'absolute', left: 30 + i * 250, top: 220, width: 190, height: 120, borderRadius: 14, background: i === 2 && t >= 239.4 ? '#FDECEE' : '#fff', border: `4px solid ${i === 2 && t >= 239.4 ? AT_R : NBK}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: sansFont, fontWeight: 900, fontSize: 26, color: INK}}>{l}</div>)}
+          {[0, 1, 2].map((i) => <div key={i} style={{position: 'absolute', left: 222 + i * 250, top: 270, width: 40, height: 20, background: NBK, clipPath: 'polygon(0 30%, 70% 30%, 70% 0, 100% 50%, 70% 100%, 70% 70%, 0 70%)'}} />)}
           {t >= 239.4 && <div style={{position: 'absolute', left: 560, top: 360, fontFamily: sansFont, fontWeight: 900, fontSize: 26, color: AT_R}}>⚠ La moindre faille</div>}
         </div>
       </K.Lens>
