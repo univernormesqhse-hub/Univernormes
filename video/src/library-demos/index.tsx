@@ -73,6 +73,7 @@ import {SignesCultureFaibleMetro} from '../signesCultureFaibleMetro/SignesCultur
 import {ProbabiliteRisqueMetro} from '../probabiliteRisqueMetro/ProbabiliteRisqueMetro';
 import {GraviteRisqueMetro} from '../graviteRisqueMetro/GraviteRisqueMetro';
 import {QuotidienQhseMetro} from '../quotidienQhseMetro/QuotidienQhseMetro';
+import {HuitEtapesQhseMetro} from '../huitEtapesQhseMetro/HuitEtapesQhseMetro';
 import {MethodesRisquesMetro} from '../methodesRisquesMetro/MethodesRisquesMetro';
 import {ProgrammeQhseMetro} from '../programmeQhseMetro/ProgrammeQhseMetro';
 import {Iso45001Metro} from '../iso45001Metro/Iso45001Metro';
@@ -415,6 +416,7 @@ const DEMOS: {id: string; C: React.FC; at: number; dur: number}[] = [
   {id: 'Demo-ProbabiliteSemiRealiste', C: ProbabiliteRisqueMetro, at: 127.0, dur: 12.0},
   {id: 'Demo-GraviteFormuleMatrice', C: GraviteRisqueMetro, at: 205.5, dur: 14.0},
   {id: 'Demo-JourneeQhseCamera', C: QuotidienQhseMetro, at: 128.9, dur: 10.0},
+  {id: 'Demo-MoteurHuitCylindres', C: HuitEtapesQhseMetro, at: 44.5, dur: 10.0},
 ];
 
 export const LibraryDemos: React.FC = () => (
