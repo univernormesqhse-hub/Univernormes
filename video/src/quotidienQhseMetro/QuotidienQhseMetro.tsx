@@ -10417,7 +10417,7 @@ const JrDesk: React.FC<{y: number; at: number; scr: number; forms: number; cup: 
         <rect x={160} y={240} width={40} height={30} fill="#2c3034" /><rect x={120} y={268} width={120} height={14} rx={6} fill="#2c3034" />
         <path d="M 20 20 L 120 20 L 20 140 Z" fill="#fff" opacity={0.15} />
       </g>}
-      {fs > 0 && <g transform={`translate(110 ${400 - fs * 0})`}>{Array.from({length: 9}).map((_, i) => <g key={i} transform={`translate(${Math.sin(i * 1.7) * 8} ${-i * 12 * Math.min(1, fs)}) rotate(${Math.sin(i * 2.3) * 4})`}><rect x={0} y={-12} width={200} height={14} fill={i % 2 ? '#f8fafc' : '#e2e8f0'} stroke="#cbd5e1" strokeWidth={1.5} /></g>)}</g>}
+      {fs > 0 && <g transform={`translate(110 ${400 - fs * 0})`}>{Array.from({length: 9}).map((_, i) => <g key={i} transform={`translate(${Math.sin(i * 1.7) * 8} ${-i * 12 * Math.min(1, fs)}) rotate(${Math.sin(i * 2.3) * 4})`}><rect x={0} y={-16} width={210} height={18} fill={i % 2 ? '#ffffff' : '#e2e8f0'} stroke="#64748b" strokeWidth={2} /></g>)}</g>}
       {cs > 0 && <g transform={`translate(800 ${400}) scale(${cs})`}>
         <path d="M -40 0 L -34 -80 L 34 -80 L 40 0 Z" fill={`url(#${id}c)`} stroke="#a8a29e" strokeWidth={2} />
         <path d="M 36 -62 C 66 -62 66 -22 34 -20" fill="none" stroke="#d6d3cd" strokeWidth={9} />
@@ -10483,7 +10483,7 @@ const JrMap: React.FC<{x?: number; y: number; s?: number; at: number; path: [num
       {JR_ZONES.map(([l, ic, zx, zy, zw, zh, c], i) => <g key={l} filter={`url(#${id}o)`}><rect x={zx} y={zy} width={zw} height={zh} rx={14} fill={on(i) ? c : '#fff'} stroke={NBK} strokeWidth={4} opacity={on(i) ? 0.95 : 0.9} />
         <text x={zx + zw / 2} y={zy + zh / 2 + 34} textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontWeight={900} fontSize={26} fill={on(i) ? '#fff' : '#334155'}>{l}</text></g>)}
       {trail.length > 1 && <polyline points={trail.map(([a, b]) => `${a},${b}`).join(' ')} fill="none" stroke={AT_R} strokeWidth={6} strokeDasharray="4 12" strokeLinecap="round" />}
-      <g transform={`translate(${p[0]} ${p[1] - 30 + bob})`}>
+      <g transform={`translate(${p[0]} ${p[1] - 50 + bob}) scale(1.7)`}>
         <ellipse cx={0} cy={36 - bob} rx={22} ry={7} fill="#000" opacity={0.25} />
         <path d="M 0 30 C -10 10 -30 -4 -30 -26 A 30 30 0 1 1 30 -26 C 30 -4 10 10 0 30 Z" fill={AT_R} stroke="#7f1d1d" strokeWidth={3} />
         <circle cx={0} cy={-26} r={16} fill="#fff" /><text x={0} y={-20} textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontWeight={900} fontSize={13} fill={AT_R}>QHSE</text>
@@ -10500,7 +10500,7 @@ const JrAgenda: React.FC<{y: number; at: number; title: string; rows: [number, s
   return <div style={{position: 'absolute', left: 110, top: y, width: 860, transform: `scale(${q}) rotate(${(1 - Math.min(1, q)) * -4}deg)`, zIndex: 8}}>
     <div style={{position: 'relative', background: 'linear-gradient(180deg,#fffdf6,#fbf6e6)', border: `6px solid ${NBK}`, borderRadius: 22, boxShadow: `12px 12px 0 ${AT_O}, inset 0 0 40px rgba(160,120,40,0.12)`, padding: '58px 30px 22px 96px'}}>
       <div style={{position: 'absolute', left: 0, top: 0, bottom: 0, width: 70, background: '#f1e7cf', borderRight: '3px solid #d8c9a3', borderRadius: '16px 0 0 16px'}} />
-      {Array.from({length: 9}).map((_, i) => <div key={i} style={{position: 'absolute', left: 14, top: 40 + i * 64, width: 44, height: 22, borderRadius: 11, border: '6px solid #64748b', background: 'transparent'}} />)}
+      {Array.from({length: Math.max(2, Math.floor((58 + rows.length * 78) / 64))}).map((_, i) => <div key={i} style={{position: 'absolute', left: 14, top: 40 + i * 64, width: 44, height: 22, borderRadius: 11, border: '6px solid #64748b', background: 'transparent'}} />)}
       <div style={{position: 'absolute', left: 96, top: 14, fontFamily: MONO, fontWeight: 800, fontSize: 22, letterSpacing: 3, color: AT_O}}>{title}</div>
       {rows.map(([a, h, l, ic, ck], i) => { const k = prog(t, a, a + 0.45, easeOut), done = ck !== undefined && t >= ck; return <div key={l} style={{display: 'flex', alignItems: 'center', gap: 16, height: 76, borderBottom: '2px solid #cbd5e1', opacity: 0.25 + 0.75 * k}}>
         <div style={{width: 118, fontFamily: sansFont, fontWeight: 900, fontSize: 36, color: AT_R, transform: `translateX(${(1 - k) * -30}px)`}}>{h}</div>
@@ -10561,8 +10561,8 @@ const JrTri: React.FC<{y: number; at: number; pans: [number, string, string, str
       <path d="M 470 610 L 610 610 L 570 570 L 510 570 Z" fill="url(#jrtP)" />
       <rect x={528} y={170} width={24} height={410} fill="url(#jrtP)" />
       <g transform={`rotate(${tilt} 540 170)`}>
-        <rect x={130} y={160} width={820} height={20} rx={10} fill="url(#jrtB)" />
-        {pans.map(([a, l, ic, c], i) => { const px = 170 + i * 370, on = t >= a, k = Math.min(1.1, sp(t, a, 9, 12)); return <g key={l}>
+        <rect x={150} y={160} width={780} height={20} rx={10} fill="url(#jrtB)" />
+        {pans.map(([a, l, ic, c], i) => { const px = 200 + i * 340, on = t >= a, k = Math.min(1.1, sp(t, a, 9, 12)); return <g key={l}>
           <line x1={px} y1={180} x2={px - 70} y2={330} stroke="#475569" strokeWidth={3} /><line x1={px} y1={180} x2={px + 70} y2={330} stroke="#475569" strokeWidth={3} />
           <path d={`M ${px - 100} 330 L ${px + 100} 330 Q ${px} 380 ${px - 100} 330 Z`} fill="url(#jrtP)" stroke="#4b5359" strokeWidth={2} />
           {on && <g transform={`translate(${px} ${300}) scale(${k}) rotate(${-tilt})`}><rect x={-60} y={-60} width={120} height={64} rx={14} fill={c} stroke={NBK} strokeWidth={4} /><text x={0} y={-18} textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontWeight={900} fontSize={30} fill="#fff">1/3</text></g>}
@@ -10570,7 +10570,7 @@ const JrTri: React.FC<{y: number; at: number; pans: [number, string, string, str
       </g>
       <circle cx={540} cy={170} r={22} fill="url(#jrtP)" stroke="#334155" strokeWidth={3} />
     </svg>
-    {pans.map(([a, l, ic, c], i) => t >= a ? <div key={l} style={{position: 'absolute', left: 170 + i * 370 - 130, top: 420, width: 260, textAlign: 'center'}}><span style={{...nb('#fff', 4), borderColor: NBK, boxShadow: `5px 5px 0 ${c}`, padding: '8px 14px', fontFamily: sansFont, fontWeight: 900, fontSize: 30, color: c, display: 'inline-flex', alignItems: 'center', gap: 8}}><QdIc n={ic} s={30} c={c} />{l}</span></div> : null)}
+    {pans.map(([a, l, ic, c], i) => t >= a ? <div key={l} style={{position: 'absolute', left: 200 + i * 340 - 130, top: 420, width: 260, textAlign: 'center'}}><span style={{...nb('#fff', 4), borderColor: NBK, boxShadow: `5px 5px 0 ${c}`, padding: '8px 14px', fontFamily: sansFont, fontWeight: 900, fontSize: 30, color: c, display: 'inline-flex', alignItems: 'center', gap: 8}}><QdIc n={ic} s={30} c={c} />{l}</span></div> : null)}
   </div>;
 };
 /* ── documents : les pages tournent, puis le tampon encreur s'écrase sur la page ── */
@@ -10595,13 +10595,13 @@ const JrDocs: React.FC<{y: number; at: number; pages: [number, string, string][]
         </>}
       </div>;
     })}
-    {t >= stamp - 0.35 && <div style={{position: 'absolute', left: 380, top: 250 - (1 - sd) * 300 - su * 220, width: 220, height: 170, zIndex: 20, opacity: 1 - su * 0.0}}>
+    {t >= stamp - 0.35 && su < 1 && <div style={{position: 'absolute', left: 380, top: 250 - (1 - sd) * 300 - su * 700, width: 220, height: 170, zIndex: 20, opacity: 1 - su}}>
       <div style={{width: 70, height: 90, margin: '0 auto', background: 'linear-gradient(90deg,#7c2d12,#c2410c,#7c2d12)', borderRadius: '14px 14px 4px 4px', border: '3px solid #431407'}} />
       <div style={{width: 200, height: 46, margin: '0 auto', background: 'linear-gradient(180deg,#334155,#0f172a)', borderRadius: 8, border: '3px solid #020617'}} />
     </div>}
-    {t >= stamp && <svg width={420} height={180} style={{position: 'absolute', left: 280, top: 330, zIndex: 15, transform: 'rotate(-8deg)', opacity: Math.min(1, (t - stamp) * 8)}}>
+    {t >= stamp && <svg width={520} height={180} style={{position: 'absolute', left: 200, top: 330, zIndex: 15, transform: 'rotate(-8deg)', opacity: Math.min(1, (t - stamp) * 8)}}>
       <defs><filter id="jrInk"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={3} /><feDisplacementMap in="SourceGraphic" scale={6} /></filter></defs>
-      <g filter="url(#jrInk)"><rect x={10} y={20} width={400} height={130} rx={18} fill="none" stroke="#15803d" strokeWidth={10} opacity={0.88} /><text x={210} y={108} textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontWeight={900} fontSize={62} fill="#15803d" opacity={0.88} letterSpacing={4}>{label}</text></g>
+      <g filter="url(#jrInk)"><rect x={10} y={20} width={500} height={130} rx={18} fill="none" stroke="#15803d" strokeWidth={10} opacity={0.88} /><text x={260} y={104} textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontWeight={900} fontSize={44} fill="#15803d" opacity={0.88} letterSpacing={4}>{label}</text></g>
     </svg>}
   </div>;
 };
@@ -10610,14 +10610,14 @@ const JrBoard: React.FC<{y: number; at: number; notes: [number, string, string, 
   const t = useT();
   const q = Math.min(1.04, sp(t, at, 9, 12));
   if (q <= 0) return null;
-  return <div style={{position: 'absolute', left: 50, top: y, width: 980, height: 680, transform: `scale(${q})`, zIndex: 8}}>
+  return <div style={{position: 'absolute', left: 50, top: y, width: 980, height: 560, transform: `scale(${q})`, zIndex: 8}}>
     <div style={{position: 'absolute', inset: 0, borderRadius: 18, background: 'linear-gradient(160deg,#ffffff,#eef2f5 60%,#e2e8f0)', border: '18px solid #94a3b8', boxShadow: '0 16px 30px rgba(0,0,0,0.25), inset 0 0 30px rgba(0,0,0,0.06)'}} />
     <div style={{position: 'absolute', left: 30, top: 26, fontFamily: sansFont, fontStyle: 'italic', fontWeight: 900, fontSize: 40, color: AT_B}}>Causerie sécurité du jour</div>
     <div style={{position: 'absolute', left: 30, bottom: -8, width: 920, height: 22, background: 'linear-gradient(180deg,#cbd5e1,#64748b)', borderRadius: 6}} />
-    {notes.map(([a, l, ic, c, x, yy, r], i) => { const k = prog(t, a, a + 0.35, easeOut), b = Math.min(1.1, sp(t, a, 10, 10)); if (k <= 0) return null; return <div key={l} style={{position: 'absolute', left: x, top: yy - (1 - k) * 80, width: 280, height: 230, background: c, boxShadow: `${10 - k * 4}px ${16 - k * 8}px ${22 - k * 10}px rgba(0,0,0,${0.35 - k * 0.12})`, transform: `rotate(${r}deg) scale(${b})`, padding: '44px 18px 16px', textAlign: 'center'}}>
-      <div style={{position: 'absolute', left: 116, top: -14, width: 48, height: 48, borderRadius: 24, background: 'radial-gradient(circle at 35% 30%, #fca5a5, #dc2626 60%, #7f1d1d)', boxShadow: '0 4px 6px rgba(0,0,0,0.35)'}} />
-      <QdIc n={ic} s={54} c={NBK} />
-      <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 32, color: NBK, lineHeight: 1.1, marginTop: 10}}>{l}</div>
+    {notes.map(([a, l, ic, c, x, yy, r], i) => { const k = prog(t, a, a + 0.35, easeOut), b = Math.min(1.1, sp(t, a, 10, 10)); if (k <= 0) return null; return <div key={l} style={{position: 'absolute', left: x, top: yy - (1 - k) * 80, width: 300, height: 270, background: c, boxShadow: `${10 - k * 4}px ${16 - k * 8}px ${22 - k * 10}px rgba(0,0,0,${0.35 - k * 0.12})`, transform: `rotate(${r}deg) scale(${b})`, padding: '44px 18px 16px', textAlign: 'center'}}>
+      <div style={{position: 'absolute', left: 126, top: -14, width: 48, height: 48, borderRadius: 24, background: 'radial-gradient(circle at 35% 30%, #fca5a5, #dc2626 60%, #7f1d1d)', boxShadow: '0 4px 6px rgba(0,0,0,0.35)'}} />
+      <QdIc n={ic} s={64} c={NBK} />
+      <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 36, color: NBK, lineHeight: 1.1, marginTop: 10}}>{l}</div>
     </div>; })}
   </div>;
 };
@@ -10845,7 +10845,7 @@ const JrP4: React.FC = () => {
       <PopChip x={300} y={1260} at={213.8} l="Un super pédagogue" c={AT_G} ic="GraduationCap" fs={28} />
     </CamWin>
     <CamWin a={215.0} b={222.2} push={0.02} punch={[216.1, 217.9, 221.1]}>
-      <JrBoard y={480} at={215.1} notes={[[216.0, 'Causeries sécurité', 'MessagesSquare', '#FDE68A', 40, 130, -4], [217.8, 'Bonnes pratiques', 'ThumbsUp', '#BBF7D0', 340, 170, 3], [221.0, 'Risques du quotidien', 'TriangleAlert', '#FECACA', 640, 120, -3]]} />
+      <JrBoard y={480} at={215.1} notes={[[216.0, 'Causeries sécurité', 'MessagesSquare', '#FDE68A', 30, 130, -4], [217.8, 'Bonnes pratiques', 'ThumbsUp', '#BBF7D0', 335, 190, 3], [221.0, 'Risques du quotidien', 'TriangleAlert', '#FECACA', 640, 120, -3]]} />
     </CamWin>
     <CamWin a={222.3} b={229.8} punch={[226.7, 229.3]}>
       <InMapLite y={560} a={222.6} l="Des normes super complexes" ic="BookOpen" b={224.4} r="Des conseils pratiques et humains" ric="Lightbulb" c={AT_G} />
@@ -10859,9 +10859,9 @@ const InMapLite: React.FC<{y: number; a: number; l: string; ic: string; b: numbe
   const q = Math.min(1.05, sp(t, a, 9, 12)), k = prog(t, b - 0.4, b, easeInOut), q2 = Math.min(1.05, sp(t, b, 9, 12));
   if (q <= 0) return null;
   return <>
-    <div style={{position: 'absolute', left: 70, top: y, width: 380, height: 220, ...nb('#fff', 5), borderColor: NBK, boxShadow: `6px 6px 0 ${NAVY}`, display: 'flex', alignItems: 'center', gap: 14, padding: '0 18px', transform: `scale(${q})`, zIndex: 8}}><QdIc n={ic} s={60} c={NAVY} /><span style={{fontFamily: sansFont, fontWeight: 900, fontSize: 32, color: INK, lineHeight: 1.1}}>{l}</span></div>
-    <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, zIndex: 7}}><line x1={460} y1={y + 110} x2={lerp(460, 590, k)} y2={y + 110} stroke={c} strokeWidth={10} strokeLinecap="round" />{k >= 1 && <path d={`M 590 ${y + 90} L 616 ${y + 110} L 590 ${y + 130} Z`} fill={c} />}</svg>
-    {q2 > 0 && <div style={{position: 'absolute', left: 625, top: y, width: 385, height: 220, ...nb(c, 5), borderColor: NBK, boxShadow: `6px 6px 0 ${NBK}`, display: 'flex', alignItems: 'center', gap: 14, padding: '0 18px', transform: `scale(${q2})`, zIndex: 8}}><QdIc n={ric} s={58} /><span style={{fontFamily: sansFont, fontWeight: 900, fontSize: 32, color: '#fff', lineHeight: 1.1}}>{r}</span></div>}
+    <div style={{position: 'absolute', left: 75, top: y, width: 370, height: 220, ...nb('#fff', 5), borderColor: NBK, boxShadow: `6px 6px 0 ${NAVY}`, display: 'flex', alignItems: 'center', gap: 14, padding: '0 18px', transform: `scale(${q})`, zIndex: 8}}><QdIc n={ic} s={60} c={NAVY} /><span style={{fontFamily: sansFont, fontWeight: 900, fontSize: 32, color: INK, lineHeight: 1.1}}>{l}</span></div>
+    <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, zIndex: 7}}><line x1={452} y1={y + 110} x2={lerp(452, 576, k)} y2={y + 110} stroke={c} strokeWidth={10} strokeLinecap="round" />{k >= 1 && <path d={`M 576 ${y + 90} L 602 ${y + 110} L 576 ${y + 130} Z`} fill={c} />}</svg>
+    {q2 > 0 && <div style={{position: 'absolute', left: 612, top: y, width: 380, height: 220, ...nb(c, 5), borderColor: NBK, boxShadow: `6px 6px 0 ${NBK}`, display: 'flex', alignItems: 'center', gap: 14, padding: '0 18px', transform: `scale(${q2})`, zIndex: 8}}><QdIc n={ric} s={58} /><span style={{fontFamily: sansFont, fontWeight: 900, fontSize: 32, color: '#fff', lineHeight: 1.1}}>{r}</span></div>}
   </>;
 };
 const JrP5: React.FC = () => {
