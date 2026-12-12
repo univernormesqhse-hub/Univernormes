@@ -359,6 +359,7 @@ import {OutilQhseChoixMetro, OUTIL_QHSE_CHOIX_METRO_FRAMES} from './outilQhseCho
 import {SignesCultureFaibleMetro, SIGNES_CULTURE_FAIBLE_METRO_FRAMES} from './signesCultureFaibleMetro/SignesCultureFaibleMetro';
 import {ProbabiliteRisqueMetro, PROBABILITE_RISQUE_METRO_FRAMES} from './probabiliteRisqueMetro/ProbabiliteRisqueMetro';
 import {GraviteRisqueMetro, GRAVITE_RISQUE_METRO_FRAMES} from './graviteRisqueMetro/GraviteRisqueMetro';
+import {QuotidienQhseMetro, QUOTIDIEN_QHSE_METRO_FRAMES} from './quotidienQhseMetro/QuotidienQhseMetro';
 import {PromoParcoursIphoneDemo, DEMO_FRAMES as PROMO_PARCOURS_FRAMES} from './promoParcoursIphone/Demo';
 import {PromoParcoursIphoneLong, LONG_FRAMES as PROMO_PARCOURS_LONG_FRAMES} from './promoParcoursIphone/Long';
 import {PromoFormationQhse, PROMO_FORMATION_FRAMES} from './promoFormationQhse/PromoFormationQhse';
@@ -749,6 +750,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="SignesCultureFaibleMetro" component={SignesCultureFaibleMetro} durationInFrames={SIGNES_CULTURE_FAIBLE_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="ProbabiliteRisqueMetro" component={ProbabiliteRisqueMetro} durationInFrames={PROBABILITE_RISQUE_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="GraviteRisqueMetro" component={GraviteRisqueMetro} durationInFrames={GRAVITE_RISQUE_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
+    <Composition id="QuotidienQhseMetro" component={QuotidienQhseMetro} durationInFrames={QUOTIDIEN_QHSE_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="PromoParcoursIphoneDemo" component={PromoParcoursIphoneDemo} durationInFrames={PROMO_PARCOURS_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="PromoParcoursIphoneLong" component={PromoParcoursIphoneLong} durationInFrames={PROMO_PARCOURS_LONG_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="PromoFormationQhse" component={PromoFormationQhse} durationInFrames={PROMO_FORMATION_FRAMES} fps={FPS} width={1080} height={1920} />
