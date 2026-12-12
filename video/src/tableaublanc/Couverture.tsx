@@ -14,7 +14,7 @@ import {Main, TB} from './TableauBlanc';
 export const DUREE_COUVERTURE = 1.2;
 const ORANGE = TB.etiquette;
 
-export type CouvertureProps = {lignes: string[]; badge: string; accroche: string; images: string[]; modele?: 'collage' | 'dico' | 'duel' | 'parcours' | 'metier' | 'sigles' | 'roles' | 'temple' | 'grille'; mots?: string[]};
+export type CouvertureProps = {lignes: string[]; badge: string; accroche: string; images: string[]; modele?: 'collage' | 'dico' | 'duel' | 'parcours' | 'metier' | 'sigles' | 'roles' | 'temple' | 'grille' | 'permis'; mots?: string[]};
 
 const Ligne: React.FC<{texte: string; taille: number}> = ({texte, taille}) => {
   const morceaux = texte.split('*');
@@ -165,6 +165,7 @@ const CouvMetier: React.FC<CouvertureProps> = ({lignes, accroche, badge, images,
 };
 
 export const Couverture: React.FC<CouvertureProps> = (props) => {
+  if (props.modele === 'permis') return <CouvPermis {...props} />;
   if (props.modele === 'grille') return <CouvGrille {...props} />;
   if (props.modele === 'temple') return <CouvTemple {...props} />;
   if (props.modele === 'roles') return <CouvRoles {...props} />;
@@ -387,6 +388,52 @@ const CouvGrille: React.FC<CouvertureProps> = ({lignes, badge, accroche, mots = 
       <div style={{position: 'absolute', left: 0, right: 0, top: dense ? 1640 : 1600, display: 'flex', justifyContent: 'center'}}>
         <div style={{background: ORANGE, color: '#fff', fontFamily: sansFont, fontWeight: 900, fontSize: 42, padding: '14px 34px', borderRadius: 999}}>{badge.replace(/\*/g, '')}</div>
       </div>
+    </AbsoluteFill>
+  );
+};
+
+/** Permis : bandes de chantier jaune/noir, feuille « permis de travail » à cases cochées et tampon rouge « AUTORISÉ ». */
+const CouvPermis: React.FC<CouvertureProps> = ({lignes, badge, accroche, images, mots = []}) => {
+  const t = useT();
+  const JAUNE = '#FFC928';
+  const bande = (top: number) => (
+    <div style={{position: 'absolute', left: 0, right: 0, top, height: 46, background: `repeating-linear-gradient(-45deg, ${JAUNE} 0 34px, #161616 34px 68px)`}} />
+  );
+  const tampon = prog(t, 0.2, 0.32, easeOut);
+  return (
+    <AbsoluteFill style={{background: `linear-gradient(160deg, #173E8C, ${NAVY} 60%, #06153A)`}}>
+      <ZoneLogo />
+      {bande(292)}
+      <div style={{position: 'absolute', left: 0, right: 0, top: 360, textAlign: 'center'}}>
+        {lignes.map((l, i) => (
+          <div key={i} style={{fontFamily: sansFont, fontWeight: 900, fontSize: 98, lineHeight: 1.02, color: '#fff', letterSpacing: -2}}>
+            {l.split('*').map((m, k) => <span key={k} style={k % 2 ? {color: JAUNE} : undefined}>{m}</span>)}
+          </div>
+        ))}
+        <div style={{fontFamily: sansFont, fontWeight: 700, fontSize: 40, color: '#CFE0FF', marginTop: 16}}>{accroche}</div>
+      </div>
+      <div style={{position: 'absolute', left: 70, top: 740, width: 600, background: '#fff', borderRadius: 18, padding: '26px 30px', transform: 'rotate(-3deg)', boxShadow: '0 18px 0 rgba(0,0,0,0.3)'}}>
+        <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 38, color: NAVY, borderBottom: `5px solid ${ORANGE}`, paddingBottom: 10, marginBottom: 14}}>PERMIS DE TRAVAIL</div>
+        {mots.map((m, i) => {
+          const p = prog(t, 0.04 + i * 0.03, 0.12 + i * 0.03, easeOut);
+          return (
+            <div key={m} style={{display: 'flex', alignItems: 'center', gap: 18, padding: '12px 0', borderTop: i ? '2px dashed #D5D5D0' : 'none'}}>
+              <div style={{width: 46, height: 46, border: `4px solid ${NAVY}`, borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+                <svg width={34} height={30} viewBox="0 0 34 30" style={{opacity: p}}><polyline points="3,16 12,26 31,3" fill="none" stroke="#1F9D55" strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </div>
+              <div style={{fontFamily: sansFont, fontWeight: 800, fontSize: 40, color: TB.encre}}>{m}</div>
+            </div>
+          );
+        })}
+      </div>
+      <div style={{position: 'absolute', left: 650, top: 1020, width: 380, height: 380, transform: 'rotate(5deg)', background: '#fff', borderRadius: 24, padding: 12, boxSizing: 'border-box', border: `7px solid ${JAUNE}`}}>
+        <Img src={staticFile(images[0])} style={{width: '100%', height: '100%', objectFit: 'contain'}} />
+      </div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1520, display: 'flex', justifyContent: 'center'}}>
+        <div style={{background: JAUNE, color: NAVY, fontFamily: sansFont, fontWeight: 900, fontSize: 42, padding: '14px 34px', borderRadius: 999}}>{badge.replace(/\*/g, '')}</div>
+      </div>
+      <div style={{position: 'absolute', left: 100, top: 1290, transform: `rotate(-14deg) scale(${2.2 - 1.2 * tampon})`, opacity: tampon, border: '9px solid #D62828', color: '#D62828', borderRadius: 18, padding: '8px 26px', fontFamily: sansFont, fontWeight: 900, fontSize: 74, letterSpacing: 4, background: 'rgba(255,255,255,0.85)'}}>AUTORISÉ</div>
+      {bande(1640)}
     </AbsoluteFill>
   );
 };
