@@ -132,7 +132,7 @@ const D: DonneesCapsule = {
   finAt: 155.6, fin: 159.6,
   temps: [
     {at: 142.8, fin: 152.3, titre: 'Un objectif *commun*', lignes: ['améliorer la performance,', 'maîtriser les risques,', 'renforcer la *confiance*'], image: '10'},
-    {at: 152.5, fin: 155.4, titre: 'Lesquelles connais-tu *déjà* ?', lignes: ['dis-le en commentaire'], image: '11'},
+    {at: 152.5, fin: 155.5, titre: 'Lesquelles connais-tu *déjà* ?', lignes: [], image: '11'},
   ],
 };
 
