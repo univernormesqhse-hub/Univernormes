@@ -1,6 +1,6 @@
 {
  "generated": "build-library.mjs — ne pas éditer",
- "count": 227,
+ "count": 228,
  "items": [
   {
    "section": "templates",
@@ -2434,6 +2434,30 @@
    "hash": "0b43f90ffcc2",
    "path": "assets/forage-couches/index.md",
    "preview": "assets/forage-couches/preview.mp4"
+  },
+  {
+   "section": "assets",
+   "slug": "frise-normes-photo",
+   "name": "Normes en photos — frise verticale des éditions (année + photo + note), lignes à photo pour normes, clauses et étapes, roue PDCA en quatre quadrants photo",
+   "description": "Éléments photo réalistes pour expliquer une norme sur fond studio blanc. `IqVersions` dresse une frise verticale des éditions : chaque année entre quand la voix la cite, avec une photo et une note, et la dernière citée est mise en avant. `IqRows` empile des lignes à photo (normes, clauses, étapes, processus) qui s'allument tour à tour avec un liseré de couleur. `IqPdca` construit la roue PDCA en quatre quadrants photo (Planifier, Faire, Vérifier, Agir) avec une flèche circulaire qui tourne au centre. Se combine avec les photos « cinéma » (`OxCine`, `OxDepth`, `OxPrints`, `OxSlices`, `OxBridge`) et `PhotoCompare`.",
+   "quand": "Capsules sur une norme ISO (versions, structure, clauses, mise en œuvre, certification) ou toute liste d'étapes à illustrer de photos. Garder la bordure barrière, le métro et les bandeaux.",
+   "component": "src/normeIso9001EssentielMetro/NormeIso9001EssentielMetro.tsx",
+   "demo": "Demo-FriseNormesPhoto",
+   "audio": null,
+   "tags": [
+    "iso 9001",
+    "versions",
+    "frise",
+    "clauses",
+    "pdca",
+    "certification",
+    "photo",
+    "réaliste",
+    "métro"
+   ],
+   "hash": "86d9334e366c",
+   "path": "assets/frise-normes-photo/index.md",
+   "preview": null
   },
   {
    "section": "assets",
