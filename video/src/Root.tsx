@@ -363,6 +363,7 @@ import {QuotidienQhseMetro, QUOTIDIEN_QHSE_METRO_FRAMES} from './quotidienQhseMe
 import {HuitEtapesQhseMetro, HUIT_ETAPES_QHSE_METRO_FRAMES} from './huitEtapesQhseMetro/HuitEtapesQhseMetro';
 import {OutilsEssentielsQhseMetro, OUTILS_ESSENTIELS_QHSE_METRO_FRAMES} from './outilsEssentielsQhseMetro/OutilsEssentielsQhseMetro';
 import {EvaluerUnRisqueQhseMetro, EVALUER_UN_RISQUE_QHSE_METRO_FRAMES} from './evaluerUnRisqueQhseMetro/EvaluerUnRisqueQhseMetro';
+import {NormeIso9001EssentielMetro, NORME_ISO9001_ESSENTIEL_METRO_FRAMES} from './normeIso9001EssentielMetro/NormeIso9001EssentielMetro';
 import {PromoParcoursIphoneDemo, DEMO_FRAMES as PROMO_PARCOURS_FRAMES} from './promoParcoursIphone/Demo';
 import {PromoParcoursIphoneLong, LONG_FRAMES as PROMO_PARCOURS_LONG_FRAMES} from './promoParcoursIphone/Long';
 import {PromoFormationQhse, PROMO_FORMATION_FRAMES} from './promoFormationQhse/PromoFormationQhse';
@@ -758,6 +759,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="HuitEtapesQhseMetro" component={HuitEtapesQhseMetro} durationInFrames={HUIT_ETAPES_QHSE_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="OutilsEssentielsQhseMetro" component={OutilsEssentielsQhseMetro} durationInFrames={OUTILS_ESSENTIELS_QHSE_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="EvaluerUnRisqueQhseMetro" component={EvaluerUnRisqueQhseMetro} durationInFrames={EVALUER_UN_RISQUE_QHSE_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
+    <Composition id="NormeIso9001EssentielMetro" component={NormeIso9001EssentielMetro} durationInFrames={NORME_ISO9001_ESSENTIEL_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="PromoParcoursIphoneDemo" component={PromoParcoursIphoneDemo} durationInFrames={PROMO_PARCOURS_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="PromoParcoursIphoneLong" component={PromoParcoursIphoneLong} durationInFrames={PROMO_PARCOURS_LONG_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="PromoFormationQhse" component={PromoFormationQhse} durationInFrames={PROMO_FORMATION_FRAMES} fps={FPS} width={1080} height={1920} />
