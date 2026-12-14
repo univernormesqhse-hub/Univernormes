@@ -83,7 +83,7 @@ const CouvDuel: React.FC<CouvertureProps> = ({accroche, badge, images, mots = ['
     <div style={{position: 'absolute', left: 0, right: 0, top: 330, textAlign: 'center', fontFamily: sansFont, fontWeight: 800, fontSize: 46, color: '#fff'}}>{accroche}</div>
     {[0, 1].map((i) => (
       <div key={i} style={{position: 'absolute', left: i ? 540 : 0, width: 540, top: 470, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-        <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 80, color: '#fff', letterSpacing: -1}}>{mots[i]}</div>
+        <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: Math.min(80, Math.floor(470 / (mots[i].length * 0.68))), color: '#fff', letterSpacing: -1}}>{mots[i]}</div>
         <div style={{marginTop: 50, width: 400, height: 400, background: '#fff', borderRadius: 24, padding: 12, boxSizing: 'border-box', transform: `rotate(${i ? 4 : -4}deg)`, boxShadow: '0 24px 40px rgba(0,0,0,0.3)'}}>
           <Img src={staticFile(images[i])} style={{width: '100%', height: '100%', objectFit: 'contain'}} />
         </div>
