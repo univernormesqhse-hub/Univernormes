@@ -1,0 +1,31 @@
+import {Caption} from '../captions';
+
+// Sous-titres de la voix d'origine (transcription locale Whisper, corrigée, secondes).
+export const captions: Caption[] = [
+  {text: "Une politique SMI est un", start: 0.00, end: 1.61},
+  {text: "document stratégique qui", start: 1.64, end: 2.69},
+  {text: "définit les engagements", start: 2.72, end: 3.61},
+  {text: "d'une organisation en", start: 3.64, end: 4.57},
+  {text: "matière de management", start: 4.60, end: 5.49},
+  {text: "intégré,", start: 5.52, end: 6.09},
+  {text: "combinant généralement", start: 6.12, end: 7.17},
+  {text: "plusieurs référentiels", start: 7.20, end: 8.05},
+  {text: "de normes.", start: 8.08, end: 9.17},
+  {text: "Concrètement,", start: 9.20, end: 10.13},
+  {text: "ce document formalise", start: 10.16, end: 11.13},
+  {text: "l'orientation majeure", start: 11.16, end: 12.13},
+  {text: "prise par la direction", start: 12.16, end: 13.37},
+  {text: "pour structurer et", start: 13.40, end: 14.29},
+  {text: "harmoniser l'ensemble de", start: 14.32, end: 15.29},
+  {text: "ses démarches", start: 15.32, end: 15.81},
+  {text: "normatives.", start: 15.84, end: 16.85},
+  {text: "Par conséquent,", start: 16.88, end: 17.81},
+  {text: "cette combinaison de", start: 17.84, end: 18.77},
+  {text: "différents référentiels", start: 18.80, end: 19.73},
+  {text: "permet de centraliser", start: 19.76, end: 20.57},
+  {text: "des exigences multiples", start: 20.60, end: 21.77},
+  {text: "en une seule vision", start: 21.80, end: 22.77},
+  {text: "unifiée et totalement", start: 22.80, end: 23.81},
+  {text: "cohérente pour", start: 23.84, end: 24.33},
+  {text: "l'organisation.", start: 24.36, end: 24.65},
+];
