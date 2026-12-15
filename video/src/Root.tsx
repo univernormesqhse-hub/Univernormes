@@ -9,6 +9,7 @@ import {Normes9TB, NORMES9_FRAMES} from './normes9/Normes9';
 import {PermisTravailTB, PERMISTRAVAIL_FRAMES} from './permistravail/PermisTravail';
 import {PrevCorr2TB, PREVCORR2_FRAMES} from './prevcorr2/PrevCorr2';
 import {SmiTB, SMITB_FRAMES} from './smitb/SmiTb';
+import {RolesQhseTB, ROLESQHSE_FRAMES} from './rolesqhse/RolesQhse';
 import {PrevCorrTB, PREVCORR_FRAMES} from './prevcorr/PrevCorr';
 import {Iso45001TB, ISO45001TB_FRAMES} from './iso45001tb/Iso45001TB';
 import {QhseDemarche, QHSEDEMARCHE_FRAMES} from './qhsedemarche/QhseDemarche';
@@ -272,6 +273,7 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="PermisTravailTB" component={PermisTravailTB} durationInFrames={PERMISTRAVAIL_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="PrevCorr2TB" component={PrevCorr2TB} durationInFrames={PREVCORR2_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="SmiTB" component={SmiTB} durationInFrames={SMITB_FRAMES} fps={FPS} width={1080} height={1920} />
+  <Composition id="RolesQhseTB" component={RolesQhseTB} durationInFrames={ROLESQHSE_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="PrevCorrTB" component={PrevCorrTB} durationInFrames={PREVCORR_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="NeufPrincipesTB" component={NeufPrincipes} durationInFrames={PRINCIPES_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="ResponsableQhseTB" component={ResponsableQhse} durationInFrames={RESPQHSE_FRAMES} fps={FPS} width={1080} height={1920} />
