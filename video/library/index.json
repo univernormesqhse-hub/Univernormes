@@ -1,6 +1,6 @@
 {
  "generated": "build-library.mjs — ne pas éditer",
- "count": 228,
+ "count": 229,
  "items": [
   {
    "section": "templates",
@@ -4639,6 +4639,28 @@
    "hash": "1566c9039a99",
    "path": "assets/quatorze-outils-strategiques/index.md",
    "preview": "assets/quatorze-outils-strategiques/preview.mp4"
+  },
+  {
+   "section": "assets",
+   "slug": "quatre-cartes-fonctions",
+   "name": "Quatre cartes photo calées sur la voix — les cartes volent à leur place au mot prononcé, anneau central « même domaine », critères qui s'allument, jauges de niveau, résumés qui apparaissent carte par carte",
+   "description": "`FnFour` présente quatre profils (ou quatre éléments) en cartes photo 2 × 2 sur fond studio blanc. Chaque carte arrive en vol depuis le bord, avec une mise au point qui passe du flou au net, exactement au temps donné (le mot prononcé par la voix), et reçoit son numéro. Un anneau central relie les cartes (« même domaine »). Trois critères s'allument sous la grille (ici responsabilité, autonomie, pouvoir de décision) et chaque carte reçoit une jauge de niveau. En mode récapitulatif, chaque carte se met en avant à son tour et affiche son résumé.",
+   "quand": "Ouverture de capsule qui annonce « ces quatre… », comparaison de quatre rôles, de quatre normes ou de quatre étapes, récapitulatif final. Garder la bordure barrière, le métro et les bandeaux.",
+   "component": "src/quatreFonctionsQhseMetro/QuatreFonctionsQhseMetro.tsx",
+   "demo": "Demo-QuatreCartesFonctions",
+   "audio": null,
+   "tags": [
+    "ouverture",
+    "quatre fonctions",
+    "cartes photo",
+    "calé sur la voix",
+    "récapitulatif",
+    "métiers qhse",
+    "métro"
+   ],
+   "hash": "20c5a4be73c4",
+   "path": "assets/quatre-cartes-fonctions/index.md",
+   "preview": null
   },
   {
    "section": "assets",
