@@ -92,7 +92,7 @@ export const SMI_FUSION_SYSTEMES_METRO_FRAMES = s(OUTRO_AT + 3.8);
 type TK = 'tube' | 'gyro' | 'loupe' | 'store' | 'none';
 type SX = {at: number; n: string; title: string; s: string; c: string; g: string; k: TK; lab: string};
 const SECT: SX[] = [
-  {at: 2.9, n: '!', title: "Qu'est-ce qu'un SMI ?", s: "La fusion des systèmes", c: NAVY, g: "Intro", k: 'none', lab: 'INTRODUCTION'},
+  {at: 2.9, n: '!', title: "Qu'est-ce qu'un SMI", s: "La fusion des systèmes", c: NAVY, g: "Intro", k: 'none', lab: 'INTRODUCTION'},
   {at: 20.8, n: '✓', title: "Un cadre unifié", s: "Une structure commune", c: '#14A35A', g: "Unifié", k: 'gyro', lab: 'INTÉGRATION'},
 ];
 const SECTX = SECT;
@@ -10946,7 +10946,7 @@ const AtBands: React.FC = () => {
 };
 const W0: React.FC = () => (
   <Out end={20.8}>
-    <Heads h={[[2.0, ["Le SMI", "c'est quoi ?"], [1]], [4.4, ["Un seul", "cadre cohérent"], [1]], [9.6, ["Quatre", "normes"], [1]]]} />
+    <Heads h={[[2.0, ["Qu'est-ce", "qu'un SMI"], [1]], [4.4, ["Un seul", "cadre cohérent"], [1]], [9.6, ["Quatre", "normes"], [1]]]} />
     <Ph a={2.0} b={20.85}><SmIntro /></Ph>
   </Out>
 );
@@ -11012,8 +11012,8 @@ const KCover: React.FC = () => {
       <Abs x={0} y={40} w={1080} style={{display: 'flex', justifyContent: 'center'}}><div style={{background: '#fff', borderRadius: 26, padding: '10px 28px', boxShadow: '0 10px 30px rgba(0,0,0,0.14)'}}><Img src={staticFile(LOGO)} style={{height: 76, display: 'block'}} /></div></Abs>
       <Abs x={0} y={180} w={1080} style={{display: 'flex', justifyContent: 'center'}}><div style={{...nb(SwN, 6), borderColor: NBK, padding: '12px 30px', ...CAP, fontSize: 36, color: '#fff'}}>FUSIONNER · SIMPLIFIER · RENFORCER</div></Abs>
       <KTriptych y={300} h={540} />
-      <Abs x={0} y={870} w={1080} style={{display: 'flex', justifyContent: 'center', whiteSpace: 'nowrap', zIndex: 40}}><PhotoLetterAnim ch="LE SMI" src={IMG.p_usine} size={112} ls={3} seed={8} /></Abs>
-      <Abs x={0} y={1060} w={1080} style={{display: 'flex', justifyContent: 'center', whiteSpace: 'nowrap', zIndex: 40}}><PhotoLetterAnim ch="INTÉGRÉ" src={IMG.p_form} size={120} ls={4} seed={13} /></Abs>
+      <Abs x={0} y={870} w={1080} style={{display: 'flex', justifyContent: 'center', whiteSpace: 'nowrap', zIndex: 40}}><PhotoLetterAnim ch="QU'EST-CE" src={IMG.p_usine} size={112} ls={3} seed={8} /></Abs>
+      <Abs x={0} y={1060} w={1080} style={{display: 'flex', justifyContent: 'center', whiteSpace: 'nowrap', zIndex: 40}}><PhotoLetterAnim ch="QU'UN SMI" src={IMG.p_form} size={120} ls={4} seed={13} /></Abs>
       <Abs x={60} y={1400} w={960} h={120} style={{background: '#fff', border: `5px solid ${INK}`, borderRadius: 18, boxShadow: `7px 7px 0 ${BURG}`, overflow: 'hidden', zIndex: 40}}>
         <Tube x={30} y={34} w={900} h={24} />
         {SECT.map((x, k) => <div key={k} style={{position: 'absolute', left: 80 + k * (800 / (SECT.length - 1)) - 18, top: 28, width: 36, height: 36, borderRadius: 9, background: x.c, border: '4px solid #fff', boxSizing: 'border-box'}} />)}

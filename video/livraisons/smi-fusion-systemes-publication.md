@@ -1,9 +1,9 @@
-# Qu'est-ce qu'un SMI ? (version premium photo réaliste) — textes de publication
+# Qu'est-ce qu'un SMI (version premium photo réaliste) — textes de publication
 
 Fichier livré : `smi-fusion-systemes-hd.mp4` (vertical HD, version unique).
 
 ## Titre
-Qu'est-ce qu'un SMI ? La fusion des systèmes ISO 9001, 14001, 45001 et 27001
+Qu'est-ce qu'un SMI
 
 ## Description
 Un système de management intégré (SMI) fusionne plusieurs systèmes de management en un seul cadre cohérent :
