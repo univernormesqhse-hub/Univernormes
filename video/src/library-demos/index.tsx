@@ -79,6 +79,7 @@ import {EvaluerUnRisqueQhseMetro} from '../evaluerUnRisqueQhseMetro/EvaluerUnRis
 import {NormeIso9001EssentielMetro} from '../normeIso9001EssentielMetro/NormeIso9001EssentielMetro';
 import {QuatreFonctionsQhseMetro} from '../quatreFonctionsQhseMetro/QuatreFonctionsQhseMetro';
 import {InspectionAuditEnvMetro} from '../inspectionAuditEnvMetro/InspectionAuditEnvMetro';
+import {PlanPreventionApresMetro} from '../planPreventionApresMetro/PlanPreventionApresMetro';
 import {MethodesRisquesMetro} from '../methodesRisquesMetro/MethodesRisquesMetro';
 import {ProgrammeQhseMetro} from '../programmeQhseMetro/ProgrammeQhseMetro';
 import {Iso45001Metro} from '../iso45001Metro/Iso45001Metro';
@@ -427,6 +428,7 @@ const DEMOS: {id: string; C: React.FC; at: number; dur: number}[] = [
   {id: 'Demo-FriseNormesPhoto', C: NormeIso9001EssentielMetro, at: 121.9, dur: 10.0},
   {id: 'Demo-QuatreCartesFonctions', C: QuatreFonctionsQhseMetro, at: 0.1, dur: 9.0},
   {id: 'Demo-TableauComparatifPhoto', C: InspectionAuditEnvMetro, at: 254.0, dur: 10.0},
+  {id: 'Demo-CompteurSeuilsPhoto', C: PlanPreventionApresMetro, at: 107.8, dur: 9.0},
 ];
 
 export const LibraryDemos: React.FC = () => (
