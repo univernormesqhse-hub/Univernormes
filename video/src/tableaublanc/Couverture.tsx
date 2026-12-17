@@ -14,7 +14,7 @@ import {Main, TB} from './TableauBlanc';
 export const DUREE_COUVERTURE = 1.2;
 const ORANGE = TB.etiquette;
 
-export type CouvertureProps = {lignes: string[]; badge: string; accroche: string; images: string[]; modele?: 'collage' | 'dico' | 'duel' | 'parcours' | 'metier' | 'sigles' | 'roles' | 'temple' | 'grille' | 'permis'; mots?: string[]};
+export type CouvertureProps = {lignes: string[]; badge: string; accroche: string; images: string[]; modele?: 'collage' | 'dico' | 'duel' | 'parcours' | 'metier' | 'sigles' | 'roles' | 'temple' | 'grille' | 'permis' | 'pictos'; mots?: string[]};
 
 const Ligne: React.FC<{texte: string; taille: number}> = ({texte, taille}) => {
   const morceaux = texte.split('*');
@@ -166,6 +166,7 @@ const CouvMetier: React.FC<CouvertureProps> = ({lignes, accroche, badge, images,
 
 export const Couverture: React.FC<CouvertureProps> = (props) => {
   if (props.modele === 'permis') return <CouvPermis {...props} />;
+  if (props.modele === 'pictos') return <CouvPictos {...props} />;
   if (props.modele === 'grille') return <CouvGrille {...props} />;
   if (props.modele === 'temple') return <CouvTemple {...props} />;
   if (props.modele === 'roles') return <CouvRoles {...props} />;
@@ -387,6 +388,38 @@ const CouvGrille: React.FC<CouvertureProps> = ({lignes, badge, accroche, mots = 
       </div>
       <div style={{position: 'absolute', left: 0, right: 0, top: dense ? 1640 : 1600, display: 'flex', justifyContent: 'center'}}>
         <div style={{background: ORANGE, color: '#fff', fontFamily: sansFont, fontWeight: 900, fontSize: 42, padding: '14px 34px', borderRadius: 999}}>{badge.replace(/\*/g, '')}</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** Pictos : les 9 pictogrammes de danger en grand, en grille 3 × 3 sur fond marine, avec leur code sous chacun. */
+const CouvPictos: React.FC<CouvertureProps> = ({lignes, badge, accroche, images, mots = []}) => {
+  const t = useT();
+  return (
+    <AbsoluteFill style={{background: `radial-gradient(circle at 50% 30%, #173E8C, ${NAVY} 70%)`}}>
+      <ZoneLogo />
+      <div style={{position: 'absolute', left: 0, right: 0, top: 290, textAlign: 'center'}}>
+        {lignes.map((l, i) => (
+          <div key={i} style={{fontFamily: sansFont, fontWeight: 900, fontSize: 92, lineHeight: 1.02, color: '#fff', letterSpacing: -2}}>
+            {l.split('*').map((m, k) => <span key={k} style={k % 2 ? {color: '#FF5A4E'} : undefined}>{m}</span>)}
+          </div>
+        ))}
+        <div style={{fontFamily: sansFont, fontWeight: 700, fontSize: 40, color: '#CFE0FF', marginTop: 14}}>{accroche}</div>
+      </div>
+      <div style={{position: 'absolute', left: 60, right: 60, top: 560, display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 18}}>
+        {images.slice(0, 9).map((im, i) => {
+          const p = prog(t, 0.02 + i * 0.02, 0.16 + i * 0.02, easeOut);
+          return (
+            <div key={i} style={{background: '#fff', borderRadius: 24, padding: '10px 10px 6px', textAlign: 'center', boxShadow: '0 10px 0 rgba(0,0,0,0.25)', transform: `scale(${0.6 + 0.4 * p})`, opacity: p}}>
+              <Img src={staticFile(im)} style={{width: '100%', display: 'block'}} />
+              <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 30, color: TB.encre, marginTop: -4}}>{mots[i] ?? ''}</div>
+            </div>
+          );
+        })}
+      </div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1680, display: 'flex', justifyContent: 'center'}}>
+        <div style={{background: '#E3000F', color: '#fff', fontFamily: sansFont, fontWeight: 900, fontSize: 42, padding: '14px 34px', borderRadius: 999}}>{badge.replace(/\*/g, '')}</div>
       </div>
     </AbsoluteFill>
   );
