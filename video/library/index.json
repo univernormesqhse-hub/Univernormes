@@ -1,6 +1,6 @@
 {
  "generated": "build-library.mjs — ne pas éditer",
- "count": 231,
+ "count": 232,
  "items": [
   {
    "section": "templates",
@@ -4232,6 +4232,32 @@
    "hash": "5b103cd3545f",
    "path": "assets/pont-traducteur/index.md",
    "preview": "assets/pont-traducteur/preview.mp4"
+  },
+  {
+   "section": "assets",
+   "slug": "portail-losange-pictogramme",
+   "name": "Portail losange — le pictogramme officiel s'imprime, puis son losange s'ouvre en fenêtre sur l'illustration ; illustrations « crayon → couleur »",
+   "description": "`GhPortal` fait apparaître un pictogramme de danger officiel (cadre rouge qui se trace, symbole révélé par un cercle), puis son losange grandit et devient la fenêtre sur l'illustration de la scène, jusqu'au cadre complet avec bandeau titre. Même capsule : `GhPicto` (pictogramme qui « s'imprime » avec reflet), `GhSketch` (illustration d'abord au crayon, puis colorée au pinceau de gauche à droite), `GhWall` (mur des 9 pictogrammes avec focus qui suit la voix), `GhId` (carte d'identité SGH0x qui s'écrit), `GhNine` (chiffre 9 rempli d'une mosaïque de pictogrammes) et `GhNeq` (signe ≠ qui claque).",
+   "quand": "Toute capsule sur la signalisation, les pictogrammes (SGH, panneaux ISO 7010, EPI obligatoires) ou des illustrations fournies par l'utilisateur. Garder la bordure barrière, le métro et les bandeaux.",
+   "component": "src/neufPictogrammesSghMetro/NeufPictogrammesSghMetro.tsx",
+   "demo": "Demo-PortailLosangePictogramme",
+   "audio": null,
+   "tags": [
+    "pictogramme",
+    "SGH",
+    "CLP",
+    "losange",
+    "portail",
+    "illustration",
+    "crayon",
+    "couleur",
+    "signalisation",
+    "calé sur la voix",
+    "métro"
+   ],
+   "hash": "4510c6259317",
+   "path": "assets/portail-losange-pictogramme/index.md",
+   "preview": null
   },
   {
    "section": "assets",
