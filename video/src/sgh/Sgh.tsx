@@ -1,5 +1,7 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Sequence, staticFile} from 'remotion';
+import {AbsoluteFill, Audio, Img, Sequence, staticFile} from 'remotion';
+import {easeInOut, prog, useT} from '../anim';
+import {sansFont} from '../theme';
 import {SoundDesign, Sfx} from '../prevention2/Cine';
 import {s} from '../theme';
 import {Cadre, Ecriture, Effaceur, Entourage, MAIN, useMesure} from '../dicotb/DicoTableauBlanc';
@@ -147,6 +149,30 @@ const D: DonneesCapsule = {
   ],
 };
 
+/** Rappel permanent du pictogramme en cours, en haut à droite, pendant toute sa partie. */
+const PictoCoin: React.FC<{n: number}> = ({n}) => {
+  const t = useT();
+  const p = easeInOut(prog(t, 0.6, 1.1));
+  const nn = String(n).padStart(2, '0');
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      <div style={{position: 'absolute', right: 56, top: 96, display: 'flex', alignItems: 'center', gap: 18, opacity: p, transform: `scale(${0.6 + 0.4 * p})`, transformOrigin: 'right center'}}>
+        <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 46, color: '#C62828'}}>{NOMS[n - 1]}</div>
+        <div style={{width: 176, height: 176, background: '#fff', borderRadius: 18, boxShadow: '0 4px 14px rgba(0,0,0,0.18)', padding: 6}}>
+          <Img src={staticFile(`${DOS}/${nn}-couleur.png`)} style={{width: '100%', height: '100%', objectFit: 'contain'}} />
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** Parties : du premier temps « SGHnn · … » jusqu'au début de la partie suivante (ou du tableau de conclusion). */
+const PARTIES = NOMS.map((nom, i) => {
+  const debut = D.temps.find((t) => t.titre.startsWith(nom))!.at;
+  const suiv = i < 8 ? D.temps.find((t) => t.titre.startsWith(NOMS[i + 1]))!.at : T2;
+  return {n: i + 1, debut, fin: suiv};
+});
+
 export const SGH_FRAMES = s(D.fin + DUREE_COUVERTURE);
 
 export const SghTB: React.FC = () => {
@@ -165,6 +191,11 @@ export const SghTB: React.FC = () => {
       {D.temps.map((t, k) => (
         <Sequence key={k} from={s(t.at)} durationInFrames={s(t.fin - t.at)} layout="none">
           <Temps i={k} t={t} d={D} n={D.temps.length} dernier={k === D.temps.length - 1} />
+        </Sequence>
+      ))}
+      {PARTIES.map((p) => (
+        <Sequence key={`coin${p.n}`} from={s(p.debut)} durationInFrames={s(p.fin - p.debut)} layout="none">
+          <PictoCoin n={p.n} />
         </Sequence>
       ))}
       <Sequence from={s(D.finAt)} durationInFrames={s(D.fin - D.finAt)} layout="none">
