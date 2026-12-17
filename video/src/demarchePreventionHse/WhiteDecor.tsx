@@ -64,8 +64,9 @@ export const DemingCorner: React.FC<{active: number; show: number; done?: number
       <path d="M 6 138 L 164 92 L 164 138 Z" fill="#E7ECF3" stroke={INKD} strokeWidth={3} />
       <g transform="translate(70 67)">
         <g transform={`rotate(${rot})`}>
-          {PDCA.map(([l, , c], k) => <g key={l}><path d={q(k)} fill={c} opacity={k === active % 4 ? 1 : 0.82} stroke="#fff" strokeWidth={3} />
-            <text transform={`rotate(${(k + 0.5) * 90 - 90}) translate(0 ${-R * 0.62}) rotate(${-((k + 0.5) * 90 - 90) - rot})`} y={6} textAnchor="middle" fontFamily="Montserrat, sans-serif" fontWeight={900} fontSize={17} fill="#fff">{l}</text></g>)}
+          {PDCA.map(([l, , c], k) => <path key={l} d={q(k)} fill={c} opacity={k === active % 4 ? 1 : 0.82} stroke="#fff" strokeWidth={3} />)}
+          {/* lettres posées au centre de leur propre quadrant, dessinées après les quadrants pour ne jamais être recouvertes */}
+          {PDCA.map(([l], k) => <text key={l} transform={`rotate(${(k + 0.5) * 90}) translate(0 ${-R * 0.62}) rotate(${-(k + 0.5) * 90 - rot})`} y={6} textAnchor="middle" fontFamily="Montserrat, sans-serif" fontWeight={900} fontSize={17} fill="#fff">{l}</text>)}
           <circle r={R} fill="none" stroke={INKD} strokeWidth={4} />
         </g>
         <circle r={21} fill="#fff" stroke={INKD} strokeWidth={3} />
