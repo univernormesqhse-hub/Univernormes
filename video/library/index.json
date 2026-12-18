@@ -5218,7 +5218,7 @@
    "section": "assets",
    "slug": "rubalise-visages-svg",
    "name": "Rubalise qui se déroule + gyrophare dôme bleu + visages casqués SVG — transitions en ruban de chantier rouge et blanc, gyrophare fixe sous la barre du haut à faisceau diagonal, 4 profils face au risque",
-   "description": "`Rubalise` dessine en SVG un rouleau de rubalise rouge et blanc (cylindre à rayures qui tournent, flasque, mandrin en carton, ombre portée) qui traverse l'écran le long d'une diagonale et déroule le ruban derrière lui ; le ruban se soulève puis s'efface. `RubaliseFX` en fait une grande transition de chapitre, `RubaliseWipes` une version fine et rapide pour les changements de scène. `BlueBeacon` fixe un gyrophare à dôme bleu juste sous la barre du haut, avec un faisceau bleu diagonal permanent qui oscille et des balayages rotatifs aux temps forts. `FvFace` dessine un visage casqué semi-réaliste (gilet haute visibilité, expressions négateur / conformiste / fataliste / expert, lunettes possibles) et sert dans `FvId`, `FvGrid`, `FvSplit`, `FvTable` et `FvOrbit`.",
+   "description": "`Rubalise` dessine en SVG un rouleau de rubalise rouge et blanc (cylindre à rayures qui tournent, flasque, mandrin en carton, ombre portée) qui traverse l'écran le long d'une diagonale et déroule le ruban derrière lui ; le ruban se soulève puis s'efface. `RubaliseFX` en fait une grande transition de chapitre, `RubaliseWipes` une version fine et rapide pour les changements de scène. `BlueBeacon` fait descendre un gyrophare à dôme bleu sous la barre du haut uniquement pendant les transitions, avec un faisceau bleu diagonal et des balayages rotatifs. `FvFace` affiche le portrait photo d'un profil (`public/visages-risques/<profil>.jpg`) en médaillon à anneau lumineux, avec des lunettes de protection superposables ; `FvCover` est la couverture premium sur fond clair et sert dans `FvId`, `FvGrid`, `FvSplit`, `FvTable` et `FvOrbit`.",
    "quand": "Les capsules sur les comportements, la culture sécurité ou les profils de travailleurs, ou toute capsule où l'on veut des transitions « chantier » (rubalise) et un gyrophare d'alerte permanent. Garder la bordure barrière, le métro et les bandeaux.",
    "component": "src/quatreVisagesRisquesMetro/QuatreVisagesRisquesMetro.tsx",
    "demo": "Demo-RubaliseVisagesSvg",
@@ -5236,7 +5236,7 @@
     "semi-réaliste",
     "métro"
    ],
-   "hash": "0dac3064f31f",
+   "hash": "e34b5b94bac0",
    "path": "assets/rubalise-visages-svg/index.md",
    "preview": null
   },

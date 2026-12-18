@@ -2,7 +2,7 @@
 
 Fichier livré : `quatre-visages-risques-hd.mp4` (vertical HD, version unique, voix off d'origine).
 
-Mise en scène : 4 visages casqués dessinés en SVG semi-réaliste (casques jaune, orange, bleu et blanc), un gyrophare à dôme bleu fixé sous la barre du haut avec un faisceau bleu en diagonale, et des transitions en rubalise rouge et blanche qui se déroule au fur et à mesure. On y voit aussi des bulles de citations, le duel « responsable présent / absent », un tableau profil → action et une orbite des facteurs organisationnels.
+Mise en scène : couverture premium sur fond clair, portraits photo des 4 profils en médaillons lumineux (casques jaune, orange, bleu et blanc), un gyrophare à dôme bleu qui apparaît sous la barre du haut pendant les transitions, avec un faisceau bleu en diagonale, et des transitions en rubalise rouge et blanche qui se déroule au fur et à mesure. On y voit aussi des bulles de citations, le duel « responsable présent / absent », un tableau profil → action et une orbite des facteurs organisationnels.
 
 ## Titre
 4 types de visages face aux risques : négateur, conformiste, fataliste, expert inconscient
