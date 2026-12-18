@@ -81,6 +81,7 @@ import {QuatreFonctionsQhseMetro} from '../quatreFonctionsQhseMetro/QuatreFoncti
 import {InspectionAuditEnvMetro} from '../inspectionAuditEnvMetro/InspectionAuditEnvMetro';
 import {PlanPreventionApresMetro} from '../planPreventionApresMetro/PlanPreventionApresMetro';
 import {PresqueAccidentsIgnoresMetro} from '../presqueAccidentsIgnoresMetro/PresqueAccidentsIgnoresMetro';
+import {QuinzeDocumentsQhseMetro} from '../quinzeDocumentsQhseMetro/QuinzeDocumentsQhseMetro';
 import {NeufPictogrammesSghMetro} from '../neufPictogrammesSghMetro/NeufPictogrammesSghMetro';
 import {ManagerQhseRolesMetro} from '../managerQhseRolesMetro/ManagerQhseRolesMetro';
 import {PreventeurSanteSecuriteMetro} from '../preventeurSanteSecuriteMetro/PreventeurSanteSecuriteMetro';
@@ -88,6 +89,7 @@ import {QuatreVisagesRisquesMetro} from '../quatreVisagesRisquesMetro/QuatreVisa
 import {RealiserAuditChantierMetro} from '../realiserAuditChantierMetro/RealiserAuditChantierMetro';
 import {PlanPreventionApresMetro} from '../planPreventionApresMetro/PlanPreventionApresMetro';
 import {PresqueAccidentsIgnoresMetro} from '../presqueAccidentsIgnoresMetro/PresqueAccidentsIgnoresMetro';
+import {QuinzeDocumentsQhseMetro} from '../quinzeDocumentsQhseMetro/QuinzeDocumentsQhseMetro';
 import {MethodesRisquesMetro} from '../methodesRisquesMetro/MethodesRisquesMetro';
 import {ProgrammeQhseMetro} from '../programmeQhseMetro/ProgrammeQhseMetro';
 import {Iso45001Metro} from '../iso45001Metro/Iso45001Metro';
@@ -445,6 +447,7 @@ const DEMOS: {id: string; C: React.FC; at: number; dur: number}[] = [
   {id: 'Demo-AuditChantierEtapesSvg', C: RealiserAuditChantierMetro, at: 284.5, dur: 18.0},
   {id: 'Demo-PlanDeCoursVoixOrigine', C: PlanPreventionApresMetro, at: 0.0, dur: 18.0},
   {id: 'Demo-RadarDeriveSignalement', C: PresqueAccidentsIgnoresMetro, at: 164.8, dur: 18.0},
+  {id: 'Demo-FicheDocumentClasseur', C: QuinzeDocumentsQhseMetro, at: 205.4, dur: 18.0},
 ];
 
 export const LibraryDemos: React.FC = () => (
