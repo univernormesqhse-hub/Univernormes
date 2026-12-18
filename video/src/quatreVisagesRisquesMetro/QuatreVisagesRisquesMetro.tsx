@@ -11903,21 +11903,71 @@ const FvFade: React.FC<{x: number; y: number; at: number; from: number; to: numb
 const BlueBeacon: React.FC<{times: number[]}> = ({times}) => {
   const t = useT();
   const beam = '31,111,209';
-  // pulse forte aux événements
+  // le dôme n'apparaît que pendant les transitions : il descend sous la barre du haut, tourne, puis remonte
   let k = 0, u0 = 0;
   for (const at of times) {
-    const kk = prog(t, at - 0.45, at - 0.2, easeOut) * (1 - prog(t, at + 0.5, at + 0.9, easeIn));
-    if (kk > k) { k = kk; u0 = t - (at - 0.45); }
+    const kk = prog(t, at - 0.55, at - 0.3, easeOut) * (1 - prog(t, at + 0.55, at + 0.85, easeIn));
+    if (kk > k) { k = kk; u0 = t - (at - 0.55); }
   }
-  const sw = 135 - 14 + 14 * Math.sin(t * 1.4);
-  const glow = 18 + 10 * Math.abs(Math.sin(t * 3.2)) + 40 * k;
+  if (k <= 0.001) return null;
+  const sw = 135 - 16 + 16 * Math.sin(u0 * 5);
+  const glow = 30 + 30 * Math.abs(Math.sin(u0 * 9));
   return <>
-    {/* faisceau diagonal permanent */}
-    <AbsoluteFill style={{zIndex: 69, pointerEvents: 'none', opacity: 0.55 + 0.45 * k, background: `conic-gradient(from ${sw}deg at 540px 318px, rgba(${beam},0.30) 0deg, rgba(${beam},0.08) 22deg, transparent 28deg, transparent 360deg)`}} />
-    {k > 0.01 && <AbsoluteFill style={{zIndex: 69, pointerEvents: 'none', opacity: k, background: `conic-gradient(from ${u0 * 520}deg at 540px 318px, rgba(${beam},0.36) 0deg, transparent 26deg, transparent 180deg, rgba(${beam},0.36) 180deg, transparent 206deg)`}} />}
-    <div style={{position: 'absolute', left: 480, top: 284, width: 120, height: 40, overflow: 'hidden', zIndex: 70, pointerEvents: 'none'}}>
-      <div style={{position: 'absolute', left: 0, top: -42, width: 120, height: 78, borderRadius: '60px 60px 10px 10px', background: `radial-gradient(circle at ${50 + 30 * Math.sin(t * 4)}% 45%, #fff, rgb(${beam}) 58%, #0d3d7a)`, border: `5px solid ${NBK}`, boxShadow: `0 0 ${glow}px rgb(${beam})`}} />
+    <AbsoluteFill style={{zIndex: 69, pointerEvents: 'none', opacity: k, background: `conic-gradient(from ${sw}deg at 540px 318px, rgba(${beam},0.42) 0deg, rgba(${beam},0.12) 22deg, transparent 30deg, transparent 360deg)`}} />
+    <AbsoluteFill style={{zIndex: 69, pointerEvents: 'none', opacity: k * 0.8, background: `conic-gradient(from ${u0 * 520}deg at 540px 318px, rgba(${beam},0.30) 0deg, transparent 24deg, transparent 180deg, rgba(${beam},0.30) 180deg, transparent 204deg)`}} />
+    <div style={{position: 'absolute', left: 470, top: 284, width: 140, height: 52, overflow: 'hidden', zIndex: 70, pointerEvents: 'none'}}>
+      <div style={{position: 'absolute', left: 0, top: -90 + 50 * k, width: 140, height: 88, borderRadius: '70px 70px 12px 12px', background: `radial-gradient(circle at ${50 + 32 * Math.sin(u0 * 9)}% 45%, #fff, rgb(${beam}) 58%, #0d3d7a)`, border: `5px solid ${NBK}`, boxShadow: `0 0 ${glow}px rgb(${beam})`}} />
     </div>
+  </>;
+};
+
+/* ═════ couverture premium (plein cadre, présente dès la 1re image, sort sous une rubalise) ═════ */
+const FV_COVER_OUT = 2.0;
+const FvCover: React.FC = () => {
+  const t = useT();
+  const p = prog(t, FV_COVER_OUT, FV_COVER_OUT + 0.8, easeInOut);
+  if (p >= 1) return null;
+  const X = p * 118 - 9;
+  const mask = p > 0 ? `linear-gradient(54.5deg, transparent ${X}%, #000 ${X + 3}%)` : undefined;
+  const sweep = (t * 0.55) % 1;
+  const kinds: FvKind[] = ['negateur', 'conformiste', 'fataliste', 'expert'];
+  const names = ['LE NÉGATEUR', 'LE CONFORMISTE', 'LE FATALISTE', "L'EXPERT INCONSCIENT"];
+  const pos: [number, number][] = [[290, 1015], [790, 1015], [290, 1400], [790, 1400]];
+  const stripes = 'repeating-linear-gradient(-45deg, #D7263D 0 38px, #fff 38px 76px)';
+  return <>
+    <AbsoluteFill style={{zIndex: 110, WebkitMaskImage: mask, maskImage: mask, overflow: 'hidden', background: 'radial-gradient(ellipse at 50% 30%, #17305c 0%, #0b1730 45%, #050a16 100%)'}}>
+      {/* trame et lumière volumétrique */}
+      <AbsoluteFill style={{backgroundImage: 'linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px)', backgroundSize: '60px 60px'}} />
+      <AbsoluteFill style={{background: `conic-gradient(from ${150 + 8 * Math.sin(t * 2)}deg at 540px -80px, transparent 0deg, rgba(80,150,255,0.22) 14deg, transparent 30deg, transparent 330deg)`}} />
+      <AbsoluteFill style={{background: `conic-gradient(from ${196 + 8 * Math.sin(t * 2 + 1)}deg at 540px -80px, transparent 0deg, rgba(215,38,61,0.16) 12deg, transparent 26deg, transparent 330deg)`}} />
+      {/* logo */}
+      <div style={{position: 'absolute', left: 0, right: 0, top: 70, display: 'flex', justifyContent: 'center'}}><div style={{background: '#fff', borderRadius: 24, padding: '8px 26px', boxShadow: '0 0 40px rgba(80,150,255,0.45)'}}><Img src={staticFile(LOGO)} style={{height: 70, display: 'block'}} /></div></div>
+      {/* sur-titre */}
+      <div style={{position: 'absolute', left: 0, right: 0, top: 210, textAlign: 'center', fontFamily: sansFont, fontWeight: 800, fontSize: 30, letterSpacing: 10, color: TO_GOLD}}>CULTURE SÉCURITÉ · QHSE</div>
+      {/* titre */}
+      <div style={{position: 'absolute', left: 60, top: 262, width: 960, height: 400, display: 'flex', alignItems: 'center', gap: 26}}>
+        <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 400, lineHeight: 0.8, color: 'transparent', WebkitTextStroke: `10px ${TO_GOLD}`, textShadow: `0 0 60px rgba(212,160,23,0.55)`, transform: 'translateY(10px)'}}>4</div>
+        <div style={{display: 'flex', flexDirection: 'column', gap: 6}}>
+          <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 74, lineHeight: 1, color: '#fff'}}>TYPES DE</div>
+          <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 112, lineHeight: 1, color: '#fff', backgroundImage: `linear-gradient(100deg, #fff 0%, #fff ${sweep * 100 - 12}%, #9cc7ff ${sweep * 100}%, #fff ${sweep * 100 + 12}%, #fff 100%)`, WebkitBackgroundClip: 'text', backgroundClip: 'text', WebkitTextFillColor: 'transparent'}}>VISAGES</div>
+          <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 54, lineHeight: 1.1, color: '#fff'}}>FACE AUX <span style={{background: AT_R, padding: '0 14px', borderRadius: 8, boxShadow: '0 0 30px rgba(215,38,61,0.7)'}}>RISQUES</span></div>
+        </div>
+      </div>
+      {/* bande rubalise */}
+      <div style={{position: 'absolute', left: -100, top: 712, width: 1280, height: 54, background: stripes, backgroundPosition: `${t * 120}px 0`, transform: 'rotate(-3deg)', boxShadow: '0 10px 30px rgba(0,0,0,0.5)', borderTop: '3px solid #8a0f1f', borderBottom: '3px solid #8a0f1f'}} />
+      {/* halos et étiquettes des 4 profils */}
+      {pos.map(([x, y], i) => <React.Fragment key={i}>
+        <div style={{position: 'absolute', left: x - 200, top: y - 230, width: 400, height: 400, borderRadius: 200, background: `radial-gradient(circle, ${FV_C[kinds[i]]}99 0%, ${FV_C[kinds[i]]}33 45%, transparent 70%)`, opacity: 0.85 + 0.15 * Math.sin(t * 3 + i)}} />
+        <div style={{position: 'absolute', left: x - 165, top: y - 205, width: 330, height: 330, borderRadius: 165, border: `4px solid ${i === 2 ? '#8fa3c7' : FV_C[kinds[i]]}`, boxShadow: `0 0 30px ${FV_C[kinds[i]]}`}} />
+        <div style={{position: 'absolute', left: x - 230, width: 460, top: y + 145, display: 'flex', justifyContent: 'center', zIndex: 20}}><div style={{background: i === 2 ? '#56607a' : FV_C[kinds[i]], color: '#fff', fontFamily: sansFont, fontWeight: 900, fontSize: 28, padding: '6px 16px', borderRadius: 10, border: '3px solid #fff', letterSpacing: 1}}>{names[i]}</div></div>
+      </React.Fragment>)}
+      {kinds.map((k, i) => <FvFace key={k} kind={k} cx={pos[i][0]} cy={pos[i][1]} s={0.72} at={-3} z={10} />)}
+      {/* accroche */}
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1640, display: 'flex', justifyContent: 'center'}}>
+        <div style={{transform: `rotate(-2deg) scale(${1 + 0.03 * Math.sin(t * 6)})`, background: '#fff', color: NBK, fontFamily: sansFont, fontWeight: 900, fontSize: 64, padding: '12px 34px', borderRadius: 16, border: `6px solid ${AT_R}`, boxShadow: `0 0 50px rgba(215,38,61,0.75), 10px 10px 0 ${AT_R}`}}>LEQUEL ÊTES-VOUS <span style={{color: AT_R}}>?</span></div>
+      </div>
+    </AbsoluteFill>
+    <Rubalise at={FV_COVER_OUT} x0={-260} y0={1560} x1={1340} y1={420} dur={0.8} hold={0.2} z={112} />
   </>;
 };
 /* ═════════════ scènes ═════════════ */
@@ -12330,7 +12380,8 @@ export const QuatreVisagesRisquesMetro: React.FC = () => (
     <AbsoluteFill style={{zIndex: 99}}><AtBands /><AtPdca /></AbsoluteFill>
     <AbsoluteFill style={{zIndex: 100}}><Gate from={0.05} to={OUTRO_AT - 0.1}><NeoCaptions captions={captions} /></Gate></AbsoluteFill>
     <SwBlinds />
-    <BlueBeacon times={[7.4, 23.0, 32.6, 58.2, 74.5, 91.0, 100.7, 120.0, 134.5, 140.7, 156.7, 165.1, 179.8, 190.0, 223.4, 235.6, 244.1, 256.6, 274.4, 301.5, 316.8, 327.3, 346.2, 370.6, 378.2, 402.3, 409.4, 416.6, 460.2, 471.6, 487.1, 508.7, 523.2, 530.2]} />
+    <BlueBeacon times={[2.4, 7.4, 23.0, 32.6, 58.2, 74.5, 91.0, 100.7, 120.0, 134.5, 140.7, 156.7, 165.1, 179.8, 190.0, 223.4, 235.6, 244.1, 256.6, 274.4, 301.5, 316.8, 327.3, 346.2, 370.6, 378.2, 402.3, 409.4, 416.6, 460.2, 471.6, 487.1, 508.7, 523.2, 530.2]} />
+    <FvCover />
     <RubaliseFX times={[51.6, 134.6, 213.3, 290.0, 402.4]} />
     <SwNeon />
     <SwLaser />
