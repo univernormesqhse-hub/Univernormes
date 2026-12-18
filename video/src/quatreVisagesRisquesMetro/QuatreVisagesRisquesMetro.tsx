@@ -11627,69 +11627,28 @@ const PvSpark: React.FC<{x: number; y: number; w: number; h: number; at: number;
 type FvKind = 'negateur' | 'conformiste' | 'fataliste' | 'expert';
 const FV_HELM: Record<FvKind, [string, string, string]> = {negateur: ['#fff1a6', '#f5c518', '#8a6200'], conformiste: ['#ffd2a6', '#f28c28', '#8a4300'], fataliste: ['#a9c6ff', '#2f6fd8', '#0b2a70'], expert: ['#ffffff', '#e3e8ec', '#8a949c']};
 const FV_C: Record<FvKind, string> = {negateur: '#D7263D', conformiste: '#F28C28', fataliste: '#3A3F49', expert: '#7A3EB1'};
+const FV_RING: Record<FvKind, string> = {negateur: '#E5384F', conformiste: '#F59A3C', fataliste: '#4A8FE0', expert: '#9A5BE0'};
+/* visage = portrait photo détouré en médaillon, anneau lumineux de la couleur du profil */
 const FvFace: React.FC<{kind: FvKind; cx: number; cy: number; s?: number; at: number; out?: number; z?: number; focus?: boolean; goggles?: boolean}> = ({kind, cx, cy, s = 1, at, out, z = 8, focus, goggles}) => {
   const t = useT();
   const o = out !== undefined ? 1 - prog(t, out, out + 0.4, easeIn) : 1;
   if (o <= 0 || t < at) return null;
   const k = Math.min(1.05, sp(t, at, 9, 11)), d = t - at;
-  const [h0, h1, h2] = FV_HELM[kind];
-  const blink = (d % 3.1) > 2.95 ? 0.1 : 1;
-  const look = kind === 'conformiste' ? Math.sin(d * 2.2) * 9 : kind === 'expert' ? 3 : 0;
-  const tilt = kind === 'negateur' ? -7 + Math.sin(d * 1.2) * 2 : kind === 'fataliste' ? 6 : kind === 'expert' ? -3 : Math.sin(d * 2.2) * 2;
-  const id = `fv${kind}`;
-  return <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, zIndex: z, opacity: o, pointerEvents: 'none'}}>
-    <defs>
-      <radialGradient id={`${id}P`} cx="0.38" cy="0.32" r="0.8"><stop offset="0" stopColor="#a86b45" /><stop offset="0.6" stopColor="#7a4a2c" /><stop offset="1" stopColor="#4a2a17" /></radialGradient>
-      <radialGradient id={`${id}H`} cx="0.35" cy="0.25" r="0.85"><stop offset="0" stopColor={h0} /><stop offset="0.45" stopColor={h1} /><stop offset="1" stopColor={h2} /></radialGradient>
-      <linearGradient id={`${id}G`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffb347" /><stop offset="1" stopColor="#d9620b" /></linearGradient>
-      <filter id={`${id}F`} x="-30%" y="-300%" width="160%" height="700%"><feGaussianBlur stdDeviation="12" /></filter>
-    </defs>
-    <ellipse cx={cx} cy={cy + 205 * s * k} rx={150 * s * k} ry={18 * s} fill="#000" opacity={0.25} filter={`url(#${id}F)`} />
-    <g transform={`translate(${cx} ${cy + (1 - k) * 60}) scale(${s * k})`}>
-      {focus && <circle cx={0} cy={-10} r={205} fill={FV_C[kind]} opacity={0.12 + 0.06 * Math.sin(d * 4)} />}
-      {/* épaules + gilet */}
-      <path d="M -150 200 Q -140 120 -60 108 L 60 108 Q 140 120 150 200 Z" fill="#2c4f8a" stroke="#1b2f5a" strokeWidth={2} />
-      <path d="M -132 200 Q -124 130 -62 116 L -30 200 Z M 132 200 Q 124 130 62 116 L 30 200 Z" fill={`url(#${id}G)`} stroke="#8a3d06" strokeWidth={1.5} />
-      <path d="M -116 168 L -46 168 L -42 180 L -118 180 Z M 116 168 L 46 168 L 42 180 L 118 180 Z" fill="#d9dde0" />
-      <path d="M -112 170 L -50 170" stroke="#fff" strokeWidth={2} opacity={0.8} />
-      {/* cou */}
-      <rect x={-26} y={70} width={52} height={50} rx={14} fill={`url(#${id}P)`} />
-      <g transform={`rotate(${tilt} 0 60)`}>
-        {/* oreilles */}
-        <ellipse cx={-80} cy={2} rx={14} ry={22} fill={`url(#${id}P)`} /><ellipse cx={80} cy={2} rx={14} ry={22} fill={`url(#${id}P)`} />
-        {/* tête */}
-        <ellipse cx={0} cy={0} rx={78} ry={94} fill={`url(#${id}P)`} stroke="#3a2010" strokeWidth={1.5} />
-        <ellipse cx={-28} cy={-20} rx={22} ry={12} fill="#fff" opacity={0.1} />
-        {/* yeux */}
-        {kind === 'negateur' ? <g stroke="#1a0f08" strokeWidth={5} strokeLinecap="round" fill="none">
-          <path d="M -44 -4 Q -30 4 -16 -4" /><path d="M 16 -4 Q 30 4 44 -4" />
-          <path d="M -48 -26 L -14 -32" /><path d="M 14 -32 L 48 -26" />
-        </g> : <g>
-          <ellipse cx={-30} cy={-4} rx={15} ry={11 * blink} fill="#fff" /><ellipse cx={30} cy={-4} rx={15} ry={11 * blink} fill="#fff" />
-          <circle cx={-30 + look} cy={-3} r={7 * blink} fill="#2a1a10" /><circle cx={30 + look} cy={-3} r={7 * blink} fill="#2a1a10" />
-          <circle cx={-32 + look} cy={-5} r={2} fill="#fff" opacity={blink} /><circle cx={28 + look} cy={-5} r={2} fill="#fff" opacity={blink} />
-          {kind === 'fataliste' && <g stroke="#1a0f08" strokeWidth={5} strokeLinecap="round"><path d="M -48 -20 L -16 -28" /><path d="M 16 -28 L 48 -20" /></g>}
-          {kind === 'conformiste' && <g stroke="#1a0f08" strokeWidth={5} strokeLinecap="round"><path d="M -46 -24 L -16 -24" /><path d="M 16 -24 L 46 -24" /></g>}
-          {kind === 'expert' && <g stroke="#1a0f08" strokeWidth={5} strokeLinecap="round" fill="none"><path d="M -46 -22 Q -30 -30 -16 -22" /><path d="M 16 -30 Q 32 -40 48 -30" /></g>}
-          {kind === 'expert' && <path d="M -46 -8 L -14 -8 M 14 -8 L 46 -8" stroke={`url(#${id}P)`} strokeWidth={8} />}
-        </g>}
-        {goggles && <g><rect x={-62} y={-22} width={124} height={40} rx={18} fill="#9fd3f5" opacity={0.55} stroke="#1b2f5a" strokeWidth={4} /><path d="M -78 -4 L -62 -4 M 62 -4 L 78 -4" stroke="#1b2f5a" strokeWidth={6} /><path d="M -50 -16 L -30 -16" stroke="#fff" strokeWidth={4} opacity={0.8} /></g>}
-        {/* nez */}
-        <path d="M 0 2 Q -10 28 -4 34 Q 4 38 12 32" fill="none" stroke="#3a2010" strokeWidth={3} opacity={0.7} />
-        {/* bouche */}
-        {kind === 'negateur' && <path d="M -22 56 Q 2 50 26 54" fill="none" stroke="#3a1408" strokeWidth={5} strokeLinecap="round" />}
-        {kind === 'conformiste' && <path d="M -18 56 L 18 56" fill="none" stroke="#3a1408" strokeWidth={5} strokeLinecap="round" />}
-        {kind === 'fataliste' && <path d="M -22 62 Q 0 48 22 62" fill="none" stroke="#3a1408" strokeWidth={5} strokeLinecap="round" />}
-        {kind === 'expert' && <path d="M -26 48 Q 4 72 30 44" fill="#5a1d10" stroke="#3a1408" strokeWidth={4} strokeLinecap="round" />}
-        {kind === 'fataliste' && <path d={`M 62 ${-28 + ((d * 30) % 40)} q 8 14 0 20 q -8 -6 0 -20 Z`} fill="#bfe3ff" stroke="#5aa7e6" strokeWidth={1.5} />}
-        {/* casque */}
-        <path d="M -92 -30 C -96 -140 96 -140 92 -30 Z" fill={`url(#${id}H)`} stroke={h2} strokeWidth={2} />
-        <path d="M -118 -28 Q 0 -10 118 -28 Q 122 -16 108 -12 Q 0 6 -108 -12 Q -122 -16 -118 -28 Z" fill={h1} stroke={h2} strokeWidth={2} />
-        <path d="M -16 -128 C -12 -90 -12 -60 -14 -30 L 14 -30 C 12 -60 12 -90 16 -128 Z" fill="#fff" opacity={0.28} />
-        <ellipse cx={-46} cy={-96} rx={26} ry={10} fill="#fff" opacity={0.55} transform="rotate(-30 -46 -96)" />
-      </g>
-    </g>
-  </svg>;
+  const R = 200 * s, ring = FV_RING[kind];
+  const zoom = 1.04 + 0.03 * Math.sin(d * 0.8);
+  const tilt = kind === 'negateur' ? -1.5 : kind === 'fataliste' ? 1.5 : 0;
+  const pulse = focus ? 0.5 + 0.5 * Math.abs(Math.sin(d * 3)) : 0;
+  return <div style={{position: 'absolute', left: cx - R, top: cy - 15 * s - R + (1 - Math.min(1, k)) * 60, width: 2 * R, height: 2 * R, zIndex: z, opacity: o, transform: `scale(${k}) rotate(${tilt}deg)`, pointerEvents: 'none'}}>
+    <div style={{position: 'absolute', inset: -R * 0.1, borderRadius: '50%', background: `radial-gradient(circle, ${ring}55 0%, transparent 70%)`, opacity: 0.6 + 0.4 * pulse}} />
+    <div style={{position: 'absolute', inset: 0, borderRadius: '50%', overflow: 'hidden', border: `${Math.max(3, 7 * s)}px solid ${ring}`, boxShadow: `0 0 ${18 + 26 * pulse}px ${ring}, 0 ${10 * s}px ${30 * s}px rgba(0,0,0,0.35)`, background: '#0b1730'}}>
+      <Img src={staticFile(`visages-risques/${kind}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${zoom})`, transformOrigin: '50% 40%', display: 'block'}} />
+      {goggles && <svg viewBox="-100 -100 200 200" style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}}>
+        <path d="M -52 -38 Q -52 -50 -38 -50 L 38 -50 Q 52 -50 52 -38 L 50 -24 Q 46 -14 30 -14 Q 14 -14 8 -24 L 0 -28 L -8 -24 Q -14 -14 -30 -14 Q -46 -14 -50 -24 Z" fill="rgba(190,225,255,0.38)" stroke="#1b2f5a" strokeWidth={3} />
+        <path d="M -44 -44 L -24 -44" stroke="#fff" strokeWidth={3} strokeLinecap="round" opacity={0.8} />
+        <path d="M -52 -36 L -70 -32 M 52 -36 L 70 -32" stroke="#1b2f5a" strokeWidth={4} />
+      </svg>}
+    </div>
+  </div>;
 };
 
 /* carte d'identité d'un profil : numéro géant, visage, nom qui s'écrit, sous-titre */
@@ -11957,11 +11916,10 @@ const FvCover: React.FC = () => {
       <div style={{position: 'absolute', left: -100, top: 712, width: 1280, height: 54, background: stripes, backgroundPosition: `${t * 120}px 0`, transform: 'rotate(-3deg)', boxShadow: '0 10px 30px rgba(0,0,0,0.5)', borderTop: '3px solid #8a0f1f', borderBottom: '3px solid #8a0f1f'}} />
       {/* halos et étiquettes des 4 profils */}
       {pos.map(([x, y], i) => <React.Fragment key={i}>
-        <div style={{position: 'absolute', left: x - 200, top: y - 230, width: 400, height: 400, borderRadius: 200, background: `radial-gradient(circle, ${FV_C[kinds[i]]}99 0%, ${FV_C[kinds[i]]}33 45%, transparent 70%)`, opacity: 0.85 + 0.15 * Math.sin(t * 3 + i)}} />
-        <div style={{position: 'absolute', left: x - 165, top: y - 205, width: 330, height: 330, borderRadius: 165, border: `4px solid ${i === 2 ? '#8fa3c7' : FV_C[kinds[i]]}`, boxShadow: `0 0 30px ${FV_C[kinds[i]]}`}} />
-        <div style={{position: 'absolute', left: x - 230, width: 460, top: y + 145, display: 'flex', justifyContent: 'center', zIndex: 20}}><div style={{background: i === 2 ? '#56607a' : FV_C[kinds[i]], color: '#fff', fontFamily: sansFont, fontWeight: 900, fontSize: 28, padding: '6px 16px', borderRadius: 10, border: '3px solid #fff', letterSpacing: 1}}>{names[i]}</div></div>
+        <div style={{position: 'absolute', left: x - 230, top: y - 255, width: 460, height: 460, borderRadius: 230, background: `radial-gradient(circle, ${FV_C[kinds[i]]}99 0%, ${FV_C[kinds[i]]}33 45%, transparent 70%)`, opacity: 0.85 + 0.15 * Math.sin(t * 3 + i)}} />
+        <div style={{position: 'absolute', left: x - 230, width: 460, top: y + 135, display: 'flex', justifyContent: 'center', zIndex: 20}}><div style={{background: i === 2 ? '#56607a' : FV_C[kinds[i]], color: '#fff', fontFamily: sansFont, fontWeight: 900, fontSize: 28, padding: '6px 16px', borderRadius: 10, border: '3px solid #fff', letterSpacing: 1}}>{names[i]}</div></div>
       </React.Fragment>)}
-      {kinds.map((k, i) => <FvFace key={k} kind={k} cx={pos[i][0]} cy={pos[i][1]} s={0.72} at={-3} z={10} />)}
+      {kinds.map((k, i) => <FvFace key={k} kind={k} cx={pos[i][0]} cy={pos[i][1]} s={0.84} at={-3} z={10} />)}
       {/* accroche */}
       <div style={{position: 'absolute', left: 0, right: 0, top: 1640, display: 'flex', justifyContent: 'center'}}>
         <div style={{transform: `rotate(-2deg) scale(${1 + 0.03 * Math.sin(t * 6)})`, background: '#fff', color: NBK, fontFamily: sansFont, fontWeight: 900, fontSize: 64, padding: '12px 34px', borderRadius: 16, border: `6px solid ${AT_R}`, boxShadow: `0 0 50px rgba(215,38,61,0.75), 10px 10px 0 ${AT_R}`}}>LEQUEL ÊTES-VOUS <span style={{color: AT_R}}>?</span></div>
@@ -11981,7 +11939,7 @@ const FvIntro: React.FC = () => <>
   <RubaliseWipes ts={[7.4, 23.0, 32.6]} />
   <CamWin a={0.3} b={7.3} push={0} punch={[1.6, 2.8, 5.3]}>
     <PvSwiss y={470} at={0.3} lines={[[0.3, 'LES 4 VISAGES', false], [0.9, 'FACE AU RISQUE', true]]} />
-    {(['negateur', 'conformiste', 'fataliste', 'expert'] as FvKind[]).map((k, i) => <FvFace key={k} kind={k} cx={200 + i * 227} cy={930} s={0.6} at={1.8 + i * 0.3} />)}
+    {(['negateur', 'conformiste', 'fataliste', 'expert'] as FvKind[]).map((k, i) => <FvFace key={k} kind={k} cx={200 + i * 227} cy={930} s={0.53} at={1.8 + i * 0.3} />)}
     <PopChip x={540} y={1230} at={2.5} l="Lequel êtes-vous ?" c={AT_R} ic="CircleHelp" fs={36} />
   </CamWin>
   <CamWin a={7.4} b={22.9} push={0} punch={[7.7, 10.8, 14.8, 19.6]}>
