@@ -83,6 +83,7 @@ import {PlanPreventionApresMetro} from '../planPreventionApresMetro/PlanPreventi
 import {NeufPictogrammesSghMetro} from '../neufPictogrammesSghMetro/NeufPictogrammesSghMetro';
 import {ManagerQhseRolesMetro} from '../managerQhseRolesMetro/ManagerQhseRolesMetro';
 import {PreventeurSanteSecuriteMetro} from '../preventeurSanteSecuriteMetro/PreventeurSanteSecuriteMetro';
+import {QuatreVisagesRisquesMetro} from '../quatreVisagesRisquesMetro/QuatreVisagesRisquesMetro';
 import {MethodesRisquesMetro} from '../methodesRisquesMetro/MethodesRisquesMetro';
 import {ProgrammeQhseMetro} from '../programmeQhseMetro/ProgrammeQhseMetro';
 import {Iso45001Metro} from '../iso45001Metro/Iso45001Metro';
@@ -436,6 +437,7 @@ const DEMOS: {id: string; C: React.FC; at: number; dur: number}[] = [
   {id: 'Demo-CouteauSuisseRolesSvg', C: ManagerQhseRolesMetro, at: 9.6, dur: 15.0},
   {id: 'Demo-CycleQuatreObjetsSvg', C: PreventeurSanteSecuriteMetro, at: 41.0, dur: 18.0},
   {id: 'Demo-MultiStylesBlueprintIso', C: PreventeurSanteSecuriteMetro, at: 0.3, dur: 18.0},
+  {id: 'Demo-RubaliseVisagesSvg', C: QuatreVisagesRisquesMetro, at: 49.5, dur: 18.0},
 ];
 
 export const LibraryDemos: React.FC = () => (
