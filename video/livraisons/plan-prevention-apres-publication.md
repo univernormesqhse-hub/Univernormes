@@ -1,38 +1,42 @@
-# Plan de prévention : et après ? (version premium photo réaliste) — textes de publication
+# Plan de prévention : et après ? — textes de publication
 
-Fichier livré : `plan-prevention-apres-hd.mp4` (vertical HD, version unique).
+Fichier livré : `plan-prevention-apres-hd.mp4` (vertical HD, version unique, voix off d'origine).
+
+Mise en scène : couverture premium sur fond clair, puis un écran « Au programme » qui annonce les 5 parties avec la voix d'origine : la narratrice prononce les titres de parties, repris de la vidéo source. Viennent ensuite le diagramme de coactivité, le Code du travail, le compteur 400 h, l'accueil sécurité, le suivi terrain, le piège du « zéro accident » et le partenariat entre l'entreprise utilisatrice et l'entreprise extérieure. Les transitions sont en rubalise, avec le gyrophare bleu.
 
 ## Titre
-Plan de prévention : et après la signature ? Les 5 étapes pour le faire vivre
+Plan de prévention : et après ? Les 5 clés pour le faire vivre sur le terrain
 
 ## Description
-Un plan de prévention signé puis rangé dans un dossier ne protège personne. Un plan vraiment efficace est un outil dynamique : il sert à organiser, coordonner et maîtriser en continu les risques liés à l'intervention d'une entreprise extérieure.
+Un plan de prévention signé puis rangé dans les dossiers QHSE ne protège personne. C'est un outil dynamique : il sert à organiser, coordonner et maîtriser en continu les risques liés à l'intervention d'une entreprise extérieure.
 
-- Pourquoi un plan de prévention : les risques de coactivité. En France, le Code du travail (art. R4512-6 et R4512-7) prévoit une inspection commune préalable et un plan écrit dès 400 heures sur 12 mois ou pour des travaux dangereux. Vérifiez toujours la réglementation de votre pays.
-- Organiser l'intervention : tâches, zones, équipements, durée, personnes, compétences et habilitations ; pour l'électrique, consignation, responsabilités, accès et mesures de sauvegarde.
-- Accueillir et informer : risques spécifiques, zones interdites, voies de circulation, moyens d'alerte, procédures d'urgence, et vérifier que tout est compris.
-- Coordonner et suivre : vérifier sur le terrain (balisage, permis de feu) et réévaluer les risques à chaque changement.
-- Évaluer la performance de sécurité : visites, situations dangereuses signalées, actions correctives, presque-accidents, causeries sécurité, respect du plan. Attention au piège du « zéro accident ».
+Au programme :
+1. Pourquoi établir un plan de prévention ? Les risques de coactivité. En France, les articles R4512-6 et R4512-7 du Code du travail prévoient une inspection commune préalable et un plan écrit, notamment à partir de 400 heures sur 12 mois ou pour des travaux dangereux. Vérifiez toujours la réglementation locale.
+2. Organiser concrètement l'intervention : tâches, zones, équipements, durée, personnes, compétences et habilitations. Pour des travaux électriques, il faut détailler la consignation.
+3. Organiser l'accueil et informer les intervenants : risques, zones interdites, circulation, alerte, urgences. Et vérifier qu'ils ont bien compris.
+4. Assurer la coordination et le suivi sur le terrain, et réévaluer les risques dès que les conditions changent.
+5. Évaluer la performance de sécurité avec des indicateurs, sans tomber dans le piège du seul « zéro accident ».
 
-L'entreprise extérieure n'est pas un simple prestataire : c'est un partenaire de la prévention.
+L'entreprise extérieure n'est pas un simple prestataire : c'est un partenaire de la gestion des risques.
 
-Références affichées à l'écran : Code du travail, art. R4512-6 et R4512-7 ; ISO 45001:2018 (§ 5.4, 6.1.2, 7.2, 7.3, 8.1.2, 8.1.3, 8.1.4.2, 8.2, 9.1, 10.2, 10.3) ; NF C 18-510.
+Références affichées à l'écran : Code du travail, art. R4512-6 et R4512-7 ; ISO 45001:2018 (§ 7.2, 7.3, 7.4, 8.1.2, 8.1.3, 8.1.4.2, 9.1).
 
 ## Chapitres
-0:00 Le plan de prévention : un outil dynamique
-0:40 Partie 1 : pourquoi un plan de prévention ?
-1:57 Partie 2 : organiser concrètement l'intervention
-2:53 Partie 3 : organiser l'accueil et informer
-3:46 Partie 4 : coordination et suivi
-4:46 Partie 5 : évaluer la performance de sécurité
-5:57 Fiche réflexe et mini-quiz
+0:00 Au programme
+0:15 Un document signé suffit-il ?
+0:56 Pourquoi établir un plan de prévention ?
+2:13 Organiser concrètement l'intervention
+3:08 L'accueil sécurité des intervenants
+4:02 Coordination et suivi
+5:02 Évaluer la performance de sécurité
+6:12 Fiche réflexe et mini-quiz
 
 ## Mots-clés
-plan de prévention, entreprise extérieure, entreprise utilisatrice, coactivité, R4512-7, 400 heures, inspection commune préalable, accueil sécurité, consignation, permis de feu, balisage, indicateurs sécurité, presque-accident, ISO 45001, QHSE, HSE
+plan de prévention, entreprise extérieure, entreprise utilisatrice, coactivité, R4512-7, inspection commune préalable, accueil sécurité, consignation, coordination, indicateurs sécurité, ISO 45001, QHSE, HSE, sous-traitance
 
 ## TikTok et Facebook
 **Légende**
-Ton plan de prévention est signé… et après ? 📄 S'il dort dans un dossier, il ne sert à rien. Préparer, accueillir, coordonner, évaluer : les 5 étapes pour le faire vivre sur le terrain ✅ Et chez toi, il vit ou il dort ? 👇
+Plan de prévention signé… et après ? 📋 S'il dort dans un classeur, il ne protège personne. 5 clés pour le faire vivre sur le terrain 🦺 Chez vous, il vit ou il dort ? 👇
 
 **Hashtags**
-#PlanDePrévention #Sécurité #QHSE #HSE #ISO45001 #Coactivité #EntrepriseExtérieure #UNIVERSNORMES
+#PlanDePrévention #Coactivité #QHSE #HSE #ISO45001 #EntrepriseExtérieure #Sécurité #UNIVERSNORMES

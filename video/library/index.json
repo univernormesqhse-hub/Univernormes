@@ -1,6 +1,6 @@
 {
  "generated": "build-library.mjs — ne pas éditer",
- "count": 237,
+ "count": 238,
  "items": [
   {
    "section": "templates",
@@ -1180,7 +1180,7 @@
     "calé sur la voix",
     "métro"
    ],
-   "hash": "307f28b0b877",
+   "hash": "478b9d07455d",
    "path": "assets/compteur-seuils-photo/index.md",
    "preview": null
   },
@@ -4202,6 +4202,30 @@
    "hash": "5b103cd3545f",
    "path": "assets/plan-architecte/index.md",
    "preview": "assets/plan-architecte/preview.mp4"
+  },
+  {
+   "section": "assets",
+   "slug": "plan-de-cours-voix-origine",
+   "name": "Plan de cours « Au programme » avec la voix d'origine — juste après la couverture, les annonces de parties de la narratrice sont remontées en sommaire, sans clonage de voix",
+   "description": "\"Après la couverture, `PpPlanScene` affiche « AU PROGRAMME · 5 PARTIES ». Les cinq cartes numérotées s'allument une à une, pendant que la narratrice annonce chaque partie : ce sont ses propres phrases, découpées dans la vidéo source et remontées dans une nouvelle piste voix. Une partie annoncée passe ensuite à la coche verte. Le contenu démarre ensuite sur une rubalise. Toute la capsule est décalée de P secondes : `shift.py` décale tous les temps décimaux du fichier de scènes, chaînes exclues, et `fix.py` décale les sous-titres. Le même dossier contient aussi `PpVenn` (coactivité), `PpLaw` (Code du travail et fiches d'articles), `PpCount` (compteur 400 h / 12 mois) et `PpZero` (piège du zéro accident, avec ses dangers sous la ligne de flottaison).\"",
+   "quand": "Quand on veut un sommaire parlé après la couverture, sans réenregistrer ni cloner la voix, et que la voix source annonce déjà ses parties.",
+   "component": "src/planPreventionApresMetro/PlanPreventionApresMetro.tsx",
+   "demo": "Demo-PlanDeCoursVoixOrigine",
+   "audio": null,
+   "tags": [
+    "plan de cours",
+    "sommaire",
+    "au programme",
+    "voix d'origine",
+    "montage audio",
+    "couverture",
+    "coactivité",
+    "plan de prévention",
+    "métro"
+   ],
+   "hash": "478b9d07455d",
+   "path": "assets/plan-de-cours-voix-origine/index.md",
+   "preview": null
   },
   {
    "section": "assets",

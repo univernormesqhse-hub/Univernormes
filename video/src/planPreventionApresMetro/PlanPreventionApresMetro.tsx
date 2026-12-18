@@ -25,7 +25,7 @@ import * as THREE from 'three';
 import {gridPts} from '../swotRecordMetro/SwotGL';
 import {textPts} from '../swotRecordMetro/SwotGL';
 import type {LucideIcon} from 'lucide-react';
-import {ArrowUp, ArrowUpFromLine, Bandage, Biohazard, Boxes, CircleOff, CloudFog, CookingPot, Database, Equal, FileWarning, FolderClosed, Home, Inbox, Monitor, ShieldPlus, SlidersHorizontal, SprayCan, TrafficCone, TreePine, UserRound, Warehouse, BarChart3, Calculator, Camera, Cross, FolderCheck, LayoutList, Merge, MessageSquareWarning, PackageX, Percent, Sunrise, Atom, Cable, CircleCheck, CircleDashed, Container, FileSearch, FileX, Fuel, GitMerge, MessageCircleQuestion, MessagesSquare, OctagonX, Pointer, ArrowLeftRight, Cigarette, Diamond, HelpCircle, Languages, PersonStanding, Shapes, Square, Utensils, Anchor, CircleAlert, Microscope, Coins, Clover, Dices, Gift, Bomb, Ghost, Skull, HeartCrack, Bone, Wallet, SquareCheck, ArrowDown, Weight, Wind, Gamepad2, BellOff, BatteryFull, Sofa, Mountain, Paintbrush, Folder, Waves, Cpu, Filter, Grid2x2, Printer, Undo2, Volume2, ShoppingCart, Gem, Key, ChartPie, Plane, Radar, Activity, ArrowRight, Package, Store as LStore, Rocket, Compass, Telescope, Snowflake, Shovel, Radiation, Crown, Hammer, KeyRound, Construction, Turtle, ScanEye, Car, Laptop, HeartPulse, Accessibility, Apple, Carrot, Wheat, Fish, Milk, Trash2, CircleHelp, TrainFront, Play, Music, CreditCard, Files, Trophy, Building2, Copy, Ruler, Tag as LTag, BrickWall, EyeOff, Shuffle, Swords, Droplet, Spline, Archive, Crosshair, Coffee, Unplug, Pencil, Drill, Smile, Palette, ListOrdered, Star, UtensilsCrossed, Truck, Award, BadgeCheck, Ban, Bell, BellRing, BookOpen, Briefcase, BriefcaseMedical, CalendarClock, CalendarDays, ChartColumn, ChartNoAxesCombined, Check as LCheck, CircleCheckBig, CircleX, ClipboardCheck, ClipboardList, Clock, DoorOpen, Droplets, Ear, Eye, Factory, Fan, FileText, FireExtinguisher, Flag, FlaskConical, FolderOpen, Footprints, Gauge, Gavel, Glasses, Globe, GraduationCap, Hand, HandHeart, HardHat, IdCard, Image as ImageIcon, Infinity as InfinityIcon, TrendingUp, TrendingDown, Dumbbell, CalendarSync, Cog, MessageCircle, Send, Phone, MousePointerClick, FileCheck, Stamp as StampIcon, Mic, History as HistoryIcon, Timer, RotateCcw, Brain, Hourglass, Repeat2, Sparkles, Calendar, Quote, Signpost, Heart, House, Video, Shield, Flame, Landmark, Scissors, Handshake, Thermometer, ChartGantt, CloudSun, ScanSearch, Unlink, Layers, Leaf, Lightbulb, Link, Navigation, ListChecks, Lock, LockOpen, Mail, MapPin, Megaphone, MessageCircleOff, MessageSquareText, Network, Newspaper, OctagonAlert, PenLine, Power, Presentation, Puzzle, Recycle, RefreshCw, Repeat, Route, Scale, ScrollText, Search, Settings2, ShieldAlert, ShieldCheck, Siren, Split, Sprout, Target, ThumbsUp, TriangleAlert, User, UserCheck, UserPlus, Users, VolumeX, Workflow, Wrench, Zap} from 'lucide-react';
+import {ArrowUp, ArrowUpFromLine, Bandage, BatteryLow, Biohazard, Boxes, ChartBar, CircleOff, CloudFog, CloudLightning, CookingPot, Database, Equal, FileWarning, Home, Inbox, Monitor, ShieldPlus, SlidersHorizontal, SprayCan, TrafficCone, TreePine, UserRound, Warehouse, ZapOff, BarChart3, Calculator, Camera, Cross, FolderCheck, LayoutList, Merge, MessageSquareWarning, PackageX, Percent, Sunrise, Atom, Cable, CircleCheck, CircleDashed, Container, FileSearch, FileX, Fuel, GitMerge, MessageCircleQuestion, MessagesSquare, OctagonX, Pointer, ArrowLeftRight, Cigarette, Diamond, HelpCircle, Languages, PersonStanding, Shapes, Square, Utensils, Anchor, CircleAlert, Microscope, Coins, Clover, Dices, Gift, Bomb, Ghost, Skull, HeartCrack, Bone, Wallet, SquareCheck, ArrowDown, Weight, Wind, Gamepad2, BellOff, BatteryFull, Sofa, Mountain, Paintbrush, Folder, Waves, Cpu, Filter, Grid2x2, Printer, Undo2, Volume2, ShoppingCart, Gem, Key, ChartPie, Plane, Radar, Activity, ArrowRight, Package, Store as LStore, Rocket, Compass, Telescope, Snowflake, Shovel, Radiation, Crown, Hammer, KeyRound, Construction, Turtle, ScanEye, Car, Laptop, HeartPulse, Accessibility, Apple, Carrot, Wheat, Fish, Milk, Trash2, CircleHelp, TrainFront, Play, Music, CreditCard, Files, Trophy, Building2, Copy, Ruler, Tag as LTag, BrickWall, EyeOff, Shuffle, Swords, Droplet, Spline, Archive, Crosshair, Coffee, Unplug, Pencil, Drill, Smile, Palette, ListOrdered, Star, UtensilsCrossed, Truck, Award, BadgeCheck, Ban, Bell, BellRing, BookOpen, Briefcase, BriefcaseMedical, CalendarClock, CalendarDays, ChartColumn, ChartNoAxesCombined, Check as LCheck, CircleCheckBig, CircleX, ClipboardCheck, ClipboardList, Clock, DoorOpen, Droplets, Ear, Eye, Factory, Fan, FileText, FireExtinguisher, Flag, FlaskConical, FolderOpen, Footprints, Gauge, Gavel, Glasses, Globe, GraduationCap, Hand, HandHeart, HardHat, IdCard, Image as ImageIcon, Infinity as InfinityIcon, TrendingUp, TrendingDown, Dumbbell, CalendarSync, Cog, MessageCircle, Send, Phone, MousePointerClick, FileCheck, Stamp as StampIcon, Mic, History as HistoryIcon, Timer, RotateCcw, Brain, Hourglass, Repeat2, Sparkles, Calendar, Quote, Signpost, Heart, House, Video, Shield, Flame, Landmark, Scissors, Handshake, Thermometer, ChartGantt, CloudSun, ScanSearch, Unlink, Layers, Leaf, Lightbulb, Link, Navigation, ListChecks, Lock, LockOpen, Mail, MapPin, Megaphone, MessageCircleOff, MessageSquareText, Network, Newspaper, OctagonAlert, PenLine, Power, Presentation, Puzzle, Recycle, RefreshCw, Repeat, Route, Scale, ScrollText, Search, Settings2, ShieldAlert, ShieldCheck, Siren, Split, Sprout, Target, ThumbsUp, TriangleAlert, User, UserCheck, UserPlus, Users, VolumeX, Workflow, Wrench, Zap} from 'lucide-react';
 import {AbsoluteFill, Audio, Img, random, staticFile} from 'remotion';
 import {Gate, TimeWarp} from '../anim';
 import {Captions} from '../components/Captions';
@@ -40,9 +40,10 @@ import {captions} from './captions';
 import {NeoCaptions} from '../components/NeoCaptions';
 
 /**
- * « Plan de prévention : et après ? » (version premium photo réaliste) — capsule métro 2D sur fond studio blanc, voix d'origine.
+ * « Plan de prévention : et après ? » (version premium) — capsule métro 2D sur fond studio blanc, voix d'origine.
  * Fil rouge photo : photos « cinéma », numéros de partie remplis de photo, points vérifiés en lignes à photo, comparateurs,
- * cycle « outil dynamique », carte Code du travail, compteurs 400 h / 12 mois, piège du zéro accident, passerelle EU / EE ; fiche réflexe et mini-quiz après la voix.
+ * plan de cours monté avec la voix d'origine, coactivité, Code du travail, compteur 400 h, accueil, suivi, piège du zéro accident,
+ * transitions en rubalise qui se déroule, gyrophare dôme bleu aux transitions ; fiche réflexe et mini-quiz après la voix.
  */
 const IMG = {
   p_usine: 'isoperf-gen/usine-a-gaz.jpg',
@@ -87,21 +88,21 @@ const VIO = '#6D4BD8';
 const GOLD = '#E0A100';
 const GLASS = '#BFD7EA';
 const MONO = '"JetBrains Mono", "IBM Plex Mono", "DejaVu Sans Mono", monospace';
-const OUTRO_AT = 373.6;
+const OUTRO_AT = 387.82;
 export const PLAN_PREVENTION_APRES_METRO_FRAMES = s(OUTRO_AT + 3.8);
 type TK = 'tube' | 'gyro' | 'loupe' | 'store' | 'none';
 type SX = {at: number; n: string; title: string; s: string; c: string; g: string; k: TK; lab: string};
 const SECT: SX[] = [
-  {at: 0.3, n: '!', title: "Plan de prévention", s: "Et après la signature ?", c: NAVY, g: "Intro", k: 'none', lab: 'INTRODUCTION'},
-  {at: 40.4, n: '1', title: "Pourquoi un plan ?", s: "Coactivité et réglementation", c: '#1F5BD8', g: "Pourquoi", k: 'gyro', lab: 'PARTIE 1'},
-  {at: 117.5, n: '2', title: "Organiser", s: "Préparer chaque intervention", c: '#F28C28', g: "Organiser", k: 'gyro', lab: 'PARTIE 2'},
-  {at: 173.0, n: '3', title: "L'accueil", s: "Informer les intervenants", c: '#14A35A', g: "Accueil", k: 'gyro', lab: 'PARTIE 3'},
-  {at: 226.8, n: '4', title: "Coordination", s: "Suivre sur le terrain", c: '#7A3EB1', g: "Suivi", k: 'gyro', lab: 'PARTIE 4'},
-  {at: 286.4, n: '5', title: "Performance", s: "Mesurer la prévention", c: NAVY, g: "Performance", k: 'gyro', lab: 'PARTIE 5'},
+  {at: 0.3, n: '!', title: "Plan de prévention", s: "Et après ?", c: NAVY, g: "Intro", k: 'none', lab: 'INTRODUCTION'},
+  {at: 55.72, n: '1', title: "Pourquoi un plan ?", s: "Les risques de coactivité", c: '#D7263D', g: "Pourquoi", k: 'gyro', lab: 'PARTIE 1'},
+  {at: 132.82, n: '2', title: "Organiser l'intervention", s: "Avant le démarrage", c: '#F28C28', g: "Organiser", k: 'gyro', lab: 'PARTIE 2'},
+  {at: 188.32, n: '3', title: "L'accueil sécurité", s: "Informer les intervenants", c: '#7A3EB1', g: "Accueil", k: 'gyro', lab: 'PARTIE 3'},
+  {at: 242.12, n: '4', title: "Coordination et suivi", s: "Pendant les travaux", c: '#0FA3A3', g: "Suivi", k: 'gyro', lab: 'PARTIE 4'},
+  {at: 301.72, n: '5', title: "Évaluer la performance", s: "Indicateurs et partenariat", c: '#14A35A', g: "Évaluer", k: 'gyro', lab: 'PARTIE 5'},
 ];
 const SECTX = SECT;
 const sectIdx = (t: number) => SECT.reduce((k, x, i) => (t >= x.at ? i : k), -1);
-const ALLDONE = 373.2;
+const ALLDONE = 387.4;
 const Count: React.FC<{n: number; a: number; b: number; from?: number; dec?: number; suf?: string}> = ({n, a, b, from = 0, dec = 0, suf = ''}) => {
   const t = useT();
   const v = lerp(from, n, prog(t, a, b, easeOut));
@@ -427,18 +428,18 @@ const LoupeSweep: React.FC<{x0: number; y0: number; x1: number; y1: number; a: n
 
 /* ═════════════ La ligne de métro (6 stations = 6 maillons) ═════════════ */
 const STATIONS = [
-  {n: 1, l: "Outil dynamique", s: "Dynamique", at: 27.6},
-  {n: 2, l: "Coactivité", s: "Coactivité", at: 60.1},
-  {n: 3, l: "Code du travail", s: "La loi", at: 94.4},
-  {n: 4, l: "400 heures", s: "Seuils", at: 108.2},
-  {n: 5, l: "Préparer", s: "Préparer", at: 137.2},
-  {n: 6, l: "Consignation", s: "Consigner", at: 159.2},
-  {n: 7, l: "Accueil", s: "Accueil", at: 181.0},
-  {n: 8, l: "5 informations", s: "Informer", at: 199.8},
-  {n: 9, l: "Terrain", s: "Terrain", at: 246.2},
-  {n: 10, l: "Changements", s: "Changer", at: 270.7},
-  {n: 11, l: "Indicateurs", s: "Mesurer", at: 300.1},
-  {n: 12, l: "Partenariat", s: "Alliance", at: 339.3},
+  {n: 1, l: "Programme", s: "Programme", at: 2.6},
+  {n: 2, l: "Outil dynamique", s: "Outil", at: 42.92},
+  {n: 3, l: "Coactivité", s: "Coactivité", at: 75.42},
+  {n: 4, l: "Code du travail", s: "Code", at: 110.92},
+  {n: 5, l: "Préparer", s: "Préparer", at: 148.82},
+  {n: 6, l: "Consignation", s: "Consign.", at: 176.02},
+  {n: 7, l: "Accueil", s: "Accueil", at: 201.32},
+  {n: 8, l: "Compréhension", s: "Compris ?", at: 233.82},
+  {n: 9, l: "Terrain", s: "Terrain", at: 265.82},
+  {n: 10, l: "Changements", s: "Changem.", at: 286.02},
+  {n: 11, l: "Indicateurs", s: "Indicat.", at: 316.92},
+  {n: 12, l: "Partenariat", s: "Partenariat", at: 354.42},
 ];
 const Metro: React.FC = () => {
   const t = useT();
@@ -596,7 +597,7 @@ const Flap: React.FC<{text: string; at: number; size: number; c: string}> = ({te
 
 
 /* Icônes au trait (lucide, esprit iconoir) pour une écriture « cabinet international » ; repli sur Fluent si absent. */
-const LUC: Record<string, LucideIcon> = {ArrowUp, ArrowUpFromLine, Bandage, Biohazard, Boxes, CircleOff, CloudFog, CookingPot, Database, Equal, FileWarning, FolderClosed, Home, Inbox, Monitor, ShieldPlus, SlidersHorizontal, SprayCan, TrafficCone, TreePine, UserRound, Warehouse, BarChart3, Calculator, Camera, Cross, FolderCheck, LayoutList, Merge, MessageSquareWarning, PackageX, Percent, Sunrise, Atom, Cable, CircleCheck, CircleDashed, Container, FileSearch, FileX, Fuel, GitMerge, MessageCircleQuestion, MessagesSquare, OctagonX, Pointer, ArrowLeftRight, Cigarette, Diamond, HelpCircle, Languages, PersonStanding, Shapes, Square, Utensils, ArrowRight, Anchor, CircleAlert, Microscope, Coins, Clover, Dices, Gift, Bomb, Ghost, Skull, HeartCrack, Bone, Wallet, SquareCheck, ArrowDown, Weight, Wind, Gamepad2, BellOff, BatteryFull, Sofa, Mountain, Paintbrush, Folder, Waves, Cpu, Filter, Grid2x2, Printer, Undo2, Volume2, ShoppingCart, Gem, Key, ChartPie, Plane, Radar, Heart, House, Video, Shield, Flame, Landmark, Scissors, Handshake, Thermometer, ChartGantt, CloudSun, ScanSearch, Unlink, Quote, Signpost, TrendingUp, TrendingDown, Dumbbell, CalendarSync, Cog, MessageCircle, Send, Phone, MousePointerClick, FileCheck, Stamp: StampIcon, Mic, History: HistoryIcon, Timer, RotateCcw, Brain, Hourglass, Repeat2, Sparkles, Calendar, DoorOpen, UserPlus, IdCard, Route, BriefcaseMedical, Newspaper, Presentation, Image: ImageIcon, Mail, Clock, Eye, Bell, BellRing, Sprout, ThumbsUp, HandHeart, Infinity: InfinityIcon, Flag, MapPin, Link, Puzzle, Split, User, Droplets, Lightbulb, Navigation, Activity, Ear, Siren, MessageSquareText, MessageCircleOff, VolumeX, Power, OctagonAlert, Fan, Megaphone, FlaskConical, LockOpen, Ban, Repeat, Zap, UserCheck, Network, BookOpen, Workflow, Search, FileText, CircleX, ChartColumn, FolderOpen, HardHat, TriangleAlert, Target, ClipboardList, ScrollText, Lock, ShieldAlert, FireExtinguisher, Wrench, Leaf, Factory, Scale, Recycle, Gavel, ShieldCheck, Globe, Layers, BadgeCheck, CalendarDays, PenLine, Gauge, RefreshCw, CalendarClock, ListChecks, Settings2, Award, GraduationCap, Briefcase, Users, ClipboardCheck, ChartNoAxesCombined, Glasses, Hand, Footprints, Check: LCheck, CircleCheckBig, Package, Store: LStore, Rocket, Compass, Telescope, Snowflake, Shovel, Radiation, Crown, Hammer, KeyRound, Construction, Turtle, ScanEye, Car, Laptop, HeartPulse, Accessibility, Apple, Carrot, Wheat, Fish, Milk, Trash2, CircleHelp, TrainFront, Play, Music, CreditCard, Files, Trophy, Building2, Copy, Ruler, Tag: LTag, BrickWall, EyeOff, Shuffle, Swords, Droplet, Spline, Archive, Crosshair, Coffee, Unplug, Pencil, Drill, Smile, Palette, ListOrdered, Star, UtensilsCrossed, Truck,
+const LUC: Record<string, LucideIcon> = {ArrowUp, ArrowUpFromLine, Bandage, BatteryLow, Biohazard, Boxes, ChartBar, CircleOff, CloudFog, CloudLightning, CookingPot, Database, Equal, FileWarning, Home, Inbox, Monitor, ShieldPlus, SlidersHorizontal, SprayCan, TrafficCone, TreePine, UserRound, Warehouse, ZapOff, BarChart3, Calculator, Camera, Cross, FolderCheck, LayoutList, Merge, MessageSquareWarning, PackageX, Percent, Sunrise, Atom, Cable, CircleCheck, CircleDashed, Container, FileSearch, FileX, Fuel, GitMerge, MessageCircleQuestion, MessagesSquare, OctagonX, Pointer, ArrowLeftRight, Cigarette, Diamond, HelpCircle, Languages, PersonStanding, Shapes, Square, Utensils, ArrowRight, Anchor, CircleAlert, Microscope, Coins, Clover, Dices, Gift, Bomb, Ghost, Skull, HeartCrack, Bone, Wallet, SquareCheck, ArrowDown, Weight, Wind, Gamepad2, BellOff, BatteryFull, Sofa, Mountain, Paintbrush, Folder, Waves, Cpu, Filter, Grid2x2, Printer, Undo2, Volume2, ShoppingCart, Gem, Key, ChartPie, Plane, Radar, Heart, House, Video, Shield, Flame, Landmark, Scissors, Handshake, Thermometer, ChartGantt, CloudSun, ScanSearch, Unlink, Quote, Signpost, TrendingUp, TrendingDown, Dumbbell, CalendarSync, Cog, MessageCircle, Send, Phone, MousePointerClick, FileCheck, Stamp: StampIcon, Mic, History: HistoryIcon, Timer, RotateCcw, Brain, Hourglass, Repeat2, Sparkles, Calendar, DoorOpen, UserPlus, IdCard, Route, BriefcaseMedical, Newspaper, Presentation, Image: ImageIcon, Mail, Clock, Eye, Bell, BellRing, Sprout, ThumbsUp, HandHeart, Infinity: InfinityIcon, Flag, MapPin, Link, Puzzle, Split, User, Droplets, Lightbulb, Navigation, Activity, Ear, Siren, MessageSquareText, MessageCircleOff, VolumeX, Power, OctagonAlert, Fan, Megaphone, FlaskConical, LockOpen, Ban, Repeat, Zap, UserCheck, Network, BookOpen, Workflow, Search, FileText, CircleX, ChartColumn, FolderOpen, HardHat, TriangleAlert, Target, ClipboardList, ScrollText, Lock, ShieldAlert, FireExtinguisher, Wrench, Leaf, Factory, Scale, Recycle, Gavel, ShieldCheck, Globe, Layers, BadgeCheck, CalendarDays, PenLine, Gauge, RefreshCw, CalendarClock, ListChecks, Settings2, Award, GraduationCap, Briefcase, Users, ClipboardCheck, ChartNoAxesCombined, Glasses, Hand, Footprints, Check: LCheck, CircleCheckBig, Package, Store: LStore, Rocket, Compass, Telescope, Snowflake, Shovel, Radiation, Crown, Hammer, KeyRound, Construction, Turtle, ScanEye, Car, Laptop, HeartPulse, Accessibility, Apple, Carrot, Wheat, Fish, Milk, Trash2, CircleHelp, TrainFront, Play, Music, CreditCard, Files, Trophy, Building2, Copy, Ruler, Tag: LTag, BrickWall, EyeOff, Shuffle, Swords, Droplet, Spline, Archive, Crosshair, Coffee, Unplug, Pencil, Drill, Smile, Palette, ListOrdered, Star, UtensilsCrossed, Truck,
   'agent-hse': UserCheck, danger: TriangleAlert, graphique: ChartNoAxesCombined, check: BadgeCheck, loupe: Search, chantier: HardHat, auditeur: ClipboardCheck, engrenage: Settings2, livres: BookOpen, outils: Wrench, dossier: FolderOpen};
 const Ico: React.FC<{n: string; size: number; c?: string}> = ({n, size, c = INK}) => { const L = LUC[n]; return L ? <L size={size} color={c} strokeWidth={1.9} /> : <F n={n} size={size} />; };
 
@@ -5587,9 +5588,9 @@ const StEnd: React.FC = () => {
 };
 
 /* ═════════════ Pack « 25 techniques » : caméra, lumière, texture, typographie et transitions posées sur toute la capsule ═════════════ */
-const SW_IMPACT = [20.2, 86.6, 217.6, 284.9, 321.6, 339.3];
-const SW_SCENE = [9.0, 21.7, 27.5, 40.5, 47.9, 60.1, 63.8, 81.2, 88.0, 108.0, 117.6, 123.6, 137.0, 144.1, 152.0, 159.0, 173.1, 181.0, 195.5, 210.3, 218.5, 226.9, 233.8, 246.0, 255.0, 266.8, 286.5, 292.8, 299.8, 314.0, 330.6, 340.7, 357.4, 364.4];
-const SW_GYRO = [40.4, 117.5, 173.0, 226.8, 286.4];
+const SW_IMPACT = [17.72, 35.52, 101.92, 232.72, 278.72, 336.92];
+const SW_SCENE = [2.2, 15.52, 24.32, 37.02, 55.82, 67.62, 79.12, 96.52, 106.92, 121.32, 132.92, 148.82, 159.32, 167.52, 188.42, 201.32, 215.12, 225.62, 242.22, 256.72, 270.32, 282.12, 301.82, 315.12, 329.32, 345.92, 356.02, 371.62, 378.62];
+const SW_GYRO = [55.72, 132.82, 188.32, 242.12, 301.72];
 const swDecay = (t: number, a: number, d = 0.35) => (t >= a && t < a + d ? 1 - (t - a) / d : 0);
 
 /* T1 + T2 + T3 — caméra : secousse amortie sur chaque impact, travelling avant continu dans chaque scène, punch-in ciblé sur la case verrouillée */
@@ -7281,7 +7282,7 @@ const AtAudit: React.FC<{x: number; y: number; at: number; cls: string; clause: 
   </div>;
 };
 /* 3 — fil rouge PDCA (haut gauche) + 10 contexte local + 9 badge de mise à jour */
-const AT_PDCA: [number, number][] = [[0.3, 0], [40.4, 0], [117.5, 0], [173.0, 1], [226.8, 1], [286.4, 2], [330.6, 3]];
+const AT_PDCA: [number, number][] = [[0.3, 0], [55.72, 0], [132.82, 1], [188.32, 1], [242.12, 2], [301.72, 2], [345.92, 3]];
 const AT_PDCA_L = [['P', 'PLANIFIER', AT_B], ['D', 'FAIRE', AT_G], ['C', 'VÉRIFIER', AT_O], ['A', 'AGIR', AT_R]] as const;
 const AtPdca: React.FC = () => {
   const t = useT();
@@ -7865,12 +7866,12 @@ const AtFiche: React.FC<{at: number}> = ({at}) => {
   if (t < at) return null;
   const k = Math.min(1.03, sp(t, at, 9, 12));
   const pts: [string, string, string, string, string][] = [
-    ['1', 'Un outil dynamique', 'Organiser, coordonner, maîtriser en continu', 'RefreshCw', AT_B],
-    ['2', 'Un plan écrit', '400 h sur 12 mois ou travaux dangereux (R4512-7)', 'FileText', AT_R],
-    ['3', 'Préparer', 'Tâches, zones, équipements, durée, habilitations', 'ListChecks', AT_O],
-    ['4', 'Accueillir', 'Risques, zones interdites, circulation, alerte, urgence', 'Users', AT_G],
-    ['5', 'Coordonner', 'Vérifier sur le terrain, réévaluer à chaque changement', 'Eye', AT_V],
-    ['6', 'Évaluer', 'Des indicateurs de prévention, pas le seul zéro accident', 'Gauge', NAVY],
+    ['OBJECTIF', 'Un outil dynamique', 'Organiser, coordonner, maîtriser', 'RefreshCw', AT_B],
+    ['POURQUOI', 'Les risques de coactivité', 'Plan écrit : 400 h sur 12 mois ou travaux dangereux', 'Scale', AT_R],
+    ['ORGANISER', 'Tâches, zones, équipements, durée', 'Compétences et habilitations vérifiées', 'ClipboardList', AT_O],
+    ['ACCUEILLIR', 'Informer et expliquer', 'Vérifier la compréhension', 'Users', AT_V],
+    ['SUIVRE', 'Vérifier sur le terrain', 'Réévaluer si les conditions changent', 'Eye', AT_T],
+    ['ÉVALUER', 'Des indicateurs, pas le seul zéro accident', 'Un partenariat entre les deux entreprises', 'TrendingUp', AT_G],
   ];
   return <div style={{position: 'absolute', left: 50, top: 450, width: 980, zIndex: 20, transform: `scale(${k})`}}>
     <div style={{...nb('#fff', 7), borderColor: NBK, boxShadow: `10px 10px 0 ${NAVY}`, overflow: 'hidden'}}>
@@ -10888,345 +10889,1746 @@ const IqPdca: React.FC<{y: number; ats: number[]; srcs: string[]}> = ({y, ats, s
     </div>
   </div>;
 };
-/* ═════════════ « Plan de prévention : et après ? » — éléments (préfixe Pp) ═════════════ */
-/* cycle « outil dynamique » : trois photos rondes reliées par des arcs qui se dessinent au rythme de la voix, moyeu « en continu » */
-const PpCycle: React.FC<{y: number; ats: number[]; hub: number; items: [string, string, string][]; out?: number}> = ({y, ats, hub, items, out}) => {
+/* ═════════════ « Les rôles, les outils et le futur d'un manager QHSE » — illustrations semi-réalistes SVG animées (préfixe Mq) ═════════════
+ * Méthode du skill illustration-semi-realiste-svg : ombre portée floue, pièces arrière, volume en dégradé de matière,
+ * ombres internes, détails, reflets spéculaires, ombres de contact. Lumière toujours en haut à gauche.
+ */
+const mqOut = (t: number, out?: number) => (out !== undefined ? 1 - prog(t, out, out + 0.4, easeIn) : 1);
+const MqDefs: React.FC = () => <defs>
+  <linearGradient id="mqInox" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stopColor="#4e5860" /><stop offset="0.10" stopColor="#9aa5ae" /><stop offset="0.24" stopColor="#f4f7f9" /><stop offset="0.32" stopColor="#ffffff" />
+    <stop offset="0.45" stopColor="#b9c3ca" /><stop offset="0.65" stopColor="#8b959d" /><stop offset="0.82" stopColor="#c7cfd5" /><stop offset="1" stopColor="#3c444a" />
+  </linearGradient>
+  <linearGradient id="mqChrome" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stopColor="#ffffff" /><stop offset="0.3" stopColor="#9aa3aa" /><stop offset="0.5" stopColor="#2f363b" /><stop offset="0.55" stopColor="#d9dfe3" /><stop offset="1" stopColor="#6c757c" />
+  </linearGradient>
+  <linearGradient id="mqRouge" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stopColor="#ff7a7a" /><stop offset="0.18" stopColor="#ee3a3f" /><stop offset="0.55" stopColor="#d01f26" /><stop offset="1" stopColor="#6e0a10" />
+  </linearGradient>
+  <linearGradient id="mqBlanc" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stopColor="#ffffff" /><stop offset="0.35" stopColor="#eef2f6" /><stop offset="0.7" stopColor="#c3ccd4" /><stop offset="1" stopColor="#7d8790" />
+  </linearGradient>
+  <linearGradient id="mqMarine" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stopColor="#3f5f98" /><stop offset="0.5" stopColor="#1b2f5a" /><stop offset="1" stopColor="#0b1730" />
+  </linearGradient>
+  <linearGradient id="mqGris" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stopColor="#e3e8ec" /><stop offset="0.5" stopColor="#aab4bc" /><stop offset="1" stopColor="#6b757d" />
+  </linearGradient>
+  <linearGradient id="mqVerre" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stopColor="#cfe6f5" /><stop offset="0.45" stopColor="#6f9bbb" /><stop offset="1" stopColor="#20384d" />
+  </linearGradient>
+  <linearGradient id="mqCiel" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stopColor="#5aa7e6" /><stop offset="0.6" stopColor="#a9d4f5" /><stop offset="1" stopColor="#eaf5fd" />
+  </linearGradient>
+  <linearGradient id="mqBois" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stopColor="#d9a46a" /><stop offset="0.45" stopColor="#b07a43" /><stop offset="1" stopColor="#6e4521" />
+  </linearGradient>
+  <linearGradient id="mqAcier" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stopColor="#5a5f64" /><stop offset="0.35" stopColor="#8a9096" /><stop offset="0.6" stopColor="#3a3f44" /><stop offset="1" stopColor="#15181a" />
+  </linearGradient>
+  <linearGradient id="mqVert" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stopColor="#8fe0a8" /><stop offset="0.2" stopColor="#3cb86a" /><stop offset="0.6" stopColor="#1e8a48" /><stop offset="1" stopColor="#0d4a25" />
+  </linearGradient>
+  <radialGradient id="mqBoule" cx="0.35" cy="0.3" r="0.75">
+    <stop offset="0" stopColor="#8a9299" /><stop offset="0.25" stopColor="#3a3f44" /><stop offset="0.8" stopColor="#141618" /><stop offset="1" stopColor="#050607" />
+  </radialGradient>
+  <radialGradient id="mqPoignee" cx="0.4" cy="0.3" r="0.8">
+    <stop offset="0" stopColor="#4a4f55" /><stop offset="0.7" stopColor="#1d2023" /><stop offset="1" stopColor="#0a0b0c" />
+  </radialGradient>
+  <linearGradient id="mqReflet" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stopColor="#fff" stopOpacity="0" /><stop offset="0.5" stopColor="#fff" stopOpacity="0.85" /><stop offset="1" stopColor="#fff" stopOpacity="0" />
+  </linearGradient>
+  <linearGradient id="mqTrainee" x1="1" y1="0" x2="0" y2="0">
+    <stop offset="0" stopColor="#fff" stopOpacity="0.95" /><stop offset="1" stopColor="#fff" stopOpacity="0" />
+  </linearGradient>
+  <filter id="mqOmbreSol" x="-30%" y="-300%" width="160%" height="700%"><feGaussianBlur stdDeviation="14" /></filter>
+  <filter id="mqFlou6" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6" /></filter>
+  <filter id="mqOmbreDouce" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="4" dy="8" stdDeviation="6" floodColor="#000" floodOpacity="0.35" /></filter>
+</defs>;
+
+/* MQ-1 — l'avion de ligne : fuselage blanc en dégradé, ailes, réacteur inox, hublots, dérive aux couleurs de la marque, nuages en parallaxe */
+const MqPlane: React.FC<{y: number; h: number; at: number; out?: number; label?: string}> = ({y, h, at, out, label}) => {
   const t = useT();
-  const o = oxOut(t, out);
-  if (o <= 0 || t < ats[0] - 0.6) return null;
-  const cx = 540, cy = y + 380, R = 270, D = 240;
-  const ang = [-90, 30, 150];
-  const hk = prog(t, ats[0] - 0.6, ats[0], easeOut), spin = (t - ats[0]) * 12;
-  const hb = t >= hub ? Math.min(1.08, sp(t, hub, 9, 11)) : 0;
-  const P = (a: number, r = R) => [cx + r * Math.cos((a * Math.PI) / 180), cy + r * Math.sin((a * Math.PI) / 180)];
-  return <div style={{position: 'absolute', inset: 0, zIndex: 7, opacity: o}}>
-    <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
-      <circle cx={cx} cy={cy} r={R} fill="none" stroke="#C9C3B3" strokeWidth={8} strokeDasharray="3 20" strokeLinecap="round" opacity={hk} transform={`rotate(${spin} ${cx} ${cy})`} />
-      {ats.map((a, i) => {
-        const d = prog(t, a + 0.2, a + 1.1, easeInOut);
-        if (d <= 0) return null;
-        const [x0, y0] = P(ang[i] + 30), [x1, y1] = P(ang[(i + 1) % 3] - 30 + (i === 2 ? 360 : 0));
-        const [hx, hy] = P(ang[(i + 1) % 3] - 30 + (i === 2 ? 360 : 0));
-        return <g key={i}>
-          <path d={`M ${x0} ${y0} A ${R} ${R} 0 0 1 ${x1} ${y1}`} fill="none" stroke={items[i][2]} strokeWidth={14} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - d} />
-          {d > 0.97 && <circle cx={hx} cy={hy} r={13} fill={items[i][2]} stroke={NBK} strokeWidth={4} />}
+  const o = mqOut(t, out);
+  if (o <= 0 || t < at) return null;
+  const k = Math.min(1.03, sp(t, at, 9, 12)), d = t - at;
+  const ent = prog(t, at, at + 1.6, easeOut), px = lerp(-900, 0, ent), bob = Math.sin(d * 1.6) * 10, tilt = Math.sin(d * 1.1) * 1.5 - 2;
+  const lk = label ? prog(t, at + 1.2, at + 1.7, easeOut) : 0;
+  const clouds: [number, number, number, number][] = [[120, 120, 1.0, 0.9], [620, 70, 0.7, 0.8], [900, 260, 1.3, 0.95], [320, 360, 0.9, 0.85], [760, 470, 1.6, 1.0], [80, 520, 1.2, 0.9]];
+  return <div style={{position: 'absolute', left: 60, top: y, width: 960, height: h, zIndex: 7, opacity: o, transform: `scale(${k})`, borderRadius: 22, overflow: 'hidden', border: `7px solid ${NBK}`, boxShadow: `9px 9px 0 ${AT_B}`}}>
+    <svg width={960} height={h} viewBox={`0 0 960 ${h}`}>
+      <MqDefs />
+      <rect x={0} y={0} width={960} height={h} fill="url(#mqCiel)" />
+      <circle cx={140} cy={110} r={70} fill="#fff6cf" opacity={0.9} filter="url(#mqFlou6)" />
+      {clouds.map(([cx, cy, s, sp2], i) => {
+        const xx = ((cx - d * 90 * sp2) % 1300 + 1300) % 1300 - 200;
+        return <g key={i} transform={`translate(${xx} ${cy * h / 640}) scale(${s})`} opacity={0.92} filter="url(#mqFlou6)">
+          <ellipse cx={0} cy={0} rx={90} ry={34} fill="#fff" /><ellipse cx={-50} cy={8} rx={60} ry={26} fill="#f3f8fc" /><ellipse cx={40} cy={-18} rx={58} ry={34} fill="#fff" /><ellipse cx={30} cy={14} rx={70} ry={22} fill="#dfeaf3" />
         </g>;
       })}
+      <g transform={`translate(${100 + px} ${h / 2 - 140 + bob}) rotate(${tilt} 400 130)`}>
+        {/* traînées de condensation */}
+        <rect x={-700} y={186} width={1050} height={7} fill="url(#mqTrainee)" opacity={0.9} />
+        <rect x={-700} y={204} width={1010} height={5} fill="url(#mqTrainee)" opacity={0.6} />
+        {/* aile arrière (plus sombre) */}
+        <path d="M 380 100 L 290 22 L 336 20 L 480 100 Z" fill="#8f99a2" stroke="#5b646c" strokeWidth={1.5} />
+        {/* dérive + stabilisateur */}
+        <path d="M 72 94 L 22 8 L 78 8 L 176 94 Z" fill="url(#mqMarine)" stroke="#0b1730" strokeWidth={1.5} />
+        <path d="M 40 40 L 70 40 L 120 88 L 96 88 Z" fill={AT_Y} opacity={0.95} />
+        <path d="M 90 138 L 24 176 L 58 180 L 168 140 Z" fill="#a9b3bb" stroke="#6b757d" strokeWidth={1.5} />
+        {/* fuselage */}
+        <path d="M 40 130 C 40 104 82 91 140 90 L 600 90 C 664 90 724 104 752 130 C 724 158 664 168 600 168 L 140 168 C 82 168 40 156 40 130 Z" fill="url(#mqBlanc)" stroke="#7d8790" strokeWidth={1.8} />
+        <path d="M 60 150 C 90 164 120 168 140 168 L 600 168 C 664 168 724 158 752 130 L 752 136 C 724 162 664 172 600 172 L 140 172 C 110 172 76 164 60 150 Z" fill="#000" opacity={0.12} />
+        <rect x={120} y={136} width={620} height={7} rx={3} fill={NAVY} opacity={0.9} />
+        <rect x={120} y={144} width={600} height={3} rx={1.5} fill={AT_O} opacity={0.9} />
+        {Array.from({length: 15}, (_, i) => <rect key={i} x={196 + i * 27} y={109} width={12} height={15} rx={5} fill="#23384d" />)}
+        {Array.from({length: 15}, (_, i) => <rect key={i} x={198 + i * 27} y={110} width={4} height={6} rx={2} fill="#fff" opacity={0.45} />)}
+        <rect x={170} y={104} width={14} height={34} rx={3} fill="none" stroke="#7d8790" strokeWidth={1.4} />
+        <path d="M 676 108 L 712 110 L 728 124 L 686 124 Z" fill="url(#mqVerre)" stroke="#20384d" strokeWidth={1.2} />
+        <path d="M 690 111 L 700 111 L 694 122 L 686 122 Z" fill="#fff" opacity={0.35} />
+        <text x={300} y={162} fontFamily="Arial, Helvetica, sans-serif" fontWeight={900} fontSize={15} fill={NAVY} letterSpacing={3}>UNIVERSNORMES</text>
+        {/* reflet spéculaire sur le dessus */}
+        <rect x={150} y={95} width={520} height={6} rx={3} fill="url(#mqReflet)" opacity={0.9} />
+        {/* aile avant + réacteur */}
+        <path d="M 360 152 L 236 246 L 292 250 L 488 152 Z" fill="url(#mqGris)" stroke="#5b646c" strokeWidth={1.5} />
+        <path d="M 248 240 L 292 244" stroke="#fff" strokeWidth={2} opacity={0.6} />
+        <rect x={300} y={176} width={118} height={36} rx={18} fill="url(#mqInox)" stroke="#3c444a" strokeWidth={1.5} />
+        <ellipse cx={418} cy={194} rx={9} ry={18} fill="#1b1f22" />
+        <ellipse cx={416} cy={194} rx={5} ry={12} fill="#5b646c" />
+        <rect x={308} y={181} width={90} height={5} rx={2.5} fill="#fff" opacity={0.6} />
+        <circle cx={745} cy={130} r={2.5} fill="#ff3b3b" opacity={0.5 + 0.5 * Math.sin(d * 8)} />
+      </g>
     </svg>
-    <div style={{position: 'absolute', left: cx - 105, top: cy - 105, width: 210, height: 210, borderRadius: 105, background: NAVY, border: `7px solid ${NBK}`, boxShadow: `6px 6px 0 ${AT_Y}`, opacity: hk, transform: `scale(${0.85 + 0.15 * hk + (hb > 0 ? (hb - 1) * 0.5 : 0)})`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 6}}>
-      <div style={{transform: `rotate(${spin * 3}deg)`}}><Ico n="RefreshCw" size={64} c={AT_Y} /></div>
-      <div style={{fontFamily: MONO, fontWeight: 800, fontSize: 19, letterSpacing: 2, color: '#fff', opacity: hb > 0 ? 1 : 0.0}}>EN CONTINU</div>
-    </div>
-    {items.map(([src, l, c], i) => {
-      if (t < ats[i]) return null;
-      const k = Math.min(1.06, sp(t, ats[i], 9, 11)), me = i === ats.reduce((m, a, j) => (t >= a ? j : m), 0);
-      const [x, yy] = P(ang[i]);
-      return <div key={i} style={{position: 'absolute', left: x - D / 2, top: yy - D / 2, width: D, transform: `scale(${k})`, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-        <div style={{width: D, height: D, borderRadius: D / 2, overflow: 'hidden', border: `7px solid ${NBK}`, boxShadow: `7px 7px 0 ${c}`, position: 'relative'}}>
-          <Img src={PH(src)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1.12 + (t - ats[i]) * 0.006})`}} />
-          {me && <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(115deg, rgba(255,255,255,0) 35%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0) 65%)', transform: `translateX(${-260 + prog(t, ats[i], ats[i] + 1.2) * 520}px)`}} />}
-        </div>
-        <div style={{marginTop: -24, ...nb(me ? c : '#fff', 4), borderColor: NBK, padding: '6px 18px', fontFamily: sansFont, fontWeight: 900, fontSize: 34, color: me ? '#fff' : INK, textShadow: me ? `2px 2px 0 ${NBK}` : 'none', whiteSpace: 'nowrap'}}>{l}</div>
+    {label && <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, padding: '50px 24px 18px', background: 'linear-gradient(180deg, rgba(11,25,48,0), rgba(11,25,48,0.8))', opacity: lk}}>
+      <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 40, color: '#fff', textShadow: `2px 2px 0 ${NBK}`}}>{label}</div>
+    </div>}
+  </div>;
+};
+
+/* MQ-2 — le couteau suisse : manche rouge à écusson, lames inox qui se déplient une à une au rythme de la voix, étiquette au bout de chaque lame */
+const MQ_BLADES: [string, number, number, number][] = [
+  // tracé, pivot x, angle replié, angle ouvert
+  ['M 0 -15 L 268 -15 Q 298 0 268 15 L 0 15 Z', 360, 0, -140],
+  ['M 0 -18 L 250 -18 Q 292 -14 302 4 L 258 18 L 0 18 Z', 360, 0, -96],
+  ['M 0 -16 L 278 -16 L 292 0 L 278 16 L 0 16 Z', 720, 180, -84],
+  ['M 0 -14 L 248 -14 L 292 -6 L 292 6 L 248 14 L 0 14 Z', 720, 180, -40],
+];
+const MqKnife: React.FC<{cy: number; at: number; ats: number[]; items: [string, string, string][]; out?: number}> = ({cy, at, ats, items, out}) => {
+  const t = useT();
+  const o = mqOut(t, out);
+  if (o <= 0 || t < at) return null;
+  const k = Math.min(1.05, sp(t, at, 9, 11)), d = t - at;
+  const glint = (t * 0.6) % 2.2;
+  return <div style={{position: 'absolute', inset: 0, zIndex: 8, opacity: o}}>
+    <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, transform: `scale(${k})`, transformOrigin: `540px ${cy}px`}}>
+      <MqDefs />
+      <ellipse cx={540} cy={cy + 92} rx={300} ry={22} fill="#000" opacity={0.32} filter="url(#mqOmbreSol)" />
+      {MQ_BLADES.map(([dd, pxv, a0, a1], i) => {
+        const on = t >= ats[i] ? Math.min(1.06, sp(t, ats[i], 8, 10)) : 0;
+        const a = lerp(a0, a1, on);
+        return <g key={i} transform={`translate(${pxv} ${cy}) rotate(${a}) scale(1.12 1.75)`} filter="url(#mqOmbreDouce)">
+          <path d={dd} fill="url(#mqInox)" stroke="#3c444a" strokeWidth={1.6} />
+          {i === 1 && <path d="M 30 -12 Q 44 -4 30 4" fill="none" stroke="#3c444a" strokeWidth={2} opacity={0.6} />}
+          {i === 0 && Array.from({length: 18}, (_, j) => <line key={j} x1={40 + j * 12} y1={-13} x2={46 + j * 12} y2={13} stroke="#3c444a" strokeWidth={1} opacity={0.45} />)}
+          {i === 2 && <path d={`M 20 -16 ${Array.from({length: 22}, (_, j) => `L ${26 + j * 12} -24 L ${32 + j * 12} -16`).join(' ')}`} fill="url(#mqInox)" stroke="#3c444a" strokeWidth={1.2} />}
+          <rect x={10} y={-10} width={240} height={4} rx={2} fill="#fff" opacity={0.7} />
+        </g>;
+      })}
+      {/* manche */}
+      <rect x={290} y={cy - 54} width={500} height={108} rx={54} fill="url(#mqRouge)" stroke="#5a080d" strokeWidth={2} />
+      <rect x={300} y={cy - 46} width={480} height={8} rx={4} fill="url(#mqInox)" opacity={0.7} />
+      <rect x={300} y={cy + 38} width={480} height={8} rx={4} fill="url(#mqInox)" opacity={0.7} />
+      <rect x={330} y={cy - 40} width={420} height={18} rx={9} fill="#fff" opacity={0.28} />
+      <rect x={290 + glint * 300} y={cy - 50} width={40} height={100} fill="url(#mqReflet)" opacity={glint < 1.6 ? 0.45 : 0} />
+      {/* écusson */}
+      <path d={`M 540 ${cy - 30} L 572 ${cy - 22} L 570 ${cy + 8} Q 562 ${cy + 26} 540 ${cy + 34} Q 518 ${cy + 26} 510 ${cy + 8} L 508 ${cy - 22} Z`} fill="#c8141c" stroke="#fff" strokeWidth={4} />
+      <rect x={533} y={cy - 18} width={14} height={40} fill="#fff" /><rect x={520} y={cy - 5} width={40} height={14} fill="#fff" />
+      {/* rivets */}
+      {[360, 720].map((x) => <g key={x}><circle cx={x} cy={cy} r={14} fill="url(#mqChrome)" stroke="#3c444a" strokeWidth={1.5} /><circle cx={x - 4} cy={cy - 4} r={4} fill="#fff" opacity={0.8} /></g>)}
+    </svg>
+    {items.map(([l, ic, c], i) => {
+      if (t < ats[i] + 0.25) return null;
+      const [, pxv, , a1] = MQ_BLADES[i];
+      const L = 370, ax = (a1 * Math.PI) / 180;
+      const tx = Math.max(270, Math.min(810, pxv + L * Math.cos(ax))), ty = cy + L * Math.sin(ax) - (Math.abs(Math.cos(ax)) < 0.3 ? 60 : 40);
+      const lk = Math.min(1.08, sp(t, ats[i] + 0.25, 10, 10)), me = i === ats.reduce((m, a, j) => (t >= a ? j : m), 0);
+      return <div key={i} style={{position: 'absolute', left: tx, top: ty, transform: `translate(-50%, -50%) scale(${lk})`, zIndex: 12, display: 'flex', alignItems: 'center', gap: 10, ...nb(me ? c : '#fff', 4), borderColor: NBK, boxShadow: `5px 5px 0 ${me ? NBK : c}`, padding: '8px 16px', whiteSpace: 'nowrap'}}>
+        <div style={{width: 40, height: 40, borderRadius: 20, background: me ? '#fff' : c, border: `3px solid ${NBK}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: sansFont, fontWeight: 900, fontSize: 22, color: me ? c : '#fff'}}>{i + 1}</div>
+        <Ico n={ic} size={30} c={me ? '#fff' : c} />
+        <span style={{fontFamily: sansFont, fontWeight: 900, fontSize: 28, color: me ? '#fff' : INK, textShadow: me ? `2px 2px 0 ${NBK}` : 'none'}}>{l}</span>
       </div>;
     })}
   </div>;
 };
 
-/* carte « Code du travail » : en-tête, onglets d'articles qui claquent au mot, lignes de contenu qui s'écrivent */
-const PpLaw: React.FC<{y: number; at: number; arts: [number, string, string][]; rows: [number, string, string][]; out?: number}> = ({y, at, arts, rows, out}) => {
+/* MQ-3 — le levier : planche en bois sur un pivot en acier ; la boule « contraintes » fait pencher, la caisse « QHSE » tombe et renverse le levier */
+const MqLever: React.FC<{y: number; at: number; ball: number; crate: number; out?: number; lb?: string; lc?: string}> = ({y, at, ball, crate, out, lb = 'CONTRAINTES', lc = 'PERFORMANCE'}) => {
   const t = useT();
-  const o = oxOut(t, out);
+  const o = mqOut(t, out);
   if (o <= 0 || t < at) return null;
   const k = Math.min(1.03, sp(t, at, 9, 12));
-  return <div style={{position: 'absolute', left: 60, top: y, width: 960, zIndex: 8, opacity: o, transform: `scale(${k})`}}>
-    <div style={{...nb('#fff', 7), borderColor: NBK, boxShadow: `10px 10px 0 ${NAVY}`, overflow: 'hidden', position: 'relative'}}>
-      <Img src={PH(OX.docs)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.1, filter: 'grayscale(1)'}} />
-      <div style={{position: 'relative', background: NAVY, padding: '16px 26px', display: 'flex', alignItems: 'center', gap: 18}}>
-        <div style={{width: 74, height: 74, borderRadius: 37, background: AT_Y, border: `4px solid ${NBK}`, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `rotate(${Math.sin((t - at) * 2) * 6}deg)`}}><Ico n="Scale" size={42} c={NBK} /></div>
-        <div><div style={{fontFamily: MONO, fontWeight: 800, fontSize: 18, letterSpacing: 3, color: AT_Y}}>RÉGLEMENTATION FRANÇAISE</div><div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 46, color: '#fff'}}>Code du travail</div></div>
-      </div>
-      <div style={{position: 'relative', display: 'flex', gap: 20, padding: '24px 26px 10px'}}>
-        {arts.map(([a, num, sub], i) => {
-          const kk = t >= a ? Math.min(1.08, sp(t, a, 10, 10)) : 0;
-          return <div key={i} style={{flex: 1, ...nb(kk > 0 ? '#fff' : '#F1F5F9', 5), borderColor: kk > 0 ? NBK : '#CBD5E1', boxShadow: kk > 0 ? `6px 6px 0 ${i ? AT_R : AT_B}` : 'none', padding: '14px 18px', transform: `scale(${kk > 0 ? kk : 0.94}) rotate(${kk > 0 ? (i ? 1.5 : -1.5) : 0}deg)`, opacity: kk > 0 ? 1 : 0.35}}>
-            <div style={{fontFamily: MONO, fontWeight: 800, fontSize: 16, letterSpacing: 2, color: i ? AT_R : AT_B}}>ARTICLE</div>
-            <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 58, color: INK, lineHeight: 1}}>{num}</div>
-            <div style={{fontFamily: sansFont, fontWeight: 700, fontSize: 22, color: '#475569', marginTop: 6, lineHeight: 1.15}}>{sub}</div>
-          </div>;
-        })}
-      </div>
-      <div style={{position: 'relative', padding: '8px 26px 24px'}}>
-        {rows.map(([a, l, ic], i) => {
-          const kk = t >= a ? prog(t, a, a + 0.5, easeOut) : 0;
-          const n = Math.round(l.length * prog(t, a, a + 0.9));
-          return <div key={i} style={{display: 'flex', alignItems: 'center', gap: 16, padding: '14px 0', borderTop: `3px dashed #C9C3B3`, opacity: kk > 0 ? 1 : 0.25}}>
-            <div style={{width: 60, height: 60, borderRadius: 30, background: kk > 0 ? AT_G : '#CBD5E1', border: `4px solid ${NBK}`, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${0.7 + 0.3 * kk})`, flexShrink: 0}}><Ico n={ic} size={32} c="#fff" /></div>
-            <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 38, color: INK}}>{kk > 0 ? l.slice(0, n) : l}<span style={{opacity: kk > 0 && n < l.length ? 1 : 0, color: AT_O}}>|</span></div>
-          </div>;
-        })}
-      </div>
+  const bk = t >= ball ? Math.min(1, sp(t, ball, 9, 8)) : 0, ck = t >= crate ? Math.min(1, sp(t, crate, 9, 8)) : 0;
+  const ang = lerp(0, -11, prog(t, ball + 0.25, ball + 0.8, easeOut)) + lerp(0, 22, ck > 0 ? prog(t, crate + 0.25, crate + 1.0, easeOut) : 0) + (ck > 0 ? Math.sin((t - crate) * 9) * 2 * Math.exp(-(t - crate) * 2.5) : 0);
+  const PY = y + 470, half = 400;
+  const byOff = lerp(-560, 0, bk), cyOff = lerp(-620, 0, ck);
+  const flip = ck > 0 ? prog(t, crate + 0.8, crate + 1.3, easeOut) : 0;
+  return <div style={{position: 'absolute', inset: 0, zIndex: 8, opacity: o}}>
+    <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, transform: `scale(${k})`, transformOrigin: `540px ${PY}px`}}>
+      <MqDefs />
+      <ellipse cx={540} cy={PY + 150} rx={420} ry={24} fill="#000" opacity={0.28} filter="url(#mqOmbreSol)" />
+      <rect x={90} y={PY + 140} width={900} height={14} rx={7} fill="#c9c4ba" opacity={0.7} />
+      {/* pivot */}
+      <path d={`M 540 ${PY + 6} L 640 ${PY + 145} L 440 ${PY + 145} Z`} fill="url(#mqAcier)" stroke="#15181a" strokeWidth={2} />
+      <path d={`M 540 ${PY + 14} L 556 ${PY + 40} L 470 ${PY + 140} L 456 ${PY + 140} Z`} fill="#fff" opacity={0.25} />
+      <rect x={420} y={PY + 138} width={240} height={18} rx={4} fill="url(#mqAcier)" />
+      <g transform={`rotate(${ang} 540 ${PY})`}>
+        {/* planche */}
+        <rect x={540 - half} y={PY - 30} width={half * 2} height={30} rx={6} fill="url(#mqBois)" stroke="#5a3818" strokeWidth={1.8} />
+        {Array.from({length: 6}, (_, i) => <path key={i} d={`M ${160 + i * 130} ${PY - 22} q 40 6 90 0`} stroke="#6b4a2b" strokeWidth={1.5} fill="none" opacity={0.35} />)}
+        <rect x={150} y={PY - 28} width={780} height={5} rx={2.5} fill="#fff" opacity={0.3} />
+        <circle cx={540} cy={PY - 15} r={11} fill="url(#mqChrome)" stroke="#3c444a" />
+        {/* boule et chaîne */}
+        {bk > 0 && <g transform={`translate(0 ${byOff})`}>
+          {Array.from({length: 5}, (_, i) => <ellipse key={i} cx={238 + i * 16} cy={PY - 40} rx={10} ry={6} fill="none" stroke="#3a3f44" strokeWidth={4} />)}
+          <circle cx={220} cy={PY - 110} r={80} fill="url(#mqBoule)" stroke="#050607" strokeWidth={2} />
+          <ellipse cx={192} cy={PY - 142} rx={24} ry={14} fill="#fff" opacity={0.35} />
+          <rect x={150} y={PY - 128} width={140} height={34} rx={8} fill="#fff" stroke={AT_R} strokeWidth={4} transform={`rotate(-8 220 ${PY - 110})`} />
+          <text x={220} y={PY - 104} textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontWeight={900} fontSize={19} fill={AT_R} transform={`rotate(-8 220 ${PY - 110})`}>{lb}</text>
+        </g>}
+        {/* caisse QHSE */}
+        {ck > 0 && <g transform={`translate(0 ${cyOff})`}>
+          <rect x={770} y={PY - 186} width={170} height={156} rx={10} fill="url(#mqVert)" stroke="#0d4a25" strokeWidth={2} />
+          <rect x={782} y={PY - 176} width={146} height={10} rx={5} fill="#fff" opacity={0.35} />
+          <path d={`M 855 ${PY - 160} L 895 ${PY - 112} L 870 ${PY - 112} L 870 ${PY - 60} L 840 ${PY - 60} L 840 ${PY - 112} L 815 ${PY - 112} Z`} fill="#fff" />
+          <text x={855} y={PY - 40} textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontWeight={900} fontSize={22} fill="#fff">QHSE</text>
+        </g>}
+      </g>
+    </svg>
+    {flip > 0 && <div style={{position: 'absolute', left: 540, top: y + 40, transform: `translateX(-50%) scale(${0.6 + 0.4 * flip})`, opacity: flip, zIndex: 12, ...nb(AT_G, 5), borderColor: NBK, boxShadow: `6px 6px 0 ${NBK}`, padding: '10px 24px', display: 'flex', alignItems: 'center', gap: 12, fontFamily: sansFont, fontWeight: 900, fontSize: 40, color: '#fff', textShadow: `2px 2px 0 ${NBK}`}}><Ico n="TrendingUp" size={42} c="#fff" />{lc}</div>}
+  </div>;
+};
+
+/* MQ-4 — la loupe SWOT : grille 2 × 2 qui s'allume quadrant par quadrant, loupe chromée qui glisse et grossit le symbole du quadrant */
+const MqSwot: React.FC<{y: number; at: number; sub: number; q: number; ats: number[]; out?: number}> = ({y, at, sub, q, ats, out}) => {
+  const t = useT();
+  const o = mqOut(t, out);
+  if (o <= 0 || t < at) return null;
+  const k = Math.min(1.03, sp(t, at, 9, 12));
+  const Q: [string, string, string, string, string][] = [['S', 'Forces', 'Où est-on bon ?', AT_G, 'Dumbbell'], ['W', 'Faiblesses', 'Où est-on faible ?', AT_R, 'BatteryLow'], ['O', 'Opportunités', 'À saisir', AT_B, 'Lightbulb'], ['T', 'Menaces', 'Les dangers qui guettent', AT_O, 'CloudLightning']];
+  const W2 = 470, H2 = 300, X0 = 60, Y0 = y + 150;
+  const cen = (i: number) => [X0 + (i % 2) * (W2 + 20) + W2 / 2, Y0 + 40 + Math.floor(i / 2) * (H2 + 60) + H2 / 2];
+  let cur = -1; ats.forEach((a, i) => { if (t >= a) cur = i; });
+  let lx = 540, ly = y + 640;
+  if (cur >= 0) {
+    const [x1, y1] = cen(cur), [x0, y0] = cur > 0 ? cen(cur - 1) : [540, y + 900];
+    const m = prog(t, ats[cur], ats[cur] + 0.6, easeInOut);
+    lx = lerp(x0, x1, m); ly = lerp(y0, y1, m);
+  }
+  const sk = prog(t, sub, sub + 1.0);
+  const subT = 'Un check-up complet';
+  return <div style={{position: 'absolute', inset: 0, zIndex: 8, opacity: o}}>
+    <div style={{position: 'absolute', left: 60, top: y, width: 960, height: 120, ...nb(NAVY, 6), borderColor: NBK, boxShadow: `8px 8px 0 ${AT_Y}`, transform: `scale(${k})`, display: 'flex', alignItems: 'center', gap: 20, padding: '0 28px'}}>
+      <Ico n="Search" size={56} c={AT_Y} />
+      <div><div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 52, color: '#fff', lineHeight: 1}}>Analyse SWOT</div>
+        <div style={{fontFamily: MONO, fontWeight: 800, fontSize: 24, color: AT_Y, letterSpacing: 2, marginTop: 6}}>{subT.slice(0, Math.round(subT.length * sk))}</div></div>
+    </div>
+    {[['INTERNE', 0], ['EXTERNE', 1]].map(([l, r]) => t >= q && <div key={l as string} style={{position: 'absolute', left: 60, top: Y0 + (r as number) * (H2 + 60), fontFamily: MONO, fontWeight: 800, fontSize: 22, letterSpacing: 4, color: '#475569', opacity: prog(t, q, q + 0.4)}}>{l}</div>)}
+    {Q.map(([L, n, s, c, ic], i) => {
+      if (t < q + i * 0.12) return null;
+      const on = cur >= i, me = cur === i, kk = Math.min(1.04, sp(t, q + i * 0.12, 10, 11));
+      const x = X0 + (i % 2) * (W2 + 20), yy = Y0 + 40 + Math.floor(i / 2) * (H2 + 60);
+      return <div key={i} style={{position: 'absolute', left: x, top: yy, width: W2, height: H2, ...nb(on ? '#fff' : '#F1F5F9', 6), borderColor: on ? NBK : '#CBD5E1', boxShadow: on ? `8px 8px 0 ${c}` : 'none', transform: `scale(${kk * (me ? 1.02 : 1)})`, overflow: 'hidden'}}>
+        <div style={{position: 'absolute', right: -10, top: -40, fontFamily: sansFont, fontWeight: 900, fontSize: 260, color: c, opacity: on ? 0.16 : 0.06, lineHeight: 1}}>{L}</div>
+        <div style={{position: 'absolute', left: 0, top: 0, bottom: 0, width: 14, background: c, opacity: on ? 1 : 0.25}} />
+        <div style={{position: 'absolute', left: 36, top: 36, fontFamily: sansFont, fontWeight: 900, fontSize: 46, color: on ? INK : '#94A3B8'}}>{n}</div>
+        <div style={{position: 'absolute', left: 36, top: 104, right: 24, fontFamily: sansFont, fontWeight: 700, fontSize: 30, color: on ? '#475569' : '#CBD5E1', lineHeight: 1.15}}>{s}</div>
+        <div style={{position: 'absolute', left: 36, bottom: 30, opacity: on ? 1 : 0.3}}><Ico n={ic} size={64} c={c} /></div>
+      </div>;
+    })}
+    {cur >= 0 && <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, zIndex: 14}}>
+      <MqDefs />
+      <g transform={`translate(${lx + 60} ${ly + 40})`}>
+        <ellipse cx={30} cy={150} rx={120} ry={18} fill="#000" opacity={0.25} filter="url(#mqOmbreSol)" />
+        <g transform="rotate(45)">
+          <rect x={112} y={-20} width={56} height={40} rx={6} fill="url(#mqChrome)" stroke="#3c444a" />
+          <rect x={164} y={-24} width={150} height={48} rx={22} fill="url(#mqPoignee)" stroke="#000" />
+          <rect x={176} y={-18} width={120} height={8} rx={4} fill="#fff" opacity={0.25} />
+        </g>
+        <circle cx={0} cy={0} r={118} fill="none" stroke="url(#mqChrome)" strokeWidth={22} />
+        <circle cx={0} cy={0} r={106} fill="url(#mqVerre)" opacity={0.22} />
+        <circle cx={0} cy={0} r={128} fill="none" stroke="#3c444a" strokeWidth={2} />
+        <path d="M -70 -60 A 92 92 0 0 1 20 -88" fill="none" stroke="#fff" strokeWidth={10} strokeLinecap="round" opacity={0.6} />
+      </g>
+    </svg>}
+    {cur >= 0 && <div style={{position: 'absolute', left: lx + 60 - 60, top: ly + 40 - 60, zIndex: 15, opacity: prog(t, ats[cur] + 0.4, ats[cur] + 0.7), transform: `scale(${1 + 0.06 * Math.sin(t * 4)})`}}><Ico n={Q[cur][4]} size={120} c={Q[cur][3]} /></div>}
+  </div>;
+};
+/* ═════════════ « Le préventeur santé et sécurité » — illustrations semi-réalistes SVG animées (préfixe Pv) ═════════════
+ * Méthode du skill illustration-semi-realiste-svg : ombre portée floue, volume en dégradé de matière, ombres internes,
+ * détails, reflets spéculaires, ombres de contact. Lumière toujours en haut à gauche. Dégradés partagés : MqDefs (mq*).
+ */
+const PvDefs: React.FC = () => <defs>
+  <radialGradient id="pvJaune" cx="0.35" cy="0.3" r="0.85">
+    <stop offset="0" stopColor="#fff3b0" /><stop offset="0.3" stopColor="#f7c81e" /><stop offset="0.75" stopColor="#d39b00" /><stop offset="1" stopColor="#8a6200" />
+  </radialGradient>
+  <linearGradient id="pvJauneBord" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stopColor="#f5c518" /><stop offset="0.6" stopColor="#c48f00" /><stop offset="1" stopColor="#7a5600" />
+  </linearGradient>
+  <linearGradient id="pvBleu" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stopColor="#5b8cf0" /><stop offset="0.4" stopColor="#1f5bd8" /><stop offset="1" stopColor="#0b2a70" />
+  </linearGradient>
+  <radialGradient id="pvCadran" cx="0.4" cy="0.35" r="0.8">
+    <stop offset="0" stopColor="#ffffff" /><stop offset="0.8" stopColor="#eef2f5" /><stop offset="1" stopColor="#c9d1d8" />
+  </radialGradient>
+  <linearGradient id="pvMega" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stopColor="#ffffff" /><stop offset="0.4" stopColor="#e9edf1" /><stop offset="1" stopColor="#9aa4ad" />
+  </linearGradient>
+  <linearGradient id="pvRuban" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stopColor="#ff6b6b" /><stop offset="0.5" stopColor="#d7263d" /><stop offset="1" stopColor="#7a0f1c" />
+  </linearGradient>
+</defs>;
+const pvOut = (t: number, out?: number) => (out !== undefined ? 1 - prog(t, out, out + 0.4, easeIn) : 1);
+
+/* PV-1 — casque de chantier : il tombe, rebondit, un reflet balaie la coque */
+const PvHelmet: React.FC<{cx: number; cy: number; at: number; s?: number; out?: number}> = ({cx, cy, at, s = 1, out}) => {
+  const t = useT();
+  const o = pvOut(t, out);
+  if (o <= 0 || t < at) return null;
+  const k = Math.min(1, sp(t, at, 8, 9)), dy = lerp(-700, 0, k), rot = (1 - k) * -18 + Math.sin((t - at) * 1.3) * 1.5;
+  const sh = ((t - at) * 0.5) % 2;
+  return <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, zIndex: 8, opacity: o}}>
+    <MqDefs /><PvDefs />
+    <ellipse cx={cx} cy={cy + 100 * s} rx={210 * s * (0.6 + 0.4 * k)} ry={22 * s} fill="#000" opacity={0.3 * k} filter="url(#mqOmbreSol)" />
+    <g transform={`translate(${cx} ${cy + dy}) rotate(${rot}) scale(${s})`}>
+      <clipPath id="pvHelmClip"><path d="M -165 40 C -165 -120 165 -120 165 40 Z" /></clipPath>
+      {/* visière / bord */}
+      <path d="M -205 42 Q 0 96 205 42 Q 214 62 192 74 Q 0 124 -192 74 Q -214 62 -205 42 Z" fill="url(#pvJauneBord)" stroke="#6b4c00" strokeWidth={2} />
+      {/* calotte */}
+      <path d="M -165 40 C -165 -120 165 -120 165 40 Z" fill="url(#pvJaune)" stroke="#7a5600" strokeWidth={2} />
+      {/* nervures */}
+      <path d="M -30 -112 C -22 -60 -22 0 -26 40 L 26 40 C 22 0 22 -60 30 -112 Z" fill="#ffe27a" stroke="#b78700" strokeWidth={1.5} opacity={0.95} />
+      <path d="M -110 -78 C -92 -40 -88 0 -90 40" fill="none" stroke="#b78700" strokeWidth={6} opacity={0.55} />
+      <path d="M 110 -78 C 92 -40 88 0 90 40" fill="none" stroke="#b78700" strokeWidth={6} opacity={0.55} />
+      {/* ombre interne bas de calotte */}
+      <path d="M -165 40 C -160 0 160 0 165 40 Z" fill="#000" opacity={0.14} />
+      {/* logo */}
+      <circle cx={-62} cy={-8} r={30} fill="#fff" stroke={NAVY} strokeWidth={4} />
+      <path d="M -76 -8 L -66 2 L -48 -18" fill="none" stroke={AT_G} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />
+      {/* reflet spéculaire + balayage */}
+      <ellipse cx={-80} cy={-62} rx={46} ry={16} fill="#fff" opacity={0.55} transform="rotate(-32 -80 -62)" />
+      <g clipPath="url(#pvHelmClip)"><rect x={-200 + sh * 260} y={-140} width={50} height={220} fill="url(#mqReflet)" opacity={sh < 1.6 ? 0.7 : 0} transform="skewX(-18)" /></g>
+      <path d="M -190 60 Q 0 104 190 60" fill="none" stroke="#fff" strokeWidth={3} opacity={0.4} />
+    </g>
+  </svg>;
+};
+
+/* PV-2 — bouclier chromé : coque bleue, coche embossée qui se trace, ruban « GARANTIR » qui claque au mot */
+const PvShield: React.FC<{cx: number; cy: number; at: number; word: number; text?: string; s?: number; out?: number}> = ({cx, cy, at, word, text = 'GARANTIR', s = 1, out}) => {
+  const t = useT();
+  const o = pvOut(t, out);
+  if (o <= 0 || t < at) return null;
+  const k = Math.min(1.06, sp(t, at, 9, 11)), ck = prog(t, at + 0.5, at + 1.2, easeInOut), wk = t >= word ? Math.min(1.12, sp(t, word, 11, 9)) : 0;
+  const sh = ((t - at) * 0.45) % 2.2;
+  const P = 'M 0 -250 L 215 -185 L 205 40 Q 175 195 0 262 Q -175 195 -205 40 L -215 -185 Z';
+  return <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, zIndex: 8, opacity: o}}>
+    <MqDefs /><PvDefs />
+    <ellipse cx={cx} cy={cy + 290 * s} rx={200 * s} ry={22 * s} fill="#000" opacity={0.3} filter="url(#mqOmbreSol)" />
+    <g transform={`translate(${cx} ${cy}) scale(${k * s})`}>
+      <clipPath id="pvShClip"><path d={P} /></clipPath>
+      <path d={P} fill="url(#pvBleu)" />
+      <path d="M 0 -214 L 182 -158 L 174 36 Q 150 168 0 226 Q -150 168 -174 36 L -182 -158 Z" fill="none" stroke="#fff" strokeWidth={4} opacity={0.35} />
+      <path d="M -215 -185 L 0 -250 L 0 262 Q -175 195 -205 40 Z" fill="#fff" opacity={0.08} />
+      <path d={P} fill="none" stroke="url(#mqChrome)" strokeWidth={26} strokeLinejoin="round" />
+      <path d={P} fill="none" stroke="#2a3238" strokeWidth={2} />
+      {[[0, -232], [196, -172], [190, 40], [0, 240], [-190, 40], [-196, -172]].map(([x, y], i) => <g key={i}><circle cx={x} cy={y} r={8} fill="url(#mqChrome)" stroke="#3c444a" /><circle cx={x - 2} cy={y - 2} r={2.5} fill="#fff" /></g>)}
+      <path d="M -95 10 L -25 82 L 110 -70" fill="none" stroke="#0b2a70" strokeWidth={46} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - ck} opacity={0.45} transform="translate(5 8)" />
+      <path d="M -95 10 L -25 82 L 110 -70" fill="none" stroke="#fff" strokeWidth={40} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - ck} />
+      <g clipPath="url(#pvShClip)"><rect x={-300 + sh * 300} y={-300} width={70} height={600} fill="url(#mqReflet)" opacity={sh < 1.9 ? 0.55 : 0} transform="skewX(-20)" /></g>
+      {wk > 0 && <g transform={`translate(0 150) scale(${wk}) rotate(-4)`}>
+        <path d="M -300 -20 L -250 -20 L -250 50 L -300 50 L -276 15 Z" fill="#7a0f1c" />
+        <path d="M 300 -20 L 250 -20 L 250 50 L 300 50 L 276 15 Z" fill="#7a0f1c" />
+        <rect x={-260} y={-38} width={520} height={80} rx={6} fill="url(#pvRuban)" stroke="#5a0a14" strokeWidth={2} />
+        <rect x={-250} y={-32} width={500} height={10} rx={5} fill="#fff" opacity={0.3} />
+        <text x={0} y={18} textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontWeight={900} fontSize={50} letterSpacing={8} fill="#fff" stroke="#5a0a14" strokeWidth={1}>{text}</text>
+      </g>}
+    </g>
+  </svg>;
+};
+
+/* objets du cycle : loupe, porte-documents, mégaphone, manomètre (coordonnées locales centrées) */
+const PvLoupe: React.FC<{t: number}> = ({t}) => <g transform={`rotate(${Math.sin(t * 2) * 6})`}>
+  <g transform="rotate(45)"><rect x={44} y={-10} width={26} height={20} rx={3} fill="url(#mqChrome)" stroke="#3c444a" /><rect x={68} y={-13} width={58} height={26} rx={12} fill="url(#mqPoignee)" /><rect x={74} y={-10} width={44} height={5} rx={2.5} fill="#fff" opacity={0.25} /></g>
+  <circle r={44} fill="url(#mqVerre)" opacity={0.3} /><circle r={48} fill="none" stroke="url(#mqChrome)" strokeWidth={12} /><circle r={54} fill="none" stroke="#3c444a" strokeWidth={1.5} />
+  <path d="M -28 -24 A 36 36 0 0 1 8 -38" fill="none" stroke="#fff" strokeWidth={6} strokeLinecap="round" opacity={0.7} />
+</g>;
+const PvClip: React.FC<{t: number; k: number}> = ({t, k}) => <g transform={`rotate(${-6 + Math.sin(t * 1.5) * 2})`}>
+  <rect x={-55} y={-70} width={110} height={145} rx={9} fill="url(#mqBois)" stroke="#5a3818" strokeWidth={1.5} />
+  <rect x={-45} y={-54} width={90} height={120} rx={3} fill="#f8fafb" stroke="#c9d1d8" />
+  {[0, 1, 2, 3].map((i) => <g key={i}><rect x={-34} y={-38 + i * 26} width={14} height={14} rx={3} fill="none" stroke="#94a3b8" strokeWidth={2} />
+    <path d={`M -32 ${-31 + i * 26} l 5 5 l 9 -11`} fill="none" stroke={AT_G} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - Math.max(0, Math.min(1, k * 4 - i))} />
+    <rect x={-12} y={-34 + i * 26} width={46} height={5} rx={2.5} fill="#cbd5e1" /></g>)}
+  <rect x={-26} y={-80} width={52} height={22} rx={5} fill="url(#mqChrome)" stroke="#3c444a" /><rect x={-10} y={-88} width={20} height={12} rx={6} fill="none" stroke="#6c757c" strokeWidth={4} />
+</g>;
+const PvMega: React.FC<{t: number}> = ({t}) => <g transform="rotate(-12)">
+  {[0, 1, 2].map((i) => { const p = ((t * 1.4 + i / 3) % 1); return <path key={i} d={`M ${62 + p * 40} ${-34 - p * 14} Q ${78 + p * 50} 0 ${62 + p * 40} ${34 + p * 14}`} fill="none" stroke={AT_O} strokeWidth={5} strokeLinecap="round" opacity={1 - p} />; })}
+  <path d="M -52 -18 L 42 -50 L 42 50 L -52 18 Z" fill="url(#pvMega)" stroke="#5b646c" strokeWidth={1.5} />
+  <path d="M -52 -18 L 42 -50 L 42 -40 L -52 -10 Z" fill="#fff" opacity={0.5} />
+  <ellipse cx={44} cy={0} rx={12} ry={50} fill="url(#pvRuban)" stroke="#5a0a14" strokeWidth={1.5} />
+  <rect x={-70} y={-20} width={22} height={40} rx={6} fill="url(#pvRuban)" stroke="#5a0a14" />
+  <path d="M -30 14 L -38 48 L -22 50 L -14 14 Z" fill="url(#mqPoignee)" />
+</g>;
+const PvGauge: React.FC<{t: number; k: number}> = ({t, k}) => {
+  const a = lerp(-120, 55, k) + Math.sin(t * 5) * 2 * k;
+  const arc = (a0: number, a1: number, r: number) => { const p = (d: number) => [Math.cos(((d - 90) * Math.PI) / 180) * r, Math.sin(((d - 90) * Math.PI) / 180) * r]; const [x0, y0] = p(a0), [x1, y1] = p(a1); return `M ${x0} ${y0} A ${r} ${r} 0 0 1 ${x1} ${y1}`; };
+  return <g>
+    <circle r={66} fill="url(#mqChrome)" stroke="#3c444a" strokeWidth={1.5} /><circle r={56} fill="url(#pvCadran)" />
+    <path d={arc(-130, -50, 44)} fill="none" stroke={AT_R} strokeWidth={10} /><path d={arc(-50, 20, 44)} fill="none" stroke={AT_Y} strokeWidth={10} /><path d={arc(20, 130, 44)} fill="none" stroke={AT_G} strokeWidth={10} />
+    {Array.from({length: 11}, (_, i) => { const d = -130 + i * 26; const c = Math.cos(((d - 90) * Math.PI) / 180), s2 = Math.sin(((d - 90) * Math.PI) / 180); return <line key={i} x1={c * 30} y1={s2 * 30} x2={c * 37} y2={s2 * 37} stroke="#3c444a" strokeWidth={2} />; })}
+    <g transform={`rotate(${a})`}><path d="M -4 6 L 0 -48 L 4 6 Z" fill="#c8141c" /></g>
+    <circle r={8} fill="url(#mqChrome)" stroke="#3c444a" />
+    <path d="M -40 -30 A 50 50 0 0 1 10 -50" fill="none" stroke="#fff" strokeWidth={5} opacity={0.6} strokeLinecap="round" />
+  </g>;
+};
+
+/* PV-3 — le cycle du préventeur : anneau qui se trace, quatre médaillons-objets qui s'allument au mot, jeton lumineux qui fait la boucle, moyeu qui raconte l'étape */
+const PvCycle: React.FC<{y: number; at: number; ats: number[]; loop: number; steps: [string, string, string, string][]; hubEnd?: string; extra?: [number, string]; out?: number}> = ({y, at, ats, loop, steps, hubEnd = 'UNE DÉMARCHE PERPÉTUELLE', extra, out}) => {
+  const t = useT();
+  const o = pvOut(t, out);
+  if (o <= 0 || t < at) return null;
+  const cx = 540, cy = y + 400, R = 300;
+  const rk = prog(t, at, at + 1.2, easeInOut);
+  let cur = -1; ats.forEach((a, i) => { if (t >= a) cur = i; });
+  const ANG = [-90, 0, 90, 180];
+  // jeton : avance d'un quart à chaque étape, puis tourne en continu après la boucle
+  let ta = -90;
+  if (cur >= 0) ta = ANG[cur] + (cur > 0 ? 0 : 0);
+  if (cur >= 0 && t < ats[cur] + 0.7 && cur > 0) ta = lerp(ANG[cur - 1], ANG[cur], prog(t, ats[cur], ats[cur] + 0.7, easeInOut));
+  if (t >= loop) ta = 180 + (t - loop) * 140;
+  const prg = cur < 0 ? 0 : Math.min(1, (cur + (t >= loop ? 1 : prog(t, ats[cur], ats[cur] + 0.7, easeInOut))) / 4);
+  const lp = (d: number, r: number) => [cx + Math.cos((d * Math.PI) / 180) * r, cy + Math.sin((d * Math.PI) / 180) * r];
+  const [tx, ty] = lp(ta, R);
+  const objs = [(kk: number) => <PvLoupe t={t} />, (kk: number) => <PvClip t={t} k={kk} />, () => <PvMega t={t} />, (kk: number) => <PvGauge t={t} k={kk} />];
+  const hub = t >= loop ? null : cur;
+  const hk = cur >= 0 ? prog(t, ats[cur], ats[cur] + 0.5, easeOut) : 0;
+  return <div style={{position: 'absolute', inset: 0, zIndex: 8, opacity: o}}>
+    <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
+      <MqDefs /><PvDefs />
+      <circle cx={cx} cy={cy} r={R} fill="none" stroke="#E2E8F0" strokeWidth={26} opacity={rk} />
+      <circle cx={cx} cy={cy} r={R} fill="none" stroke="#CBD5E1" strokeWidth={4} strokeDasharray="4 18" pathLength={1000} opacity={rk} />
+      <circle cx={cx} cy={cy} r={R} fill="none" stroke="url(#pvBleu)" strokeWidth={18} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - prg} transform={`rotate(-90 ${cx} ${cy})`} />
+      {[0, 1, 2, 3].map((i) => { const [ax, ay] = lp(ANG[i] + 45, R); return <g key={i} transform={`translate(${ax} ${ay}) rotate(${ANG[i] + 45 + 90})`} opacity={rk}><path d="M -16 -14 L 12 0 L -16 14 Z" fill={cur > i || t >= loop ? AT_B : '#94A3B8'} /></g>; })}
+      <circle cx={tx} cy={ty} r={22} fill={AT_Y} opacity={cur >= 0 ? 0.35 : 0} filter="url(#mqFlou6)" />
+      <circle cx={tx} cy={ty} r={13} fill="#fff" stroke={AT_Y} strokeWidth={6} opacity={cur >= 0 ? 1 : 0} />
+      {steps.map(([, , , c], i) => {
+        const [nx, ny] = lp(ANG[i], R);
+        const on = t >= ats[i], me = cur === i && t < loop, kk = on ? Math.min(1.08, sp(t, ats[i], 9, 10)) : 0.0;
+        const nk = on ? prog(t, ats[i], ats[i] + 1.4, easeOut) : 0;
+        return <g key={i} transform={`translate(${nx} ${ny})`} opacity={rk}>
+          <ellipse cx={0} cy={112} rx={80} ry={12} fill="#000" opacity={0.22} filter="url(#mqFlou6)" />
+          <circle r={104} fill="#fff" stroke={on ? c : '#CBD5E1'} strokeWidth={me ? 14 : 9} filter="url(#mqOmbreDouce)" />
+          {me && <circle r={118} fill="none" stroke={c} strokeWidth={4} opacity={0.5 + 0.5 * Math.sin(t * 6)} />}
+          <g transform={`scale(${on ? kk * 1.05 : 0.8})`} opacity={on ? 1 : 0.25}>{objs[i](nk)}</g>
+          <g transform="translate(74 -74)"><circle r={26} fill={on ? c : '#CBD5E1'} stroke={NBK} strokeWidth={4} /><text y={10} textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontWeight={900} fontSize={28} fill="#fff">{i + 1}</text></g>
+        </g>;
+      })}
+    </svg>
+    <div style={{position: 'absolute', left: cx - 165, top: cy - 165, width: 330, height: 330, borderRadius: 165, background: '#fff', border: `6px solid ${NBK}`, boxShadow: `8px 8px 0 ${hub !== null && hub >= 0 ? steps[hub][3] : NAVY}`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: 26, opacity: rk, zIndex: 3}}>
+      {hub === null ? <>
+        <div style={{transform: `rotate(${(t - loop) * 140}deg)`}}><Ico n="RefreshCw" size={64} c={AT_B} /></div>
+        <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 30, color: INK, lineHeight: 1.1, marginTop: 10}}>{hubEnd}</div>
+      </> : hub < 0 ? <>
+        <Ico n="RefreshCw" size={70} c={AT_B} />
+        <div style={{fontFamily: MONO, fontWeight: 800, fontSize: 22, letterSpacing: 3, color: '#475569', marginTop: 10}}>UNE BOUCLE</div>
+        <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 30, color: INK}}>qui ne s'arrête jamais</div>
+      </> : <div style={{opacity: hk, transform: `translateY(${(1 - hk) * 20}px)`}}>
+        <div style={{fontFamily: MONO, fontWeight: 800, fontSize: 22, letterSpacing: 3, color: steps[hub][3]}}>ÉTAPE {hub + 1} / 4</div>
+        <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 44, color: INK, lineHeight: 1.05, margin: '6px 0'}}>{steps[hub][0]}</div>
+        <div style={{fontFamily: sansFont, fontWeight: 700, fontSize: 22, color: '#475569', lineHeight: 1.2}}>{steps[hub][1]}</div>
+        {extra && hub === 2 && t >= extra[0] && <div style={{display: 'inline-block', marginTop: 8, ...nb(AT_R, 3), borderColor: NBK, padding: '2px 12px', fontFamily: MONO, fontWeight: 800, fontSize: 18, color: '#fff', letterSpacing: 2}}>{extra[1]}</div>}
+      </div>}
+    </div>
+  </div>;
+};
+/* ═════════════ « Le préventeur » — mise en scène multi-styles (préfixe Pv) ═════════════
+ * Swiss typographic + grille cinétique, blueprint technique → morphing en objet réel, isométrie industrielle avec carte de chaleur
+ * scientifique, plaques 3D en vue éclatée, lumière volumétrique, éditorial de luxe, collage cinétique, transition liquide.
+ */
+const PV_RED = '#E4262C';
+/* grille cinétique suisse : colonnes et lignes qui se tracent, bloc rouge, titre aligné à gauche */
+const PvSwiss: React.FC<{y: number; at: number; lines: [number, string, boolean][]; out?: number}> = ({y, at, lines, out}) => {
+  const t = useT();
+  const o = pvOut(t, out);
+  if (o <= 0 || t < at) return null;
+  const g = prog(t, at, at + 0.9, easeOut);
+  return <div style={{position: 'absolute', inset: 0, zIndex: 9, opacity: o}}>
+    <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
+      {Array.from({length: 7}, (_, i) => <line key={'v' + i} x1={90 + i * 150} y1={y} x2={90 + i * 150} y2={y + 300 * g} stroke="#0b1930" strokeOpacity={0.12} strokeWidth={2} />)}
+      {Array.from({length: 4}, (_, i) => <line key={'h' + i} x1={90} y1={y + i * 90} x2={90 + 900 * g} y2={y + i * 90} stroke="#0b1930" strokeOpacity={0.12} strokeWidth={2} />)}
+      <rect x={90} y={y} width={22} height={270 * g} fill={PV_RED} />
+    </svg>
+    {lines.map(([a, txt, red], i) => {
+      if (t < a) return null;
+      const k = prog(t, a, a + 0.35, easeOut);
+      return <div key={i} style={{position: 'absolute', left: 136, top: y + i * 90, height: 90, overflow: 'hidden', display: 'flex', alignItems: 'center'}}>
+        <div style={{transform: `translateY(${(1 - k) * 90}px)`, fontFamily: sansFont, fontWeight: 900, fontSize: 80, letterSpacing: -2, color: red ? PV_RED : '#0b1930', lineHeight: 1}}>{txt}</div>
+      </div>;
+    })}
+    <div style={{position: 'absolute', left: 900, top: y + 8, fontFamily: MONO, fontWeight: 800, fontSize: 18, color: '#0b1930', opacity: g * 0.7, letterSpacing: 2}}>N°01</div>
+  </div>;
+};
+
+/* plan technique (blueprint) du casque : grille, tracé blanc qui se dessine, cotes et nomenclature ; balayé par un scanner qui révèle l'objet réel dessous */
+const PvBlueprint: React.FC<{cx: number; cy: number; at: number; morph: number; w?: number; h?: number}> = ({cx, cy, at, morph, w = 760, h = 440}) => {
+  const t = useT();
+  if (t < at || t > morph + 1.0) return null;
+  const d = prog(t, at + 0.2, at + 1.4, easeInOut), m = prog(t, morph, morph + 0.9, easeInOut);
+  const x0 = cx - w / 2, y0 = cy - h / 2;
+  const S = 1.25;
+  return <div style={{position: 'absolute', left: x0, top: y0, width: w, height: h, zIndex: 9, clipPath: `inset(0 0 0 ${m * 100}%)`, borderRadius: 18, overflow: 'hidden', border: `5px solid ${NBK}`}}>
+    <svg width={w} height={h} style={{position: 'absolute', left: 0, top: 0}}>
+      <rect width={w} height={h} fill="#0d3b8c" />
+      {Array.from({length: Math.ceil(w / 20)}, (_, i) => <line key={'a' + i} x1={i * 20} y1={0} x2={i * 20} y2={h} stroke="#fff" strokeOpacity={i % 5 ? 0.06 : 0.14} />)}
+      {Array.from({length: Math.ceil(h / 20)}, (_, i) => <line key={'b' + i} x1={0} y1={i * 20} x2={w} y2={i * 20} stroke="#fff" strokeOpacity={i % 5 ? 0.06 : 0.14} />)}
+      <g transform={`translate(${w / 2} ${h / 2 + 30}) scale(${S})`} fill="none" stroke="#fff" strokeWidth={2.2}>
+        <path d="M -165 40 C -165 -120 165 -120 165 40 Z" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - d} />
+        <path d="M -205 42 Q 0 96 205 42 Q 214 62 192 74 Q 0 124 -192 74 Q -214 62 -205 42 Z" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - d} />
+        <path d="M -30 -112 C -22 -60 -22 0 -26 40 M 26 40 C 22 0 22 -60 30 -112" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - d} />
+        <path d="M -110 -78 C -92 -40 -88 0 -90 40 M 110 -78 C 92 -40 88 0 90 40" strokeDasharray="6 6" opacity={d} />
+        <line x1={-165} y1={110} x2={165} y2={110} opacity={d} /><path d="M -165 104 L -165 116 M 165 104 L 165 116" opacity={d} />
+        <line x1={190} y1={-110} x2={190} y2={40} opacity={d} /><path d="M 184 -110 L 196 -110 M 184 40 L 196 40" opacity={d} />
+      </g>
+      {d > 0.6 && <g fontFamily="Arial, Helvetica, sans-serif" fontWeight={700} fontSize={15} fill="#fff" opacity={prog(t, at + 1.0, at + 1.4)}>
+        <text x={24} y={34} fontSize={14} letterSpacing={3}>PLAN TECHNIQUE · CASQUE DE PROTECTION</text>
+        <line x1={w / 2 - 60} y1={h / 2 - 80} x2={w / 2 - 210} y2={h / 2 - 150} stroke="#fff" /><text x={w / 2 - 330} y={h / 2 - 156}>CALOTTE</text>
+        <line x1={w / 2 + 30} y1={h / 2 - 100} x2={w / 2 + 170} y2={h / 2 - 160} stroke="#fff" /><text x={w / 2 + 176} y={h / 2 - 156}>NERVURE</text>
+        <line x1={w / 2 + 220} y1={h / 2 + 110} x2={w / 2 + 300} y2={h / 2 + 160} stroke="#fff" /><text x={w / 2 + 250} y={h / 2 + 180}>VISIÈRE</text>
+        <text x={w - 170} y={h - 20} fontSize={12} letterSpacing={2}>ÉCH. 1:5 · PLANCHE 01</text>
+      </g>}
+    </svg>
+    {m > 0 && m < 1 && <div style={{position: 'absolute', left: 0, top: 0, bottom: 0, width: 8, background: '#8ff3ff', boxShadow: '0 0 30px 10px rgba(143,243,255,0.8)'}} />}
+  </div>;
+};
+
+/* atelier isométrique : machines, rayonnage, fût ; radar qui balaie, carte de chaleur à lignes de niveau, épingles de risques */
+const PvIso: React.FC<{y: number; h: number; at: number; pins: [number, number, number, string, string, string][]; label?: string; sub?: string; out?: number}> = ({y, h, at, pins, label, sub, out}) => {
+  const t = useT();
+  const o = pvOut(t, out);
+  if (o <= 0 || t < at) return null;
+  const k = Math.min(1.03, sp(t, at, 9, 12)), bk = prog(t, at + 0.2, at + 1.4, easeOut);
+  const W = 960, cx = W / 2, cy = h * 0.44, s = 34;
+  const P = (x: number, yy: number, z = 0): [number, number] => [cx + (x - yy) * 0.866 * s, cy + (x + yy) * 0.5 * s - z * s];
+  const pts = (a: [number, number][]) => a.map(([px, py]) => `${px},${py}`).join(' ');
+  const box = (x: number, yy: number, z: number, w: number, d: number, hh: number, c: [string, string, string], key: string, rise = 1) => {
+    const H = hh * rise;
+    return <g key={key}>
+      <polygon points={pts([P(x, yy + d, z), P(x + w, yy + d, z), P(x + w, yy + d, z + H), P(x, yy + d, z + H)])} fill={c[1]} stroke="#0b1930" strokeOpacity={0.35} strokeWidth={1} />
+      <polygon points={pts([P(x + w, yy, z), P(x + w, yy + d, z), P(x + w, yy + d, z + H), P(x + w, yy, z + H)])} fill={c[2]} stroke="#0b1930" strokeOpacity={0.35} strokeWidth={1} />
+      <polygon points={pts([P(x, yy, z + H), P(x + w, yy, z + H), P(x + w, yy + d, z + H), P(x, yy + d, z + H)])} fill={c[0]} stroke="#0b1930" strokeOpacity={0.35} strokeWidth={1} />
+    </g>;
+  };
+  const GREY: [string, string, string] = ['#e8edf2', '#b9c3cc', '#8995a0'], BLUE: [string, string, string] = ['#7fa7f0', '#2f63c9', '#1b3f8a'], ORA: [string, string, string] = ['#ffd08a', '#f28c28', '#b5600f'], GRN: [string, string, string] = ['#9fe3b4', '#2fae5c', '#1b7a3e'];
+  const sweep = ((t - at) * 120) % 360;
+  const lk = label ? prog(t, at + 1.0, at + 1.5, easeOut) : 0;
+  return <div style={{position: 'absolute', left: 60, top: y, width: W, height: h, zIndex: 7, opacity: o, transform: `scale(${k})`, borderRadius: 22, overflow: 'hidden', border: `7px solid ${NBK}`, boxShadow: `9px 9px 0 ${AT_B}`, background: 'linear-gradient(180deg, #f4f7fb, #dfe6ee)'}}>
+    <svg width={W} height={h}>
+      <defs>
+        <radialGradient id="pvHeatR"><stop offset="0" stopColor="#ff2d2d" stopOpacity={0.75} /><stop offset="0.45" stopColor="#ff9a1f" stopOpacity={0.45} /><stop offset="1" stopColor="#ffe14d" stopOpacity={0} /></radialGradient>
+        <radialGradient id="pvHeatG"><stop offset="0" stopColor="#14a35a" stopOpacity={0.65} /><stop offset="0.5" stopColor="#6fd08c" stopOpacity={0.35} /><stop offset="1" stopColor="#bdf3cf" stopOpacity={0} /></radialGradient>
+        <linearGradient id="pvSweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#1f5bd8" stopOpacity={0} /><stop offset="1" stopColor="#1f5bd8" stopOpacity={0.35} /></linearGradient>
+      </defs>
+      {/* sol isométrique */}
+      <polygon points={pts([P(-6, -6), P(6, -6), P(6, 6), P(-6, 6)])} fill="#eef2f6" stroke="#9aa6b2" strokeWidth={2} opacity={bk} />
+      {Array.from({length: 13}, (_, i) => <g key={i} opacity={bk * 0.5}><line x1={P(-6 + i, -6)[0]} y1={P(-6 + i, -6)[1]} x2={P(-6 + i, 6)[0]} y2={P(-6 + i, 6)[1]} stroke="#c3ccd6" /><line x1={P(-6, -6 + i)[0]} y1={P(-6, -6 + i)[1]} x2={P(6, -6 + i)[0]} y2={P(6, -6 + i)[1]} stroke="#c3ccd6" /></g>)}
+      {/* allée de circulation */}
+      <polygon points={pts([P(-6, 0.4), P(6, 0.4), P(6, 1.6), P(-6, 1.6)])} fill={AT_Y} opacity={0.35 * bk} />
+      {/* carte de chaleur + lignes de niveau */}
+      {pins.map(([a, px, py, , , kind], i) => {
+        if (t < a) return null;
+        const hk = prog(t, a, a + 0.8, easeOut), [hx, hy] = P(px, py);
+        return <g key={'h' + i}>
+          <ellipse cx={hx} cy={hy} rx={170 * hk} ry={95 * hk} fill={kind === 'env' ? 'url(#pvHeatG)' : 'url(#pvHeatR)'} />
+          {[0.35, 0.6, 0.85].map((r, j) => <ellipse key={j} cx={hx} cy={hy} rx={170 * hk * r} ry={95 * hk * r} fill="none" stroke={kind === 'env' ? '#14a35a' : '#d7263d'} strokeOpacity={0.5} strokeWidth={1.5} strokeDasharray="5 5" />)}
+        </g>;
+      })}
+      {/* équipements */}
+      {box(-4.5, -4.5, 0, 3, 2, 2.2, BLUE, 'm1', bk)}
+      {box(-4.2, -4.2, 2.2 * bk, 1.2, 1, 0.8, GREY, 'm1b', bk)}
+      {box(2, -5, 0, 1.2, 4, 3.2, ORA, 'rack', bk)}
+      {box(3.4, -5, 0, 1.2, 4, 3.2, ORA, 'rack2', bk)}
+      {box(-5, 3, 0, 2.4, 2.4, 1.6, GREY, 'm2', bk)}
+      {box(2.5, 3, 0, 1, 1, 1.4, GRN, 'fut', bk)}
+      {box(4, 3.2, 0, 1, 1, 1.4, GRN, 'fut2', bk)}
+      {/* radar */}
+      <g transform={`translate(${P(0, 1)[0]} ${P(0, 1)[1]}) scale(1 0.58) rotate(${sweep})`} opacity={bk}>
+        <path d="M 0 0 L 330 0 A 330 330 0 0 1 233 233 Z" fill="url(#pvSweep)" />
+        <line x1={0} y1={0} x2={330} y2={0} stroke={AT_B} strokeWidth={3} />
+      </g>
+      <circle cx={P(0, 1)[0]} cy={P(0, 1)[1]} r={9} fill={AT_B} stroke="#fff" strokeWidth={3} opacity={bk} />
+      {/* épingles */}
+      {pins.map(([a, px, py, l, ic, kind], i) => {
+        if (t < a) return null;
+        const pk = Math.min(1.1, sp(t, a, 10, 9)), [hx, hy] = P(px, py, 0);
+        const c = kind === 'env' ? AT_G : AT_R;
+        return <g key={'p' + i} transform={`translate(${hx} ${hy - 70 * pk})`}>
+          <path d="M 0 60 L -14 28 A 26 26 0 1 1 14 28 Z" fill={c} stroke={NBK} strokeWidth={3} />
+          <circle cx={0} cy={10} r={14} fill="#fff" />
+          <foreignObject x={-11} y={-1} width={22} height={22}><Ico n={ic} size={22} c={c} /></foreignObject>
+          <g transform="translate(34 -18)"><rect x={0} y={-6} width={l.length * 13 + 24} height={36} rx={8} fill="#fff" stroke={NBK} strokeWidth={3} /><text x={12} y={18} fontFamily="Arial, Helvetica, sans-serif" fontWeight={900} fontSize={20} fill={c}>{l}</text></g>
+        </g>;
+      })}
+    </svg>
+    {label && <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, padding: '40px 24px 16px', background: 'linear-gradient(180deg, rgba(11,25,48,0), rgba(11,25,48,0.82))', opacity: lk}}>
+      {sub && <div style={{fontFamily: MONO, fontWeight: 800, fontSize: 20, letterSpacing: 3, color: AT_Y}}>{sub}</div>}
+      <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 38, color: '#fff', textShadow: `2px 2px 0 ${NBK}`}}>{label}</div>
+    </div>}
+  </div>;
+};
+
+/* plaques 3D en vue éclatée qui se rassemblent en un bloc (abstract corporate 3D) */
+const PvStack: React.FC<{y: number; at: number; ats: number[]; join: number; items: [string, string, string][]; out?: number}> = ({y, at, ats, join, items, out}) => {
+  const t = useT();
+  const o = pvOut(t, out);
+  if (o <= 0 || t < at) return null;
+  const cx = 540, s = 56;
+  const P = (x: number, yy: number, z: number): [number, number] => [cx + (x - yy) * 0.866 * s, (x + yy) * 0.5 * s - z * s];
+  const pts = (a: [number, number][]) => a.map(([px, py]) => `${px},${py}`).join(' ');
+  const jk = prog(t, join, join + 0.9, easeInOut);
+  const base = y + 690;
+  return <div style={{position: 'absolute', inset: 0, zIndex: 8, opacity: o}}>
+    <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
+      <MqDefs />
+      <ellipse cx={cx} cy={base + 40} rx={330} ry={46} fill="#000" opacity={0.25} filter="url(#mqOmbreSol)" />
+      {items.map(([, , c], i) => {
+        if (t < ats[i]) return null;
+        const k = Math.min(1, sp(t, ats[i], 9, 10));
+        const gap = lerp(2.6, 0.9, jk), z = i * gap, dx = (1 - k) * 9;
+        const W = 4.6, D = 4.6, H = 0.8;
+        const sh = (p: [number, number]): [number, number] => [p[0] + dx * s, p[1] + base];
+        const top = [P(-W / 2, -D / 2, z + H), P(W / 2, -D / 2, z + H), P(W / 2, D / 2, z + H), P(-W / 2, D / 2, z + H)].map(sh);
+        const left = [P(-W / 2, D / 2, z), P(W / 2, D / 2, z), P(W / 2, D / 2, z + H), P(-W / 2, D / 2, z + H)].map(sh);
+        const right = [P(W / 2, -D / 2, z), P(W / 2, D / 2, z), P(W / 2, D / 2, z + H), P(W / 2, -D / 2, z + H)].map(sh);
+        return <g key={i} opacity={k}>
+          <polygon points={pts(left)} fill={c} stroke={NBK} strokeWidth={2} />
+          <polygon points={pts(left)} fill="#000" opacity={0.18} />
+          <polygon points={pts(right)} fill={c} stroke={NBK} strokeWidth={2} />
+          <polygon points={pts(right)} fill="#000" opacity={0.38} />
+          <polygon points={pts(top)} fill={c} stroke={NBK} strokeWidth={2} />
+          <polygon points={pts(top)} fill="#fff" opacity={0.28} />
+          <line x1={top[0][0]} y1={top[0][1]} x2={top[1][0]} y2={top[1][1]} stroke="#fff" strokeWidth={3} opacity={0.6} />
+        </g>;
+      })}
+    </svg>
+    {items.map(([l, ic, c], i) => {
+      if (t < ats[i] + 0.2) return null;
+      const lk = prog(t, ats[i] + 0.2, ats[i] + 0.6, easeOut);
+      const gap = lerp(2.6, 0.9, jk), z = i * gap;
+      const ly = base + (0) - (z + 0.4) * s;
+      return <div key={i} style={{position: 'absolute', left: 650, top: ly - 26, opacity: lk, transform: `translateX(${(1 - lk) * 40}px)`, display: 'flex', alignItems: 'center', gap: 10, ...nb('#fff', 4), borderColor: NBK, boxShadow: `5px 5px 0 ${c}`, padding: '6px 14px', whiteSpace: 'nowrap', zIndex: 10}}>
+        <Ico n={ic} size={28} c={c} /><span style={{fontFamily: sansFont, fontWeight: 900, fontSize: 26, color: INK}}>{l}</span>
+      </div>;
+    })}
+    {jk > 0.9 && <div style={{position: 'absolute', left: 120, top: y + 40, opacity: prog(t, join + 0.8, join + 1.2), fontFamily: MONO, fontWeight: 800, fontSize: 22, letterSpacing: 4, color: '#475569'}}>VUE ÉCLATÉE → ASSEMBLÉE</div>}
+  </div>;
+};
+
+/* lumière volumétrique : faisceaux qui tournent lentement, poussière en suspension */
+const PvRays: React.FC<{cx: number; cy: number; at: number; c?: string; out?: number}> = ({cx, cy, at, c = '255,214,102', out}) => {
+  const t = useT();
+  const o = pvOut(t, out) * prog(t, at, at + 1.0);
+  if (o <= 0) return null;
+  return <div style={{position: 'absolute', inset: 0, zIndex: 6, opacity: o, overflow: 'hidden', pointerEvents: 'none'}}>
+    <div style={{position: 'absolute', left: cx - 700, top: cy - 700, width: 1400, height: 1400, borderRadius: '50%', background: `repeating-conic-gradient(from ${t * 8}deg, rgba(${c},0.30) 0deg 7deg, rgba(${c},0) 7deg 22deg)`, filter: 'blur(14px)', WebkitMaskImage: 'radial-gradient(circle, #000 15%, transparent 65%)', maskImage: 'radial-gradient(circle, #000 15%, transparent 65%)'}} />
+    <div style={{position: 'absolute', left: cx - 260, top: cy - 260, width: 520, height: 520, borderRadius: '50%', background: `radial-gradient(circle, rgba(${c},0.55), rgba(${c},0))`}} />
+    {Array.from({length: 26}, (_, i) => { const a = i * 137.5, r = 120 + ((i * 53) % 380); const x = cx + Math.cos((a * Math.PI) / 180 + t * 0.15) * r, yy = cy + Math.sin((a * Math.PI) / 180 + t * 0.15) * r * 0.8 - ((t * 20 + i * 30) % 120); return <div key={i} style={{position: 'absolute', left: x, top: yy, width: 4 + (i % 3) * 2, height: 4 + (i % 3) * 2, borderRadius: '50%', background: `rgba(${c},0.85)`, filter: 'blur(1px)'}} />; })}
+  </div>;
+};
+
+/* page éditoriale de luxe : numéro, filets fins, grand titre à mot doré en italique, photo verticale, légende */
+const PvEditorial: React.FC<{y: number; at: number; n: string; l1: string; l2: string; gold: string; cap: string; src: string; out?: number}> = ({y, at, n, l1, l2, gold, cap, src, out}) => {
+  const t = useT();
+  const o = pvOut(t, out);
+  if (o <= 0 || t < at) return null;
+  const r = prog(t, at, at + 0.8, easeInOut), k1 = prog(t, at + 0.3, at + 0.9, easeOut), k2 = prog(t, at + 0.6, at + 1.2, easeOut), pk = prog(t, at + 0.5, at + 1.4, easeOut);
+  return <div style={{position: 'absolute', left: 60, top: y, width: 960, height: 800, zIndex: 8, opacity: o, background: '#FBF8F1', border: '2px solid #1a1a1a', boxShadow: '0 30px 60px -30px rgba(0,0,0,0.45)'}}>
+    <div style={{position: 'absolute', left: 40, right: 40, top: 36, height: 2, background: '#1a1a1a', transform: `scaleX(${r})`, transformOrigin: 'left'}} />
+    <div style={{position: 'absolute', left: 40, top: 50, fontFamily: MONO, fontWeight: 700, fontSize: 18, letterSpacing: 6, color: '#8a7a55', opacity: r}}>CHAPITRE {n} · UNIVERSNORMES</div>
+    <div style={{position: 'absolute', left: 40, top: 110, width: 470, fontFamily: 'Cambria, Georgia, serif', fontWeight: 700, fontSize: 70, lineHeight: 1.02, color: '#111', opacity: k1, transform: `translateY(${(1 - k1) * 30}px)`}}>{l1}</div>
+    <div style={{position: 'absolute', left: 40, top: 186, width: 470, fontFamily: 'Cambria, Georgia, serif', fontWeight: 700, fontSize: 70, lineHeight: 1.02, color: '#111', opacity: k2, transform: `translateY(${(1 - k2) * 30}px)`}}>{l2} <span style={{fontStyle: 'italic', color: '#b08d3c'}}>{gold}</span></div>
+    <div style={{position: 'absolute', left: 40, top: 360, width: 440, height: 2, background: '#1a1a1a', transform: `scaleX(${k2})`, transformOrigin: 'left'}} />
+    <div style={{position: 'absolute', left: 40, top: 380, width: 440, fontFamily: 'Cambria, Georgia, serif', fontStyle: 'italic', fontSize: 28, lineHeight: 1.3, color: '#333', opacity: k2}}>{cap}</div>
+    <div style={{position: 'absolute', left: 30, top: 470, fontFamily: 'Cambria, Georgia, serif', fontStyle: 'italic', fontWeight: 700, fontSize: 260, lineHeight: 1, color: '#e9dcc0', opacity: k2}}>{n}</div>
+    <div style={{position: 'absolute', left: 540, top: 100, width: 380, height: 640, overflow: 'hidden', border: '2px solid #1a1a1a', clipPath: `inset(${(1 - pk) * 100}% 0 0 0)`}}>
+      <Img src={PH(src)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1.15 - pk * 0.08 + (t - at) * 0.004})`, filter: 'saturate(0.85) contrast(1.05)'}} />
+    </div>
+    <div style={{position: 'absolute', left: 540, top: 752, fontFamily: MONO, fontSize: 14, letterSpacing: 3, color: '#8a7a55', opacity: pk}}>FIG. 02 — SUR LE TERRAIN</div>
+  </div>;
+};
+
+/* collage cinétique : découpes photo scotchées qui tombent en rafale, lettres découpées de magazine */
+const PvCollage: React.FC<{y: number; at: number; items: [string, number, number, number, number][]; word: string; wordAt: number; out?: number}> = ({y, at, items, word, wordAt, out}) => {
+  const t = useT();
+  const o = pvOut(t, out);
+  if (o <= 0 || t < at) return null;
+  const COLS = ['#F6C700', '#1F5BD8', '#E4262C', '#14A35A', '#0b1930', '#F28C28', '#7A3EB1'];
+  return <div style={{position: 'absolute', inset: 0, zIndex: 8, opacity: o}}>
+    {items.map(([src, a, x, yy, rot], i) => {
+      if (t < a) return null;
+      const k = Math.min(1.05, sp(t, a, 9, 11));
+      return <div key={i} style={{position: 'absolute', left: x, top: y + yy, width: 360, height: 270, background: '#fff', padding: 12, boxShadow: '8px 14px 24px rgba(0,0,0,0.3)', transform: `rotate(${rot + (1 - k) * 25}deg) scale(${k})`, transformOrigin: 'center', zIndex: i}}>
+        <Img src={PH(src)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+        <div style={{position: 'absolute', left: '35%', top: -14, width: 110, height: 30, background: 'rgba(246,199,0,0.75)', transform: `rotate(${-rot * 1.5 - 4}deg)`}} />
+      </div>;
+    })}
+    {t >= wordAt && <div style={{position: 'absolute', left: 0, right: 0, top: y + 700, display: 'flex', justifyContent: 'center', gap: 6, zIndex: 20}}>
+      {word.split('').map((ch, i) => { const a = wordAt + i * 0.05, k = t >= a ? Math.min(1.1, sp(t, a, 11, 9)) : 0; const c = COLS[i % COLS.length]; return <div key={i} style={{minWidth: 62, height: 92, background: i % 3 === 1 ? '#fff' : c, border: `3px solid ${NBK}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: i % 2 ? 'Cambria, Georgia, serif' : sansFont, fontStyle: i % 4 === 2 ? 'italic' : 'normal', fontWeight: 900, fontSize: 64, color: i % 3 === 1 ? c : '#fff', transform: `rotate(${((i * 37) % 11) - 5}deg) scale(${k})`, boxShadow: '4px 6px 0 rgba(0,0,0,0.25)'}}>{ch}</div>; })}
+    </div>}
+  </div>;
+};
+
+/* transition liquide : gouttes qui fusionnent (filtre « goo ») et balaient l'écran, puis se retirent */
+const PvLiquid: React.FC<{at: number; c?: string; c2?: string}> = ({at, c = AT_B, c2 = NAVY}) => {
+  const t = useT();
+  const d = t - at;
+  if (d < -0.5 || d > 0.7) return null;
+  const p = prog(t, at - 0.5, at + 0.7, easeInOut);
+  const blobs = Array.from({length: 9}, (_, i) => {
+    const ph = i / 9, x = -300 + p * 1700 - Math.abs(Math.sin(i * 1.7)) * 400, yy = 200 + i * 200 + Math.sin(i * 2.3 + d * 4) * 60;
+    const r = 150 + 140 * Math.sin(Math.PI * Math.min(1, Math.max(0, p * 1.4 - ph * 0.3)));
+    return [x, yy, r] as [number, number, number];
+  });
+  return <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, zIndex: 60, pointerEvents: 'none'}}>
+    <defs><filter id="pvGoo"><feGaussianBlur in="SourceGraphic" stdDeviation="22" result="b" /><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -12" /></filter></defs>
+    <g filter="url(#pvGoo)">
+      {blobs.map(([x, yy, r], i) => <circle key={i} cx={x} cy={yy} r={r} fill={i % 2 ? c : c2} />)}
+      {blobs.map(([x, yy, r], i) => <circle key={'b' + i} cx={x - 260} cy={yy + 90} r={r * 0.8} fill={i % 2 ? c2 : c} />)}
+    </g>
+  </svg>;
+};
+
+/* mini courbe d'indicateurs (data-driven) : la courbe se trace, les points s'allument, valeur cible en pointillé */
+const PvSpark: React.FC<{x: number; y: number; w: number; h: number; at: number; c?: string}> = ({x, y, w, h, at, c = AT_G}) => {
+  const t = useT();
+  if (t < at) return null;
+  const d = prog(t, at, at + 1.4, easeInOut);
+  const vals = [0.2, 0.32, 0.28, 0.45, 0.52, 0.5, 0.66, 0.74, 0.86];
+  const P = vals.map((v, i) => [x + (i / (vals.length - 1)) * w, y + h - v * h]);
+  const path = P.map(([px, py], i) => `${i ? 'L' : 'M'} ${px} ${py}`).join(' ');
+  return <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, zIndex: 12, pointerEvents: 'none'}}>
+    <line x1={x} y1={y + h * 0.2} x2={x + w} y2={y + h * 0.2} stroke={c} strokeDasharray="6 6" strokeWidth={2} opacity={d} />
+    <path d={`${path} L ${x + w} ${y + h} L ${x} ${y + h} Z`} fill={c} opacity={0.12 * d} />
+    <path d={path} fill="none" stroke={c} strokeWidth={5} strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - d} />
+    {P.map(([px, py], i) => (i / (vals.length - 1) <= d ? <circle key={i} cx={px} cy={py} r={i === vals.length - 1 ? 8 : 5} fill="#fff" stroke={c} strokeWidth={3} /> : null))}
+  </svg>;
+};
+/* ═════════════ « 4 types de visages face aux risques » — visages semi-réalistes SVG animés (préfixe Fv) ═════════════
+ * Méthode du skill illustration-semi-realiste-svg : peau en dégradé radial, casque en plastique à reflet, gilet haute visibilité
+ * à bandes réfléchissantes, ombre portée floue, lumière en haut à gauche. Expressions animées (clignement, regard, sueur).
+ */
+type FvKind = 'negateur' | 'conformiste' | 'fataliste' | 'expert';
+const FV_HELM: Record<FvKind, [string, string, string]> = {negateur: ['#fff1a6', '#f5c518', '#8a6200'], conformiste: ['#ffd2a6', '#f28c28', '#8a4300'], fataliste: ['#a9c6ff', '#2f6fd8', '#0b2a70'], expert: ['#ffffff', '#e3e8ec', '#8a949c']};
+const FV_C: Record<FvKind, string> = {negateur: '#D7263D', conformiste: '#F28C28', fataliste: '#3A3F49', expert: '#7A3EB1'};
+const FV_RING: Record<FvKind, string> = {negateur: '#E5384F', conformiste: '#F59A3C', fataliste: '#4A8FE0', expert: '#9A5BE0'};
+/* visage = portrait photo détouré en médaillon, anneau lumineux de la couleur du profil */
+const FvFace: React.FC<{kind: FvKind; cx: number; cy: number; s?: number; at: number; out?: number; z?: number; focus?: boolean; goggles?: boolean}> = ({kind, cx, cy, s = 1, at, out, z = 8, focus, goggles}) => {
+  const t = useT();
+  const o = out !== undefined ? 1 - prog(t, out, out + 0.4, easeIn) : 1;
+  if (o <= 0 || t < at) return null;
+  const k = Math.min(1.05, sp(t, at, 9, 11)), d = t - at;
+  const R = 200 * s, ring = FV_RING[kind];
+  const zoom = 1.04 + 0.03 * Math.sin(d * 0.8);
+  const tilt = kind === 'negateur' ? -1.5 : kind === 'fataliste' ? 1.5 : 0;
+  const pulse = focus ? 0.5 + 0.5 * Math.abs(Math.sin(d * 3)) : 0;
+  return <div style={{position: 'absolute', left: cx - R, top: cy - 15 * s - R + (1 - Math.min(1, k)) * 60, width: 2 * R, height: 2 * R, zIndex: z, opacity: o, transform: `scale(${k}) rotate(${tilt}deg)`, pointerEvents: 'none'}}>
+    <div style={{position: 'absolute', inset: -R * 0.1, borderRadius: '50%', background: `radial-gradient(circle, ${ring}55 0%, transparent 70%)`, opacity: 0.6 + 0.4 * pulse}} />
+    <div style={{position: 'absolute', inset: 0, borderRadius: '50%', overflow: 'hidden', border: `${Math.max(3, 7 * s)}px solid ${ring}`, boxShadow: `0 0 ${18 + 26 * pulse}px ${ring}, 0 ${10 * s}px ${30 * s}px rgba(0,0,0,0.35)`, background: '#0b1730'}}>
+      <Img src={staticFile(`visages-risques/${kind}.jpg`)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${zoom})`, transformOrigin: '50% 40%', display: 'block'}} />
+      {goggles && <svg viewBox="-100 -100 200 200" style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}}>
+        <path d="M -52 -38 Q -52 -50 -38 -50 L 38 -50 Q 52 -50 52 -38 L 50 -24 Q 46 -14 30 -14 Q 14 -14 8 -24 L 0 -28 L -8 -24 Q -14 -14 -30 -14 Q -46 -14 -50 -24 Z" fill="rgba(190,225,255,0.38)" stroke="#1b2f5a" strokeWidth={3} />
+        <path d="M -44 -44 L -24 -44" stroke="#fff" strokeWidth={3} strokeLinecap="round" opacity={0.8} />
+        <path d="M -52 -36 L -70 -32 M 52 -36 L 70 -32" stroke="#1b2f5a" strokeWidth={4} />
+      </svg>}
     </div>
   </div>;
 };
 
-/* seuils du plan écrit : compteurs photo 400 h / 12 mois, « OU », tuile travaux dangereux */
-const PpSeuil: React.FC<{y: number; h400: number; m12: number; ou: number; dg: number; out?: number}> = ({y, h400, m12, ou, dg, out}) => {
+/* carte d'identité d'un profil : numéro géant, visage, nom qui s'écrit, sous-titre */
+const FvId: React.FC<{n: number; kind: FvKind; name: string; sub: string; at: number; y?: number; out?: number}> = ({n, kind, name, sub, at, y = 470, out}) => {
   const t = useT();
-  const o = oxOut(t, out);
-  if (o <= 0 || t < h400 - 0.1) return null;
-  const tile = (x: number, a: number, n: number, unit: string, src: string, c: string) => {
+  const o = out !== undefined ? 1 - prog(t, out, out + 0.4, easeIn) : 1;
+  if (o <= 0 || t < at) return null;
+  const c = FV_C[kind], k = prog(t, at + 0.3, at + 0.8, easeOut), nk = Math.min(1.08, sp(t, at, 9, 10));
+  const nn = Math.round(name.length * prog(t, at + 0.5, at + 1.3));
+  return <div style={{position: 'absolute', inset: 0, zIndex: 9, opacity: o}}>
+    <div style={{position: 'absolute', left: 70, top: y - 20, fontFamily: sansFont, fontWeight: 900, fontSize: 330, lineHeight: 1, color: 'transparent', WebkitTextStroke: `8px ${c}`, transform: `scale(${nk})`, transformOrigin: 'left top', opacity: 0.9}}>{n}</div>
+    <FvFace kind={kind} cx={320} cy={y + 260} s={0.85} at={at + 0.15} z={10} />
+    <div style={{position: 'absolute', left: 520, top: y + 70, width: 480, opacity: k, transform: `translateX(${(1 - k) * 60}px)`}}>
+      <div style={{display: 'inline-block', ...nb(c, 4), borderColor: NBK, padding: '4px 14px', fontFamily: MONO, fontWeight: 800, fontSize: 20, letterSpacing: 3, color: '#fff'}}>PROFIL {n} / 4</div>
+      <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 58, color: INK, lineHeight: 1.04, marginTop: 14}}>{name.slice(0, nn)}<span style={{opacity: nn < name.length ? 1 : 0, color: c}}>|</span></div>
+      <div style={{height: 6, width: `${k * 100}%`, background: c, borderRadius: 3, margin: '14px 0'}} />
+      <div style={{fontFamily: sansFont, fontWeight: 800, fontSize: 32, color: '#475569'}}>{sub}</div>
+    </div>
+  </div>;
+};
+
+/* bulle de pensée : la phrase type du profil, guillemets, mot-clé surligné */
+const FvQuote: React.FC<{x: number; y: number; w: number; at: number; text: string; hl: string; c: string; out?: number; tail?: 'l' | 'r'; fs?: number}> = ({x, y, w, at, text, hl, c, out, tail = 'l', fs = 38}) => {
+  const t = useT();
+  const o = out !== undefined ? 1 - prog(t, out, out + 0.4, easeIn) : 1;
+  if (o <= 0 || t < at) return null;
+  const k = Math.min(1.04, sp(t, at, 9, 11));
+  const n = Math.round(text.length * prog(t, at + 0.2, at + 0.2 + text.length * 0.035));
+  const shown = text.slice(0, n), i = shown.indexOf(hl);
+  return <div style={{position: 'absolute', left: x, top: y, width: w, zIndex: 11, opacity: o, transform: `scale(${k})`, transformOrigin: tail === 'l' ? 'left bottom' : 'right bottom'}}>
+    <div style={{...nb('#fff', 6), borderColor: NBK, boxShadow: `10px 10px 0 ${c}`, padding: fs < 34 ? '16px 24px' : '26px 30px', position: 'relative'}}>
+      <div style={{position: 'absolute', left: 14, top: -18, fontFamily: 'Cambria, Georgia, serif', fontSize: 110, color: c, lineHeight: 1}}>“</div>
+      <div style={{fontFamily: sansFont, fontWeight: 800, fontSize: fs, color: INK, lineHeight: 1.25, paddingLeft: 30}}>{i < 0 ? shown : <>{shown.slice(0, i)}<span style={{background: `linear-gradient(transparent 55%, ${AT_Y} 55%)`}}>{shown.slice(i, i + hl.length)}</span>{shown.slice(i + hl.length)}</>}</div>
+      <div style={{position: 'absolute', [tail === 'l' ? 'left' : 'right']: 70, bottom: -30, width: 0, height: 0, borderLeft: '22px solid transparent', borderRight: '22px solid transparent', borderTop: `30px solid ${NBK}`}} />
+    </div>
+  </div>;
+};
+/* ═════════════ « 4 types de visages » — rubalise qui se déroule (transitions), compositions de visages ═════════════ */
+/* RUBALISE — rouleau rouge et blanc semi-réaliste qui traverse l'écran en tournant et déroule le ruban derrière lui */
+const Rubalise: React.FC<{at: number; x0?: number; y0?: number; x1?: number; y1?: number; W?: number; dur?: number; hold?: number; R0?: number; z?: number}> = ({at, x0 = -260, y0 = 1560, x1 = 1340, y1 = 420, W = 230, dur = 0.95, hold = 0.35, R0 = 110, z = 66}) => {
+  const t = useT();
+  const d = t - at;
+  if (d < 0 || d > dur + hold + 0.45) return null;
+  const p = prog(t, at, at + dur, easeInOut);
+  const lift = prog(t, at + dur + hold, at + dur + hold + 0.45, easeIn);
+  const L = Math.hypot(x1 - x0, y1 - y0), th = (Math.atan2(y1 - y0, x1 - x0) * 180) / Math.PI;
+  const cx = L * p, R = R0 * (1 - 0.18 * p), spin = (L * p) / R * (180 / Math.PI);
+  const id = `rb${Math.round(at * 100)}`;
+  const st = 60;
+  return <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, zIndex: z, pointerEvents: 'none', opacity: 1 - lift}}>
+    <defs>
+      <pattern id={`${id}s`} width={st * 2} height={st * 2} patternUnits="userSpaceOnUse" patternTransform={`rotate(-40) translate(${0} 0)`}><rect width={st * 2} height={st * 2} fill="#f7f4f2" /><rect width={st} height={st * 2} fill="#e3141b" /></pattern>
+      <pattern id={`${id}r`} width={st * 2} height={st * 2} patternUnits="userSpaceOnUse" patternTransform={`rotate(-40) translate(${-spin * 0.9} 0)`}><rect width={st * 2} height={st * 2} fill="#f7f4f2" /><rect width={st} height={st * 2} fill="#e3141b" /></pattern>
+      <linearGradient id={`${id}g`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.45" /><stop offset="0.25" stopColor="#fff" stopOpacity="0.05" /><stop offset="0.8" stopColor="#000" stopOpacity="0.06" /><stop offset="1" stopColor="#000" stopOpacity="0.28" /></linearGradient>
+      <linearGradient id={`${id}c`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#000" stopOpacity="0.45" /><stop offset="0.25" stopColor="#fff" stopOpacity="0.35" /><stop offset="0.5" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.5" /></linearGradient>
+      <radialGradient id={`${id}k`} cx="0.5" cy="0.5" r="0.5"><stop offset="0.55" stopColor="#c99a6b" /><stop offset="0.8" stopColor="#a87949" /><stop offset="1" stopColor="#7d5430" /></radialGradient>
+      <filter id={`${id}f`} x="-10%" y="-40%" width="120%" height="180%"><feDropShadow dx="6" dy="14" stdDeviation="10" floodColor="#000" floodOpacity="0.32" /></filter>
+    </defs>
+    <g transform={`translate(${x0} ${y0}) rotate(${th}) translate(0 ${lift * -260})`}>
+      {/* ruban déroulé, avec légers plis */}
+      <g filter={`url(#${id}f)`}>
+        <path d={`M 0 ${-W / 2} L ${cx} ${-W / 2} L ${cx} ${W / 2} L 0 ${W / 2} Z`} fill={`url(#${id}s)`} />
+        <path d={`M 0 ${-W / 2} L ${cx} ${-W / 2} L ${cx} ${W / 2} L 0 ${W / 2} Z`} fill={`url(#${id}g)`} />
+        {Array.from({length: Math.floor(cx / 260)}, (_, i) => <path key={i} d={`M ${130 + i * 260} ${-W / 2} q 14 ${W / 2} 0 ${W}`} stroke="#000" strokeOpacity={0.08} strokeWidth={10} fill="none" />)}
+        <path d={`M 0 ${-W / 2 + 3} L ${cx} ${-W / 2 + 3}`} stroke="#fff" strokeOpacity={0.7} strokeWidth={3} />
+      </g>
+      {/* rouleau : corps cylindrique (axe = largeur du ruban), tranche supérieure avec couches et mandrin carton */}
+      {p < 1 && <g transform={`translate(${cx} 0)`} filter={`url(#${id}f)`}>
+        <rect x={-R} y={-W / 2} width={2 * R} height={W} fill={`url(#${id}r)`} />
+        <rect x={-R} y={-W / 2} width={2 * R} height={W} fill={`url(#${id}c)`} />
+        <ellipse cx={0} cy={W / 2} rx={R} ry={R * 0.34} fill={`url(#${id}r)`} />
+        <ellipse cx={0} cy={W / 2} rx={R} ry={R * 0.34} fill="#000" opacity={0.25} />
+        <ellipse cx={0} cy={-W / 2} rx={R} ry={R * 0.34} fill="#f3e6e4" stroke="#c9b3ae" strokeWidth={2} />
+        {[0.9, 0.8, 0.72].map((q, i) => <ellipse key={i} cx={0} cy={-W / 2} rx={R * q} ry={R * 0.34 * q} fill="none" stroke={i % 2 ? '#e3141b' : '#d9c4bf'} strokeOpacity={0.5} strokeWidth={2} />)}
+        <ellipse cx={0} cy={-W / 2} rx={R * 0.62} ry={R * 0.34 * 0.62} fill={`url(#${id}k)`} />
+        <ellipse cx={0} cy={-W / 2} rx={R * 0.5} ry={R * 0.34 * 0.5} fill="#e9eef2" />
+        <ellipse cx={-R * 0.1} cy={-W / 2 + 3} rx={R * 0.38} ry={R * 0.1} fill="#cfd7de" />
+        <rect x={-R * 0.6} y={-W / 2 + 8} width={R * 0.2} height={W - 20} fill="#fff" opacity={0.35} />
+      </g>}
+    </g>
+  </svg>;
+};
+/* transitions de partie : grand ruban en diagonale montante */
+const RubaliseFX: React.FC<{times: number[]}> = ({times}) => <>{times.map((a, i) => <Rubalise key={a} at={a} x0={i % 2 ? 1340 : -260} y0={i % 2 ? 1500 : 1560} x1={i % 2 ? -260 : 1340} y1={i % 2 ? 380 : 420} />)}</>;
+/* transitions internes : ruban plus fin et plus rapide, trajectoires variées */
+const RubaliseWipes: React.FC<{ts: number[]}> = ({ts}) => <>{ts.map((a, i) => {
+  const v = i % 3;
+  const [x0, y0, x1, y1] = v === 0 ? [-220, 1300, 1300, 700] : v === 1 ? [1300, 640, -220, 1180] : [-220, 760, 1300, 1080];
+  return <Rubalise key={a} at={a - 0.55} x0={x0} y0={y0} x1={x1} y1={y1} W={130} R0={70} dur={0.6} hold={0.12} z={62} />;
+})}</>;
+
+/* liste : visage + carte texte, une ligne par attitude */
+const FvList: React.FC<{y: number; rows: [number, FvKind, string][]; out?: number}> = ({y, rows, out}) => {
+  const t = useT();
+  return <>{rows.map(([a, kind, l], i) => {
     if (t < a) return null;
-    const k = Math.min(1.05, sp(t, a, 9, 11)), v = Math.round(n * prog(t, a + 0.05, a + 1.1, easeOut));
-    return <div style={{position: 'absolute', left: x, top: y, width: 450, height: 360, borderRadius: 22, overflow: 'hidden', border: `7px solid ${NBK}`, boxShadow: `9px 9px 0 ${c}`, transform: `scale(${k})`}}>
-      <Img src={PH(src)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1.15 - (t - a) * 0.01})`, filter: 'saturate(0.8)'}} />
-      <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(11,25,48,0.35), rgba(11,25,48,0.88))'}} />
-      <div style={{position: 'absolute', left: 0, right: 0, top: 70, textAlign: 'center', fontFamily: sansFont, fontWeight: 900, fontSize: 170, lineHeight: 1, color: '#fff', textShadow: `6px 6px 0 ${c}`}}>{v}</div>
-      <div style={{position: 'absolute', left: 0, right: 0, bottom: 40, textAlign: 'center', fontFamily: MONO, fontWeight: 800, fontSize: 40, letterSpacing: 8, color: AT_Y}}>{unit}</div>
+    const k = prog(t, a + 0.1, a + 0.5, easeOut), yy = y + i * 200;
+    return <React.Fragment key={i}>
+      <FvFace kind={kind} cx={190} cy={yy + 70} s={0.5} at={a} out={out} z={9} />
+      <div style={{position: 'absolute', left: 330, top: yy + 20, width: 660, ...nb('#fff', 5), borderColor: NBK, boxShadow: `7px 7px 0 ${FV_C[kind]}`, padding: '18px 24px', opacity: k * (out !== undefined ? 1 - prog(t, out, out + 0.4) : 1), transform: `translateX(${(1 - k) * 60}px)`, zIndex: 9}}>
+        <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 32, color: INK, lineHeight: 1.15}}>{l}</div>
+      </div>
+    </React.Fragment>;
+  })}</>;
+};
+
+/* grille 2 × 2 des quatre visages, noms, focus qui circule au rythme de la voix */
+const FV_NAMES: [FvKind, string][] = [['negateur', 'Le négateur'], ['conformiste', 'Le conformiste'], ['fataliste', 'Le fataliste'], ['expert', "L'expert inconscient"]];
+const FvGrid: React.FC<{y: number; ats: number[]; focus?: number[]; out?: number; s?: number}> = ({y, ats, focus = [], out, s = 0.62}) => {
+  const t = useT();
+  let f = -1; focus.forEach((a, i) => { if (t >= a) f = i; });
+  return <>{FV_NAMES.map(([kind, name], i) => {
+    if (t < ats[i]) return null;
+    const cx = i % 2 ? 790 : 290, cy = y + 170 + Math.floor(i / 2) * 400, me = f === i;
+    const lk = prog(t, ats[i] + 0.2, ats[i] + 0.5, easeOut), o = out !== undefined ? 1 - prog(t, out, out + 0.4) : 1;
+    return <React.Fragment key={i}>
+      <div style={{position: 'absolute', left: cx - 220, top: cy - 170, width: 440, height: 370, borderRadius: 26, background: me ? `${FV_C[kind]}22` : 'transparent', border: me ? `5px solid ${FV_C[kind]}` : '5px solid transparent', opacity: o, zIndex: 7}} />
+      <FvFace kind={kind} cx={cx} cy={cy} s={s * (me ? 1.08 : 1)} at={ats[i]} out={out} z={8} focus={me} />
+      <div style={{position: 'absolute', left: cx - 200, top: cy + 140, width: 400, textAlign: 'center', opacity: lk * o, zIndex: 9}}>
+        <span style={{...nb(me ? FV_C[kind] : '#fff', 4), borderColor: NBK, padding: '6px 16px', fontFamily: sansFont, fontWeight: 900, fontSize: 28, color: me ? '#fff' : INK, whiteSpace: 'nowrap'}}>{name}</span>
+      </div>
+    </React.Fragment>;
+  })}</>;
+};
+
+/* deux scènes : responsable présent → lunettes portées ; absent → lunettes retirées */
+const FvSplit: React.FC<{y: number; a: number; b: number; out?: number}> = ({y, a, b, out}) => {
+  const t = useT();
+  const o = out !== undefined ? 1 - prog(t, out, out + 0.4) : 1;
+  if (t < a || o <= 0) return null;
+  const card = (x: number, at: number, ok: boolean, title: string, sub: string) => {
+    if (t < at) return null;
+    const k = Math.min(1.04, sp(t, at, 9, 11));
+    return <div style={{position: 'absolute', left: x, top: y, width: 450, height: 740, ...nb(ok ? '#F0FBF4' : '#FDF0F1', 6), borderColor: NBK, boxShadow: `9px 9px 0 ${ok ? AT_G : AT_R}`, transform: `scale(${k})`, zIndex: 7, opacity: o}}>
+      <div style={{position: 'absolute', left: 24, top: 20, display: 'flex', alignItems: 'center', gap: 10, fontFamily: MONO, fontWeight: 800, fontSize: 20, letterSpacing: 2, color: ok ? AT_G : AT_R}}><Ico n={ok ? 'Eye' : 'EyeOff'} size={28} c={ok ? AT_G : AT_R} />{title}</div>
+      <div style={{position: 'absolute', left: 24, right: 24, bottom: 24, fontFamily: sansFont, fontWeight: 900, fontSize: 32, color: INK, lineHeight: 1.15}}>{sub}</div>
+      <div style={{position: 'absolute', right: 20, top: 70, width: 64, height: 64, borderRadius: 32, background: ok ? AT_G : AT_R, border: `4px solid ${NBK}`, display: 'flex', alignItems: 'center', justifyContent: 'center'}}><Ico n={ok ? 'CircleCheck' : 'CircleX'} size={40} c="#fff" /></div>
     </div>;
   };
-  const sk = t >= m12 - 0.3 ? prog(t, m12 - 0.3, m12, easeOut) : 0;
-  const ok = t >= ou ? Math.min(1.1, sp(t, ou, 10, 9)) : 0, dk = t >= dg ? Math.min(1.04, sp(t, dg, 9, 11)) : 0;
-  return <div style={{position: 'absolute', inset: 0, zIndex: 8, opacity: o}}>
-    {tile(60, h400, 400, 'HEURES', OX.pointage, AT_O)}
-    {tile(570, m12, 12, 'MOIS', OX.chantier, AT_B)}
-    {sk > 0 && <div style={{position: 'absolute', left: 540 - 46, top: y + 180 - 46, width: 92, height: 92, borderRadius: 46, background: AT_Y, border: `5px solid ${NBK}`, zIndex: 3, transform: `scale(${sk})`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: sansFont, fontWeight: 900, fontSize: 34, color: NBK}}>sur</div>}
-    {ok > 0 && <div style={{position: 'absolute', left: 540 - 60, top: y + 395, width: 120, height: 84, ...nb(NBK, 5), transform: `scale(${ok})`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: sansFont, fontWeight: 900, fontSize: 46, color: AT_Y}}>OU</div>}
-    {dk > 0 && <div style={{position: 'absolute', left: 60, top: y + 510, width: 960, height: 180, ...nb(AT_R, 7), borderColor: NBK, boxShadow: `9px 9px 0 ${NBK}`, overflow: 'hidden', transform: `scale(${dk})`, display: 'flex', alignItems: 'center', gap: 24, padding: '0 30px'}}>
-      <div style={{position: 'absolute', inset: 0, background: `repeating-linear-gradient(-45deg, rgba(0,0,0,0.12) 0 22px, rgba(0,0,0,0) 22px 44px)`, transform: `translateX(${((t - dg) * 40) % 62}px)`}} />
-      <div style={{position: 'relative', width: 120, height: 120, borderRadius: 60, background: AT_Y, border: `5px solid ${NBK}`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, transform: `rotate(${Math.sin((t - dg) * 5) * 5}deg)`}}><Ico n="TriangleAlert" size={70} c={NBK} /></div>
-      <div style={{position: 'relative'}}><div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 62, color: '#fff', textShadow: `3px 3px 0 ${NBK}`, lineHeight: 1}}>Travaux dangereux</div><div style={{fontFamily: MONO, fontWeight: 700, fontSize: 22, color: '#fff', marginTop: 8}}>quelle que soit la durée de l'opération</div></div>
-    </div>}
-  </div>;
-};
-
-/* le piège du « zéro accident » : panneau affiché en surface, situations dangereuses cachées sous la ligne d'eau */
-const PpZero: React.FC<{y: number; at: number; under: number; hz: number[]; lab: number; out?: number}> = ({y, at, under, hz, lab, out}) => {
-  const t = useT();
-  const o = oxOut(t, out);
-  if (o <= 0 || t < at) return null;
-  const k = Math.min(1.03, sp(t, at, 9, 12)), zk = prog(t, at + 0.5, at + 1.4, easeOut);
-  const uk = t >= under ? prog(t, under, under + 0.7, easeOut) : 0;
-  const W = 420, H = 400;
-  const pos: [number, number][] = [[150, 110], [380, 230], [620, 120], [820, 250], [260, 300]];
-  return <div style={{position: 'absolute', inset: 0, zIndex: 8, opacity: o}}>
-    <div style={{position: 'absolute', left: 60, top: y, width: 960, height: W, borderRadius: 22, overflow: 'hidden', border: `7px solid ${NBK}`, boxShadow: `9px 9px 0 ${AT_G}`, transform: `scale(${k})`}}>
-      <Img src={PH(OX.panneau)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1.1 + (t - at) * 0.004})`}} />
-      <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(11,25,48,0.82) 0%, rgba(11,25,48,0.2) 70%)'}} />
-      <div style={{position: 'absolute', left: 40, top: 70, opacity: zk, transform: `translateY(${(1 - zk) * 40}px)`}}>
-        <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 190, lineHeight: 0.9, color: '#fff', textShadow: `6px 6px 0 ${AT_G}`}}>0</div>
-        <div style={{fontFamily: MONO, fontWeight: 800, fontSize: 42, letterSpacing: 6, color: '#9BE3C4'}}>ACCIDENT</div>
-      </div>
-    </div>
-    <svg width={1080} height={80} style={{position: 'absolute', left: 0, top: y + W - 10, zIndex: 3, opacity: uk}}>
-      <path d={`M 60 40 ${Array.from({length: 24}, (_, i) => `Q ${60 + i * 40 + 20} ${40 + (i % 2 ? 16 : -16) * Math.sin(t * 3 + i)} ${60 + (i + 1) * 40} 40`).join(' ')}`} fill="none" stroke={AT_B} strokeWidth={8} strokeLinecap="round" />
-    </svg>
-    {uk > 0 && <div style={{position: 'absolute', left: 60, top: y + W + 30, width: 960, height: H, borderRadius: 22, overflow: 'hidden', border: `7px solid ${NBK}`, background: 'linear-gradient(180deg, #123A6B, #0B1930)', opacity: uk, transform: `translateY(${(1 - uk) * 40}px)`}}>
-      <div style={{position: 'absolute', left: 24, top: 18, fontFamily: MONO, fontWeight: 800, fontSize: 20, letterSpacing: 3, color: '#9EC5FF'}}>SOUS LA SURFACE</div>
-      {hz.map((a, i) => {
-        if (t < a) return null;
-        const kk = Math.min(1.12, sp(t, a, 10, 9)), [x, yy] = pos[i % pos.length];
-        return <div key={i} style={{position: 'absolute', left: x - 50, top: yy - 50, width: 100, height: 100, borderRadius: 24, background: AT_R, border: `5px solid ${NBK}`, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${kk}) rotate(${Math.sin(t * 2 + i) * 6}deg)`, boxShadow: `0 0 ${20 + 10 * Math.sin(t * 4 + i)}px rgba(215,38,61,0.8)`}}><Ico n="TriangleAlert" size={56} c="#fff" /></div>;
-      })}
-      {t >= lab && <div style={{position: 'absolute', left: 0, right: 0, bottom: 22, textAlign: 'center', opacity: prog(t, lab, lab + 0.4)}}><span style={{...nb('#fff', 4), borderColor: NBK, padding: '6px 18px', fontFamily: sansFont, fontWeight: 900, fontSize: 30, color: AT_R}}>Des situations dangereuses non maîtrisées</span></div>}
-    </div>}
-  </div>;
-};
-/* ═════════════ scènes ═════════════ */
-const PpIntro: React.FC = () => <>
-  <Floaters icons={['FileText', 'HardHat', 'Factory', 'Handshake', 'ShieldCheck', 'RefreshCw']} a={0.3} b={40.3} c={NAVY} />
-  <IxWipes ts={[9.0, 21.7, 27.5]} c={AT_B} />
-  <CamWin a={0.3} b={8.9} punch={[2.8, 4.4, 6.0]}>
-    <OxCine src={OX.signe} x={60} y={470} w={960} h={540} at={0.4} label="Rédigé et signé par les deux entreprises" sub="LE PLAN DE PRÉVENTION" c={NAVY} />
-    <QdChips items={[[2.8, 300, 1110, 'Entreprise extérieure', AT_O, 'HardHat'], [3.9, 780, 1110, 'Entreprise utilisatrice', AT_B, 'Factory']]} fs={28} />
-    <PopChip x={540} y={1225} at={5.6} l="Et hop : rangé dans les dossiers QHSE" c={NAVY} ic="FolderClosed" fs={28} />
-  </CamWin>
-  <CamWin a={9.0} b={21.6} punch={[12.4, 15.2, 20.2]}>
-    <IxStrike x={540} y={510} at={12.0} s={15.2} l="Une simple formalité administrative" ic="FileText" fs={32} />
-    <OxDepth src={OX.range} x={60} y={660} w={960} h={520} at={16.0} label="Un bout de papier qu'on classe après signature" c={AT_R} />
-    <Stamp2 x={760} y={1150} at={20.2} l="ABSOLUMENT PAS" c={AT_R} fs={52} rot={-6} />
-  </CamWin>
-  <CamWin a={21.7} b={27.4} punch={[23.0, 25.4]}>
-    <OxCine src={OX.ingchantier} x={60} y={470} w={960} h={600} at={21.8} label="Un plan de prévention vraiment efficace" c={AT_G} />
-    <IxStrike x={540} y={1180} at={24.0} s={25.9} l="Un document signé au bas d'une page" ic="FileText" fs={28} />
-  </CamWin>
-  <CamWin a={27.5} b={40.3} push={0.008} punch={[28.0, 30.3, 31.7, 33.0, 36.3]}>
-    <K6.KineticWord x={0} y={470} w={1080} at={27.6} text="UN OUTIL DYNAMIQUE" fs={86} under={`${AT_B}55`} ff={sansFont} />
-    <PpCycle y={600} ats={[30.3, 31.7, 33.0]} hub={33.9} items={[[OX.reunion, '1 · Organiser', AT_B], [OX.coord, '2 · Coordonner', AT_O], [OX.terrain, '3 · Maîtriser', AT_G]]} />
-  </CamWin>
-</>;
-
-const PpS1: React.FC = () => <>
-  <Floaters icons={['Factory', 'Users', 'Scale', 'Clock', 'TriangleAlert', 'HardHat']} a={40.4} b={117.4} c={AT_B} />
-  <IxWipes ts={[47.9, 60.1, 63.8, 81.2, 88.0, 108.0]} c={AT_B} />
-  <CamWin a={40.4} b={47.8} punch={[42.6, 45.7]}>
-    <OxHead n={1} kicker="PARTIE 1 / 5" at={40.5} name="Pourquoi un plan de prévention ?" sub="Le but initial du document" src={OX.reunion} c={AT_B} />
-    <OxCine src={OX.docs} x={60} y={830} w={960} h={470} at={43.2} c={AT_B} />
-  </CamWin>
-  <CamWin a={47.9} b={60.0} punch={[49.6, 53.6, 56.4, 57.9]}>
-    <OxCine src={OX.maint} x={60} y={470} w={960} h={540} at={48.0} label="Une entreprise extérieure réalise des travaux" sub="SA FONCTION PREMIÈRE" c={AT_O} />
-    <QdChips items={[[56.4, 300, 1110, 'Ses propres risques', AT_O, 'HardHat'], [57.9, 780, 1110, 'Ceux du site existant', AT_R, 'Factory']]} fs={28} />
-  </CamWin>
-  <CamWin a={60.1} b={63.7} punch={[62.7]}>
-    <K6.KineticWord x={0} y={480} w={1080} at={60.3} text="COACTIVITÉ" fs={120} under={`${AT_R}55`} ff={sansFont} />
-    <OxDepth src={OX.coactiv} x={60} y={680} w={960} h={560} at={61.0} label="Les risques liés à la coactivité" c={AT_R} />
-  </CamWin>
-  <CamWin a={63.8} b={81.1} push={0.008} punch={[65.8, 69.7, 73.9, 75.5, 76.6, 77.8, 79.2]}>
-    <PopChip x={540} y={480} at={64.0} l="Exemple : l'industrie agroalimentaire" c={NAVY} ic="Factory" fs={28} />
-    <OxCine src={OX.agro} x={60} y={560} w={960} h={480} at={65.2} label="Maintenance sur une installation de production" sub="L'USINE CONTINUE DE TOURNER" c={AT_O} />
-    <QdChips items={[[75.5, 300, 1110, 'Les opérateurs circulent', AT_B, 'Users'], [76.6, 780, 1110, 'Les machines fonctionnent', AT_O, 'Cog'], [77.8, 300, 1220, 'On manipule des produits', AT_V, 'Package'], [79.2, 780, 1220, 'Le nettoyage se poursuit', AT_T, 'Droplets']]} fs={24} />
-  </CamWin>
-  <CamWin a={81.2} b={87.9} push={0} punch={[83.2, 84.4, 86.6]}>
-    <OxBridge a={[OX.atelier, 'Équipes internes', 83.0]} b={[OX.pointage, 'Intervenants extérieurs', 84.4]} y={520} h={560} draw={[84.8, 85.9]} />
-    <Stamp2 x={540} y={1200} at={86.6} l="DANGER SÉVÈRE" c={AT_R} fs={56} rot={-5} />
-  </CamWin>
-  <CamWin a={88.0} b={107.9} push={0.006} punch={[90.1, 95.6, 97.6, 101.7, 103.9, 107.0]}>
-    <PpLaw y={480} at={89.0} arts={[[95.6, 'R4512-6', 'Analyse commune des risques'], [97.6, 'R4512-7', 'Cas du plan écrit obligatoire']]} rows={[[101.7, 'Inspection commune préalable', 'Search'], [103.9, 'Plan de prévention écrit', 'FileText']]} />
-  </CamWin>
-  <CamWin a={108.0} b={117.4} push={0} punch={[108.2, 109.4, 111.1, 114.0]}>
-    <PpSeuil y={470} h400={108.2} m12={109.4} ou={110.4} dg={111.0} />
-    <PopChip x={540} y={1245} at={112.6} l="Vérifier la réglementation locale de chaque pays" c={NAVY} ic="Globe" fs={26} />
-  </CamWin>
-</>;
-
-const PpS2: React.FC = () => <>
-  <Floaters icons={['ListChecks', 'Zap', 'Lock', 'BadgeCheck', 'MapPin', 'Clock']} a={117.5} b={172.9} c={AT_O} />
-  <IxWipes ts={[123.6, 137.0, 144.1, 152.0, 159.0]} c={AT_O} />
-  <CamWin a={117.5} b={123.5} punch={[119.2, 122.0]}>
-    <OxHead n={2} kicker="PARTIE 2 / 5" at={117.6} name="Organiser concrètement l'intervention" sub="Passer à la pratique" src={OX.coord} c={AT_O} />
-    <OxCine src={OX.chantier} x={60} y={830} w={960} h={470} at={120.4} c={AT_O} />
-  </CamWin>
-  <CamWin a={123.6} b={136.9} punch={[126.0, 129.8, 133.6]}>
-    <OxCine src={OX.ingenieur} x={60} y={470} w={960} h={560} at={123.8} label="Toutes les conditions réunies avant de démarrer" sub="L'ENTREPRISE UTILISATRICE S'ASSURE" c={AT_O} />
-    <PopChip x={540} y={1140} at={133.6} l="Une préparation minutieuse" c={NAVY} ic="ListChecks" fs={30} />
-  </CamWin>
-  <CamWin a={137.0} b={144.0} push={0} punch={[137.2, 140.6, 141.8, 143.0]}>
-    <IqRows y={470} h={150} fs={38} rows={[[137.2, 'Quelles tâches ?', '', OX.maint, AT_B], [140.6, 'Dans quelles zones ?', '', OX.coactiv, AT_O], [140.9, 'Avec quels équipements ?', '', OX.agro, AT_V], [141.8, 'Pour quelle durée ?', '', OX.pointage, AT_T], [143.0, 'Avec quelle personne ?', '', OX.animatrice, AT_G]]} />
-  </CamWin>
-  <CamWin a={144.1} b={151.9} punch={[146.0, 147.5, 149.6]}>
-    <OxCine src={OX.animatrice} x={60} y={470} w={960} h={540} at={144.3} label="Vérifier le personnel selon les travaux" sub="OBLIGATOIRE" c={AT_G} pos="center 30%" />
-    <QdChips items={[[146.0, 220, 1100, 'Compétences', AT_B, 'GraduationCap'], [146.6, 540, 1100, 'Qualifications', AT_V, 'Award'], [147.5, 860, 1100, 'Habilitations', AT_O, 'BadgeCheck']]} fs={26} />
-    <PopChip x={540} y={1215} at={149.6} l="Selon la nature précise des travaux" c={NAVY} ic="Ruler" fs={26} />
-  </CamWin>
-  <CamWin a={152.0} b={158.9} punch={[153.8, 156.4, 158.0]}>
-    <IxStrike x={540} y={500} at={155.0} s={158.0} l="« Travaux électriques » et rien d'autre" ic="Zap" fs={30} />
-    <OxDepth src={OX.formcons} x={60} y={660} w={960} h={540} at={152.3} label="Exemple : une intervention électrique" c={AT_O} />
-  </CamWin>
-  <CamWin a={159.0} b={172.9} push={0.006} punch={[161.2, 162.4, 164.1, 165.6, 168.2, 169.4]}>
-    <PopChip x={540} y={480} at={159.3} l="Définir en détail" c={NAVY} ic="ClipboardList" fs={28} />
-    <IqRows y={560} h={140} fs={34} rows={[[161.2, 'Les conditions de consignation', '', OX.consign, AT_R], [162.4, 'Les responsabilités de chacun', '', OX.coord, AT_B], [164.1, "L'accès à la zone", '', OX.balise, AT_O], [165.6, 'Les mesures de sauvegarde', 'Aucune remise sous tension dangereuse', OX.formcons, AT_G]]} />
-    <PopChip x={540} y={1245} at={169.4} l="Chaque opération selon ses risques réels" c={NAVY} ic="Target" fs={26} />
-  </CamWin>
-</>;
-
-const PpS3: React.FC = () => <>
-  <Floaters icons={['Users', 'MapPin', 'Siren', 'Ban', 'Route', 'MessageCircle']} a={173.0} b={226.7} c={AT_G} />
-  <IxWipes ts={[181.0, 195.5, 210.3, 218.5]} c={AT_G} />
-  <CamWin a={173.0} b={180.9} punch={[175.2, 178.8]}>
-    <OxHead n={3} kicker="PARTIE 3 / 5" at={173.1} name="Organiser l'accueil et informer" sub="Une nécessité souvent négligée" src={OX.accueil} c={AT_G} />
-    <OxCine src={OX.atelier} x={60} y={830} w={960} h={470} at={176.4} c={AT_G} />
-  </CamWin>
-  <CamWin a={181.0} b={195.4} punch={[181.8, 184.0, 189.6, 192.9]}>
-    <OxCine src={OX.accueil} x={60} y={470} w={960} h={560} at={181.1} label="Un accueil sécurité sur mesure" sub="POUR LES TECHNICIENS EXTÉRIEURS" c={AT_G} />
-    <QdChips items={[[190.8, 220, 1120, 'Règles internes', AT_B, 'BookOpen'], [192.9, 540, 1120, 'Disposition des locaux', AT_O, 'MapPin'], [194.0, 860, 1120, "Consignes d'urgence", AT_R, 'Siren']]} fs={24} />
-    <PopChip x={540} y={1230} at={189.4} l="Ce que l'intervenant ne connaît pas" c={NAVY} ic="CircleHelp" fs={26} />
-  </CamWin>
-  <CamWin a={195.5} b={210.2} push={0.006} punch={[197.3, 199.8, 202.5, 204.2, 206.4, 208.3]}>
-    <PopChip x={540} y={480} at={196.0} l="À apprendre dès son arrivée" c={NAVY} ic="DoorOpen" fs={28} />
-    <IqRows y={555} h={128} fs={34} rows={[[199.8, 'Les risques spécifiques', '', OX.ventil, AT_R], [202.5, 'Les zones interdites', '', OX.barrieres, AT_O], [204.2, 'Les voies de circulation', '', OX.allee, AT_B], [206.4, "Les moyens d'alerte", '', OX.coord, AT_V], [208.3, "Les procédures d'urgence", '', OX.urgence, AT_G]]} />
-  </CamWin>
-  <CamWin a={210.3} b={218.4} punch={[211.4, 215.0, 217.6]}>
-    <IxStrike x={540} y={500} at={211.4} s={215.4} l="Remettre un document sans explication" ic="FileText" fs={30} />
-    <OxDepth src={OX.range} x={60} y={650} w={960} h={480} at={212.8} label="Un document remis sans un mot" c={AT_R} />
-    <Stamp2 x={760} y={1190} at={217.6} l="INUTILE" c={AT_R} fs={60} rot={-7} />
-  </CamWin>
-  <CamWin a={218.5} b={226.7} punch={[219.0, 222.7]}>
-    <AtAsk y={470} at={218.6} out={226.6} q="Comment vérifiez-vous que l'intervenant a bien compris les consignes d'accueil ?" clause={ASK_CLAUSE} />
-    <OxCine src={OX.entretien} x={60} y={800} w={960} h={460} at={220.0} label="S'assurer que tout est compris" c={AT_G} />
-  </CamWin>
-</>;
-
-const PpS4: React.FC = () => <>
-  <Floaters icons={['Eye', 'Flame', 'Construction', 'MessagesSquare', 'RefreshCw', 'UserCheck']} a={226.8} b={286.3} c={AT_V} />
-  <IxWipes ts={[233.8, 246.0, 255.0, 266.8]} c={AT_V} />
-  <CamWin a={226.8} b={233.7} punch={[229.1, 232.4]}>
-    <OxHead n={4} kicker="PARTIE 4 / 5" at={226.9} name="Coordination et suivi" sub="Le plan ne reste pas sur un bureau" src={OX.terrain} c={AT_V} />
-    <OxCine src={OX.range} x={60} y={830} w={960} h={470} at={230.8} c={AT_V} gray={[230.8, 233.6]} />
-  </CamWin>
-  <CamWin a={233.8} b={245.9} punch={[235.2, 238.5, 243.4, 244.8]}>
-    <K6.KineticWord x={0} y={470} w={1080} at={233.9} text="VIVRE ET RESPIRER" fs={88} under={`${AT_V}55`} ff={sansFont} />
-    <OxCine src={OX.terrain} x={60} y={610} w={960} h={500} at={236.0} label="Une coordination active et continue" sub="ENTRE LES ENTREPRISES IMPLIQUÉES" c={AT_V} />
-    <QdChips items={[[243.4, 300, 1205, 'Des interlocuteurs désignés', AT_B, 'UserCheck'], [244.8, 780, 1205, 'Des échanges réguliers', AT_G, 'MessagesSquare']]} fs={24} />
-  </CamWin>
-  <CamWin a={246.0} b={254.9} punch={[247.3, 250.5, 253.6]}>
-    <OxCine src={OX.ingenieur} x={60} y={470} w={960} h={580} at={246.2} label="Vérifier physiquement, sur le terrain" sub="RESPONSABLE QHSE OU SUPERVISEUR" c={AT_V} />
-    <PopChip x={540} y={1160} at={252.6} l="Les mesures prévues sont-elles appliquées ?" c={NAVY} ic="CircleHelp" fs={26} />
-  </CamWin>
-  <CamWin a={255.0} b={266.7} push={0} punch={[256.6, 261.6, 262.9]}>
-    <OxCine src={OX.barrieres} x={90} y={480} w={430} h={580} at={256.4} label="Le balisage" c={AT_O} />
-    <OxCine src={OX.soudeur} x={560} y={480} w={430} h={580} at={261.4} label="Le permis de feu" c={AT_R} />
-    <AtAudit x={540} y={1180} at={263.0} out={266.6} cls="BALISAGE PRÉVU, ABSENT SUR LE TERRAIN" clause={AUDIT_CLAUSE} c={AT_R} />
-  </CamWin>
-  <CamWin a={266.8} b={286.3} push={0.006} punch={[267.5, 270.7, 273.3, 275.2, 280.0, 281.5, 285.1]}>
-    <PopChip x={540} y={480} at={267.0} l="La réalité du terrain évolue constamment" c={NAVY} ic="Shuffle" fs={28} />
-    <IqRows y={560} h={122} fs={32} rows={[[270.7, 'Une nouvelle activité à côté', '', OX.chantier, AT_O], [273.2, 'Un équipement déplacé', '', OX.coactiv, AT_B], [275.0, 'Une situation dangereuse soudaine', '', OX.flaque, AT_R]]} />
-    <QdChips items={[[280.0, 300, 1010, 'Réévaluer les risques', AT_R, 'RefreshCw'], [281.5, 780, 1010, 'Adapter les mesures', AT_G, 'Wrench']]} fs={26} />
-    <Stamp2 x={540} y={1180} at={284.9} l="JAMAIS STATIQUE" c={NAVY} fs={54} rot={-5} />
-  </CamWin>
-</>;
-
-const PpS5: React.FC = () => {
-  const t = useT();
   return <>
-    <Floaters icons={['Gauge', 'TrendingUp', 'Handshake', 'TriangleAlert', 'Eye', 'ClipboardCheck']} a={286.4} b={OUTRO_AT} c={NAVY} />
-    <IxWipes ts={[292.8, 299.8, 314.0, 330.6, 340.7, 357.4, 364.4]} c={NAVY} />
-    <CamWin a={286.4} b={292.7} punch={[288.6, 291.6]}>
-      <OxHead n={5} kicker="PARTIE 5 / 5" at={286.5} name="Évaluer la performance de sécurité" sub="Une évaluation globale" src={OX.indic} c={NAVY} />
-      <OxCine src={OX.rapport} x={60} y={830} w={960} h={470} at={289.0} c={NAVY} />
-    </CamWin>
-    <CamWin a={292.8} b={299.7} punch={[294.6, 297.3]}>
-      <IxStrike x={540} y={500} at={293.2} s={296.1} l="Uniquement le respect des délais" ic="Clock" fs={30} />
-      <IxStrike x={540} y={640} at={296.6} s={298.3} l="Uniquement la qualité technique" ic="Wrench" fs={30} />
-      <OxCine src={OX.maint} x={60} y={790} w={960} h={460} at={294.0} c={NAVY} />
-    </CamWin>
-    <CamWin a={299.8} b={313.9} push={0.006} punch={[300.1, 304.2, 305.6, 307.5, 309.2, 310.4, 312.1]}>
-      <PopChip x={540} y={480} at={300.1} l="Des indicateurs très précis" c={NAVY} ic="Gauge" fs={30} />
-      <IqRows y={550} h={110} fs={31} rows={[[304.2, 'Les visites de sécurité', '', OX.terrain, AT_B], [305.6, 'Les situations dangereuses signalées', '', OX.flaque, AT_R], [307.5, 'Les actions correctives', '', OX.tableau, AT_O], [309.2, 'Les presque-accidents', '', OX.balise, AT_V], [310.4, 'Les causeries sécurité', '', OX.accueil, AT_G], [312.1, 'Le respect global du plan', '', OX.docs, NAVY]]} />
-    </CamWin>
-    <CamWin a={314.0} b={330.5} push={0} punch={[316.0, 320.2, 321.6, 325.0, 327.3]}>
-      <PpZero y={470} at={314.2} under={323.6} hz={[326.2, 326.8, 327.3, 327.7, 328.4]} lab={327.0} />
-      <Stamp2 x={760} y={760} at={321.6} l="BIAIS ÉNORME" c={AT_R} fs={50} rot={-8} />
-    </CamWin>
-    <CamWin a={330.6} b={340.6} punch={[332.6, 336.9, 339.3]}>
-      <IxStrike x={540} y={500} at={331.0} s={335.0} l="Un simple prestataire à qui on impose" ic="Gavel" fs={28} />
-      <OxCine src={OX.poignee} x={60} y={650} w={960} h={500} at={335.8} label="Un véritable partenaire dans la gestion des risques" c={AT_G} />
-      <Stamp2 x={540} y={1230} at={339.3} l="UNE ALLIANCE" c={AT_G} fs={54} rot={-5} />
-    </CamWin>
-    <CamWin a={340.7} b={357.3} push={0} punch={[341.4, 345.7, 351.2, 352.6, 354.7]}>
-      <OxBridge a={[OX.atelier, "L'EU : son site", 340.9]} b={[OX.soudeur, "L'EE : son métier", 345.4]} y={520} h={560} draw={[351.0, 352.3]} pilot={[352.4, 'PARTAGE VITAL']} />
-      <PopChip x={540} y={1190} at={354.2} l="Pour prévenir les accidents sur le terrain" c={NAVY} ic="ShieldCheck" fs={27} />
-    </CamWin>
-    {t >= 357.4 && t < 364.4 && <AtFiche at={357.4} />}
-    {t >= 364.4 && t < OUTRO_AT && <AtQuiz at={364.4} go={366.4} ans={369.4} out={OUTRO_AT - 0.2} q="Une intervention atteint 400 heures sur 12 mois : que faut-il en France ?" opts={[['A', 'Un simple accord oral'], ['B', 'Un plan de prévention écrit'], ['C', 'Aucune formalité']]} ok="B" refl="Code du travail, R4512-7 : plan écrit dès 400 h sur 12 mois ou travaux dangereux" />}
+    {card(60, a, true, 'RESPONSABLE PRÉSENT', 'Lunettes de protection portées')}
+    {card(570, b, false, 'RESPONSABLE ABSENT', 'Lunettes retirées aussitôt')}
+    {t >= a && <FvFace kind="conformiste" cx={285} cy={y + 330} s={0.78} at={a + 0.1} z={9} goggles out={out} />}
+    {t >= b && <FvFace kind="conformiste" cx={795} cy={y + 330} s={0.78} at={b + 0.1} z={9} out={out} />}
   </>;
 };
 
-/* références vérifiées : Code du travail (art. R4512-6, R4512-7), ISO 45001:2018, NF C 18-510 */
-const AUDIT_CLAUSE = 'ISO 45001:2018 · § 8.1.4.2';
+/* tableau d'action : profil (visage) → action du responsable QHSE, lignes calées sur la voix */
+const FvTable: React.FC<{y: number; rows: [number, number, FvKind, string, string][]; out?: number}> = ({y, rows, out}) => {
+  const t = useT();
+  let cur = -1; rows.forEach(([a], i) => { if (t >= a) cur = i; });
+  return <>{rows.map(([a, b, kind, name, act], i) => {
+    if (t < a) return null;
+    const yy = y + i * 200, me = cur === i, ak = prog(t, b, b + 0.5, easeOut), k = prog(t, a, a + 0.4, easeOut);
+    const o = out !== undefined ? 1 - prog(t, out, out + 0.4) : 1;
+    return <React.Fragment key={i}>
+      <div style={{position: 'absolute', left: 60, top: yy, width: 960, height: 180, ...nb(me ? '#fff' : '#F8FAFC', 5), borderColor: NBK, boxShadow: me ? `8px 8px 0 ${FV_C[kind]}` : 'none', opacity: k * o, zIndex: 7}} />
+      <FvFace kind={kind} cx={150} cy={yy + 70} s={0.42} at={a} z={8} out={out} />
+      <div style={{position: 'absolute', left: 250, top: yy + 22, width: 260, opacity: k * o, zIndex: 9}}>
+        <div style={{fontFamily: MONO, fontWeight: 800, fontSize: 18, letterSpacing: 2, color: FV_C[kind]}}>PROFIL {i + 1}</div>
+        <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 32, color: INK, lineHeight: 1.1}}>{name}</div>
+      </div>
+      <div style={{position: 'absolute', left: 520, top: yy + 60, width: 50, opacity: ak * o, zIndex: 9}}><Ico n="ArrowRight" size={46} c={FV_C[kind]} /></div>
+      <div style={{position: 'absolute', left: 580, top: yy + 30, width: 420, opacity: ak * o, transform: `translateX(${(1 - ak) * 40}px)`, zIndex: 9, fontFamily: sansFont, fontWeight: 900, fontSize: 32, color: INK, lineHeight: 1.15}}>{act}</div>
+    </React.Fragment>;
+  })}</>;
+};
+
+/* orbite des influences : les visages au centre, facteurs organisationnels en satellites, flèches qui convergent */
+const FvOrbit: React.FC<{y: number; at: number; items: [number, string, string, string][]; hl?: number; out?: number}> = ({y, at, items, hl = -1, out}) => {
+  const t = useT();
+  const o = out !== undefined ? 1 - prog(t, out, out + 0.4) : 1;
+  if (t < at || o <= 0) return null;
+  const cx = 540, cy = y + 400, R = 330;
+  const n = items.length;
+  return <div style={{position: 'absolute', inset: 0, zIndex: 8, opacity: o}}>
+    <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
+      <circle cx={cx} cy={cy} r={R} fill="none" stroke="#CBD5E1" strokeWidth={4} strokeDasharray="6 14" opacity={prog(t, at, at + 0.6)} transform={`rotate(${t * 8} ${cx} ${cy})`} />
+      {items.map(([a, , , c], i) => {
+        if (t < a) return null;
+        const ang = (-90 + (i * 360) / n) * (Math.PI / 180), d = prog(t, a, a + 0.5, easeOut);
+        const x1 = cx + Math.cos(ang) * (R - 70), y1 = cy + Math.sin(ang) * (R - 70), x2 = cx + Math.cos(ang) * (R - 70 - 120 * d), y2 = cy + Math.sin(ang) * (R - 70 - 120 * d);
+        return <g key={i}><line x1={x1} y1={y1} x2={x2} y2={y2} stroke={c} strokeWidth={8} strokeLinecap="round" /><circle cx={x2} cy={y2} r={9} fill={c} /></g>;
+      })}
+    </svg>
+    <FvFace kind="negateur" cx={cx - 70} cy={cy - 50} s={0.32} at={at} z={9} />
+    <FvFace kind="conformiste" cx={cx + 70} cy={cy - 50} s={0.32} at={at + 0.1} z={9} />
+    <FvFace kind="fataliste" cx={cx - 70} cy={cy + 80} s={0.32} at={at + 0.2} z={9} />
+    <FvFace kind="expert" cx={cx + 70} cy={cy + 80} s={0.32} at={at + 0.3} z={9} />
+    {items.map(([a, l, ic, c], i) => {
+      if (t < a) return null;
+      const ang = (-90 + (i * 360) / n) * (Math.PI / 180), k = Math.min(1.08, sp(t, a, 10, 10)), me = i === hl && t >= a;
+      const x = cx + Math.cos(ang) * R, yy = cy + Math.sin(ang) * R;
+      return <div key={i} style={{position: 'absolute', left: Math.max(170, Math.min(910, x)), top: yy, transform: `translate(-50%, -50%) scale(${k * (me ? 1.08 : 1)})`, zIndex: 11, width: 280, textAlign: 'center', ...nb(me ? c : '#fff', 5), borderColor: NBK, boxShadow: `6px 6px 0 ${me ? NBK : c}`, padding: '12px 14px'}}>
+        <Ico n={ic} size={40} c={me ? '#fff' : c} />
+        <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 26, color: me ? '#fff' : INK, lineHeight: 1.1, marginTop: 4}}>{l}</div>
+      </div>;
+    })}
+  </div>;
+};
+
+/* photo dont le symbole danger s'efface peu à peu : « le danger devient presque invisible » */
+const FvFade: React.FC<{x: number; y: number; at: number; from: number; to: number}> = ({x, y, at, from, to}) => {
+  const t = useT();
+  if (t < at) return null;
+  const f = 1 - 0.9 * prog(t, from, to, easeInOut);
+  return <div style={{position: 'absolute', left: x - 90, top: y - 90, width: 180, height: 180, zIndex: 12, opacity: f * prog(t, at, at + 0.4), filter: `blur(${(1 - f) * 6}px) drop-shadow(0 0 ${20 * f}px rgba(215,38,61,0.8))`, transform: `scale(${0.9 + 0.1 * f})`}}><Ico n="TriangleAlert" size={180} c={AT_R} /></div>;
+};
+
+/* gyrophare bleu « toolbox » : dôme qui pend sous la barre de métro, deux faisceaux doux qui tournent */
+const BlueBeacon: React.FC<{times: number[]}> = ({times}) => {
+  const t = useT();
+  const beam = '31,111,209';
+  // le dôme n'apparaît que pendant les transitions : il descend sous la barre du haut, tourne, puis remonte
+  let k = 0, u0 = 0;
+  for (const at of times) {
+    const kk = prog(t, at - 0.55, at - 0.3, easeOut) * (1 - prog(t, at + 0.55, at + 0.85, easeIn));
+    if (kk > k) { k = kk; u0 = t - (at - 0.55); }
+  }
+  if (k <= 0.001) return null;
+  const sw = 135 - 16 + 16 * Math.sin(u0 * 5);
+  const glow = 30 + 30 * Math.abs(Math.sin(u0 * 9));
+  return <>
+    <AbsoluteFill style={{zIndex: 69, pointerEvents: 'none', opacity: k, background: `conic-gradient(from ${sw}deg at 540px 318px, rgba(${beam},0.42) 0deg, rgba(${beam},0.12) 22deg, transparent 30deg, transparent 360deg)`}} />
+    <AbsoluteFill style={{zIndex: 69, pointerEvents: 'none', opacity: k * 0.8, background: `conic-gradient(from ${u0 * 520}deg at 540px 318px, rgba(${beam},0.30) 0deg, transparent 24deg, transparent 180deg, rgba(${beam},0.30) 180deg, transparent 204deg)`}} />
+    <div style={{position: 'absolute', left: 470, top: 284, width: 140, height: 52, overflow: 'hidden', zIndex: 70, pointerEvents: 'none'}}>
+      <div style={{position: 'absolute', left: 0, top: -90 + 50 * k, width: 140, height: 88, borderRadius: '70px 70px 12px 12px', background: `radial-gradient(circle at ${50 + 32 * Math.sin(u0 * 9)}% 45%, #fff, rgb(${beam}) 58%, #0d3d7a)`, border: `5px solid ${NBK}`, boxShadow: `0 0 ${glow}px rgb(${beam})`}} />
+    </div>
+  </>;
+};
+
+/* ═════ couverture premium (plein cadre, présente dès la 1re image, sort sous une rubalise) ═════ */
+const FV_COVER_OUT = 2.0;
+const FvCover: React.FC = () => {
+  const t = useT();
+  const p = prog(t, FV_COVER_OUT, FV_COVER_OUT + 0.8, easeInOut);
+  if (p >= 1) return null;
+  const X = p * 118 - 9;
+  const mask = p > 0 ? `linear-gradient(54.5deg, transparent ${X}%, #000 ${X + 3}%)` : undefined;
+  const sweep = (t * 0.55) % 1;
+  const kinds: FvKind[] = ['negateur', 'conformiste', 'fataliste', 'expert'];
+  const names = ['LE NÉGATEUR', 'LE CONFORMISTE', 'LE FATALISTE', "L'EXPERT INCONSCIENT"];
+  const pos: [number, number][] = [[290, 1015], [790, 1015], [290, 1400], [790, 1400]];
+  const stripes = 'repeating-linear-gradient(-45deg, #D7263D 0 38px, #fff 38px 76px)';
+  return <>
+    <AbsoluteFill style={{zIndex: 110, WebkitMaskImage: mask, maskImage: mask, overflow: 'hidden', background: 'linear-gradient(180deg, #FFFFFF 0%, #F4F6F9 52%, #E4E9F0 100%)'}}>
+      {/* trame et lumière volumétrique */}
+      <AbsoluteFill style={{backgroundImage: 'linear-gradient(rgba(14,42,92,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(14,42,92,0.05) 1px, transparent 1px)', backgroundSize: '60px 60px'}} />
+      <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 8, background: `linear-gradient(90deg, ${NAVY}, #1F5BD8 60%, ${TO_GOLD})`}} />
+
+
+      {/* logo */}
+      <div style={{position: 'absolute', left: 0, right: 0, top: 70, display: 'flex', justifyContent: 'center'}}><div style={{background: '#fff', borderRadius: 24, padding: '8px 26px', boxShadow: '0 8px 24px rgba(14,42,92,0.14)', border: '1px solid rgba(14,42,92,0.08)'}}><Img src={staticFile(LOGO)} style={{height: 70, display: 'block'}} /></div></div>
+      {/* sur-titre */}
+      <div style={{position: 'absolute', left: 0, right: 0, top: 205, textAlign: 'center', fontFamily: sansFont, fontWeight: 800, fontSize: 30, letterSpacing: 10, color: '#A87C12'}}>CULTURE SÉCURITÉ · QHSE</div>
+      {/* titre */}
+      <div style={{position: 'absolute', left: 60, top: 262, width: 960, height: 400, display: 'flex', alignItems: 'center', gap: 26}}>
+        <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 400, lineHeight: 0.8, color: 'transparent', WebkitTextStroke: `10px ${TO_GOLD}`, textShadow: '0 12px 30px rgba(168,124,18,0.25)', transform: 'translateY(10px)'}}>4</div>
+        <div style={{display: 'flex', flexDirection: 'column', gap: 6}}>
+          <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 74, lineHeight: 1, color: NAVY}}>TYPES DE</div>
+          <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 112, lineHeight: 1, color: NAVY, backgroundImage: `linear-gradient(100deg, ${NAVY} 0%, ${NAVY} ${sweep * 100 - 12}%, #3d7be0 ${sweep * 100}%, ${NAVY} ${sweep * 100 + 12}%, ${NAVY} 100%)`, WebkitBackgroundClip: 'text', backgroundClip: 'text', WebkitTextFillColor: 'transparent'}}>VISAGES</div>
+          <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 54, lineHeight: 1.1, color: NAVY}}>FACE AUX <span style={{background: AT_R, padding: '0 14px', borderRadius: 8, color: '#fff', boxShadow: '0 6px 16px rgba(215,38,61,0.35)'}}>RISQUES</span></div>
+        </div>
+      </div>
+      {/* bande rubalise */}
+      <div style={{position: 'absolute', left: -100, top: 712, width: 1280, height: 54, background: stripes, backgroundPosition: `${t * 120}px 0`, transform: 'rotate(-3deg)', boxShadow: '0 8px 20px rgba(14,42,92,0.25)', borderTop: '3px solid #8a0f1f', borderBottom: '3px solid #8a0f1f'}} />
+      {/* halos et étiquettes des 4 profils */}
+      {pos.map(([x, y], i) => <React.Fragment key={i}>
+        <div style={{position: 'absolute', left: x - 230, top: y - 255, width: 460, height: 460, borderRadius: 230, background: `radial-gradient(circle, ${FV_C[kinds[i]]}40 0%, ${FV_C[kinds[i]]}14 45%, transparent 70%)`, opacity: 0.85 + 0.15 * Math.sin(t * 3 + i)}} />
+        <div style={{position: 'absolute', left: x - 230, width: 460, top: y + 135, display: 'flex', justifyContent: 'center', zIndex: 20}}><div style={{background: i === 2 ? '#56607a' : FV_C[kinds[i]], color: '#fff', fontFamily: sansFont, fontWeight: 900, fontSize: 28, padding: '6px 16px', borderRadius: 10, border: '3px solid #fff', letterSpacing: 1}}>{names[i]}</div></div>
+      </React.Fragment>)}
+      {kinds.map((k, i) => <FvFace key={k} kind={k} cx={pos[i][0]} cy={pos[i][1]} s={0.84} at={-3} z={10} />)}
+      {/* accroche */}
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1640, display: 'flex', justifyContent: 'center'}}>
+        <div style={{transform: `rotate(-2deg) scale(${1 + 0.03 * Math.sin(t * 6)})`, background: '#fff', color: NBK, fontFamily: sansFont, fontWeight: 900, fontSize: 64, padding: '12px 34px', borderRadius: 16, border: `6px solid ${AT_R}`, boxShadow: `0 10px 26px rgba(215,38,61,0.30), 8px 8px 0 ${AT_R}`}}>LEQUEL ÊTES-VOUS <span style={{color: AT_R}}>?</span></div>
+      </div>
+    </AbsoluteFill>
+    <Rubalise at={FV_COVER_OUT} x0={-260} y0={1560} x1={1340} y1={420} dur={0.8} hold={0.2} z={112} />
+  </>;
+};
+/* ═════════════ « Réaliser un audit de chantier » — composants semi-réalistes SVG ═════════════
+ * Méthode du skill illustration-semi-realiste-svg : lumière en haut à gauche, dégradés de matière (MqDefs / PvDefs),
+ * ombres de contact floues, reflets spéculaires. Couverture premium sur fond clair.
+ */
+const AC_Y = '#F2B705';
+
+/* couverture premium : fond clair professionnel, présente dès la 1re image, sort sous une rubalise */
+const AC_COVER_OUT = 2.0;
+const AcCover: React.FC = () => {
+  const t = useT();
+  const p = prog(t, AC_COVER_OUT, AC_COVER_OUT + 0.8, easeInOut);
+  if (p >= 1) return null;
+  const X = p * 118 - 9;
+  const mask = p > 0 ? `linear-gradient(54.5deg, transparent ${X}%, #000 ${X + 3}%)` : undefined;
+  const sweep = (t * 0.55) % 1;
+  const stripes = 'repeating-linear-gradient(-45deg, #D7263D 0 38px, #fff 38px 76px)';
+  const chips: [string, string, string][] = [['9', 'OBJECTIFS', AT_B], ['8', 'ÉTAPES', AT_O], ['1', 'GRILLE', AT_G]];
+  return <>
+    <AbsoluteFill style={{zIndex: 110, WebkitMaskImage: mask, maskImage: mask, overflow: 'hidden', background: 'linear-gradient(180deg, #FFFFFF 0%, #F4F6F9 52%, #E4E9F0 100%)'}}>
+      <AbsoluteFill style={{backgroundImage: 'linear-gradient(rgba(14,42,92,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(14,42,92,0.05) 1px, transparent 1px)', backgroundSize: '60px 60px'}} />
+      <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 8, background: `linear-gradient(90deg, ${NAVY}, #1F5BD8 60%, ${TO_GOLD})`}} />
+      <div style={{position: 'absolute', left: 0, right: 0, top: 70, display: 'flex', justifyContent: 'center'}}><div style={{background: '#fff', borderRadius: 24, padding: '8px 26px', boxShadow: '0 8px 24px rgba(14,42,92,0.14)', border: '1px solid rgba(14,42,92,0.08)'}}><Img src={staticFile(LOGO)} style={{height: 70, display: 'block'}} /></div></div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 205, textAlign: 'center', fontFamily: sansFont, fontWeight: 800, fontSize: 30, letterSpacing: 10, color: '#A87C12'}}>MÉTHODOLOGIE · QHSE</div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 262, textAlign: 'center'}}>
+        <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 70, lineHeight: 1, color: NAVY}}>RÉALISER UN</div>
+        <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 190, lineHeight: 1, color: NAVY, backgroundImage: `linear-gradient(100deg, ${NAVY} 0%, ${NAVY} ${sweep * 100 - 12}%, #3d7be0 ${sweep * 100}%, ${NAVY} ${sweep * 100 + 12}%, ${NAVY} 100%)`, WebkitBackgroundClip: 'text', backgroundClip: 'text', WebkitTextFillColor: 'transparent', letterSpacing: 4}}>AUDIT</div>
+        <div style={{display: 'inline-block', marginTop: 6, fontFamily: sansFont, fontWeight: 900, fontSize: 64, lineHeight: 1.1, color: '#fff', background: AT_R, padding: '2px 24px', borderRadius: 10, boxShadow: '0 6px 16px rgba(215,38,61,0.35)'}}>DE CHANTIER</div>
+      </div>
+      <div style={{position: 'absolute', left: -100, top: 680, width: 1280, height: 54, background: stripes, backgroundPosition: `${t * 120}px 0`, transform: 'rotate(-3deg)', boxShadow: '0 8px 20px rgba(14,42,92,0.25)', borderTop: '3px solid #8a0f1f', borderBottom: '3px solid #8a0f1f'}} />
+      {/* objets semi-réalistes : porte-documents, casque, loupe */}
+      <svg width={1080} height={700} viewBox="0 0 1080 700" style={{position: 'absolute', left: 0, top: 760}}>
+        <MqDefs /><PvDefs />
+        <defs><filter id="acCovSh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16" /></filter></defs>
+        <ellipse cx={540} cy={600} rx={380} ry={34} fill="#0E2A5C" opacity={0.18} filter="url(#acCovSh)" />
+        <g transform={`translate(540 330) scale(3.4) rotate(${-4 + Math.sin(t * 1.4) * 1.2})`}><PvClip t={t} k={1} /></g>
+        <g transform={`translate(255 455) scale(1.9)`}><AcHelmetG /></g>
+        <g transform={`translate(830 250) scale(2.3)`}><PvLoupe t={t} /></g>
+      </svg>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1440, display: 'flex', justifyContent: 'center', gap: 24}}>
+        {chips.map(([n, l, c]) => <div key={l} style={{display: 'flex', alignItems: 'center', gap: 12, background: '#fff', border: `4px solid ${c}`, borderRadius: 16, padding: '8px 22px', boxShadow: '0 8px 20px rgba(14,42,92,0.15)'}}><span style={{fontFamily: sansFont, fontWeight: 900, fontSize: 64, color: c, lineHeight: 1}}>{n}</span><span style={{fontFamily: sansFont, fontWeight: 900, fontSize: 28, color: NAVY, letterSpacing: 1}}>{l}</span></div>)}
+      </div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1610, display: 'flex', justifyContent: 'center'}}>
+        <div style={{transform: `rotate(-2deg) scale(${1 + 0.03 * Math.sin(t * 6)})`, background: '#fff', color: NBK, fontFamily: sansFont, fontWeight: 900, fontSize: 60, padding: '12px 34px', borderRadius: 16, border: `6px solid ${AT_R}`, boxShadow: `0 10px 26px rgba(215,38,61,0.30), 8px 8px 0 ${AT_R}`}}>COMMENT PROCÉDER <span style={{color: AT_R}}>?</span></div>
+      </div>
+    </AbsoluteFill>
+    <Rubalise at={AC_COVER_OUT} x0={-260} y0={1560} x1={1340} y1={420} dur={0.8} hold={0.2} z={112} />
+  </>;
+};
+
+/* casque de chantier semi-réaliste (groupe SVG, centre 0,0, ~ 120 × 80) — requiert PvDefs */
+const AcHelmetG: React.FC<{c?: string}> = ({c = 'url(#pvJaune)'}) => <g>
+  <ellipse cx={0} cy={30} rx={70} ry={10} fill="#000" opacity={0.18} />
+  <path d="M -62 18 Q -64 -46 0 -50 Q 64 -46 62 18 Z" fill={c} stroke="#7a5600" strokeWidth={1.5} />
+  <path d="M -10 -49 Q 0 -54 10 -49 L 8 14 L -8 14 Z" fill="#fff" opacity={0.22} />
+  <path d="M -74 16 Q 0 30 74 16 L 72 24 Q 0 40 -72 24 Z" fill={c} stroke="#7a5600" strokeWidth={1.5} />
+  <path d="M -40 -30 Q -30 -42 -12 -44" fill="none" stroke="#fff" strokeWidth={5} strokeLinecap="round" opacity={0.65} />
+</g>;
+
+/* petit ouvrier casqué (groupe SVG, pieds en 0,0, hauteur ~ 60) */
+const AcWorker: React.FC<{c?: string; t: number; ph?: number}> = ({c = '#F2B705', t, ph = 0}) => {
+  const sw = Math.sin(t * 3 + ph) * 4;
+  return <g>
+    <ellipse cx={0} cy={1} rx={11} ry={3} fill="#000" opacity={0.25} />
+    <path d={`M -5 0 L -4 -20 M 5 0 L 4 -20`} stroke="#2c3e57" strokeWidth={5} strokeLinecap="round" />
+    <rect x={-9} y={-42} width={18} height={24} rx={5} fill="#F28C28" stroke="#8a3d06" strokeWidth={1} />
+    <rect x={-9} y={-33} width={18} height={3} fill="#e8eef2" />
+    <path d={`M -9 -38 L ${-16} ${-24 + sw} M 9 -38 L 16 ${-24 - sw}`} stroke="#F28C28" strokeWidth={4.5} strokeLinecap="round" />
+    <circle cx={0} cy={-49} r={7} fill="#7a4a2c" />
+    <path d="M -9 -50 Q -9 -61 0 -61 Q 9 -61 9 -50 Z" fill={c} stroke="#7a5600" strokeWidth={0.8} />
+    <rect x={-11} y={-51} width={22} height={3} rx={1.5} fill={c} />
+  </g>;
+};
+
+/* les questions qui se posent */
+const AcQ: React.FC<{y: number; items: [number, string, string, string][]; out?: number}> = ({y, items, out}) => {
+  const t = useT();
+  const o = out !== undefined ? 1 - prog(t, out, out + 0.4, easeIn) : 1;
+  return <>{items.map(([a, l, ic, c], i) => {
+    if (t < a) return null;
+    const k = Math.min(1.05, sp(t, a, 9, 11));
+    return <div key={i} style={{position: 'absolute', left: 90 + (i % 2) * 40, top: y + i * 200, width: 860, height: 160, zIndex: 8, opacity: o, transform: `translateX(${(1 - Math.min(1, k)) * (i % 2 ? 300 : -300)}px) rotate(${i % 2 ? 1.2 : -1.2}deg)`, ...nb('#fff', 7), borderColor: NBK, boxShadow: `8px 8px 0 ${c}`, display: 'flex', alignItems: 'center', gap: 26, padding: '0 30px'}}>
+      <div style={{width: 104, height: 104, borderRadius: 52, background: c, display: 'flex', alignItems: 'center', justifyContent: 'center', border: `4px solid ${NBK}`, flexShrink: 0}}><Ico n={ic} size={58} c="#fff" /></div>
+      <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 50, color: INK, lineHeight: 1.05}}>{l}</div>
+      <div style={{position: 'absolute', right: 26, top: 14, fontFamily: sansFont, fontWeight: 900, fontSize: 110, color: c, opacity: 0.18, lineHeight: 1}}>?</div>
+    </div>;
+  })}</>;
+};
+
+/* les 9 objectifs : grille 3 × 3 de tuiles numérotées */
+const AcNine: React.FC<{y: number; items: [number, string, string, string][]; out?: number}> = ({y, items, out}) => {
+  const t = useT();
+  const o = out !== undefined ? 1 - prog(t, out, out + 0.4, easeIn) : 1;
+  const last = items.reduce((m, it, i) => (t >= it[0] ? i : m), -1);
+  return <>{items.map(([a, l, ic, c], i) => {
+    if (t < a) return null;
+    const k = Math.min(1.05, sp(t, a, 9, 11));
+    const cur = i === last;
+    const x = 90 + (i % 3) * 306, yy = y + Math.floor(i / 3) * 262;
+    return <div key={i} style={{position: 'absolute', left: x, top: yy, width: 288, height: 242, zIndex: cur ? 9 : 8, opacity: o, transform: `scale(${k * (cur ? 1.04 : 1)})`, ...nb(cur ? '#fff' : '#FAFBFD', 5), borderColor: cur ? c : NBK, boxShadow: cur ? `0 0 0 4px ${c}55, 7px 7px 0 ${c}` : `5px 5px 0 ${c}`, padding: '16px 18px', display: 'flex', flexDirection: 'column', gap: 8}}>
+      <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
+        <div style={{width: 62, height: 62, borderRadius: 31, background: c, border: `3px solid ${NBK}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: sansFont, fontWeight: 900, fontSize: 36, color: '#fff'}}>{i + 1}</div>
+        <Ico n={ic} size={54} c={c} />
+      </div>
+      <div style={{fontFamily: sansFont, fontWeight: 800, fontSize: 26, color: INK, lineHeight: 1.14}}>{l}</div>
+    </div>;
+  })}</>;
+};
+
+/* chaîne horizontale : preuves → écarts → actions correctives */
+const AcChain: React.FC<{y: number; items: [number, string, string, string][]; out?: number}> = ({y, items, out}) => {
+  const t = useT();
+  const o = out !== undefined ? 1 - prog(t, out, out + 0.4, easeIn) : 1;
+  return <>{items.map(([a, l, ic, c], i) => {
+    if (t < a) return null;
+    const k = Math.min(1.05, sp(t, a, 9, 11));
+    const x = 90 + i * 310;
+    return <React.Fragment key={i}>
+      {i > 0 && <div style={{position: 'absolute', left: x - 30, top: y + 120, width: 30 * prog(t, a - 0.2, a + 0.2, easeOut), height: 10, background: NBK, borderRadius: 5, zIndex: 7, opacity: o}} />}
+      <div style={{position: 'absolute', left: x, top: y, width: 280, height: 250, zIndex: 8, opacity: o, transform: `scale(${k})`, ...nb('#fff', 6), borderColor: NBK, boxShadow: `6px 6px 0 ${c}`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14, padding: 14}}>
+        <div style={{width: 110, height: 110, borderRadius: 55, background: `${c}22`, border: `4px solid ${c}`, display: 'flex', alignItems: 'center', justifyContent: 'center'}}><Ico n={ic} size={60} c={c} /></div>
+        <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 32, color: INK, textAlign: 'center', lineHeight: 1.08}}>{l}</div>
+      </div>
+    </React.Fragment>;
+  })}</>;
+};
+
+/* inspection (loupe) contre audit (porte-documents) */
+const AcVs: React.FC<{y: number; a: number; b: number; la: [string, string]; lb: [string, string]; out?: number}> = ({y, a, b, la, lb, out}) => {
+  const t = useT();
+  if (t < a) return null;
+  const o = out !== undefined ? 1 - prog(t, out, out + 0.4, easeIn) : 1;
+  const ka = Math.min(1.05, sp(t, a, 8, 11)), kb = t >= b ? Math.min(1.05, sp(t, b, 8, 11)) : 0;
+  const card = (k: number, x: number, c: string, kick: string, l: [string, string], icon: React.ReactNode, act: boolean) => <div style={{position: 'absolute', left: x, top: y, width: 430, height: 700, zIndex: 8, opacity: o * Math.min(1, k), transform: `translateY(${(1 - Math.min(1, k)) * 120}px) scale(${act ? 1.02 : 0.97})`, ...nb('#fff', 7), borderColor: act ? c : NBK, boxShadow: `8px 8px 0 ${c}`, overflow: 'hidden'}}>
+    <div style={{background: c, padding: '14px 0', textAlign: 'center', fontFamily: sansFont, fontWeight: 900, fontSize: 40, color: '#fff', letterSpacing: 3}}>{kick}</div>
+    <svg width={430} height={300} viewBox="-150 -110 300 220" style={{display: 'block'}}><MqDefs /><PvDefs />{icon}</svg>
+    <div style={{padding: '0 26px'}}>
+      <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 36, color: INK, lineHeight: 1.1}}>{l[0]}</div>
+      <div style={{height: 6, width: 120, background: c, borderRadius: 3, margin: '14px 0'}} />
+      <div style={{fontFamily: sansFont, fontWeight: 700, fontSize: 28, color: '#4A5568', lineHeight: 1.25}}>{l[1]}</div>
+    </div>
+  </div>;
+  const vk = prog(t, b, b + 0.5, easeOut);
+  return <>
+    {card(ka, 90, AT_B, 'INSPECTION', la, <g transform="scale(1.3)"><PvLoupe t={t} /></g>, t < b)}
+    {kb > 0 && card(kb, 560, AT_O, 'AUDIT', lb, <g transform="scale(1.15)"><PvClip t={t} k={Math.min(1, (t - b) / 2)} /></g>, true)}
+    {vk > 0 && <div style={{position: 'absolute', left: 540 - 62, top: y + 300, width: 124, height: 124, borderRadius: 62, zIndex: 10, background: NBK, color: AC_Y, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: sansFont, fontWeight: 900, fontSize: 56, transform: `scale(${vk}) rotate(${(1 - vk) * -90}deg)`, border: `5px solid ${AC_Y}`, opacity: o}}>VS</div>}
+  </>;
+};
+
+/* bâtiment isométrique : ouvriers sur la toiture sans protection, puis garde-corps de mise en sécurité */
+const AcRoof: React.FC<{y: number; at: number; safe?: number; n?: number; label?: string; out?: number}> = ({y, at, safe, n = 3, label, out}) => {
+  const t = useT();
+  if (t < at) return null;
+  const o = out !== undefined ? 1 - prog(t, out, out + 0.4, easeIn) : 1;
+  const k = Math.min(1.04, sp(t, at, 8, 11));
+  const sk = safe !== undefined ? prog(t, safe, safe + 0.9, easeOut) : 0;
+  const danger = 1 - sk;
+  const pulse = 0.5 + 0.5 * Math.sin(t * 7);
+  // toit losange : sommets (0,-90) (220,20) (0,130) (-220,20)
+  const rail = (x1: number, y1: number, x2: number, y2: number) => {
+    const N = 7;
+    return <g>{Array.from({length: N + 1}, (_, i) => { const xx = x1 + (x2 - x1) * i / N, yy = y1 + (y2 - y1) * i / N; return <line key={i} x1={xx} y1={yy} x2={xx} y2={yy - 34 * sk} stroke="#D7263D" strokeWidth={4} />; })}
+      <line x1={x1} y1={y1 - 34 * sk} x2={x2} y2={y2 - 34 * sk} stroke="#F2B705" strokeWidth={6} />
+      <line x1={x1} y1={y1 - 17 * sk} x2={x2} y2={y2 - 17 * sk} stroke="#F2B705" strokeWidth={4} />
+    </g>;
+  };
+  return <div style={{position: 'absolute', left: 90, top: y, width: 900, height: 640, zIndex: 8, opacity: o, transform: `scale(${k})`, ...nb('#F3F6FA', 7), borderColor: NBK, boxShadow: `8px 8px 0 ${sk > 0.5 ? AT_G : AT_R}`, overflow: 'hidden'}}>
+    <svg width={900} height={640} viewBox="-480 -300 960 640" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="acWallL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#8ea3c0" /><stop offset="1" stopColor="#b4c4da" /></linearGradient>
+        <linearGradient id="acWallR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#dbe4f0" /><stop offset="1" stopColor="#c4d1e3" /></linearGradient>
+        <linearGradient id="acRoof" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#eef2f7" /><stop offset="1" stopColor="#cdd7e4" /></linearGradient>
+        <linearGradient id="acSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#dfeaf7" /><stop offset="1" stopColor="#f6f8fb" /></linearGradient>
+        <filter id="acSh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14" /></filter>
+      </defs>
+      <rect x={-480} y={-300} width={960} height={640} fill="url(#acSky)" />
+      {Array.from({length: 16}, (_, i) => <line key={i} x1={-480} y1={-300 + i * 44} x2={480} y2={-300 + i * 44 + 240} stroke="#0E2A5C" strokeOpacity={0.04} />)}
+      <ellipse cx={0} cy={300} rx={330} ry={36} fill="#0E2A5C" opacity={0.25} filter="url(#acSh)" />
+      {/* murs */}
+      <path d="M -220 20 L 0 130 L 0 310 L -220 200 Z" fill="url(#acWallL)" stroke="#3b4a63" strokeWidth={2} />
+      <path d="M 0 130 L 220 20 L 220 200 L 0 310 Z" fill="url(#acWallR)" stroke="#3b4a63" strokeWidth={2} />
+      {[0, 1, 2].map((r) => [0, 1, 2, 3].map((c) => <path key={`l${r}${c}`} d={`M ${-200 + c * 50} ${50 + c * 25 + r * 55} l 30 15 l 0 30 l -30 -15 Z`} fill="#33507a" opacity={0.85} />))}
+      {[0, 1, 2].map((r) => [0, 1, 2, 3].map((c) => <path key={`r${r}${c}`} d={`M ${20 + c * 50} ${130 - c * 25 + r * 55 + 5} l 30 -15 l 0 30 l -30 15 Z`} fill="#5a79a6" opacity={0.75} />))}
+      {/* toit */}
+      <path d="M 0 -90 L 220 20 L 0 130 L -220 20 Z" fill="url(#acRoof)" stroke="#3b4a63" strokeWidth={2} />
+      {danger > 0.02 && <path d="M 0 -90 L 220 20 L 0 130 L -220 20 Z" fill="none" stroke="#D7263D" strokeWidth={6 + 4 * pulse} strokeDasharray="18 12" opacity={danger * (0.5 + 0.5 * pulse)} />}
+      {sk > 0 && <>{rail(-220, 20, 0, -90)}{rail(0, -90, 220, 20)}{rail(220, 20, 0, 130)}{rail(0, 130, -220, 20)}</>}
+      {/* ouvriers */}
+      {Array.from({length: n}, (_, i) => <g key={i} transform={`translate(${[-90, 10, 100][i % 3]} ${[30, -20, 40][i % 3]}) scale(1.5)`}><AcWorker t={t} ph={i * 1.7} /></g>)}
+      {danger > 0.02 && <g opacity={danger} transform={`translate(300 -150) scale(${1 + 0.06 * pulse})`}>
+        <path d="M 0 -64 L 60 44 L -60 44 Z" fill="#F2B705" stroke="#1a1a1a" strokeWidth={6} strokeLinejoin="round" />
+        <rect x={-6} y={-28} width={12} height={42} rx={4} fill="#1a1a1a" /><circle cx={0} cy={28} r={7} fill="#1a1a1a" />
+      </g>}
+      {sk > 0.02 && <g opacity={sk} transform={`translate(300 -150) scale(${sk})`}>
+        <circle r={62} fill="#14A35A" stroke="#fff" strokeWidth={6} /><path d="M -28 2 L -8 22 L 30 -20" fill="none" stroke="#fff" strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" />
+      </g>}
+    </svg>
+    {label && <div style={{position: 'absolute', left: 24, top: 20, background: sk > 0.5 ? AT_G : AT_R, color: '#fff', fontFamily: sansFont, fontWeight: 900, fontSize: 28, padding: '6px 16px', borderRadius: 10, border: `3px solid ${NBK}`}}>{sk > 0.5 ? 'ZONE MISE EN SÉCURITÉ' : label}</div>}
+  </div>;
+};
+
+/* les 8 étapes : rail vertical, l'étape active s'ouvre avec son détail */
+const AC_STEPS: [string, string, string][] = [
+  ["Préparer l'audit", 'ClipboardList', AT_B], ["Élaborer le plan d'audit", 'CalendarDays', AT_B], ["Réunion d'ouverture", 'Presentation', AT_B],
+  ['Examiner les documents', 'FileSearch', AT_O], ['Visiter le chantier', 'HardHat', AT_O],
+  ['Interroger les intervenants', 'MessagesSquare', AT_G], ['Formuler les constats', 'PenLine', AT_G], ['Rapport et suivi', 'FileCheck', AT_G],
+];
+const AcSteps: React.FC<{y: number; at: number; on: [number, number, string][]; out?: number; dim?: number[]}> = ({y, at, on, out, dim = []}) => {
+  const t = useT();
+  if (t < at) return null;
+  const o = out !== undefined ? 1 - prog(t, out, out + 0.4, easeIn) : 1;
+  const act = on.reduce((m, it) => (t >= it[1] ? it : m), null as [number, number, string] | null);
+  let yy = y;
+  return <>{AC_STEPS.map(([l, ic, c], i) => {
+    const a = at + i * 0.1;
+    if (t < a) return null;
+    const k = Math.min(1, eo3((t - a) / 0.4));
+    const isAct = act !== null && act[0] === i;
+    const ek = isAct ? prog(t, act![1], act![1] + 0.45, easeOut) : 0;
+    const h = 84 + ek * 62;
+    const top = yy; yy += h + 12;
+    const faded = dim.includes(i);
+    return <div key={i} style={{position: 'absolute', left: 90, top, width: 900, height: h, zIndex: isAct ? 9 : 8, opacity: o * k * (faded ? 0.35 : 1), transform: `translateX(${(1 - k) * -80}px)`, ...nb(isAct ? '#fff' : '#FAFBFD', isAct ? 7 : 4), borderColor: isAct ? c : NBK, boxShadow: isAct ? `8px 8px 0 ${c}` : `4px 4px 0 ${c}88`, overflow: 'hidden'}}>
+      <div style={{position: 'absolute', left: 0, top: 0, width: 96, height: '100%', background: c, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: sansFont, fontWeight: 900, fontSize: 46, color: '#fff'}}>{i + 1}</div>
+      <div style={{position: 'absolute', left: 116, top: 18, display: 'flex', alignItems: 'center', gap: 16}}><Ico n={ic} size={44} c={c} /><span style={{fontFamily: sansFont, fontWeight: 900, fontSize: 38, color: INK}}>{l}</span></div>
+      {isAct && <div style={{position: 'absolute', left: 116, top: 84, right: 20, fontFamily: sansFont, fontWeight: 700, fontSize: 30, color: '#4A5568', opacity: ek}}>{act![2]}</div>}
+    </div>;
+  })}</>;
+};
+
+/* porte-documents semi-réaliste + lignes qui se cochent */
+const AcCheck: React.FC<{y: number; at: number; items: [number, string, string][]; c?: string; out?: number}> = ({y, at, items, c = AT_O, out}) => {
+  const t = useT();
+  if (t < at) return null;
+  const o = out !== undefined ? 1 - prog(t, out, out + 0.4, easeIn) : 1;
+  const k = Math.min(1.05, sp(t, at, 8, 11));
+  return <>
+    <svg width={300} height={400} viewBox="-80 -100 160 200" style={{position: 'absolute', left: 80, top: y + 40, zIndex: 8, opacity: o, transform: `scale(${k})`}}><MqDefs /><PvDefs /><PvClip t={t} k={Math.min(1, (t - at) / 3)} /></svg>
+    {items.map(([a, l, ic], i) => {
+      if (t < a) return null;
+      const kk = Math.min(1, eo3((t - a) / 0.35)), tick = prog(t, a + 0.3, a + 0.7, easeOut);
+      return <div key={i} style={{position: 'absolute', left: 400, top: y + i * 130, width: 590, height: 110, zIndex: 8, opacity: o * kk, transform: `translateX(${(1 - kk) * 80}px)`, ...nb('#fff', 5), borderColor: NBK, boxShadow: `5px 5px 0 ${c}`, display: 'flex', alignItems: 'center', gap: 18, padding: '0 22px'}}>
+        <div style={{width: 58, height: 58, borderRadius: 12, border: `4px solid ${tick > 0.5 ? AT_G : '#94a3b8'}`, background: tick > 0.5 ? `${AT_G}22` : '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0}}>
+          <svg width={40} height={40} viewBox="0 0 40 40"><path d="M 7 21 L 16 30 L 34 10" fill="none" stroke={AT_G} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={50} strokeDashoffset={50 * (1 - tick)} /></svg>
+        </div>
+        <Ico n={ic} size={40} c={c} />
+        <span style={{fontFamily: sansFont, fontWeight: 900, fontSize: 34, color: INK}}>{l}</span>
+      </div>;
+    })}
+  </>;
+};
+
+/* panneau STOP semi-réaliste (règle d'or) */
+const AcStop: React.FC<{cx: number; cy: number; at: number; s?: number; out?: number}> = ({cx, cy, at, s = 1, out}) => {
+  const t = useT();
+  if (t < at) return null;
+  const o = out !== undefined ? 1 - prog(t, out, out + 0.4, easeIn) : 1;
+  const k = Math.min(1.06, sp(t, at, 9, 10)), d = t - at;
+  const pts = Array.from({length: 8}, (_, i) => { const a = Math.PI / 8 + i * Math.PI / 4; return `${Math.cos(a) * 150},${Math.sin(a) * 150}`; }).join(' ');
+  const pts2 = Array.from({length: 8}, (_, i) => { const a = Math.PI / 8 + i * Math.PI / 4; return `${Math.cos(a) * 132},${Math.sin(a) * 132}`; }).join(' ');
+  return <svg width={460} height={460} viewBox="-230 -230 460 460" style={{position: 'absolute', left: cx - 230 * s, top: cy - 230 * s, width: 460 * s, height: 460 * s, zIndex: 8, opacity: o}}>
+    <defs>
+      <radialGradient id="acStop" cx="0.35" cy="0.3" r="0.9"><stop offset="0" stopColor="#ff6b6b" /><stop offset="0.45" stopColor="#D7263D" /><stop offset="1" stopColor="#7a0d1b" /></radialGradient>
+      <filter id="acStopSh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12" /></filter>
+    </defs>
+    <circle r={190} fill="#D7263D" opacity={0.12 + 0.1 * Math.abs(Math.sin(d * 4))} />
+    <g transform={`scale(${k}) rotate(${(1 - Math.min(1, k)) * -40})`}>
+      <polygon points={pts} fill="#000" opacity={0.3} transform="translate(10 16)" filter="url(#acStopSh)" />
+      <polygon points={pts} fill="#f3f4f6" stroke="#9aa5ae" strokeWidth={3} />
+      <polygon points={pts2} fill="url(#acStop)" />
+      <path d="M -110 -60 Q -40 -120 60 -112" fill="none" stroke="#fff" strokeWidth={14} strokeLinecap="round" opacity={0.35} />
+      <text x={0} y={30} textAnchor="middle" fontFamily={sansFont} fontWeight={900} fontSize={92} fill="#fff" letterSpacing={4}>STOP</text>
+    </g>
+  </svg>;
+};
+
+/* trois issues possibles d'un constat */
+const AcIssues: React.FC<{y: number; items: [number, string, string, string, string][]; out?: number}> = ({y, items, out}) => {
+  const t = useT();
+  const o = out !== undefined ? 1 - prog(t, out, out + 0.4, easeIn) : 1;
+  return <>{items.map(([a, l, sub, ic, c], i) => {
+    if (t < a) return null;
+    const k = Math.min(1.05, sp(t, a, 9, 11));
+    return <div key={i} style={{position: 'absolute', left: 90, top: y + i * 245, width: 900, height: 215, zIndex: 8, opacity: o, transform: `scale(${k})`, ...nb('#fff', 7), borderColor: NBK, boxShadow: `8px 8px 0 ${c}`, display: 'flex', alignItems: 'center', gap: 30, padding: '0 34px', overflow: 'hidden'}}>
+      <div style={{position: 'absolute', left: 0, top: 0, bottom: 0, width: 16, background: c}} />
+      <div style={{width: 140, height: 140, borderRadius: 70, background: c, border: `5px solid ${NBK}`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, boxShadow: `0 0 ${20 + 14 * Math.sin((t - a) * 4)}px ${c}88`}}><Ico n={ic} size={80} c="#fff" /></div>
+      <div><div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 50, color: c, lineHeight: 1.05}}>{l}</div><div style={{fontFamily: sansFont, fontWeight: 700, fontSize: 32, color: '#4A5568', marginTop: 10, lineHeight: 1.2}}>{sub}</div></div>
+    </div>;
+  })}</>;
+};
+
+/* grille d'audit : colonnes Domaine / Point de contrôle / C / NC, lignes qui se remplissent */
+const AcGrid: React.FC<{y: number; cols: number[]; rows: [number, string, string, string][]; out?: number}> = ({y, cols, rows, out}) => {
+  const t = useT();
+  if (t < cols[0]) return null;
+  const o = out !== undefined ? 1 - prog(t, out, out + 0.4, easeIn) : 1;
+  const W = [210, 440, 125, 125];
+  const H = ['DOMAINE', 'POINT DE CONTRÔLE', 'C', 'NC'];
+  const HC = [NAVY, NAVY, AT_G, AT_R];
+  const cur = rows.reduce((m, r, i) => (t >= r[0] ? i : m), -1);
+  return <div style={{position: 'absolute', left: 90, top: y, width: 900, zIndex: 8, opacity: o, ...nb('#fff', 7), borderColor: NBK, boxShadow: `9px 9px 0 ${NAVY}`, overflow: 'hidden'}}>
+    <div style={{display: 'flex', background: '#EEF2F7', borderBottom: `4px solid ${NBK}`}}>
+      {H.map((h, i) => { const kk = prog(t, cols[i], cols[i] + 0.35, easeOut); return <div key={h} style={{width: W[i], height: 86, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: sansFont, fontWeight: 900, fontSize: i < 2 ? 28 : 34, color: '#fff', background: HC[i], opacity: kk, transform: `translateY(${(1 - kk) * -30}px)`, borderRight: i < 3 ? `3px solid ${NBK}` : 'none'}}>{h}</div>; })}
+    </div>
+    {rows.map(([a, d, p, ic], i) => {
+      const kk = t >= a ? Math.min(1, eo3((t - a) / 0.4)) : 0;
+      const on = i === cur;
+      return <div key={i} style={{display: 'flex', height: 150, borderTop: i ? `2px solid #CBD5E1` : 'none', background: on ? '#FFF8E1' : '#fff', opacity: 0.25 + 0.75 * kk}}>
+        <div style={{width: W[0], display: 'flex', alignItems: 'center', gap: 12, padding: '0 16px', borderRight: `3px solid ${NBK}`, fontFamily: sansFont, fontWeight: 900, fontSize: 27, color: INK}}><Ico n={ic} size={38} c={NAVY} />{d}</div>
+        <div style={{width: W[1], display: 'flex', alignItems: 'center', padding: '0 18px', borderRight: `3px solid ${NBK}`, fontFamily: sansFont, fontWeight: 700, fontSize: 27, color: '#334155', lineHeight: 1.2, transform: `translateX(${(1 - kk) * 40}px)`}}>{p}</div>
+        {[AT_G, AT_R].map((c, j) => <div key={j} style={{width: W[2 + j], display: 'flex', alignItems: 'center', justifyContent: 'center', borderRight: j === 0 ? `3px solid ${NBK}` : 'none'}}><div style={{width: 56, height: 56, borderRadius: 10, border: `4px solid ${c}`, background: '#fff', boxShadow: on ? `0 0 ${10 + 8 * Math.sin(t * 6)}px ${c}` : 'none'}} /></div>)}
+      </div>;
+    })}
+  </div>;
+};
+/* ═════════════ « Plan de prévention : et après ? » — composants (temps absolus) ═════════════ */
+const PP_OR = '#F28C28';
+const PP_CLIPS = [2.6, 4.69, 7.14, 10.23, 12.88];
+const PP_PARTS: [string, string, string, string][] = [
+  ['Pourquoi établir un plan de prévention ?', 'Les risques de coactivité', 'Scale', '#D7263D'],
+  ["Organiser concrètement l'intervention", 'Avant le démarrage', 'ClipboardList', '#F28C28'],
+  ["Organiser l'accueil et informer", 'Les intervenants extérieurs', 'Users', '#7A3EB1'],
+  ['Assurer la coordination et le suivi', 'Pendant les travaux', 'Eye', '#0FA3A3'],
+  ['Évaluer la performance de sécurité', 'Indicateurs et partenariat', 'TrendingUp', '#14A35A'],
+];
+
+/* couverture premium (fond clair) */
+const PP_COVER_OUT = 2.0;
+const PpCover: React.FC = () => {
+  const t = useT();
+  const p = prog(t, PP_COVER_OUT, PP_COVER_OUT + 0.8, easeInOut);
+  if (p >= 1) return null;
+  const X = p * 118 - 9;
+  const mask = p > 0 ? `linear-gradient(54.5deg, transparent ${X}%, #000 ${X + 3}%)` : undefined;
+  const sweep = (t * 0.55) % 1;
+  const stripes = 'repeating-linear-gradient(-45deg, #D7263D 0 38px, #fff 38px 76px)';
+  return <>
+    <AbsoluteFill style={{zIndex: 110, WebkitMaskImage: mask, maskImage: mask, overflow: 'hidden', background: 'linear-gradient(180deg, #FFFFFF 0%, #F4F6F9 52%, #E4E9F0 100%)'}}>
+      <AbsoluteFill style={{backgroundImage: 'linear-gradient(rgba(14,42,92,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(14,42,92,0.05) 1px, transparent 1px)', backgroundSize: '60px 60px'}} />
+      <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 8, background: `linear-gradient(90deg, ${NAVY}, #1F5BD8 60%, ${TO_GOLD})`}} />
+      <div style={{position: 'absolute', left: 0, right: 0, top: 70, display: 'flex', justifyContent: 'center'}}><div style={{background: '#fff', borderRadius: 24, padding: '8px 26px', boxShadow: '0 8px 24px rgba(14,42,92,0.14)', border: '1px solid rgba(14,42,92,0.08)'}}><Img src={staticFile(LOGO)} style={{height: 70, display: 'block'}} /></div></div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 205, textAlign: 'center', fontFamily: sansFont, fontWeight: 800, fontSize: 30, letterSpacing: 10, color: '#A87C12'}}>ENTREPRISES EXTÉRIEURES · QHSE</div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 262, textAlign: 'center'}}>
+        <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 92, lineHeight: 1, color: NAVY}}>PLAN DE</div>
+        <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 132, lineHeight: 1.05, color: NAVY, backgroundImage: `linear-gradient(100deg, ${NAVY} 0%, ${NAVY} ${sweep * 100 - 12}%, #3d7be0 ${sweep * 100}%, ${NAVY} ${sweep * 100 + 12}%, ${NAVY} 100%)`, WebkitBackgroundClip: 'text', backgroundClip: 'text', WebkitTextFillColor: 'transparent'}}>PRÉVENTION</div>
+        <div style={{display: 'inline-block', marginTop: 10, fontFamily: sansFont, fontWeight: 900, fontSize: 70, lineHeight: 1.1, color: '#fff', background: AT_R, padding: '2px 26px', borderRadius: 10, boxShadow: '0 6px 16px rgba(215,38,61,0.35)'}}>ET APRÈS ?</div>
+      </div>
+      <div style={{position: 'absolute', left: -100, top: 700, width: 1280, height: 54, background: stripes, backgroundPosition: `${t * 120}px 0`, transform: 'rotate(-3deg)', boxShadow: '0 8px 20px rgba(14,42,92,0.25)', borderTop: '3px solid #8a0f1f', borderBottom: '3px solid #8a0f1f'}} />
+      <svg width={1080} height={680} viewBox="0 0 1080 680" style={{position: 'absolute', left: 0, top: 780}}>
+        <MqDefs /><PvDefs />
+        <defs><filter id="ppCovSh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16" /></filter></defs>
+        <ellipse cx={540} cy={590} rx={400} ry={34} fill="#0E2A5C" opacity={0.18} filter="url(#ppCovSh)" />
+        <g transform={`translate(540 320) scale(3.3) rotate(${-4 + Math.sin(t * 1.4) * 1.2})`}><PvClip t={t} k={1} /></g>
+        <g transform="translate(230 470) scale(1.9)"><AcHelmetG /></g>
+        <g transform={`translate(850 470) scale(1.5)`}><PpSignG t={t} /></g>
+      </svg>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1450, display: 'flex', justifyContent: 'center', gap: 20}}>
+        {[['SIGNÉ', AT_G, 'CircleCheck'], ['RANGÉ', '#64748B', 'Archive'], ['APPLIQUÉ ?', AT_R, 'CircleHelp']].map(([l, c, ic]) => <div key={l} style={{display: 'flex', alignItems: 'center', gap: 10, background: '#fff', border: `4px solid ${c}`, borderRadius: 16, padding: '10px 20px', boxShadow: '0 8px 20px rgba(14,42,92,0.15)'}}><Ico n={ic} size={40} c={c} /><span style={{fontFamily: sansFont, fontWeight: 900, fontSize: 34, color: NAVY}}>{l}</span></div>)}
+      </div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1610, display: 'flex', justifyContent: 'center'}}>
+        <div style={{transform: `rotate(-2deg) scale(${1 + 0.03 * Math.sin(t * 6)})`, background: '#fff', color: NBK, fontFamily: sansFont, fontWeight: 900, fontSize: 52, padding: '12px 30px', borderRadius: 16, border: `6px solid ${AT_R}`, boxShadow: `0 10px 26px rgba(215,38,61,0.30), 8px 8px 0 ${AT_R}`}}>UN DOCUMENT SIGNÉ SUFFIT-IL <span style={{color: AT_R}}>?</span></div>
+      </div>
+    </AbsoluteFill>
+    <Rubalise at={PP_COVER_OUT} x0={-260} y0={1560} x1={1340} y1={420} dur={0.8} hold={0.2} z={112} />
+  </>;
+};
+
+/* panneau de chantier triangulaire sur pied (groupe SVG) */
+const PpSignG: React.FC<{t: number}> = ({t}) => <g transform={`rotate(${Math.sin(t * 1.6) * 2})`}>
+  <rect x={-6} y={-20} width={12} height={120} rx={4} fill="url(#mqChrome)" stroke="#3c444a" />
+  <path d="M 0 -110 L 86 36 L -86 36 Z" fill="#fff" stroke="#c9d1d8" strokeWidth={4} strokeLinejoin="round" />
+  <path d="M 0 -94 L 70 28 L -70 28 Z" fill="none" stroke="#D7263D" strokeWidth={14} strokeLinejoin="round" />
+  <rect x={-6} y={-56} width={12} height={46} rx={5} fill="#1a1a1a" /><circle cx={0} cy={6} r={8} fill="#1a1a1a" />
+  <ellipse cx={0} cy={104} rx={46} ry={9} fill="#000" opacity={0.2} />
+</g>;
+
+/* écran « Au programme » : les 5 parties s'allument au fil des annonces */
+const PpPlanScene: React.FC = () => {
+  const t = useT();
+  if (t < 2.0 || t > 15.6) return null;
+  const o = 1 - prog(t, 15.1, 15.5, easeIn);
+  const cur = PP_CLIPS.reduce((m, a, i) => (t >= a - 0.1 ? i : m), -1);
+  return <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, zIndex: 8, opacity: o}}>
+    <div style={{position: 'absolute', left: 90, top: 470, width: 900, display: 'flex', alignItems: 'center', gap: 18, opacity: prog(t, 2.2, 2.6, easeOut)}}>
+      <div style={{background: NAVY, color: '#fff', fontFamily: sansFont, fontWeight: 900, fontSize: 30, letterSpacing: 6, padding: '8px 20px', borderRadius: 10}}>AU PROGRAMME</div>
+      <div style={{flex: 1, height: 6, background: `linear-gradient(90deg, ${NAVY}, transparent)`, borderRadius: 3}} />
+      <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 30, color: NAVY}}>5 PARTIES</div>
+    </div>
+    {PP_PARTS.map(([l, sub, ic, c], i) => {
+      const a = 2.3 + i * 0.12;
+      const k = Math.min(1, eo3((t - a) / 0.45));
+      const on = i === cur, done = i < cur;
+      const lk = prog(t, PP_CLIPS[i] - 0.1, PP_CLIPS[i] + 0.3, easeOut);
+      return <div key={i} style={{position: 'absolute', left: 90, top: 560 + i * 140, width: 900, height: 122, opacity: k * (cur >= 0 && !on && !done ? 0.55 : 1), transform: `translateX(${(1 - k) * -90}px) scale(${on ? 1 + 0.03 * lk : 1})`, transformOrigin: '0 50%', ...nb(on ? '#fff' : '#FAFBFD', on ? 7 : 4), borderColor: on ? c : NBK, boxShadow: on ? `8px 8px 0 ${c}, 0 0 30px ${c}55` : `4px 4px 0 ${c}88`, overflow: 'hidden', zIndex: on ? 9 : 8}}>
+        <div style={{position: 'absolute', left: 0, top: 0, width: 110, height: '100%', background: c, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: sansFont, fontWeight: 900, fontSize: 64, color: '#fff'}}>{i + 1}</div>
+        <div style={{position: 'absolute', left: 134, top: 16, right: 90}}>
+          <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 36, color: INK, lineHeight: 1.1}}>{l}</div>
+          <div style={{fontFamily: sansFont, fontWeight: 700, fontSize: 26, color: '#4A5568', marginTop: 6}}>{sub}</div>
+        </div>
+        <div style={{position: 'absolute', right: 22, top: 30}}>{done ? <Ico n="CircleCheck" size={56} c={AT_G} /> : <Ico n={ic} size={56} c={c} />}</div>
+      </div>;
+    })}
+  </div>;
+};
+
+/* deux cercles qui se chevauchent : la coactivité */
+const PpVenn: React.FC<{y: number; a: number; b: number; mid: number; out?: number}> = ({y, a, b, mid, out}) => {
+  const t = useT();
+  if (t < a) return null;
+  const o = out !== undefined ? 1 - prog(t, out, out + 0.4, easeIn) : 1;
+  const ka = Math.min(1.05, sp(t, a, 8, 11)), kb = t >= b ? Math.min(1.05, sp(t, b, 8, 11)) : 0;
+  const m = prog(t, mid, mid + 0.6, easeOut), pulse = 0.5 + 0.5 * Math.sin(t * 5);
+  const d = 150 * (1 - 0.35 * m);
+  return <div style={{position: 'absolute', left: 90, top: y, width: 900, height: 720, zIndex: 8, opacity: o}}>
+    <svg width={900} height={720} viewBox="-450 -330 900 720">
+      <defs>
+        <radialGradient id="ppVa" cx="0.35" cy="0.3" r="0.9"><stop offset="0" stopColor="#ffb07a" /><stop offset="1" stopColor="#F28C28" /></radialGradient>
+        <radialGradient id="ppVb" cx="0.35" cy="0.3" r="0.9"><stop offset="0" stopColor="#8fb5ff" /><stop offset="1" stopColor="#1F5BD8" /></radialGradient>
+        <clipPath id="ppVc"><circle cx={-d} cy={0} r={250} /></clipPath>
+      </defs>
+      <g transform={`scale(${ka})`}><circle cx={-d} cy={0} r={250} fill="url(#ppVa)" opacity={0.78} stroke={NBK} strokeWidth={5} /></g>
+      {kb > 0 && <g transform={`scale(${kb})`}><circle cx={d} cy={0} r={250} fill="url(#ppVb)" opacity={0.72} stroke={NBK} strokeWidth={5} /></g>}
+      {m > 0 && <circle cx={d} cy={0} r={250} fill="#D7263D" opacity={(0.65 + 0.25 * pulse) * m} clipPath="url(#ppVc)" />}
+      <text x={-d - 110} y={-20} textAnchor="middle" fontFamily={sansFont} fontWeight={900} fontSize={32} fill="#fff">RISQUES</text>
+      <text x={-d - 110} y={18} textAnchor="middle" fontFamily={sansFont} fontWeight={800} fontSize={24} fill="#fff">de l'entreprise</text>
+      <text x={-d - 110} y={48} textAnchor="middle" fontFamily={sansFont} fontWeight={800} fontSize={24} fill="#fff">extérieure</text>
+      {kb > 0 && <><text x={d + 110} y={-20} textAnchor="middle" fontFamily={sansFont} fontWeight={900} fontSize={32} fill="#fff">RISQUES</text>
+        <text x={d + 110} y={18} textAnchor="middle" fontFamily={sansFont} fontWeight={800} fontSize={24} fill="#fff">de l'environnement</text>
+        <text x={d + 110} y={48} textAnchor="middle" fontFamily={sansFont} fontWeight={800} fontSize={24} fill="#fff">existant</text></>}
+      {m > 0 && <g opacity={m}><rect x={-140} y={280} width={280} height={70} rx={14} fill="#D7263D" stroke={NBK} strokeWidth={4} /><text x={0} y={327} textAnchor="middle" fontFamily={sansFont} fontWeight={900} fontSize={34} fill="#fff">COACTIVITÉ</text>
+        <path d="M 0 278 L 0 190" stroke={NBK} strokeWidth={5} strokeDasharray="10 8" /></g>}
+    </svg>
+  </div>;
+};
+
+/* livre « Code du travail » semi-réaliste + fiches d'articles */
+const PpLaw: React.FC<{y: number; at: number; arts: [number, string, string][]; out?: number}> = ({y, at, arts, out}) => {
+  const t = useT();
+  if (t < at) return null;
+  const o = out !== undefined ? 1 - prog(t, out, out + 0.4, easeIn) : 1;
+  const k = Math.min(1.05, sp(t, at, 8, 11));
+  return <>
+    <svg width={330} height={430} viewBox="-120 -160 240 320" style={{position: 'absolute', left: 80, top: y, zIndex: 8, opacity: o, transform: `scale(${k}) rotate(${-4 + Math.sin(t) * 1.5}deg)`}}>
+      <defs>
+        <linearGradient id="ppBook" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#3b6fd8" /><stop offset="0.6" stopColor="#1F4FB0" /><stop offset="1" stopColor="#0d2a6e" /></linearGradient>
+        <filter id="ppBookSh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8" /></filter>
+      </defs>
+      <ellipse cx={10} cy={150} rx={100} ry={12} fill="#000" opacity={0.25} filter="url(#ppBookSh)" />
+      <rect x={-92} y={-136} width={190} height={270} rx={10} fill="#f4f1e8" stroke="#bdb6a2" strokeWidth={2} />
+      {Array.from({length: 6}, (_, i) => <line key={i} x1={-84 + i * 2} y1={-128} x2={-84 + i * 2} y2={126} stroke="#d8d2c0" />)}
+      <rect x={-100} y={-142} width={186} height={274} rx={10} fill="url(#ppBook)" stroke="#0b1f4d" strokeWidth={2} />
+      <rect x={-100} y={-142} width={22} height={274} rx={6} fill="#0b1f4d" opacity={0.55} />
+      <rect x={-64} y={-96} width={130} height={4} fill={TO_GOLD} /><rect x={-64} y={52} width={130} height={4} fill={TO_GOLD} />
+      <text x={2} y={-46} textAnchor="middle" fontFamily={sansFont} fontWeight={900} fontSize={30} fill="#fff">CODE</text>
+      <text x={2} y={-12} textAnchor="middle" fontFamily={sansFont} fontWeight={900} fontSize={30} fill="#fff">DU</text>
+      <text x={2} y={22} textAnchor="middle" fontFamily={sansFont} fontWeight={900} fontSize={30} fill="#fff">TRAVAIL</text>
+      <path d="M -70 -128 Q -20 -150 60 -132" fill="none" stroke="#fff" strokeWidth={6} opacity={0.25} strokeLinecap="round" />
+    </svg>
+    {arts.map(([a, n, l], i) => {
+      if (t < a) return null;
+      const kk = Math.min(1, eo3((t - a) / 0.4));
+      return <div key={i} style={{position: 'absolute', left: 440, top: y + 20 + i * 200, width: 550, height: 170, zIndex: 8, opacity: o * kk, transform: `translateX(${(1 - kk) * 80}px)`, ...nb('#fff', 6), borderColor: NBK, boxShadow: `6px 6px 0 ${AT_B}`, padding: '18px 24px'}}>
+        <div style={{display: 'inline-block', background: AT_B, color: '#fff', fontFamily: sansFont, fontWeight: 900, fontSize: 36, padding: '2px 14px', borderRadius: 8}}>Art. {n}</div>
+        <div style={{fontFamily: sansFont, fontWeight: 700, fontSize: 27, color: '#334155', marginTop: 12, lineHeight: 1.2}}>{l}</div>
+      </div>;
+    })}
+  </>;
+};
+
+/* compteur 400 heures / 12 mois */
+const PpCount: React.FC<{y: number; at: number; mo: number; or: number; out?: number}> = ({y, at, mo, or, out}) => {
+  const t = useT();
+  if (t < at) return null;
+  const o = out !== undefined ? 1 - prog(t, out, out + 0.4, easeIn) : 1;
+  const v = Math.round(400 * prog(t, at, at + 0.9, easeOut));
+  const km = prog(t, mo, mo + 0.4, easeOut), ko = prog(t, or, or + 0.4, easeOut);
+  return <div style={{position: 'absolute', left: 90, top: y, width: 900, zIndex: 8, opacity: o}}>
+    <div style={{...nb('#fff', 8), borderColor: NBK, boxShadow: `9px 9px 0 ${PP_OR}`, padding: '24px 30px', display: 'flex', alignItems: 'center', gap: 30}}>
+      <svg width={180} height={180} viewBox="-90 -90 180 180"><circle r={80} fill="#FFF4E8" stroke={NBK} strokeWidth={5} /><circle r={66} fill="none" stroke={PP_OR} strokeWidth={14} strokeDasharray={`${2 * Math.PI * 66 * v / 400} 999`} transform="rotate(-90)" strokeLinecap="round" /><path d={`M 0 0 L 0 -50`} stroke={NBK} strokeWidth={6} strokeLinecap="round" transform={`rotate(${v * 0.9})`} /><circle r={7} fill={NBK} /></svg>
+      <div>
+        <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 150, color: PP_OR, lineHeight: 0.9}}>{v}<span style={{fontSize: 70, color: INK}}> h</span></div>
+        <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 40, color: INK, opacity: km, marginTop: 8}}>sur une période de 12 mois</div>
+      </div>
+    </div>
+    <div style={{textAlign: 'center', margin: '26px 0', fontFamily: sansFont, fontWeight: 900, fontSize: 52, color: NAVY, opacity: ko, transform: `scale(${0.6 + 0.4 * ko})`}}>— OU —</div>
+    <div style={{...nb('#fff', 8), borderColor: NBK, boxShadow: `9px 9px 0 ${AT_R}`, padding: '22px 30px', display: 'flex', alignItems: 'center', gap: 24, opacity: ko, transform: `translateY(${(1 - ko) * 60}px)`}}>
+      <Ico n="TriangleAlert" size={84} c={AT_R} /><div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 48, color: INK}}>Des travaux dangereux</div>
+    </div>
+  </div>;
+};
+
+/* le piège du « zéro accident » : la surface rassure, la partie immergée inquiète */
+const PpZero: React.FC<{y: number; at: number; deep: number; out?: number}> = ({y, at, deep, out}) => {
+  const t = useT();
+  if (t < at) return null;
+  const o = out !== undefined ? 1 - prog(t, out, out + 0.4, easeIn) : 1;
+  const k = Math.min(1.05, sp(t, at, 8, 11));
+  const dk = prog(t, deep, deep + 1.4, easeOut);
+  const tri = [[-300, 120], [-170, 200], [-40, 140], [90, 230], [220, 150], [330, 230], [-250, 290], [-100, 320], [40, 330], [180, 310], [310, 330], [-330, 210]];
+  return <div style={{position: 'absolute', left: 90, top: y, width: 900, height: 760, zIndex: 8, opacity: o, transform: `scale(${k})`, ...nb('#fff', 7), borderColor: NBK, boxShadow: `8px 8px 0 ${NAVY}`, overflow: 'hidden'}}>
+    <svg width={900} height={760} viewBox="-450 -260 900 760">
+      <defs><linearGradient id="ppSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3f7cc8" /><stop offset="1" stopColor="#0b2a55" /></linearGradient></defs>
+      <rect x={-450} y={-260} width={900} height={300} fill="#EEF5FC" />
+      <rect x={-450} y={40} width={900} height={460} fill="url(#ppSea)" />
+      <path d={`M -450 40 ${Array.from({length: 19}, (_, i) => `Q ${-425 + i * 50} ${34 + 8 * Math.sin(t * 2 + i)} ${-400 + i * 50} 40`).join(' ')}`} fill="none" stroke="#fff" strokeWidth={4} opacity={0.7} />
+      <text x={0} y={-80} textAnchor="middle" fontFamily={sansFont} fontWeight={900} fontSize={170} fill={AT_G}>0</text>
+      <text x={0} y={6} textAnchor="middle" fontFamily={sansFont} fontWeight={900} fontSize={56} fill={NAVY}>ACCIDENT</text>
+      {tri.map(([x, yy], i) => { const kk = cl1(dk * tri.length - i); return <g key={i} transform={`translate(${x} ${yy}) scale(${kk})`} opacity={kk}>
+        <path d="M 0 -30 L 28 20 L -28 20 Z" fill="#F2B705" stroke="#1a1a1a" strokeWidth={4} strokeLinejoin="round" /><rect x={-3} y={-14} width={6} height={20} rx={2} fill="#1a1a1a" /><circle cx={0} cy={12} r={3.5} fill="#1a1a1a" />
+      </g>; })}
+      {dk > 0.6 && <g opacity={cl1((dk - 0.6) / 0.4)}><rect x={-330} y={390} width={660} height={70} rx={12} fill="#D7263D" stroke="#fff" strokeWidth={3} /><text x={0} y={436} textAnchor="middle" fontFamily={sansFont} fontWeight={900} fontSize={30} fill="#fff">Situations dangereuses non maîtrisées</text></g>}
+    </svg>
+  </div>;
+};
+/* ═════════════ scènes — « Plan de prévention : et après ? » (temps d'origine, décalés par shift.py) ═════════════ */
+const PQ = {
+  ee: 'permisfeu/technicien.jpg', eu: 'coordo/coordinatrice.jpg', accueil: 'induction/briefing-atelier.jpg', controle: 'audit13-gen/controle.jpg',
+  consign: 'apr-gen/consignation-apr.jpg', plan: 'duerppdp/plan-prevention.jpg', docs: 'audit13-gen/documents.jpg', chantier: 'induction/ingenieur-chantier.jpg',
+  reunion: 'induction/reunion-audit.jpg', collab: 'auditbp-gen/collaboration.jpg', terrain: 'auditbp-gen/terrain.jpg',
+};
+
+const PpIntro: React.FC = () => <>
+  <Floaters icons={['FileText', 'PenLine', 'Archive', 'Handshake', 'RefreshCw', 'ShieldCheck']} a={15.52} b={55.62} c={NAVY} />
+  <RubaliseWipes ts={[15.52, 24.32, 37.02]} />
+  <CamWin a={15.52} b={24.22} push={0} punch={[16.72, 17.72, 19.72, 21.72]}>
+    <OxCine src={PQ.plan} x={60} y={470} w={960} h={470} at={15.62} label="Le plan de prévention est rédigé" c={NAVY} />
+    <QdChips items={[[18.12, 300, 1030, 'Entreprise extérieure', AT_O, 'HardHat'], [19.22, 780, 1030, 'Entreprise utilisatrice', AT_B, 'Factory']]} fs={26} />
+    <Stamp2 x={540} y={760} at={17.72} l="SIGNÉ" c={AT_G} fs={64} rot={-6} />
+    <PopChip x={540} y={1170} at={21.32} l="… et rangé dans les dossiers QHSE" c="#64748B" ic="Archive" fs={30} />
+  </CamWin>
+  <CamWin a={24.32} b={36.92} push={0} punch={[25.52, 29.62, 31.42, 35.52]}>
+    <PopChip x={540} y={500} at={25.52} l="L'erreur de certaines entreprises" c={AT_R} ic="TriangleAlert" fs={30} />
+    <K6.KineticWord x={0} y={640} w={1080} at={29.62} text="UNE SIMPLE FORMALITÉ ?" fs={70} under={`${AT_R}55`} ff={sansFont} />
+    <IxStrike x={540} y={860} at={31.42} s={33.62} l="Un bout de papier à classer" ic="Archive" fs={32} />
+    <Stamp2 x={540} y={1080} at={35.52} l="ABSOLUMENT PAS" c={AT_R} fs={64} rot={-5} />
+  </CamWin>
+  <CamWin a={37.02} b={55.62} push={0} punch={[38.52, 42.92, 45.62, 47.02, 48.32, 52.22]}>
+    <K6.KineticWord x={0} y={470} w={1080} at={42.72} text="UN OUTIL DYNAMIQUE" fs={78} under={`${AT_B}55`} ff={sansFont} />
+    <AcChain y={620} items={[[45.62, 'Organiser', 'ClipboardList', AT_B], [47.02, 'Coordonner', 'Network', AT_O], [48.32, 'Maîtriser en continu', 'RefreshCw', AT_G]]} />
+    <PopChip x={540} y={950} at={50.72} l="Tous les risques de l'intervention" c={NAVY} ic="ShieldCheck" fs={30} />
+    <QdChips items={[[52.22, 300, 1060, 'Entreprise extérieure', AT_O, 'HardHat'], [54.02, 780, 1060, 'Site de l’entreprise utilisatrice', AT_B, 'Factory']]} fs={24} />
+  </CamWin>
+</>;
+
+const Pp1: React.FC = () => <>
+  <Floaters icons={['Scale', 'Factory', 'HardHat', 'BookOpen', 'Clock', 'TriangleAlert']} a={55.72} b={132.72} c={AT_R} />
+  <RubaliseWipes ts={[67.62, 79.12, 96.52, 106.92, 121.32]} />
+  <CamWin a={55.72} b={67.52} push={0} punch={[57.92, 61.02, 63.22, 64.92]}>
+    <OxHead n={1} at={55.92} name="Pourquoi établir un plan ?" sub="Le but initial du document" src={PQ.ee} c={AT_R} kicker="PARTIE 1" />
+    <PopChip x={540} y={1000} at={63.22} l="Comprendre sa fonction première" c={NAVY} ic="Lightbulb" fs={30} />
+    <PopChip x={540} y={1100} at={65.72} l="Pour bien l'appliquer sur le terrain" c={AT_G} ic="HardHat" fs={30} />
+  </CamWin>
+  <CamWin a={67.62} b={79.02} push={0} punch={[71.02, 73.02, 75.82, 78.02]}>
+    <PpVenn y={470} a={71.02} b={73.02} mid={77.72} />
+  </CamWin>
+  <CamWin a={79.12} b={96.42} punch={[79.72, 82.72, 87.92, 90.82, 93.12, 94.52]}>
+    <OxCine src={PQ.ee} x={60} y={470} w={960} h={520} at={79.22} label="Maintenance sur une installation de production" sub="EXEMPLE · AGROALIMENTAIRE" c={AT_R} />
+    <PopChip x={540} y={1050} at={87.92} l="Pendant ce temps, l'usine continue de tourner" c={NAVY} ic="Factory" fs={26} />
+    <QdChips items={[[90.82, 300, 1150, 'Les opérateurs circulent', AT_B, 'Users'], [91.92, 780, 1150, 'Les machines tournent', AT_O, 'Cog'], [93.12, 300, 1245, 'Produits manipulés', AT_V, 'FlaskConical'], [94.52, 780, 1245, 'Nettoyage en cours', AT_T, 'SprayCan']]} fs={24} />
+  </CamWin>
+  <CamWin a={96.52} b={106.82} push={0} punch={[97.62, 101.52, 103.82, 105.42]}>
+    <K6.KineticWord x={0} y={480} w={1080} at={97.32} text="UNE MAUVAISE COORDINATION" fs={60} under={`${AT_R}55`} ff={sansFont} />
+    <PvRays cx={540} cy={800} at={100.92} c="215,38,61" />
+    <AcStop cx={540} cy={800} at={101.12} s={7 / 10} />
+    <Stamp2 x={540} y={1050} at={101.92} l="DANGER SÉVÈRE" c={AT_R} fs={56} rot={-4} />
+    <PopChip x={540} y={1200} at={105.22} l="La loi entre en jeu" c={NAVY} ic="Scale" fs={32} />
+  </CamWin>
+  <CamWin a={106.92} b={121.22} push={0} punch={[108.42, 110.92, 112.92, 117.02, 118.62]}>
+    <PpLaw y={470} at={107.92} arts={[[110.92, 'R4512-6', 'Analyse commune des risques liés à l’interférence des activités'], [112.92, 'R4512-7', 'Plan de prévention écrit dans certaines situations']]} />
+    <QdChips items={[[117.02, 540, 1000, 'Une inspection commune préalable', AT_B, 'Search'], [118.62, 540, 1100, "L'établissement d'un plan écrit", AT_O, 'FileText']]} fs={28} />
+  </CamWin>
+  <CamWin a={121.32} b={132.72} push={0} punch={[123.12, 124.72, 126.42, 128.02, 131.52]}>
+    <PpCount y={470} at={123.12} mo={124.32} or={125.72} />
+    <PopChip x={540} y={1150} at={128.02} l="Vérifier la réglementation locale de chaque pays" c={AT_B} ic="Globe" fs={26} />
+    <PopChip x={540} y={1250} at={131.52} l="Les seuils peuvent varier" c={NAVY} ic="SlidersHorizontal" fs={28} />
+  </CamWin>
+</>;
+
+const Pp2: React.FC = () => <>
+  <Floaters icons={['ClipboardList', 'MapPin', 'Wrench', 'Clock', 'Users', 'Lock']} a={132.82} b={188.22} c={AT_O} />
+  <RubaliseWipes ts={[148.82, 159.32, 167.52]} />
+  <CamWin a={132.82} b={148.72} push={0} punch={[135.52, 138.92, 141.32, 144.52]}>
+    <OxHead n={2} at={133.02} name="Organiser l'intervention" sub="Avant tout démarrage des travaux" src={PQ.consign} c={AT_O} kicker="PARTIE 2" />
+    <PopChip x={540} y={1000} at={138.92} l="Avant le démarrage de tout travail" c={NAVY} ic="Clock" fs={30} />
+    <PopChip x={540} y={1100} at={144.52} l="Toutes les conditions réunies" c={AT_G} ic="CircleCheck" fs={30} />
+  </CamWin>
+  <CamWin a={148.82} b={159.22} push={0} punch={[149.42, 152.52, 154.02, 156.12, 157.12, 158.32]}>
+    <PopChip x={540} y={480} at={149.02} l="Répondre à 5 questions précises" c={AT_O} ic="ClipboardList" fs={30} />
+    <AcNine y={570} items={[[152.52, 'Quelles tâches ?', 'ListChecks', AT_B], [154.02, 'Dans quelles zones ?', 'MapPin', AT_O], [156.12, 'Avec quels équipements ?', 'Wrench', AT_V], [157.12, 'Pour quelle durée ?', 'Clock', AT_T], [158.32, 'Avec quelles personnes ?', 'Users', AT_G]]} />
+  </CamWin>
+  <CamWin a={159.32} b={167.42} push={0} punch={[160.22, 161.32, 162.82, 165.32]}>
+    <PopChip x={540} y={480} at={160.02} l="Vérifier le personnel, obligatoirement" c={AT_R} ic="UserCheck" fs={30} />
+    <AcCheck y={580} at={160.12} c={AT_O} items={[[161.32, 'Les compétences', 'GraduationCap'], [161.92, 'Les qualifications', 'Award'], [162.82, 'Les habilitations', 'IdCard']]} />
+    <PopChip x={540} y={1050} at={165.32} l="Selon la nature précise des travaux" c={NAVY} ic="HardHat" fs={28} />
+  </CamWin>
+  <CamWin a={167.52} b={188.22} push={0} punch={[168.52, 170.22, 173.62, 176.02, 177.72, 179.42, 180.92, 184.72]}>
+    <PopChip x={540} y={480} at={167.72} l="Exemple : une intervention électrique" c={AT_V} ic="Zap" fs={30} />
+    <IxStrike x={540} y={590} at={170.32} s={173.42} l="« Travaux électriques » inscrit sur le plan" ic="FileText" fs={28} />
+    <OxCine src={PQ.consign} x={60} y={680} w={960} h={330} at={174.52} label="Il faut définir en détail" c={AT_V} />
+    <QdChips items={[[176.52, 300, 1070, 'La consignation', AT_V, 'Lock'], [177.72, 780, 1070, 'Les responsabilités', AT_B, 'UserCheck'], [179.42, 300, 1165, "L'accès à la zone", AT_O, 'MapPin'], [180.92, 780, 1165, 'Pas de remise sous tension', AT_R, 'ZapOff']]} fs={24} />
+    <PopChip x={540} y={1265} at={184.72} l="Chaque opération selon ses risques réels" c={NAVY} ic="Target" fs={26} />
+  </CamWin>
+</>;
+
+const Pp3: React.FC = () => <>
+  <Floaters icons={['Users', 'DoorOpen', 'Ban', 'Siren', 'MessagesSquare', 'CircleCheck']} a={188.32} b={242.02} c={AT_V} />
+  <RubaliseWipes ts={[201.32, 215.12, 225.62]} />
+  <CamWin a={188.32} b={201.22} push={0} punch={[190.52, 192.72, 194.62, 197.42]}>
+    <OxHead n={3} at={188.52} name="L'accueil sécurité" sub="Informer les intervenants" src={PQ.accueil} c={AT_V} kicker="PARTIE 3" />
+    <PopChip x={540} y={1000} at={193.92} l="Une nécessité fondamentale… souvent négligée" c={AT_R} ic="EyeOff" fs={26} />
+    <PopChip x={540} y={1100} at={197.12} l="Un accueil sur mesure" c={AT_V} ic="Users" fs={30} />
+  </CamWin>
+  <CamWin a={201.32} b={215.02} punch={[202.42, 206.12, 208.22, 209.32, 212.62]}>
+    <OxCine src={PQ.accueil} x={60} y={470} w={960} h={520} at={201.42} label="Un travailleur extérieur arrive sur le site" sub="IL NE CONNAÎT PAS…" c={AT_V} />
+    <QdChips items={[[206.12, 540, 1060, 'Les règles internes', AT_B, 'ScrollText'], [208.22, 300, 1155, 'Les locaux', AT_O, 'Building2'], [209.32, 780, 1155, "Les consignes d'urgence", AT_R, 'Siren']]} fs={26} />
+  </CamWin>
+  <CamWin a={215.12} b={225.52} push={0} punch={[215.22, 217.82, 219.52, 221.72, 223.62]}>
+    <PopChip x={540} y={480} at={215.22} l="Les sujets de l'accueil" c={AT_V} ic="ListChecks" fs={30} />
+    <AcCheck y={570} at={215.22} c={AT_V} items={[[215.62, 'Risques spécifiques', 'TriangleAlert'], [217.82, 'Zones interdites', 'Ban'], [219.52, 'Voies de circulation', 'Route'], [221.72, "Moyens d'alerte", 'BellRing'], [223.62, "Procédures d'urgence", 'Siren']]} />
+  </CamWin>
+  <CamWin a={225.62} b={242.02} push={0} punch={[227.22, 231.12, 232.72, 235.42, 238.02]}>
+    <IxStrike x={540} y={520} at={227.22} s={231.62} l="Remettre un document sans explication" ic="FileText" fs={28} />
+    <Stamp2 x={540} y={690} at={232.72} l="INUTILE" c={AT_R} fs={60} rot={-5} />
+    <PopChip x={540} y={850} at={235.42} l="Vérifier que tout a bien été compris" c={AT_G} ic="CircleCheck" fs={30} />
+    <AtAsk y={960} at={236.32} out={241.92} q="Comment vérifiez-vous que l'intervenant a compris les consignes de l'accueil ?" clause={ASK_CLAUSE} />
+  </CamWin>
+</>;
+
+const Pp4: React.FC = () => <>
+  <Floaters icons={['Eye', 'Handshake', 'Construction', 'Flame', 'RefreshCw', 'TriangleAlert']} a={242.12} b={301.62} c={AT_T} />
+  <RubaliseWipes ts={[256.72, 270.32, 282.12]} />
+  <CamWin a={242.12} b={256.62} push={0} punch={[245.12, 248.52, 249.72, 253.02]}>
+    <OxHead n={4} at={242.32} name="Coordination et suivi" sub="Pendant les travaux" src={PQ.controle} c={AT_T} kicker="PARTIE 4" />
+    <IxStrike x={540} y={980} at={246.32} s={248.52} l="Rester sur un bureau" ic="Archive" fs={30} />
+    <K6.KineticWord x={0} y={1110} w={1080} at={249.52} text="IL DOIT VIVRE SUR LE TERRAIN" fs={54} under={`${AT_T}55`} ff={sansFont} />
+  </CamWin>
+  <CamWin a={256.72} b={270.22} push={0} punch={[258.32, 260.12, 261.82, 265.82]}>
+    <QdChips items={[[258.32, 540, 490, 'Désigner des interlocuteurs', AT_T, 'UserCheck'], [260.12, 540, 585, 'Des échanges réguliers', AT_B, 'MessagesSquare']]} fs={28} />
+    <OxCine src={PQ.controle} x={60} y={660} w={960} h={520} at={261.72} label="Vérifier physiquement, sur le terrain" sub="RESPONSABLE QHSE OU SUPERVISEUR" c={AT_T} />
+  </CamWin>
+  <CamWin a={270.32} b={282.02} push={0} punch={[271.92, 276.92, 278.12, 280.52]}>
+    <PopChip x={540} y={480} at={270.52} l="Si le plan prévoit…" c={NAVY} ic="FileText" fs={30} />
+    <AcIssues y={570} items={[[271.92, 'Un balisage', 'Le périmètre de la zone de travaux', 'Construction', AT_O], [275.42, 'Un permis de feu', 'Des protocoles stricts', 'Flame', AT_R]]} />
+    <Stamp2 x={540} y={1130} at={278.72} l="CONSTATÉ SUR PLACE" c={AT_G} fs={52} rot={-4} />
+  </CamWin>
+  <CamWin a={282.12} b={301.62} push={0} punch={[283.12, 286.02, 288.52, 290.32, 295.32, 296.82, 299.92]}>
+    <AcChain y={470} items={[[286.02, 'Nouvelle activité à côté', 'Activity', AT_O], [288.52, 'Équipement déplacé', 'Truck', AT_B], [290.32, 'Situation dangereuse soudaine', 'TriangleAlert', AT_R]]} />
+    <PopChip x={540} y={790} at={295.12} l="Réévaluer immédiatement les risques" c={AT_R} ic="RefreshCw" fs={28} />
+    <PopChip x={540} y={880} at={296.72} l="Adapter les mesures" c={AT_G} ic="Wrench" fs={28} />
+    <AtAudit x={540} y={1060} at={297.32} out={301.52} cls="MESURES NON RÉÉVALUÉES APRÈS CHANGEMENT" clause={AUDIT_CLAUSE} c={AT_R} />
+    <K6.KineticWord x={0} y={1200} w={1080} at={299.92} text="JAMAIS STATIQUE" fs={64} under={`${AT_T}55`} ff={sansFont} />
+  </CamWin>
+</>;
+
+const Pp5: React.FC = () => {
+  const t = useT();
+  return <>
+    <Floaters icons={['TrendingUp', 'ClipboardCheck', 'Handshake', 'Eye', 'MessagesSquare', 'Users']} a={301.72} b={OUTRO_AT} c={AT_G} />
+    <RubaliseWipes ts={[315.12, 329.32, 345.92, 356.02, 371.62, 378.62]} />
+    <CamWin a={301.72} b={315.02} push={0} punch={[303.92, 307.82, 309.92, 312.92]}>
+      <OxHead n={5} at={301.92} name="Évaluer la performance" sub="De sécurité, de manière globale" src={PQ.terrain} c={AT_G} kicker="PARTIE 5" />
+      <IxStrike x={540} y={990} at={309.92} s={313.62} l="Seulement les délais ou la technique" ic="Clock" fs={28} />
+    </CamWin>
+    <CamWin a={315.12} b={329.22} push={0} punch={[317.72, 319.52, 320.92, 322.82, 324.52, 325.82, 327.42]}>
+      <PopChip x={540} y={480} at={315.42} l="Des indicateurs très précis" c={AT_G} ic="ChartBar" fs={30} />
+      <AcNine y={570} items={[[319.52, 'Visites de sécurité', 'Eye', AT_B], [320.92, 'Situations dangereuses signalées', 'TriangleAlert', AT_R], [322.82, 'Actions correctives', 'Wrench', AT_O], [324.52, 'Presque-accidents', 'CircleAlert', AT_V], [325.82, 'Causeries sécurité', 'MessagesSquare', AT_T], [327.42, 'Respect du plan', 'ClipboardCheck', AT_G]]} />
+    </CamWin>
+    <CamWin a={329.32} b={345.82} push={0} punch={[331.32, 335.52, 336.92, 340.32, 342.62]}>
+      <PpZero y={470} at={329.52} deep={341.92} />
+      <Stamp2 x={760} y={600} at={336.92} l="BIAIS ÉNORME" c={AT_R} fs={46} rot={-6} />
+    </CamWin>
+    <CamWin a={345.92} b={355.92} push={0} punch={[348.72, 350.32, 352.02, 354.42]}>
+      <IxStrike x={540} y={520} at={348.32} s={350.72} l="Un simple prestataire" ic="FileText" fs={34} />
+      <PopChip x={540} y={680} at={352.02} l="Un véritable partenaire de la gestion des risques" c={AT_G} ic="Handshake" fs={26} />
+      <K6.KineticWord x={0} y={800} w={1080} at={354.42} text="UNE ALLIANCE" fs={96} under={`${AT_G}55`} ff={sansFont} />
+    </CamWin>
+    <CamWin a={356.02} b={371.52} push={0} punch={[357.22, 361.52, 366.52, 367.92, 370.02]}>
+      <OxBridge a={[PQ.eu, 'Entreprise utilisatrice', 356.12]} b={[PQ.ee, 'Entreprise extérieure', 359.72]} y={470} h={500} draw={[366.32, 367.52]} pilot={[366.72, 'PARTAGE']} />
+      <QdChips items={[[357.22, 300, 1030, 'Son site, ses contraintes', AT_B, 'Factory'], [361.92, 780, 1030, 'Son métier, ses risques', AT_O, 'HardHat']]} fs={24} />
+      <PopChip x={540} y={1160} at={368.62} l="Un partage vital pour prévenir les accidents" c={AT_G} ic="ShieldCheck" fs={28} />
+    </CamWin>
+    {t >= 371.62 && t < 378.62 && <AtFiche at={371.62} />}
+    {t >= 378.62 && t < OUTRO_AT && <AtQuiz at={378.62} go={380.62} ans={383.62} out={OUTRO_AT - 1 / 5} q="Un site affiche « zéro accident », mais de nombreuses situations dangereuses sont signalées. Que conclure ?" opts={[['A', 'Sa sécurité est excellente'], ['B', 'Ce chiffre seul ne suffit pas'], ['C', 'Le suivi peut s’arrêter']]} ok="B" refl="Le zéro accident peut cacher des situations dangereuses non maîtrisées" />}
+  </>;
+};
+
+/* références vérifiées : Code du travail (art. R4512-6, R4512-7), ISO 45001:2018 */
+const AUDIT_CLAUSE = 'ISO 45001:2018 · § 8.1.3';
 const ASK_CLAUSE = 'ISO 45001:2018 · § 7.3';
 type AtRef = [string, string, string];
 const AT_BANDS: [number, number, AtRef[]][] = [
-  [1.5, 40.3, [['ISO 45001', 'ISO 45001:2018, § 8.1.4.2', 'Prestataires'], ['ISO 45001', 'ISO 45001:2018, § 6.1.2', 'Identification des dangers']]],
-  [41.6, 93.9, [['ISO 45001', 'ISO 45001:2018, § 8.1.4.2', 'Prestataires'], ['ISO 45001', 'ISO 45001:2018, § 8.1.2', 'Élimination des dangers et réduction des risques']]],
-  [94.4, 117.4, [['CODE DU TRAVAIL', 'Code du travail, art. R4512-6', 'Analyse commune des risques, plan de prévention'], ['CODE DU TRAVAIL', 'Code du travail, art. R4512-7', 'Plan écrit : 400 h sur 12 mois ou travaux dangereux']]],
-  [118.7, 151.9, [['ISO 45001', 'ISO 45001:2018, § 8.1.4.2', 'Prestataires'], ['ISO 45001', 'ISO 45001:2018, § 7.2', 'Compétences']]],
-  [152.0, 172.9, [['NF C 18-510', 'NF C 18-510', 'Opérations électriques : habilitation, consignation'], ['ISO 45001', 'ISO 45001:2018, § 8.1.2', 'Élimination des dangers et réduction des risques']]],
-  [174.3, 226.7, [['ISO 45001', 'ISO 45001:2018, § 7.3', 'Sensibilisation'], ['ISO 45001', 'ISO 45001:2018, § 8.2', 'Préparation et réponse aux situations d\'urgence']]],
-  [228.1, 286.3, [['ISO 45001', 'ISO 45001:2018, § 8.1.4.2', 'Prestataires'], ['ISO 45001', 'ISO 45001:2018, § 8.1.3', 'Gestion du changement']]],
-  [287.7, 330.5, [['ISO 45001', 'ISO 45001:2018, § 9.1', 'Surveillance, mesure, analyse et évaluation'], ['ISO 45001', 'ISO 45001:2018, § 10.2', 'Événements indésirables, non-conformités, actions correctives']]],
-  [331.9, OUTRO_AT - 0.2, [['ISO 45001', 'ISO 45001:2018, § 5.4', 'Consultation et participation des travailleurs'], ['ISO 45001', 'ISO 45001:2018, § 10.3', 'Amélioration continue']]],
+  [16.82, 55.62, [['ISO 45001', 'ISO 45001:2018, § 8.1.4.2', 'Prestataires'], ['ISO 45001', 'ISO 45001:2018, § 8.1.2', 'Élimination des dangers et réduction des risques']]],
+  [57.32, 132.72, [['CODE DU TRAVAIL', 'Code du travail, art. R4512-6', 'Analyse commune des risques d’interférence'], ['CODE DU TRAVAIL', 'Code du travail, art. R4512-7', 'Plan de prévention écrit (400 h sur 12 mois ou travaux dangereux)']]],
+  [134.32, 188.22, [['ISO 45001', 'ISO 45001:2018, § 7.2', 'Compétences'], ['ISO 45001', 'ISO 45001:2018, § 8.1.2', 'Élimination des dangers et réduction des risques']]],
+  [189.82, 242.02, [['ISO 45001', 'ISO 45001:2018, § 7.3', 'Sensibilisation'], ['ISO 45001', 'ISO 45001:2018, § 7.4', 'Communication']]],
+  [243.62, 301.62, [['ISO 45001', 'ISO 45001:2018, § 8.1.3', 'Gestion des modifications'], ['ISO 45001', 'ISO 45001:2018, § 8.1.4.2', 'Prestataires']]],
+  [303.22, 387.62, [['ISO 45001', 'ISO 45001:2018, § 9.1', 'Surveillance, mesure, analyse et évaluation des performances'], ['ISO 45001', 'ISO 45001:2018, § 8.1.4.2', 'Prestataires']]],
 ];
-const AT_PROOF: Record<number, string> = {1.5: 'Plan de prévention signé et à jour', 41.6: 'Analyse des risques de coactivité', 94.4: "Compte rendu d'inspection commune préalable", 118.7: 'Habilitations et attestations des intervenants', 152.0: 'Fiche de consignation', 174.3: "Registre d'accueil sécurité émargé", 228.1: 'Comptes rendus de visites terrain', 287.7: 'Tableau des indicateurs de prévention', 331.9: 'Bilan partagé EU / EE'};
-const AT_TAGC: Record<string, string> = {'ISO 45001': '#FFB37A', 'CODE DU TRAVAIL': '#FCA5A5', 'NF C 18-510': '#C4B5FD', 'ISO 14001': '#9BE3C4'};
+const AT_PROOF: Record<number, string> = {16.82: 'Plan de prévention signé et diffusé', 57.32: 'Compte rendu de l’inspection commune préalable', 134.32: 'Habilitations et qualifications vérifiées', 189.82: 'Fiches d’accueil sécurité émargées', 243.62: 'Comptes rendus de visites terrain', 303.22: 'Tableau de bord des indicateurs sécurité'};
+const AT_TAGC: Record<string, string> = {'ISO 45001': '#FFB37A', 'CODE DU TRAVAIL': '#FF8FA3'};
 const AtBands: React.FC = () => {
   const t = useT();
   const b = AT_BANDS.find(([a, e]) => t >= a && t < e);
@@ -11251,39 +12653,45 @@ const AtBands: React.FC = () => {
   })}</>;
 };
 const W0: React.FC = () => (
-  <Out end={40.4}>
-    <Heads h={[[0.3, ["Plan de", "prévention"], [1]], [9.0, ["Une simple", "formalité ?"], [1]], [21.7, ["Vraiment", "efficace"], [1]], [27.5, ["Un outil", "dynamique"], [1]]]} />
-    <Ph a={0.3} b={40.45}><PpIntro /></Ph>
+  <Out end={15.42}>
+    <Heads h={[[2.2, ["Au", "programme"], [1]]]} />
+    <Ph a={0.2} b={15.47}><PpPlanScene /></Ph>
   </Out>
 );
 const W1: React.FC = () => (
-  <Out end={117.5}>
-    <Heads h={[[40.5, ["Partie 1", "Pourquoi un plan ?"], [1]], [47.9, ["Sa fonction", "première"], [1]], [60.1, ["Les risques de", "coactivité"], [1]], [63.8, ["Exemple", "agroalimentaire"], [1]], [81.2, ["Une coordination", "défaillante"], [1]], [88.0, ["La loi", "entre en jeu"], [1]], [108.0, ["Les seuils", "du plan écrit"], [1]]]} />
-    <Ph a={40.45} b={117.55}><PpS1 /></Ph>
+  <Out end={55.72}>
+    <Heads h={[[15.52, ["Un document", "signé et rangé"], [1]], [24.32, ["Une simple", "formalité ?"], [1]], [37.02, ["Un plan", "vraiment efficace"], [1]]]} />
+    <Ph a={15.47} b={55.77}><PpIntro /></Ph>
   </Out>
 );
 const W2: React.FC = () => (
-  <Out end={173.0}>
-    <Heads h={[[117.6, ["Partie 2", "Organiser"], [1]], [123.6, ["Avant de", "démarrer"], [1]], [137.0, ["Les bonnes", "questions"], [1]], [144.1, ["Compétences et", "habilitations"], [1]], [152.0, ["Exemple", "électrique"], [1]], [159.0, ["Consignation et", "sauvegarde"], [1]]]} />
-    <Ph a={117.55} b={173.05}><PpS2 /></Ph>
+  <Out end={132.82}>
+    <Heads h={[[55.82, ["Partie 1", "Pourquoi un plan ?"], [1]], [67.62, ["Les risques", "de coactivité"], [1]], [79.12, ["Exemple", "agroalimentaire"], [1]], [96.52, ["Un danger", "sévère"], [1]], [106.92, ["Le cadre", "réglementaire"], [1]], [121.32, ["Quand un plan", "écrit ?"], [1]]]} />
+    <Ph a={55.77} b={132.87}><Pp1 /></Ph>
   </Out>
 );
 const W3: React.FC = () => (
-  <Out end={226.8}>
-    <Heads h={[[173.1, ["Partie 3", "L'accueil"], [1]], [181.0, ["Un accueil", "sur mesure"], [1]], [195.5, ["Les 5", "informations"], [1]], [210.3, ["Un document", "ne suffit pas"], [1]], [218.5, ["Vérifier la", "compréhension"], [1]]]} />
-    <Ph a={173.05} b={226.85}><PpS3 /></Ph>
+  <Out end={188.32}>
+    <Heads h={[[132.92, ["Partie 2", "Organiser l'intervention"], [1]], [148.82, ["Une préparation", "minutieuse"], [1]], [159.32, ["Le personnel", "qualifié"], [1]], [167.52, ["Exemple :", "travaux électriques"], [1]]]} />
+    <Ph a={132.87} b={188.37}><Pp2 /></Ph>
   </Out>
 );
 const W4: React.FC = () => (
-  <Out end={286.4}>
-    <Heads h={[[226.9, ["Partie 4", "Coordination"], [1]], [233.8, ["Vivre sur", "le terrain"], [1]], [246.0, ["Vérifier", "physiquement"], [1]], [255.0, ["Balisage et", "permis de feu"], [1]], [266.8, ["Le terrain", "évolue"], [1]]]} />
-    <Ph a={226.85} b={286.45}><PpS4 /></Ph>
+  <Out end={242.12}>
+    <Heads h={[[188.42, ["Partie 3", "L'accueil sécurité"], [1]], [201.32, ["Un travailleur", "extérieur"], [1]], [215.12, ["Les sujets", "de l'accueil"], [1]], [225.62, ["Expliquer,", "pas seulement remettre"], [1]]]} />
+    <Ph a={188.37} b={242.17}><Pp3 /></Ph>
   </Out>
 );
 const W5: React.FC = () => (
+  <Out end={301.72}>
+    <Heads h={[[242.22, ["Partie 4", "Coordination et suivi"], [1]], [256.72, ["Des interlocuteurs", "désignés"], [1]], [270.32, ["Constater", "sur place"], [1]], [282.12, ["Et si les conditions", "changent ?"], [1]]]} />
+    <Ph a={242.17} b={301.77}><Pp4 /></Ph>
+  </Out>
+);
+const W6: React.FC = () => (
   <Out end={OUTRO_AT}>
-    <Heads h={[[286.5, ["Partie 5", "Performance"], [1]], [292.8, ["Au-delà des", "délais"], [1]], [299.8, ["Les", "indicateurs"], [1]], [314.0, ["Le piège du", "zéro accident"], [1]], [330.6, ["Un vrai", "partenaire"], [1]], [340.7, ["Une", "alliance"], [1]], [357.4, ["Fiche", "réflexe"], [1]], [364.4, ["Mini", "quiz"], [1]]]} />
-    <Ph a={286.45} b={OUTRO_AT}><PpS5 /></Ph>
+    <Heads h={[[301.82, ["Partie 5", "Évaluer la performance"], [1]], [315.12, ["Des indicateurs", "précis"], [1]], [329.32, ["Le piège", "du zéro accident"], [1]], [345.92, ["Un partenaire,", "pas un prestataire"], [1]], [356.02, ["Le partage", "des connaissances"], [1]], [371.62, ["Fiche", "réflexe"], [1]], [378.62, ["Mini", "quiz"], [1]]]} />
+    <Ph a={301.77} b={OUTRO_AT}><Pp5 /></Ph>
   </Out>
 );
 
@@ -11306,7 +12714,7 @@ const KOrbitSig: React.FC<{cx: number; cy: number; at: number}> = ({cx, cy, at})
    oblique, léger travelling), filets blancs, numéros et légendes en capitales, filet or qui souligne. */
 const KTriptych: React.FC<{y: number; h: number}> = ({y, h}) => {
   const t = useT();
-  const P: [string, string, string][] = [[IMG.p_usine, '01', 'PRÉPARER'], [IMG.p_form, '02', 'ACCUEILLIR'], [IMG.p_entre, '03', 'SUIVRE']];
+  const P: [string, string, string][] = [[IMG.p_usine, '01', 'ORGANISER'], [IMG.p_form, '02', 'ACCUEILLIR'], [IMG.p_entre, '03', 'SUIVRE']];
   const W = 980, x0 = 50, sk = 70, gap = 14, pw = (W + sk * 2 - gap * 2) / 3;
   return (
     <div style={{position: 'absolute', left: x0, top: y, width: W, height: h, zIndex: 30}}>
@@ -11340,10 +12748,10 @@ const KCover: React.FC = () => {
     <AbsoluteFill style={{zIndex: 60, background: PAPER_CREME, opacity: 1 - out}}>
       <PaperGoldBg />
       <Abs x={0} y={40} w={1080} style={{display: 'flex', justifyContent: 'center'}}><div style={{background: '#fff', borderRadius: 26, padding: '10px 28px', boxShadow: '0 10px 30px rgba(0,0,0,0.14)'}}><Img src={staticFile(LOGO)} style={{height: 76, display: 'block'}} /></div></Abs>
-      <Abs x={0} y={180} w={1080} style={{display: 'flex', justifyContent: 'center'}}><div style={{...nb(SwN, 6), borderColor: NBK, padding: '12px 30px', ...CAP, fontSize: 36, color: '#fff'}}>PRÉPARER · ACCUEILLIR · SUIVRE</div></Abs>
+      <Abs x={0} y={180} w={1080} style={{display: 'flex', justifyContent: 'center'}}><div style={{...nb(SwN, 6), borderColor: NBK, padding: '12px 30px', ...CAP, fontSize: 36, color: '#fff'}}>ORGANISER · ACCUEILLIR · SUIVRE</div></Abs>
       <KTriptych y={300} h={540} />
       <Abs x={0} y={870} w={1080} style={{display: 'flex', justifyContent: 'center', whiteSpace: 'nowrap', zIndex: 40}}><PhotoLetterAnim ch="PLAN DE" src={IMG.p_usine} size={112} ls={3} seed={8} /></Abs>
-      <Abs x={0} y={1060} w={1080} style={{display: 'flex', justifyContent: 'center', whiteSpace: 'nowrap', zIndex: 40}}><PhotoLetterAnim ch="PRÉVENTION" src={IMG.p_form} size={100} ls={2} seed={13} /></Abs>
+      <Abs x={0} y={1060} w={1080} style={{display: 'flex', justifyContent: 'center', whiteSpace: 'nowrap', zIndex: 40}}><PhotoLetterAnim ch="PRÉVENTION" src={IMG.p_form} size={90} ls={2} seed={13} /></Abs>
       <Abs x={60} y={1400} w={960} h={120} style={{background: '#fff', border: `5px solid ${INK}`, borderRadius: 18, boxShadow: `7px 7px 0 ${BURG}`, overflow: 'hidden', zIndex: 40}}>
         <Tube x={30} y={34} w={900} h={24} />
         {SECT.map((x, k) => <div key={k} style={{position: 'absolute', left: 80 + k * (800 / (SECT.length - 1)) - 18, top: 28, width: 36, height: 36, borderRadius: 9, background: x.c, border: '4px solid #fff', boxSizing: 'border-box'}} />)}
@@ -11364,28 +12772,28 @@ const CUES: Sfx[] = [
   {at: 0.05, s: 'sfx/pop', v: 0.35}, {at: 0.1, s: 'sfx/rise', v: 0.25, dur: 1.8}, ...rep(0.2, 3, 0.18, 'sfx/swish', 0.12),
   ...SECT.filter((x) => x.k !== 'none').flatMap(trans), {at: ALLDONE, s: 'validation', v: 0.3},
   ...STATIONS.map((r) => ({at: r.at + 0.15, s: 'sfx/bell', v: 0.1})),
-  ...[20.2, 86.6, 217.6, 284.9, 321.6, 339.3].map((at) => ({at, s: 'tampon', v: 0.32})),
-  ...[0.4, 16.0, 21.8, 27.6, 43.2, 48.0, 60.3, 61.0, 65.2, 120.4, 123.8, 144.3, 152.3, 176.4, 181.1, 212.8, 218.6, 220.0, 230.8, 233.9, 236.0, 246.2, 256.4, 261.4, 289.0, 294.0, 335.8, 357.4, 364.4].map((at) => ({at, s: 'sfx/swish', v: 0.18})),
-  ...pops([5.6, 64.0, 112.6, 133.6, 149.6, 159.3, 169.4, 189.4, 196.0, 252.6, 267.0, 300.1, 354.2], 0.15),
+  ...[17.72, 35.52, 101.92, 232.72, 278.72, 336.92].map((at) => ({at, s: 'tampon', v: 0.32})),
+  ...[15.62, 29.62, 42.72, 55.92, 79.22, 97.32, 101.12, 107.92, 123.12, 133.02, 174.52, 188.52, 201.42, 236.32, 242.32, 249.52, 261.72, 299.92, 301.92, 329.52, 354.42, 371.62, 378.62].map((at) => ({at, s: 'sfx/swish', v: 0.18})),
+  ...pops([21.32, 25.52, 50.72, 63.22, 65.72, 87.92, 105.22, 128.02, 131.52, 138.92, 144.52, 149.02, 160.02, 165.32, 167.72, 184.72, 193.92, 197.12, 215.22, 235.42, 270.52, 295.12, 296.72, 315.42, 352.02, 368.62], 0.15),
   ...[].map((at) => ({at, s: 'sfx/thud', v: 0.3})),
-  ...[9.0, 21.7, 27.5, 47.9, 60.1, 63.8, 81.2, 88.0, 108.0, 123.6, 137.0, 144.1, 152.0, 159.0, 181.0, 195.5, 210.3, 218.5, 226.9, 233.8, 246.0, 255.0, 266.8, 286.5, 292.8, 299.8, 314.0, 330.6, 340.7, 357.4, 364.4].map((at) => ({at: at - 0.05, s: 'sfx/whoosh', v: 0.16})),
-  ...[9.0, 21.7, 27.5, 47.9, 60.1, 63.8, 81.2, 88.0, 108.0, 123.6, 137.0, 144.1, 152.0, 159.0, 181.0, 195.5, 210.3, 218.5, 226.9, 233.8, 246.0, 255.0, 266.8, 286.5, 292.8, 299.8, 314.0, 330.6, 340.7, 357.4, 364.4].map((at) => ({at, s: 'gyro-tinte', v: 0.24, dur: 1.0})),
+  ...[2.2, 15.52, 24.32, 37.02, 67.62, 79.12, 96.52, 106.92, 121.32, 148.82, 159.32, 167.52, 201.32, 215.12, 225.62, 242.22, 256.72, 270.32, 282.12, 301.82, 315.12, 329.32, 345.92, 356.02, 371.62, 378.62].map((at) => ({at: at - 0.05, s: 'sfx/whoosh', v: 0.16})),
+  ...[2.2, 15.52, 24.32, 37.02, 67.62, 79.12, 96.52, 106.92, 121.32, 148.82, 159.32, 167.52, 201.32, 215.12, 225.62, 242.22, 256.72, 270.32, 282.12, 301.82, 315.12, 329.32, 345.92, 356.02, 371.62, 378.62].map((at) => ({at, s: 'gyro-tinte', v: 0.24, dur: 1.0})),
   ...[].map((at) => ({at: at - 0.05, s: 'soft-whoosh', v: 0.26, dur: 1})),
   ...[].map((at) => ({at: at + 0.42, s: 'sfx/pop', v: 0.18})),
   ...[].map((at) => ({at, s: 'sfx/click', v: 0.2})),
   ...[].map((at) => ({at, s: 'tampon', v: 0.28})),
   ...[].map((at) => ({at, s: 'sfx/click', v: 0.14})),
-  ...[2.8, 3.9, 30.3, 31.7, 33.0, 56.4, 57.9, 75.5, 76.6, 77.8, 79.2, 95.6, 97.6, 101.7, 103.9, 108.2, 109.4, 110.4, 111.0, 137.2, 140.6, 140.9, 141.8, 143.0, 146.0, 146.6, 147.5, 161.2, 162.4, 164.1, 165.6, 190.8, 192.9, 194.0, 199.8, 202.5, 204.2, 206.4, 208.3, 243.4, 244.8, 270.7, 273.2, 275.0, 280.0, 281.5, 304.2, 305.6, 307.5, 309.2, 310.4, 312.1, 326.2, 326.8, 327.3, 327.7, 328.4].map((at) => ({at, s: 'sfx/pop', v: 0.2})),
-  ...[101.7, 103.9].map((at) => ({at, s: 'sfx/click', v: 0.16})),
-  ...[86.6, 111.0].map((at) => ({at, s: 'sfx/thud', v: 0.32})),
-  ...[8.6, 21.3, 27.1, 47.5, 59.7, 63.4, 80.8, 87.6, 107.6, 123.2, 136.6, 143.7, 151.6, 158.6, 180.6, 195.1, 209.9, 218.1, 233.4, 245.6, 254.6, 266.4, 292.4, 299.4, 313.6, 330.2, 340.3, 357.0, 364.0].map((at) => ({at, s: 'soft-whoosh', v: 0.22, dur: 1})),
-  ...[0.4, 40.5, 117.6, 173.1, 226.9, 286.5, 33.9, 352.4].map((at) => ({at, s: 'gyro-tinte', v: 0.2, dur: 1.0})),
-  {at: 27.6, s: 'sfx/rise', v: 0.18, dur: 1.4}, {at: 314.2, s: 'sfx/rise', v: 0.18, dur: 1.4},
-  ...rep(366.4, 3, 1.0, 'sfx/click', 0.22), {at: 369.4, s: 'validation', v: 0.3}, {at: 357.6, s: 'validation', v: 0.3},
+  ...[18.12, 19.22, 45.62, 47.02, 48.32, 52.22, 54.02, 90.82, 91.92, 93.12, 94.52, 117.02, 118.62, 152.52, 154.02, 156.12, 157.12, 158.32, 161.32, 161.92, 162.82, 176.52, 177.72, 179.42, 180.92, 206.12, 208.22, 209.32, 215.62, 217.82, 219.52, 221.72, 223.62, 258.32, 260.12, 271.92, 275.42, 286.02, 288.52, 290.32, 319.52, 320.92, 322.82, 324.52, 325.82, 327.42, 357.22, 361.92].map((at) => ({at, s: 'sfx/pop', v: 0.2})),
+  ...[].map((at) => ({at, s: 'sfx/click', v: 0.16})),
+  ...[].map((at) => ({at, s: 'sfx/thud', v: 0.32})),
+  ...[15.02, 23.82, 36.52, 56.02, 67.12, 78.62, 96.02, 106.42, 120.82, 133.12, 148.32, 158.82, 167.02, 188.62, 200.82, 214.62, 225.12, 242.42, 256.22, 269.82, 281.62, 302.02, 314.62, 328.82, 345.42, 355.52, 371.12, 378.12].map((at) => ({at, s: 'soft-whoosh', v: 0.22, dur: 1})),
+  ...[55.82, 132.92, 188.42, 242.22, 301.82, 0.4].map((at) => ({at, s: 'gyro-tinte', v: 0.2, dur: 1.0})),
+  {at: 0.4, s: 'sfx/rise', v: 0.18, dur: 1.4}, {at: 354.42, s: 'sfx/rise', v: 0.18, dur: 1.4},
+  ...rep(380.62, 3, 1.0, 'sfx/click', 0.22), {at: 383.62, s: 'validation', v: 0.3}, {at: 371.82, s: 'validation', v: 0.3},
   {at: OUTRO_AT + 0.2, s: 'signature-marque', v: 0.6, dur: 3.2},
 ];
 const TRANS: Record<string, React.FC<{i: number}>> = {gyro: Gyro, loupe: Loupe, tube: Pneumatique, store: Store};
-const SCN: [React.FC, number, number][] = [[W0, 0.3, 40.4], [W1, 40.45, 117.5], [W2, 117.55, 173.0], [W3, 173.05, 226.8], [W4, 226.85, 286.4], [W5, 286.45, OUTRO_AT]];
+const SCN: [React.FC, number, number][] = [[W0, 0.2, 15.42], [W1, 15.47, 55.72], [W2, 55.77, 132.82], [W3, 132.87, 188.32], [W4, 188.37, 242.12], [W5, 242.17, 301.72], [W6, 301.77, OUTRO_AT]];
 /* bruitages discrets : présents en fond, la voix reste parfaitement claire (demande du 10/12) */
 const SFX_GAIN = 0.25;
 export const PlanPreventionApresMetro: React.FC = () => (
@@ -11414,8 +12822,9 @@ export const PlanPreventionApresMetro: React.FC = () => (
     <AbsoluteFill style={{zIndex: 99}}><AtBands /><AtPdca /></AbsoluteFill>
     <AbsoluteFill style={{zIndex: 100}}><Gate from={0.05} to={OUTRO_AT - 0.1}><NeoCaptions captions={captions} /></Gate></AbsoluteFill>
     <SwBlinds />
-    <BeaconFX times={[9.0, 21.7, 27.5, 47.9, 60.1, 63.8, 81.2, 88.0, 108.0, 123.6, 137.0, 144.1, 152.0, 159.0, 181.0, 195.5, 210.3, 218.5, 226.9, 233.8, 246.0, 255.0, 266.8, 286.5, 292.8, 299.8, 314.0, 330.6, 340.7, 357.4, 364.4]} />
-    <TapeFX events={[[40.9, 'barrier'], [118.0, 'ribbon'], [173.5, 'barrier'], [227.3, 'ribbon'], [286.9, 'barrier']]} zones={[]} refs={[]} />
+    <BlueBeacon times={[2.4, 2.2, 15.52, 24.32, 37.02, 67.62, 79.12, 96.52, 106.92, 121.32, 148.82, 159.32, 167.52, 201.32, 215.12, 225.62, 242.22, 256.72, 270.32, 282.12, 301.82, 315.12, 329.32, 345.92, 356.02, 371.62, 378.62]} />
+    <PpCover />
+    <RubaliseFX times={[55.92, 133.02, 188.52, 242.32, 301.92]} />
     <SwNeon />
     <SwLaser />
     <SwSonar />
