@@ -1,6 +1,6 @@
 {
  "generated": "build-library.mjs — ne pas éditer",
- "count": 234,
+ "count": 235,
  "items": [
   {
    "section": "templates",
@@ -1420,7 +1420,7 @@
     "calé sur la voix",
     "métro"
    ],
-   "hash": "78cc5ec7fa75",
+   "hash": "ebe49ec721b2",
    "path": "assets/cycle-quatre-objets-svg/index.md",
    "preview": null
   },
@@ -3663,6 +3663,33 @@
    ],
    "hash": "8ca01d4d98ce",
    "path": "assets/moteur-8-cylindres-qhse/index.md",
+   "preview": null
+  },
+  {
+   "section": "assets",
+   "slug": "multi-styles-blueprint-iso-editorial",
+   "name": "Multi-styles motion — grille suisse, blueprint qui se change en objet réel, atelier isométrique à carte de chaleur, plaques 3D éclatées, lumière volumétrique, page éditoriale de luxe, collage cinétique, transition liquide",
+   "description": "Boîte à styles de la capsule « préventeur » (préfixe `Pv`) : `PvSwiss` (grille cinétique et titre suisse aligné à gauche, barre rouge), `PvBlueprint` (plan technique blanc sur bleu qui se trace avec cotes et nomenclature, puis un scanner le balaie et révèle l'illustration réelle dessous), `PvIso` (atelier en isométrie : machines, rayonnages, fûts, radar qui balaie, carte de chaleur à lignes de niveau, épingles de risques), `PvStack` (plaques 3D en vue éclatée qui s'assemblent), `PvRays` (faisceaux volumétriques et poussière), `PvEditorial` (page magazine : filets, chapitre, titre serif à mot doré en italique, photo verticale, grand numéro en filigrane), `PvCollage` (photos scotchées qui tombent, lettres découpées), `PvLiquid` (gouttes qui fusionnent et balaient l'écran), `PvSpark` (courbe d'indicateurs qui se trace).",
+   "quand": "Pour monter en gamme une capsule : un objet à présenter (blueprint → réel), une analyse de terrain (isométrie + carte de chaleur), trois compétences qui forment un tout (plaques éclatées), un mot-clé solennel (rayons), un chapitre (page éditoriale), une diversité de tâches (collage). Garder la bordure barrière, le métro et les bandeaux.",
+   "component": "src/preventeurSanteSecuriteMetro/PreventeurSanteSecuriteMetro.tsx",
+   "demo": "Demo-MultiStylesBlueprintIso",
+   "audio": null,
+   "tags": [
+    "blueprint",
+    "isométrique",
+    "carte de chaleur",
+    "vue éclatée",
+    "3D",
+    "lumière volumétrique",
+    "éditorial",
+    "suisse",
+    "collage",
+    "liquide",
+    "data",
+    "métro"
+   ],
+   "hash": "ebe49ec721b2",
+   "path": "assets/multi-styles-blueprint-iso-editorial/index.md",
    "preview": null
   },
   {

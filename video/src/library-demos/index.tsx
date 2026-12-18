@@ -435,6 +435,7 @@ const DEMOS: {id: string; C: React.FC; at: number; dur: number}[] = [
   {id: 'Demo-PortailLosangePictogramme', C: NeufPictogrammesSghMetro, at: 59.6, dur: 9.0},
   {id: 'Demo-CouteauSuisseRolesSvg', C: ManagerQhseRolesMetro, at: 9.6, dur: 15.0},
   {id: 'Demo-CycleQuatreObjetsSvg', C: PreventeurSanteSecuriteMetro, at: 41.0, dur: 18.0},
+  {id: 'Demo-MultiStylesBlueprintIso', C: PreventeurSanteSecuriteMetro, at: 0.3, dur: 18.0},
 ];
 
 export const LibraryDemos: React.FC = () => (

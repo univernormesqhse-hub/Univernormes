@@ -2,6 +2,8 @@
 
 Fichier livré : `preventeur-sante-securite-hd.mp4` (vertical HD, version unique, voix off sans musique de fond).
 
+Mise en scène : typographie suisse sur grille cinétique, plan technique (blueprint) qui se change en casque réel, atelier isométrique avec radar et carte de chaleur des risques, plaques 3D en vue éclatée, bouclier sous lumière volumétrique, page éditoriale, cycle des 4 missions en objets semi-réalistes, collage cinétique, transitions liquides.
+
 ## Titre
 Le préventeur santé et sécurité : son rôle, ses 4 missions et son quotidien
 
