@@ -11894,35 +11894,36 @@ const FvCover: React.FC = () => {
   const pos: [number, number][] = [[290, 1015], [790, 1015], [290, 1400], [790, 1400]];
   const stripes = 'repeating-linear-gradient(-45deg, #D7263D 0 38px, #fff 38px 76px)';
   return <>
-    <AbsoluteFill style={{zIndex: 110, WebkitMaskImage: mask, maskImage: mask, overflow: 'hidden', background: 'radial-gradient(ellipse at 50% 30%, #17305c 0%, #0b1730 45%, #050a16 100%)'}}>
+    <AbsoluteFill style={{zIndex: 110, WebkitMaskImage: mask, maskImage: mask, overflow: 'hidden', background: 'linear-gradient(180deg, #FFFFFF 0%, #F4F6F9 52%, #E4E9F0 100%)'}}>
       {/* trame et lumière volumétrique */}
-      <AbsoluteFill style={{backgroundImage: 'linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px)', backgroundSize: '60px 60px'}} />
-      <AbsoluteFill style={{background: `conic-gradient(from ${150 + 8 * Math.sin(t * 2)}deg at 540px -80px, transparent 0deg, rgba(80,150,255,0.22) 14deg, transparent 30deg, transparent 330deg)`}} />
-      <AbsoluteFill style={{background: `conic-gradient(from ${196 + 8 * Math.sin(t * 2 + 1)}deg at 540px -80px, transparent 0deg, rgba(215,38,61,0.16) 12deg, transparent 26deg, transparent 330deg)`}} />
+      <AbsoluteFill style={{backgroundImage: 'linear-gradient(rgba(14,42,92,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(14,42,92,0.05) 1px, transparent 1px)', backgroundSize: '60px 60px'}} />
+      <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 8, background: `linear-gradient(90deg, ${NAVY}, #1F5BD8 60%, ${TO_GOLD})`}} />
+
+
       {/* logo */}
-      <div style={{position: 'absolute', left: 0, right: 0, top: 70, display: 'flex', justifyContent: 'center'}}><div style={{background: '#fff', borderRadius: 24, padding: '8px 26px', boxShadow: '0 0 40px rgba(80,150,255,0.45)'}}><Img src={staticFile(LOGO)} style={{height: 70, display: 'block'}} /></div></div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 70, display: 'flex', justifyContent: 'center'}}><div style={{background: '#fff', borderRadius: 24, padding: '8px 26px', boxShadow: '0 8px 24px rgba(14,42,92,0.14)', border: '1px solid rgba(14,42,92,0.08)'}}><Img src={staticFile(LOGO)} style={{height: 70, display: 'block'}} /></div></div>
       {/* sur-titre */}
-      <div style={{position: 'absolute', left: 0, right: 0, top: 210, textAlign: 'center', fontFamily: sansFont, fontWeight: 800, fontSize: 30, letterSpacing: 10, color: TO_GOLD}}>CULTURE SÉCURITÉ · QHSE</div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 205, textAlign: 'center', fontFamily: sansFont, fontWeight: 800, fontSize: 30, letterSpacing: 10, color: '#A87C12'}}>CULTURE SÉCURITÉ · QHSE</div>
       {/* titre */}
       <div style={{position: 'absolute', left: 60, top: 262, width: 960, height: 400, display: 'flex', alignItems: 'center', gap: 26}}>
-        <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 400, lineHeight: 0.8, color: 'transparent', WebkitTextStroke: `10px ${TO_GOLD}`, textShadow: `0 0 60px rgba(212,160,23,0.55)`, transform: 'translateY(10px)'}}>4</div>
+        <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 400, lineHeight: 0.8, color: 'transparent', WebkitTextStroke: `10px ${TO_GOLD}`, textShadow: '0 12px 30px rgba(168,124,18,0.25)', transform: 'translateY(10px)'}}>4</div>
         <div style={{display: 'flex', flexDirection: 'column', gap: 6}}>
-          <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 74, lineHeight: 1, color: '#fff'}}>TYPES DE</div>
-          <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 112, lineHeight: 1, color: '#fff', backgroundImage: `linear-gradient(100deg, #fff 0%, #fff ${sweep * 100 - 12}%, #9cc7ff ${sweep * 100}%, #fff ${sweep * 100 + 12}%, #fff 100%)`, WebkitBackgroundClip: 'text', backgroundClip: 'text', WebkitTextFillColor: 'transparent'}}>VISAGES</div>
-          <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 54, lineHeight: 1.1, color: '#fff'}}>FACE AUX <span style={{background: AT_R, padding: '0 14px', borderRadius: 8, boxShadow: '0 0 30px rgba(215,38,61,0.7)'}}>RISQUES</span></div>
+          <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 74, lineHeight: 1, color: NAVY}}>TYPES DE</div>
+          <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 112, lineHeight: 1, color: NAVY, backgroundImage: `linear-gradient(100deg, ${NAVY} 0%, ${NAVY} ${sweep * 100 - 12}%, #3d7be0 ${sweep * 100}%, ${NAVY} ${sweep * 100 + 12}%, ${NAVY} 100%)`, WebkitBackgroundClip: 'text', backgroundClip: 'text', WebkitTextFillColor: 'transparent'}}>VISAGES</div>
+          <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 54, lineHeight: 1.1, color: NAVY}}>FACE AUX <span style={{background: AT_R, padding: '0 14px', borderRadius: 8, color: '#fff', boxShadow: '0 6px 16px rgba(215,38,61,0.35)'}}>RISQUES</span></div>
         </div>
       </div>
       {/* bande rubalise */}
-      <div style={{position: 'absolute', left: -100, top: 712, width: 1280, height: 54, background: stripes, backgroundPosition: `${t * 120}px 0`, transform: 'rotate(-3deg)', boxShadow: '0 10px 30px rgba(0,0,0,0.5)', borderTop: '3px solid #8a0f1f', borderBottom: '3px solid #8a0f1f'}} />
+      <div style={{position: 'absolute', left: -100, top: 712, width: 1280, height: 54, background: stripes, backgroundPosition: `${t * 120}px 0`, transform: 'rotate(-3deg)', boxShadow: '0 8px 20px rgba(14,42,92,0.25)', borderTop: '3px solid #8a0f1f', borderBottom: '3px solid #8a0f1f'}} />
       {/* halos et étiquettes des 4 profils */}
       {pos.map(([x, y], i) => <React.Fragment key={i}>
-        <div style={{position: 'absolute', left: x - 230, top: y - 255, width: 460, height: 460, borderRadius: 230, background: `radial-gradient(circle, ${FV_C[kinds[i]]}99 0%, ${FV_C[kinds[i]]}33 45%, transparent 70%)`, opacity: 0.85 + 0.15 * Math.sin(t * 3 + i)}} />
+        <div style={{position: 'absolute', left: x - 230, top: y - 255, width: 460, height: 460, borderRadius: 230, background: `radial-gradient(circle, ${FV_C[kinds[i]]}40 0%, ${FV_C[kinds[i]]}14 45%, transparent 70%)`, opacity: 0.85 + 0.15 * Math.sin(t * 3 + i)}} />
         <div style={{position: 'absolute', left: x - 230, width: 460, top: y + 135, display: 'flex', justifyContent: 'center', zIndex: 20}}><div style={{background: i === 2 ? '#56607a' : FV_C[kinds[i]], color: '#fff', fontFamily: sansFont, fontWeight: 900, fontSize: 28, padding: '6px 16px', borderRadius: 10, border: '3px solid #fff', letterSpacing: 1}}>{names[i]}</div></div>
       </React.Fragment>)}
       {kinds.map((k, i) => <FvFace key={k} kind={k} cx={pos[i][0]} cy={pos[i][1]} s={0.84} at={-3} z={10} />)}
       {/* accroche */}
       <div style={{position: 'absolute', left: 0, right: 0, top: 1640, display: 'flex', justifyContent: 'center'}}>
-        <div style={{transform: `rotate(-2deg) scale(${1 + 0.03 * Math.sin(t * 6)})`, background: '#fff', color: NBK, fontFamily: sansFont, fontWeight: 900, fontSize: 64, padding: '12px 34px', borderRadius: 16, border: `6px solid ${AT_R}`, boxShadow: `0 0 50px rgba(215,38,61,0.75), 10px 10px 0 ${AT_R}`}}>LEQUEL ÊTES-VOUS <span style={{color: AT_R}}>?</span></div>
+        <div style={{transform: `rotate(-2deg) scale(${1 + 0.03 * Math.sin(t * 6)})`, background: '#fff', color: NBK, fontFamily: sansFont, fontWeight: 900, fontSize: 64, padding: '12px 34px', borderRadius: 16, border: `6px solid ${AT_R}`, boxShadow: `0 10px 26px rgba(215,38,61,0.30), 8px 8px 0 ${AT_R}`}}>LEQUEL ÊTES-VOUS <span style={{color: AT_R}}>?</span></div>
       </div>
     </AbsoluteFill>
     <Rubalise at={FV_COVER_OUT} x0={-260} y0={1560} x1={1340} y1={420} dur={0.8} hold={0.2} z={112} />
