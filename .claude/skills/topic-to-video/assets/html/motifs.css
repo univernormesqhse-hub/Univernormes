@@ -1,0 +1,178 @@
+/* topic-to-video — reusable HTML MOTIFS (pure CSS, seekable, faithful decoration).
+   Link AFTER base.css. Motifs assert no fact — they are atmosphere behind real content.
+   Put motif backdrops as direct children of <body>; keep .stage content above them. */
+
+/* content sits above any backdrop */
+.stage{position:relative;z-index:2}
+
+/* deterministic starfield backdrop (fixed positions — no randomness) */
+.bg-stars{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    radial-gradient(1.6px 1.6px at 12% 22%, color-mix(in srgb,var(--fg) 40%,transparent), transparent),
+    radial-gradient(1.6px 1.6px at 78% 14%, color-mix(in srgb,var(--fg) 33%,transparent), transparent),
+    radial-gradient(1.2px 1.2px at 34% 68%, color-mix(in srgb,var(--fg) 27%,transparent), transparent),
+    radial-gradient(2.2px 2.2px at 88% 74%, color-mix(in srgb,var(--fg) 40%,transparent), transparent),
+    radial-gradient(1.2px 1.2px at 56% 40%, color-mix(in srgb,var(--fg) 27%,transparent), transparent),
+    radial-gradient(1.6px 1.6px at 22% 84%, color-mix(in srgb,var(--fg) 33%,transparent), transparent),
+    radial-gradient(1.2px 1.2px at 66% 90%, color-mix(in srgb,var(--fg) 27%,transparent), transparent),
+    radial-gradient(1.6px 1.6px at 46% 12%, color-mix(in srgb,var(--fg) 33%,transparent), transparent),
+    radial-gradient(1.2px 1.2px at 92% 38%, color-mix(in srgb,var(--fg) 27%,transparent), transparent),
+    radial-gradient(1.6px 1.6px at 8% 54%, color-mix(in srgb,var(--fg) 33%,transparent), transparent);}
+
+/* soft accent glow blobs — position with inline top/left/right + width/height */
+.bg-glow{position:absolute;z-index:0;pointer-events:none;border-radius:50%;filter:blur(110px);opacity:.45}
+.bg-glow.blue{background:var(--accent)}
+.bg-glow.orange{background:var(--accent2)}
+
+/* oversized faint "ghost" number/word behind content (e.g. a big 165) */
+.ghost{position:absolute;z-index:1;pointer-events:none;font-weight:800;color:var(--fg);opacity:.06;
+  font-size:720px;line-height:.8;letter-spacing:calc(-.04em * var(--track-scale,1));right:80px;bottom:-120px}
+
+/* ── Topical MOTIF backdrop (flat/free tier — the programmatic cousin of .bg-soft) ─────────────
+   A simple ON-TOPIC diagram/pattern derived from THIS deck's `motif` (the recurring atmosphere idea —
+   NOT the signature_concept, which stays in the foreground): a ghosted network for an AI topic, a faint
+   segmented bar for an 80/20 split. Drawn FAINT behind the content. Free, deterministic, no AI — the
+   flat-mode way to make a page read "not flat" AND on-topic. Fill .bg-motif with inline <svg> (use
+   stroke/fill `currentColor` — the class sets it to var(--muted); override with color:var(--accent)
+   inline) OR a CSS pattern. Keep it a WHISPER (content pages ~.06–.12, a flat-mode hero/cover ~.14–.22)
+   and assert NO DATA — no number/label AND no real trend/proportion a viewer could read as its own fact.
+   Add .bg-soft-tint after it ONLY where text overlaps the motif (a full-bleed tint washes out a motif
+   that sits in empty space). Place as the FIRST child of <body> (z-index:0, under .stage). */
+.bg-motif{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  color:var(--muted);opacity:.10}
+.bg-motif svg,.bg-motif img{position:absolute;inset:0;width:100%;height:100%}
+/* ready-made schematic grid — a faint blueprint mesh, masked to fade at the edges so it reads as
+   atmosphere, not a hard table. Reusable for any system/engineering/plan topic; tune cell via --cell. */
+.bg-grid{position:absolute;inset:0;z-index:0;pointer-events:none;--cell:76px;
+  background-image:
+    repeating-linear-gradient(0deg, color-mix(in srgb,var(--fg) calc(var(--grid-strength,.07)*100%),transparent) 0 1px, transparent 1px var(--cell)),
+    repeating-linear-gradient(90deg, color-mix(in srgb,var(--fg) calc(var(--grid-strength,.07)*100%),transparent) 0 1px, transparent 1px var(--cell));
+  -webkit-mask-image:radial-gradient(ellipse at 50% 42%, #000 18%, transparent 76%);
+          mask-image:radial-gradient(ellipse at 50% 42%, #000 18%, transparent 76%)}
+
+/* gradient accent text (use on a span/heading) */
+.grad-text{background:linear-gradient(92deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* image backdrop: a hero <img class="bg-photo"> + .scrim darkens it for legible text */
+.bg-photo{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover}  /* inset:0 + 100% = aspect-correct in 16:9 AND 9:16 (was a hardcoded 1920×1080 that mis-sized a vertical deck) */
+/* scrim darkens the LEFT ~40% only (photo stays visible right). Keep hero text/captions in the left half. */
+.scrim{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(90deg, var(--scrim) 0%, color-mix(in srgb,var(--scrim) 55%,transparent) 42%, transparent 82%)}
+
+/* seekable motion (paused so seek.js can freeze it):
+   .rise-in/.fade-in echo base.css reveals; .float is a gentle bob; .draw strokes an SVG path on. */
+/* baseline unlock (base.css, above .reveal-up): like every base.css reveal, .float carries the
+   skew on EVERY keyframe, 0% to 100%, and keeps it at rest — dropping it on the last frame re-snaps
+   the type a fraction of a pixel after it stopped moving (a pop). The cost at rest is stated in
+   base.css: the type sits at its true quarter-pixel place, not byte-identical to a page with no
+   motion, with the same sharpness. */
+.float{animation:mt-float 3s ease-in-out forwards;animation-play-state:paused}
+@keyframes mt-float{0%{transform:translateY(26px) matrix(1,.0009765625,0,1,0,0)}100%{transform:translateY(0) matrix(1,.0009765625,0,1,0,0)}}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:mt-draw 1.4s ease forwards;animation-play-state:paused}
+@keyframes mt-draw{to{stroke-dashoffset:0}}
+/* (SVG paths used with .draw must declare pathLength="1") */
+
+/* Ken-Burns on an embedded image — paused + seekable (seek.js freezes it per frame).
+   Wrap the img in a media panel with overflow:hidden. */
+.media{position:relative;overflow:hidden;border-radius:14px}
+.media img,img.kenburns{width:100%;height:100%;object-fit:cover;display:block}
+img.kenburns{animation:mt-kenburns 6s ease-out forwards;animation-play-state:paused;
+  transform-origin:50% 50%}
+@keyframes mt-kenburns{from{transform:scale(1.02)}to{transform:scale(1.14) translate(-3%,-1.5%)}}
+/* two-column illustrated content page: text + a media panel */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;
+  width:1920px;height:1080px;padding:120px 150px}
+.split .media{height:760px}
+/* content-page side images are STATIC — a zooming image next to revealing bullets is distracting
+   (and steps with the cue capture). Ken-Burns stays on full-bleed hero .bg-photo backdrops only. */
+.split .media img{animation:none}
+
+/* depth-of-field: gently de-emphasize the NON-focal element (compare pages) — static, seek-safe.
+   Kept SUBTLE on purpose: a heavy blur reads as a render glitch, not as intentional focus. */
+.defocus{filter:brightness(.88) saturate(.82) blur(1.5px);opacity:.74}
+/* full-bleed accent section divider (use on <body> of a transition beat) */
+.accent-fill{background:var(--accent);color:var(--on-accent)}
+/* faint light-mode paper texture behind content */
+/* place FIRST among backdrops in source order (shares z-index:0 with .bg-photo/.scrim) */
+.bg-paper{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse at 30% 38%, color-mix(in srgb,var(--fg) 4%,transparent) 0%, transparent 70%)}
+
+/* ── Soft AI/photo background + glass cards ───────────────────────────────────────────────
+   A generic, atmospheric image (broll) sits BEHIND the content at low opacity to add depth,
+   while the real content stays as text in translucent "glass" cards so the backdrop reads
+   THROUGH the blocks instead of being fully covered. Faithful: the image asserts no fact.
+   Place <img class="bg-soft"> as the FIRST child of <body> (z-index:0); add .bg-soft-tint right
+   after it so the image never fights the palette. Tune presence with inline opacity:
+   middle/content pages ~.12–.18 (default), atmospheric opener/closer ends ~.34–.46. */
+.bg-soft{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;  /* aspect-correct in both (was hardcoded 1920×1080) */
+  opacity:.16;filter:saturate(.92)}
+.bg-soft-tint{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 45%, color-mix(in srgb,var(--bg) 38%,transparent) 0%,
+            color-mix(in srgb,var(--bg) 70%,transparent) 78%)}
+/* translucent card: lets the soft backdrop show through (alpha fill renders without GPU; the
+   backdrop-filter is a harmless enhancement that the --disable-gpu screenshot path may ignore).
+   ~82% surface keeps text legible while the background still breathes at the edges. */
+.card.glass{background:color-mix(in srgb,var(--surface) 82%,transparent);
+  border-color:color-mix(in srgb,var(--fg) 12%,transparent);
+  backdrop-filter:blur(7px) saturate(1.05);-webkit-backdrop-filter:blur(7px) saturate(1.05)}
+
+/* ── Living backdrop (ambient, progress-driven, seek-frozen) ───────────────────────────────
+   Make a FULL-BLEED backdrop (.bg-soft or .bg-photo) BREATHE across the whole scene without ever
+   competing with the content. Add ONE of these next to the backdrop class:
+     <img class="bg-soft bg-live"  ...>   slow Ken-Burns push (scale + slight diagonal drift)
+     <img class="bg-soft bg-drift" ...>   slow lateral parallax (eases sideways, for depth)
+   seek.js recognises `.bg-live`/`.bg-drift` (and any `[data-ambient]`) as AMBIENT: it drives them by
+   PROGRESS (0->1 over the whole scene) and leaves them OUT of the reveal-stagger envelope — so a
+   living backdrop spans the full scene AND can never shift when a reveal fires (determinism holds in
+   both cue and blind modes). The `animation-duration` here is only the keyframe SHAPE; seek.js remaps
+   it to 0->1 progress, so its numeric value is irrelevant (kept a nominal 1s).
+   TASTE: keep it a WHISPER. A moving backdrop is the loudest thing on screen — at .bg-soft's ~.12-.16
+   opacity a 5-7% push over ~10s is felt, not seen. One living motion per page; never on a .split side
+   image or a card (those must stay still next to revealing text). Off under reduced motion. */
+/* Coverage invariant: scaled from a CENTERED origin, the scale margin must always exceed the
+   translate so a full-bleed object-fit:cover image never exposes a hard --bg edge. Min margins:
+   bg-live ~32px (vertical, at p=0, scale 1.06); bg-drift ~43px. See tests/test_scenes.py
+   test_living_backdrop_coverage_never_exposes_edge — DON'T lower the scale floors below the translate. */
+.bg-live{animation:mt-bg-live 1s var(--ease-expo) forwards;animation-play-state:paused;
+  transform-origin:50% 50%}
+@keyframes mt-bg-live{from{transform:scale(1.06)}to{transform:scale(1.12) translate(-1.2%,-0.9%)}}
+.bg-drift{animation:mt-bg-drift 1s var(--ease-expo) forwards;animation-play-state:paused;
+  transform-origin:50% 50%}
+@keyframes mt-bg-drift{from{transform:scale(1.08) translateX(1.5%)}to{transform:scale(1.08) translateX(-1.5%)}}
+
+/* ── SVG icons (inline, one coherent LINE family; themeable via currentColor) ──────────────
+   Icons must do a JOB — label a category, mark a section, flag status — never decorate; keep
+   the text label, and keep them ≤ the title. Paste an inline <svg class="icon">…</svg> from
+   references/icons.md. Recolor by setting `color:` on the icon or its tile (uses currentColor).
+   See references/icons.md for the family, the doctrine, and ready-to-paste snippets. */
+.icon{display:inline-block;flex:none;width:40px;height:40px;color:var(--accent);
+  stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+  vertical-align:-0.18em}
+/* tinted disc/tile behind the icon — guarantees contrast + a focal point. Color-code a row of
+   sibling categories by setting a different `color:` per tile (theme.py gives --accent/--accent2). */
+.icon-tile{display:inline-flex;align-items:center;justify-content:center;flex:none;
+  width:84px;height:84px;border-radius:20px;color:var(--accent);
+  background:color-mix(in srgb,currentColor 14%,transparent)}
+.icon-tile .icon{width:46px;height:46px;color:inherit}
+/* lighter ring variant (airy/editorial look on a light deck) */
+.icon-badge{display:inline-flex;align-items:center;justify-content:center;flex:none;
+  width:84px;height:84px;border-radius:50%;color:var(--accent);
+  border:2px solid color-mix(in srgb,currentColor 45%,transparent)}
+.icon-badge .icon{width:42px;height:42px;color:inherit}
+/* oversized faint icon as a card watermark (texture, not clutter) */
+.icon-ghost{position:absolute;right:24px;bottom:8px;width:160px;height:160px;color:var(--fg);
+  opacity:.05;stroke:currentColor;fill:none;stroke-width:1.5;pointer-events:none}
+
+/* FILM GRAIN — a fixed-seed feTurbulence overlay that gives the FREE (no-AI-image) tier a filmic /
+   riso / print surface instead of flat CSS. AUTO-applied from the theme's per-style --grain-amount
+   (0 = off, so clean styles pay nothing and add no pixels); this is the consumer the risograph
+   `ink:'halftone'` / manga speedline / watercolor wash / terminal scanline / noir beam metadata never
+   had. Deterministic (fixed seed → same frame every render), pointer-events:none, whole-frame overlay
+   above content for a true film grain; doubles as anti-banding on gradients. A data-heavy page can
+   opt out with class="no-grain" on <body>. --grain-size tunes the tile (coarser vs finer). */
+body::after{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;
+  mix-blend-mode:overlay;opacity:var(--grain-amount,0);
+  background-size:var(--grain-size,170px) var(--grain-size,170px);
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='170'%20height='170'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.8'%20numOctaves='2'%20stitchTiles='stitch'%20seed='11'/%3E%3CfeColorMatrix%20type='saturate'%20values='0'/%3E%3C/filter%3E%3Crect%20width='170'%20height='170'%20filter='url(%23n)'/%3E%3C/svg%3E")}
+body.no-grain::after{opacity:0}

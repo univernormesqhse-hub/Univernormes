@@ -1,0 +1,540 @@
+/* topic-to-video — HTML page design system (huashu-aligned, anti-AI-slop).
+   Dark stage, CJK-first sans, accent palette, seekable reveals. Authored pages link this. */
+
+/* Bundled style fonts (SIL OFL — see assets/fonts/OFL-*.txt). The picked visual_style maps
+   --font-display / --font-body to these via theme.py, so the deck's TYPE matches its style (a comic
+   deck reads comic, a Swiss deck reads grotesque). url() is relative to THIS stylesheet (assets/html/),
+   so no absolute path is baked in. Chrome renders any weight from the variable files. */
+@font-face{font-family:"Space Grotesk";src:url("../fonts/SpaceGrotesk-VF.ttf");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url("../fonts/PlayfairDisplay-VF.ttf");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url("../fonts/SourceSerif4-VF.ttf");font-weight:200 900;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("../fonts/JetBrainsMono-VF.ttf");font-weight:100 800;font-display:swap}
+@font-face{font-family:"Bangers";src:url("../fonts/Bangers-Regular.ttf");font-weight:400;font-display:swap}
+
+:root{
+  /* canonical semantic theme vars (a per-video theme.css overrides these) */
+  --bg:#0d1117; --surface:#161b22; --fg:#f0f3f8; --muted:#8b97a8;
+  --accent:#4C9BE8; --accent2:#E8590C; --rule:var(--accent2); --scrim:#0d1117;
+  --on-accent:#fff;   /* text ON an --accent fill (theme.py sets whichever of near-black/white has the higher WCAG contrast) */
+  --on-accent2:#fff;  /* text ON an --accent2/--rule fill (own polarity — may differ from --on-accent) */
+  /* back-compat aliases (existing pages/inline styles) */
+  --blue:var(--accent); --orange:var(--accent2); --green:#46A758; --panel:var(--surface);
+  --dur:.7s;
+  /* design tokens (huashu-adapted): easing, type, depth, rhythm */
+  --font-mono:"JetBrains Mono","SF Mono",ui-monospace,"Menlo",monospace;
+  --ease-expo:cubic-bezier(.16,1,.3,1); --ease-over:cubic-bezier(.34,1.56,.64,1);
+  --ease-exit:cubic-bezier(.55,0,1,.45);
+  --dur-fast:.35s; --dur-slow:1.2s; --stagger:.03s;
+  --shadow-primary:0 20px 60px -20px rgba(0,0,0,.22); --shadow-float:0 6px 18px -6px rgba(0,0,0,.12);
+  --hairline:var(--border-weight,1px) solid var(--border-ink,rgba(127,127,127,.18));
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:1920px;height:1080px;background:var(--bg);color:var(--fg);font-variant-numeric:lining-nums;   /* the user's rule: never old-style figures (digits "up and down") */
+  
+  /* body text follows the picked visual_style's body face (--font-body, set by theme.py) — else the
+     default CJK-first sans stack (PingFang first). Style body stacks keep the CJK fonts as a fallback so 中文 decks render. */
+  font-family:var(--font-body,"PingFang SC","Hiragino Sans GB","Songti SC","Source Han Serif SC",
+              -apple-system,Georgia,"Times New Roman",serif);
+  overflow:hidden;text-wrap:pretty;-webkit-font-smoothing:antialiased}
+.stage{width:1920px;height:1080px;padding:120px 150px;display:flex;flex-direction:column;
+  justify-content:center;gap:36px}
+.kicker{color:var(--orange);font-size:30px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-family:var(--font-mono);font-variant-numeric:tabular-nums lining-nums}
+.rule{height:6px;width:140px;background:var(--orange);border-radius:3px}
+.title{font-size:104px;font-weight:800;line-height:var(--lh-display,1.08);letter-spacing:calc(-.025em * var(--track-scale,1));text-wrap:balance;
+  font-family:var(--font-display,inherit)}   /* a chosen visual_style biases the headline face (serif/sans/mono) */
+.sub{color:var(--muted);font-size:42px;line-height:1.4}
+.stat{font-size:240px;font-weight:800;color:var(--blue);line-height:.95;letter-spacing:calc(-.04em * var(--track-scale,1));font-variant-numeric:tabular-nums lining-nums}
+.unit{font-size:64px;color:var(--muted);font-weight:600}
+.grid{display:grid;gap:48px}
+.row{display:flex;align-items:baseline;gap:32px;font-size:52px}
+.dot{width:22px;height:22px;border-radius:50%;background:var(--blue);flex:none;align-self:center}
+.label{font-size:54px;font-weight:700;font-variant-numeric:tabular-nums lining-nums}
+.note{color:var(--muted);font-size:34px}
+/* attribution for a DOCUMENTARY (real fetched) image — CC-BY requires a credit. A quiet mono line in
+   the lower corner; on a dark scrimmed photo set color inline to a light --bg tint. */
+.credit{position:absolute;right:26px;bottom:16px;z-index:6;font-family:var(--font-mono);font-size:15px;
+  letter-spacing:.02em;color:var(--muted);opacity:.72;max-width:46%;text-align:right;line-height:1.3}
+.bar{height:90px;border-radius:var(--radius,10px);display:flex;align-items:center;padding:0 28px;color:var(--on-accent);font-size:40px;font-weight:700;font-variant-numeric:tabular-nums lining-nums}
+/* seekable reveals — paused so render_html/seek.js can freeze them at any progress p.
+   Stagger by adding an inline positive animation-delay (e.g. style="animation-delay:.18s"). */
+.reveal{opacity:0;animation:fade var(--dur) ease forwards;animation-play-state:paused}
+/* THE BASELINE UNLOCK (proven in the Remotion tier, commit 604dbec — see runtime/depth.tsx).
+   Chrome/Skia snaps a TEXT run's baseline to a whole device pixel whenever the run's accumulated
+   matrix is axis-aligned — exactly what a translate and/or scale always is. So a slowly-revealing
+   headline steps 1px at a time (hold, hold, jump) while any shape riding the same keyframe glides.
+   `matrix(1,.0009765625,0,1,0,0)` is a skewY of 1/1024 — the smallest entry Skia's own matrix
+   rounding (sk_relax) keeps, so it tilts nothing a viewer can see (under a pixel at either edge of
+   a 1920-wide frame) — and it is enough to make the matrix non-axis-aligned, which moves Skia onto
+   its quarter-pixel glyph path on BOTH axes. reduced-motion.css overrides `transform` outright and
+   never sees it.
+   IT STAYS ON AT REST — the span is the reveal AND everything after it on the page, never "while it
+   moves" (the Remotion tier's rule, runtime/glide.ts). The settled keyframe used to drop it
+   (`to{transform:none}`) so a settled page stayed byte-identical to a page with no reveal; but
+   dropping it re-snaps the baseline to the whole pixel on the reveal's LAST frame, so every
+   reveal-up ended with a jump of up to half a pixel after the type had come to rest — measured
+   0.67-0.70px on a validation film's 「1999」 line (jitter_qa: pops 0.95px). Kept on, the last frame
+   of the motion IS the settled frame (0.013px). The cost, measured on that page's settled frame:
+   type sits at its true quarter-pixel place instead of the rounded one (so ~27-35% of the moved
+   blocks' edge pixels differ), with the same sharpness (mean gradient -1.3..+0.1%) — see
+   tests/test_html_baseline_unlock.py. A settled element also keeps the stacking context and the
+   containing block its transform gave it throughout the motion, instead of losing them on the last
+   frame. */
+.reveal-up{opacity:0;transform:translateY(48px) matrix(1,.0009765625,0,1,0,0);
+  animation:rise var(--dur) var(--ease-expo) forwards;animation-play-state:paused}
+@keyframes fade{to{opacity:1}}
+@keyframes rise{to{opacity:1;transform:translateY(0) matrix(1,.0009765625,0,1,0,0)}}
+/* 8-pt grid: gaps/padding use multiples of 8. hierarchy contract: .title/.sub ≥ 2.5×, .title/.note ≥ 3×. */
+.mono{font-family:var(--font-mono);letter-spacing:.04em;font-variant-numeric:tabular-nums lining-nums}
+/* spring overshoot for a hero stat / pop-in (paused -> seek.js freezes it) */
+.reveal-pop{opacity:0;transform:scale(.88) matrix(1,.0009765625,0,1,0,0);animation:pop var(--dur) var(--ease-over) forwards;animation-play-state:paused}
+@keyframes pop{to{opacity:1;transform:scale(1) matrix(1,.0009765625,0,1,0,0)}}
+/* shorter rise for dense sub-items */
+.reveal-up-sm{opacity:0;transform:translateY(10px) matrix(1,.0009765625,0,1,0,0);animation:rise var(--dur) var(--ease-expo) forwards;animation-play-state:paused}
+/* mask-reveal entrance (left-to-right wipe-on) — for elements with a FILLING/DIRECTIONAL semantic
+   only (.rule, .segbar, .meter .fill, a .media image panel); never on text rows/cards. One
+   direction deck-wide; at most 1-2 uses per video (an option, not a default). */
+.reveal-wipe{clip-path:inset(0 100% 0 0);animation:wipe var(--dur) var(--ease-expo) forwards;animation-play-state:paused}
+@keyframes wipe{to{clip-path:inset(0)}}
+/* card with depth + hairline */
+.card{background:var(--surface);border-radius:var(--radius,14px);padding:28px 32px;border:var(--hairline);
+  box-shadow:var(--shadow-primary),var(--shadow-float)}
+/* OFF-CENTER / rule-of-thirds bands — park the whole content column in ONE horizontal third-band and
+   leave a DELIBERATE void on the other side (real negative space, NOT a 2fr/1fr card split). This is
+   the reference class's most reliable "art-directed" silhouette: it reads the same in 16:9 and 9:16,
+   needs no data or imagery, and pairs beautifully with a .bg-photo/.bg-soft/.bg-motif breathing in the
+   void. keyframe_qa's caption/overflow checks still apply; validate.py credits it as genuine asymmetry. */
+.stage.frame-left{align-items:flex-start}
+.stage.frame-right{align-items:flex-end;text-align:right}
+.stage.frame-left>*,.stage.frame-right>*{max-width:58%}
+.stage.thirds{align-items:flex-start}
+.stage.thirds>*{max-width:66%}
+
+/* ── VERTICAL composition: the ENVELOPE, the other half of the silhouette ──────────────────────
+   frame-left/right/thirds vary the frame HORIZONTALLY. These vary it VERTICALLY — the axis that
+   actually reads as templated when it never changes: a deck can be genuinely varied left-to-right
+   and still feel like one page because every beat's content starts and stops on the same two lines.
+   html-pages.md "Vary the ENVELOPE" asks for roughly 1/3 default · 1/3 upper-with-void · 1/3 lower;
+   these are the classes that make that distribution expressible instead of hand-rolled inline style.
+   Pick from what the BEAT says — a sparse pivot earns void, a "this sits on your desk" beat earns
+   the baseline. A uniform nudge to satisfy a metric is worse than leaving it alone.
+
+   The bottom paddings are NOT arbitrary: an overlay caption burns over the lowest ~14%, and
+   keyframe_qa BLOCKS content whose bottom passes 0.86·H (=928px at 1080). Anything anchored to the
+   baseline therefore stops at 910px, clear of the burn, so reaching for the bottom can never
+   collide with the caption gate. vertical.css re-states all four for the 1920-tall 9:16 stage. */
+.stage.anchor-top{justify-content:flex-start}
+.stage.anchor-bottom{justify-content:flex-end;padding-bottom:170px}
+/* content confined to the UPPER band — a real, deliberate void below (cbot lands ~0.60) */
+.stage.band-upper{justify-content:flex-start;padding-bottom:430px}
+/* content riding the BASELINE — void above (ctop lands ~0.45, cbot ~0.84) */
+.stage.band-lower{justify-content:flex-end;padding-top:490px;padding-bottom:170px}
+/* full-bleed COMPOSITION (not just a backdrop): type/planes may reach the frame edge. The caption
+   zone still applies — this frees the left/right/top edges, never the burn zone. */
+.stage.bleed{padding:0}
+.stage.bleed-x{padding-left:0;padding-right:0}
+
+/* DEPTH: stack children in one grid cell so they overlap deliberately (the z-ladder only ever put
+   backdrops UNDER content — there was no content-over-content primitive). Offset the children with
+   margin/translate; give the upper one a scrim or its own ground if it must stay legible. */
+.overlap{display:grid}
+.overlap>*{grid-area:1/1}
+
+/* OFF-CANVAS BLEED: an element deliberately cropped by the frame edge (a number running off, a
+   plane bleeding past). keyframe_qa's overflow probe SKIPS this subtree — the crop is the design,
+   not an accident — so use it only when you mean it, and never on text that must be read. */
+.bleed-out{}
+
+/* TILT: visual-styles.md prescribes a rotated hero for bauhaus/manga/memphis and shipped no CSS for
+   it. Put tilt on a WRAPPER, never on a .reveal* element — the entrance animates `transform` and
+   would overwrite the rotation. */
+.tilt-s{transform:rotate(-2deg)}
+.tilt-m{transform:rotate(-4deg)}
+.tilt-s.cw{transform:rotate(2deg)}
+.tilt-m.cw{transform:rotate(4deg)}
+/* layout primitives: asymmetric + 3-up dashboard */
+.grid-asym{display:grid;grid-template-columns:2fr 1fr;gap:48px;align-items:start}
+.dash{display:grid;grid-template-columns:1fr 1fr 1fr;gap:48px;align-items:stretch}  /* equal-height cards */
+.dash-col{display:flex;flex-direction:column;gap:24px}
+
+/* ══════════════════════════════════════════════════════════════════════════════════════════
+   LAYOUT ARCHETYPES — a content-fit vocabulary (see references/html-pages.md "form selection").
+   The card grid is for PARALLEL, equal-weight items only. When the content has order / magnitude
+   / a relationship / time / two axes, reach for the archetype that says it. All themeable (semantic
+   vars) + reveal-ready (put .reveal-up + data-cue on the child items, stagger with animation-delay).
+   ══════════════════════════════════════════════════════════════════════════════════════════ */
+
+/* KPIs — a few standout numbers (scorecard tiles: big figure + optional ▲/▼ delta + label) */
+.scorecard{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;align-items:stretch}
+.tile{background:var(--surface);border:var(--hairline);border-radius:var(--radius,16px);padding:40px 44px;
+  box-shadow:var(--shadow-float);display:flex;flex-direction:column;justify-content:center}
+.tile .num{font-size:150px;font-weight:800;line-height:.9;letter-spacing:calc(-.03em * var(--track-scale,1));color:var(--accent);
+  font-variant-numeric:tabular-nums lining-nums}
+.tile .lab{font-size:36px;color:var(--muted);margin-top:14px}
+.delta{font-size:40px;font-weight:700;font-variant-numeric:tabular-nums lining-nums;margin-top:8px}
+.delta.up{color:var(--green)} .delta.down{color:var(--accent2)}
+
+/* Relationship — one idea, verbatim: a pull-quote carries the whole slide */
+.pullquote{font-size:84px;font-weight:800;line-height:var(--lh-pull,1.16);letter-spacing:calc(-.02em * var(--track-scale,1));text-wrap:balance;
+  position:relative;padding-left:96px;font-family:var(--font-display,inherit)}
+.pullquote::before{content:"\201C";position:absolute;left:-6px;top:-46px;font-size:210px;
+  color:var(--accent);opacity:.45;line-height:1}
+.pullquote cite{display:block;font-size:38px;font-weight:600;color:var(--muted);font-style:normal;margin-top:36px}
+
+/* Process — sequence/steps with arrows; add data-cue on each .step to reveal as spoken */
+.flow{display:flex;align-items:stretch;gap:0}
+.flow .step{flex:1;background:var(--surface);border:var(--hairline);border-radius:var(--radius,14px);padding:30px 26px;
+  text-align:center;display:flex;flex-direction:column;justify-content:center;box-shadow:var(--shadow-float)}
+.flow .step .n{font-family:var(--font-mono);font-size:26px;color:var(--accent);font-weight:700}
+.flow .step .t{font-size:46px;font-weight:700;margin-top:8px}
+.flow .step .s{font-size:28px;color:var(--muted);margin-top:8px}
+/* focal step — the key stage / bottleneck (mirrors .cell.on / .tl-node.on). Ring hue = the `--focal`
+   var (default --accent); for a PROBLEM/constraint step set `--focal:var(--accent2)` inline so the ring
+   reads as risk. Text stays --fg (legible). */
+.flow .step.on{--focal:var(--accent);border-color:var(--focal);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--focal) 40%,transparent),var(--shadow-float)}
+/* A connector reveals WITH its destination step: author it <div class="arrow reveal" data-cue-index="D">
+   where D = the LATER step's data-cue-index. Use .reveal (plain fade), NOT .reveal-up, so the glyph does
+   not slide; no data-cue= of its own (it borrows the block's cue slot). Never static among cued steps —
+   it would paint from frame 0, before the blocks (validate.py errors on that). */
+.flow .arrow{flex:none;align-self:center;color:var(--rule);font-size:56px;font-weight:800;padding:0 18px}
+
+/* Time — a rail with one highlighted node (.tl-node.on). Dates in mono. */
+.timeline{position:relative;display:flex;justify-content:space-between;align-items:flex-start;padding-top:34px}
+.timeline::before{content:"";position:absolute;top:47px;left:2%;right:2%;height:4px;
+  background:var(--rule);opacity:.35}
+.tl-node{position:relative;flex:1;text-align:center;padding:0 14px}
+.tl-dot{width:28px;height:28px;border-radius:50%;background:var(--muted);margin:0 auto 26px;position:relative;z-index:1}
+/* focal node stays in the RAIL's hue family (--rule) — mixing --accent node on a --rule rail put
+   two accent families on one component (an off-palette clash the AV critic flags) */
+.tl-node.on .tl-dot{background:var(--rule);width:38px;height:38px;margin-bottom:21px;
+  box-shadow:0 0 0 10px color-mix(in srgb,var(--rule) 24%,transparent)}
+.tl-when{font-family:var(--font-mono);font-size:28px;color:var(--muted)}
+.tl-what{font-size:42px;font-weight:700;margin-top:8px}
+.tl-node.on .tl-what{color:var(--rule)}
+
+/* Relationship/structure — spokes converging into a hub (e.g. inputs → decision) */
+.hubspoke{display:flex;flex-direction:column;align-items:center;gap:0}
+.hs-spokes{display:flex;gap:44px;justify-content:center;flex-wrap:wrap}
+.hs-spoke{background:var(--surface);border:var(--hairline);border-radius:var(--radius,14px);padding:26px 36px;
+  font-size:42px;font-weight:700;text-align:center;box-shadow:var(--shadow-float)}
+.hs-spoke .s{display:block;font-size:26px;color:var(--muted);font-weight:500;margin-top:6px}
+/* .hs-connect reveals WITH the hub: <div class="hs-connect reveal" data-cue-index="<hub index>">. */
+.hs-connect{width:4px;height:60px;background:var(--rule);opacity:.55;margin:6px auto}
+.hs-hub{background:var(--accent);color:var(--on-accent);border-radius:var(--radius,18px);padding:34px 64px;
+  font-size:56px;font-weight:800;box-shadow:var(--shadow-primary);text-align:center}
+
+/* Two axes — a 2×2 quadrant; mark the focal cell .cell.on. Axis labels are mono chrome. */
+.quadrant{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;
+  gap:22px;height:620px;margin:26px 60px 40px}
+.quadrant .cell{background:var(--surface);border:var(--hairline);border-radius:var(--radius,16px);padding:36px 40px;
+  display:flex;flex-direction:column;justify-content:center}
+.quadrant .cell.on{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 40%,transparent)}
+.quadrant .cell .h{font-size:48px;font-weight:700}
+.quadrant .cell .d{font-size:30px;color:var(--muted);margin-top:12px}
+.ax{position:absolute;color:var(--muted);font-family:var(--font-mono);font-size:26px;
+  letter-spacing:.1em;text-transform:uppercase}
+.ax-x{bottom:-46px;left:50%;transform:translateX(-50%)}
+.ax-y{left:-30px;top:50%;transform:translate(-100%,-50%) rotate(-90deg);transform-origin:right center}
+
+/* Parts of a whole — a 100% segmented bar (widths inline) and a single-share meter */
+.segbar{display:flex;height:118px;border-radius:var(--radius,16px);overflow:hidden;box-shadow:var(--shadow-float)}
+.segbar .seg{display:flex;align-items:center;justify-content:center;color:var(--on-accent);
+  font-size:38px;font-weight:700;font-variant-numeric:tabular-nums lining-nums;min-width:0}
+.meter{height:72px;border-radius:var(--radius,36px);background:var(--surface);overflow:hidden;border:var(--hairline)}
+.meter .fill{height:100%;background:var(--accent);display:flex;align-items:center;justify-content:flex-end;
+  padding-right:30px;color:var(--on-accent);font-size:38px;font-weight:700;border-radius:var(--radius,36px);
+  font-variant-numeric:tabular-nums lining-nums}
+
+/* Colour-block panels — bold, scannable categories; ONE hue per block (set background inline), never grey */
+.blocks{display:grid;gap:22px}
+.blocks.two{grid-template-columns:1fr 1fr}
+.blocks.three{grid-template-columns:repeat(3,1fr)}
+.block{border-radius:var(--radius,18px);padding:44px 46px;color:var(--on-accent);min-height:300px;
+  display:flex;flex-direction:column;justify-content:flex-end}
+.block .bt{font-size:56px;font-weight:800;line-height:var(--lh-display,1.05)}
+.block .bd{font-size:32px;opacity:.92;margin-top:14px}
+
+/* ══ RESEARCH / TECHNICAL archetypes (equations, results tables, annotated figures) ══════════ */
+
+/* Equation — a large centred math statement whose TERMS light up in spoken order. Author the math as
+   styled HTML (unicode ∑ ∫ ∇ √ ≈, <sub>/<sup>), wrapping each term you'll annotate in `.eqn-term`;
+   toggle `.on` (or add `.reveal`) to glow it. For heavy LaTeX: pre-render via matplotlib mathtext to a
+   .media image (deterministic/offline), or author native <math> MathML (Chrome renders it offline). */
+.eqn{font-family:"STIX Two Math","Latin Modern Math",Cambria,Georgia,"Songti SC","Source Han Serif SC",serif;font-size:100px;
+  line-height:1.35;text-align:center;letter-spacing:.01em;font-variant-numeric:tabular-nums lining-nums}
+.eqn .eqn-term{border-radius:var(--radius,10px);padding:.02em .1em}
+.eqn .eqn-term.on{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--accent)}
+/* term-by-term GLOW on the voice: paused so seek.js lights each term when its cue fires (put a
+   data-cue-index per term). Colour-only (no transform), so it's fine under reduced motion. */
+.eqn .eqn-term.reveal-glow{animation:eqn-glow var(--dur) var(--ease-expo) forwards;animation-play-state:paused}
+@keyframes eqn-glow{to{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--accent)}}
+.eqn-terms{display:flex;gap:44px;justify-content:center;flex-wrap:wrap;margin-top:52px}
+.eqn-terms .t{font-size:32px;color:var(--muted);max-width:360px}
+.eqn-terms .t b{display:block;color:var(--fg);font-size:36px;font-weight:700;margin-bottom:6px}
+
+/* Algorithm / pseudocode / a key code path — a monospace block whose LINES reveal (or light up) in
+   spoken order (the code cousin of .eqn's term-glow / .flow's stepped reveal). Bundled JetBrains Mono,
+   theme-var, seekable. For VIDEO legibility keep it SHORT: ≤ ~9 lines, lines ≤ ~52 chars, font ≥ 28px —
+   a wall of code is unreadable in a video; a concept better shown as a diagram belongs in a .flow /
+   .stepper, not here (design dict "Algorithm / pseudocode"). Each line is a `.ln`; give it a
+   `data-cue-index` + `reveal-up-sm` to BUILD the listing line-by-line, OR `reveal-glow` to light each
+   line as it's narrated; mark the key line `.ln.on`. `.kw` accents a keyword, `.cm` mutes a comment. */
+.code{font-family:"JetBrains Mono","SF Mono",Menlo,Consolas,"PingFang SC","Hiragino Sans GB",monospace;font-size:32px;line-height:1.5;
+  background:var(--surface);border:var(--hairline);border-radius:var(--radius,12px);padding:30px 40px;
+  color:var(--fg);max-width:min(1500px,92%);overflow:hidden;text-align:left;counter-reset:ln}
+.code .ln{display:block;white-space:pre;padding:2px 12px;border-radius:6px;position:relative;
+  font-variant-numeric:tabular-nums lining-nums}                    /* white-space:pre PER line preserves indentation */
+.code.numbered .ln{padding-left:66px}
+.code.numbered .ln::before{counter-increment:ln;content:counter(ln);position:absolute;left:0;width:46px;
+  text-align:right;color:var(--muted);opacity:.55;font-size:.72em}
+.code .ln.on{background:color-mix(in srgb,var(--accent) 16%,transparent)}   /* the active/current line */
+.code .ln.reveal-glow{animation:eqn-glow var(--dur) var(--ease-expo) forwards;animation-play-state:paused}
+.code .kw{color:var(--accent);font-weight:600}         /* a keyword / operator to emphasise */
+.code .cm{color:var(--muted);font-style:italic}        /* a comment / annotation */
+
+/* Results table — a compact benchmark / ablation matrix; the winning row gets `.win` so the comparison
+   lands. Header mono/muted, figures right-aligned tabular, the winner in accent. */
+.rtable{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums lining-nums}
+.rtable th{font-family:var(--font-mono);font-size:26px;color:var(--muted);text-transform:uppercase;
+  letter-spacing:.08em;text-align:right;padding:16px 30px;font-weight:600}
+.rtable th:first-child{text-align:left}
+.rtable td{font-size:42px;padding:24px 30px;text-align:right;border-top:var(--hairline)}
+.rtable td:first-child{text-align:left;font-weight:700;font-size:40px}
+.rtable tr.win{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.rtable tr.win td{color:var(--accent);font-weight:800}
+
+/* Annotated figure — a big image/plot panel with labelled callout CHIPS that reveal in spoken order.
+   The panel is a `.media` (motifs.css); pair with a `.chip` row. */
+.chip{display:inline-flex;align-items:center;gap:14px;background:var(--surface);border:var(--hairline);
+  border-radius:999px;padding:14px 28px;font-size:32px;font-weight:600;box-shadow:var(--shadow-float)}
+.chip .k{width:16px;height:16px;border-radius:50%;background:var(--accent);flex:none}
+.chip.risk .k{background:var(--accent2)} .chip.good .k{background:var(--green)}
+
+/* Mono "chrome" signature — a quiet SECTION-LABEL through-line (e.g. the section/topic name), a
+   direct child of <body>, repeated across beats. NOT a page number / progress bar / counter — those
+   are player-chrome and banned for video (there is nothing to navigate). Section left; optionally the
+   deck/topic name right — never "03 / 14". */
+.chrome{position:absolute;bottom:56px;left:150px;right:150px;display:flex;justify-content:space-between;
+  font-family:var(--font-mono);font-size:24px;color:var(--muted);letter-spacing:.08em;
+  text-transform:uppercase;z-index:3;pointer-events:none}
+
+/* ══ QUANTITATIVE ENCODINGS — vivid ways to show one number, a two-point change, a part-of-whole ══════
+   All deterministic + SEEKABLE (static fills / CSS frozen by seek.js), theme-var only, info strokes ≥2px,
+   chunky (video-safe). Each part can carry data-cue-index to reveal in spoken order. FAITHFUL: every
+   width/height/angle comes from a REAL value the page states — never a fabricated magnitude. */
+
+/* Single proportion FELT AS A COUNT — a 10×10 waffle. Author 100 <i> cells; give the first N `.on`
+   for N%. Chunky cells + gaps carry the meaning (no thin strokes). ONE fact — the % — not 100 facts. */
+.waffle{display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(10,1fr);
+  gap:9px;width:520px;height:520px}
+.waffle i{border-radius:var(--radius,6px);background:var(--surface);border:var(--hairline)}
+.waffle i.on{background:var(--accent);border-color:transparent}
+.waffle i.on.alt{background:var(--accent2)}
+
+/* Single value as an ARC — a donut gauge for a WOW score/percentage, the number in the hole. Set the
+   fraction inline `style="--p:.72"`. conic-gradient is static (inherently seekable); reveal the whole
+   gauge with .reveal-pop on its cue. The hole is --bg (a flat deck) — set it to the page ground.
+   ⚠️ The g-val must FIT INSIDE the hole (width ≈ --gsize − 68px). The 104px default suits a SHORT value
+   ("85%", "62"); a WIDE value (a range like "80–90%", 4+ glyphs) overflows and crosses the ring — for
+   those, enlarge `--gsize` AND drop the inline `font-size` (e.g. 74px) so the number clears the stroke. */
+.gauge{--p:.5;--gsize:340px;width:var(--gsize);height:var(--gsize);border-radius:50%;position:relative;
+  display:grid;place-items:center;
+  background:conic-gradient(var(--accent) calc(var(--p)*360deg), var(--surface) 0)}
+.gauge::after{content:"";position:absolute;width:calc(var(--gsize) - 68px);height:calc(var(--gsize) - 68px);
+  border-radius:50%;background:var(--bg)}
+.gauge>.g-val{position:relative;z-index:1;font-size:104px;font-weight:800;line-height:1;white-space:nowrap;
+  font-variant-numeric:tabular-nums lining-nums}
+.gauge>.g-lab{position:relative;z-index:1;font-size:30px;color:var(--muted);margin-top:6px}
+
+/* Count / ratio as REPEATED UNITS — isotype/pictograph ("7 of 10 responded"). N `.u` glyphs; the real
+   k get `.on`. Put any icon (svg/.icon) inside; cols via --cols. Discrete integers only — faithful. */
+.isotype{display:grid;grid-template-columns:repeat(var(--cols,10),1fr);gap:18px;max-width:940px}
+.isotype .u{width:100%;aspect-ratio:1;color:var(--surface)}
+.isotype .u.on{color:var(--accent)}
+.isotype .u svg,.isotype .u i,.isotype .u .icon{width:100%;height:100%;display:block;color:inherit}
+
+/* Actual vs TARGET vs qualitative bands — a bullet chart ("did we hit the goal?"). A track holds 2–3
+   band shades (inline width%), one value bar, and a target tick. Widths are real fractions of the axis. */
+.bullet{position:relative;height:104px;border-radius:var(--radius,14px);overflow:hidden;background:var(--surface);
+  border:var(--hairline)}
+/* qualitative zones: nested, left-anchored, widest+lightest at the back → the narrowest .hi reads as the
+   "stretch/poor" band. fg-based mixes so the steps are visible on a dark OR light ground. */
+.bullet .band{position:absolute;top:0;bottom:0;left:0;background:color-mix(in srgb,var(--fg) 8%,transparent)}
+.bullet .band.mid{background:color-mix(in srgb,var(--fg) 15%,transparent)}
+.bullet .band.hi{background:color-mix(in srgb,var(--fg) 24%,transparent)}
+.bullet .val{position:absolute;top:34px;bottom:34px;left:0;background:var(--accent);border-radius:var(--radius,8px);
+  display:flex;align-items:center;justify-content:flex-end;padding-right:20px;color:var(--on-accent);
+  font-size:30px;font-weight:800;font-variant-numeric:tabular-nums lining-nums}
+.bullet .tgt{position:absolute;top:12px;bottom:12px;width:6px;background:var(--fg);border-radius:3px}
+
+/* Comparison MARKS — check / cross / partial glyphs for a feature-comparison matrix built on `.rtable`
+   cells (rows = features, cols = options). Semantic-var colours; ≥40px so they survive encoding. */
+.mk{font-weight:800;font-size:44px;line-height:1;font-variant-numeric:tabular-nums lining-nums}
+.mk.yes{color:var(--green)} .mk.no{color:var(--accent2)} .mk.mid{color:var(--muted)}
+
+/* Bridge — a WATERFALL: a start total becomes an end total through signed steps. Each `.wcol` is a
+   full-height column; the floating `.wbar` gets inline height + margin-top (its baseline offset). Sign
+   sets colour: .up (add), .down (subtract), .total (a running/final total). Connectors optional. */
+.waterfall{position:relative;height:540px;display:flex;align-items:stretch;justify-content:space-between;gap:22px}
+.waterfall .wcol{flex:1;position:relative;display:flex;flex-direction:column;justify-content:flex-start}
+.waterfall .wbar{border-radius:var(--radius,6px);background:var(--muted);min-height:6px}
+.waterfall .wbar.up{background:var(--green)} .waterfall .wbar.down{background:var(--accent2)}
+.waterfall .wbar.total{background:var(--accent)}
+.waterfall .wcap{position:absolute;bottom:-44px;left:0;right:0;text-align:center;font-size:26px;
+  color:var(--muted);font-family:var(--font-mono)}
+.waterfall .wval{text-align:center;font-size:30px;font-weight:700;margin-bottom:10px;
+  font-variant-numeric:tabular-nums lining-nums}
+
+/* Set overlap — a VENN (2–3 circles): shared vs unique membership. Author each `.set` with inline
+   size/position + its hue `--c` (e.g. `--c:var(--accent)`). Each circle is OUTLINED in its hue over a
+   faint fill (no blend mode — so it reads on a LIGHT or DARK ground alike); the intersection is
+   delineated by the crossing arcs + the doubled tint + the `both` label. Encodes MEMBERSHIP, not area —
+   never imply a precise proportion by circle size. */
+.venn{position:relative;height:560px}
+.venn .set{position:absolute;border-radius:50%;border:3px solid var(--c,var(--accent));
+  background:color-mix(in srgb,var(--c,var(--accent)) 16%,transparent)}
+.venn .vlab{position:absolute;font-size:34px;font-weight:700;text-align:center;z-index:2}
+.venn .vlab .s{display:block;font-size:26px;color:var(--muted);font-weight:500}
+
+/* Nested scope — concentric RINGS (core → outward), e.g. TAM/SAM/SOM, scope layers. Author each `.ring`
+   largest→smallest with inline size; label sits at the ring's top. Containment, not sequence. */
+.rings{position:relative;display:grid;place-items:center;height:600px}
+.rings .ring{position:absolute;border-radius:50%;display:flex;justify-content:center;align-items:flex-start;
+  padding-top:16px;border:2px solid color-mix(in srgb,var(--fg) 20%,transparent);
+  background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.rings .ring .rlab{font-size:30px;font-weight:700;color:var(--muted)}
+.rings .ring.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.rings .ring.on .rlab{color:var(--accent)}
+
+/* Ordered procedure WITH POSITION — a numbered STEPPER. `.step.done` = past, `.step.on` = you-are-here.
+   The rail joins the nodes; ordinality + current position are the point (distinct from a plain .flow). */
+.stepper{display:flex;align-items:flex-start;gap:0}
+.stepper .step{flex:1;text-align:center;position:relative;padding:0 14px}
+.stepper .step::before{content:"";position:absolute;top:34px;left:-50%;width:100%;height:6px;
+  background:var(--rule);opacity:.35;z-index:0}
+.stepper .step:first-child::before{display:none}
+.stepper .step .n{position:relative;z-index:1;width:72px;height:72px;border-radius:50%;margin:0 auto 20px;
+  display:grid;place-items:center;font-size:34px;font-weight:800;background:var(--surface);
+  border:2px solid var(--rule);color:var(--muted);font-variant-numeric:tabular-nums lining-nums}
+.stepper .step.done .n{background:var(--rule);color:var(--on-accent2);border-color:var(--rule)}
+.stepper .step.on .n{background:var(--accent);color:var(--on-accent);border-color:var(--accent);
+  box-shadow:0 0 0 10px color-mix(in srgb,var(--accent) 24%,transparent)}
+.stepper .step .st{font-size:38px;font-weight:700}
+.stepper .step.on .st{color:var(--accent)}
+.stepper .step .sd{font-size:27px;color:var(--muted);margin-top:6px}
+
+/* In-tile micro-trend — a SPARKLINE (goes inside a .tile/.scorecard beside the number). Inline SVG
+   polyline (≥3px, no axes) + optional end-dot. The number is the fact; the spark shows direction. */
+.spark{display:block;width:210px;height:58px}
+.spark polyline{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.spark .end{fill:var(--accent)}
+.spark .base{stroke:var(--rule);stroke-width:2;stroke-dasharray:3 7}   /* optional target reference line */
+
+/* Frozen WIPE divider — before/after on ONE pixel-registered frame (denoised vs noisy scan, redesign vs
+   original). `.before` is clipped; drive the seam with inline `--w` (0..1) for a static split, or add
+   `.sweep` for a reveal that seek.js freezes at each ?p=. A seam rule + handle marks the divide. */
+.wipe{position:relative;overflow:hidden}
+.wipe .after,.wipe .before{position:absolute;inset:0}
+.wipe .after img,.wipe .before img{width:100%;height:100%;object-fit:cover;display:block}
+.wipe .before{clip-path:inset(0 calc((1 - var(--w,.5))*100%) 0 0)}
+.wipe.sweep .before{animation:wipe-sweep var(--dur) var(--ease-expo) forwards;animation-play-state:paused}
+@keyframes wipe-sweep{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.wipe .seam{position:absolute;top:0;bottom:0;left:calc(var(--w,.5)*100%);width:4px;background:var(--accent);
+  z-index:2;box-shadow:0 0 0 1px color-mix(in srgb,var(--bg) 60%,transparent)}
+.wipe .tag{position:absolute;top:22px;font-family:var(--font-mono);font-size:26px;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--fg);background:color-mix(in srgb,var(--bg) 64%,transparent);
+  padding:8px 18px;border-radius:8px;z-index:2}
+.wipe .tag.l{left:22px} .wipe .tag.r{right:22px}
+
+/* Visible-tip / hidden-mass — an ICEBERG: a small labelled peak ABOVE the waterline and a much larger
+   submerged mass BELOW holding the hidden points. Encodes "what you see is a fraction of what's really
+   there" (10% visible / 90% hidden) — the one relational read the quantitative set lacked. Motion-native:
+   the .mass points reveal on cue, and on the image/Remotion tier a slow pan DOWN past the waterline
+   uncovers them. Author the tip label + 2–4 .ib-point items; sizes are fixed proportions (tip ≪ mass),
+   NOT a real magnitude, so it never fabricates data. */
+.iceberg{position:relative;width:min(760px,64%);margin:0 auto;display:flex;flex-direction:column;align-items:center}
+.iceberg .tip{background:var(--accent);color:var(--on-accent);font-weight:800;font-size:38px;text-align:center;
+  padding:18px 36px 20px;min-height:128px;display:flex;align-items:flex-end;justify-content:center;
+  clip-path:polygon(30% 0,70% 0,100% 100%,0 100%)}     /* text sits at the WIDE base so the peak can't clip it */
+.iceberg .waterline{align-self:stretch;height:4px;background:var(--accent2);position:relative;margin:2px 0;
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--bg) 60%,transparent)}
+.iceberg .waterline::after{content:attr(data-label);position:absolute;right:6px;bottom:12px;
+  font-family:var(--font-mono);font-size:24px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.iceberg .mass{align-self:stretch;background:color-mix(in srgb,var(--accent2) 15%,var(--surface));
+  clip-path:polygon(0 0,100% 0,82% 100%,18% 100%);padding:34px 64px 64px;
+  display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center}
+.iceberg .ib-point{font-size:36px;font-weight:700;color:var(--fg)}
+.iceberg .ib-point .s{display:block;font-size:26px;font-weight:500;color:var(--muted);margin-top:4px}
+
+/* ══ STYLE TYPE ALIGNMENT ═══════════════════════════════════════════════════════════════════════
+   The picked visual_style's DISPLAY face (--font-display, set by theme.py) on EVERY headline + hero-
+   number/value role — so a hero stat, a card number, a hub, a segbar figure all match the style's
+   titles instead of inheriting the body font. (Placed last so it wins by source order at equal
+   specificity.) Data-LABEL roles deliberately stay mono (.kicker/.flow .n/.tl-when/.ax/.rtable th/
+   .chrome/.waterfall .wcap/.wipe .tag); running text uses --font-body via html,body. */
+.stat,.unit,.label,.delta,.tile .num,.block .bt,.hs-hub,.hs-spoke,.quadrant .cell .h,
+.flow .step .t,.tl-what,.gauge>.g-val,.stepper .step .st,.waterfall .wval,.bullet .val,.segbar .seg,
+.meter .fill{font-family:var(--font-display,inherit)}
+/* descriptive SUB-labels inside a display component stay in the readable BODY face (not the loud
+   display face — a small "active / token" in a comic display would be hard to read). */
+.tile .lab,.hs-spoke .s,.quadrant .cell .d,.flow .step .s,.stepper .step .sd{font-family:var(--font-body,inherit)}
+/* NUMBERS get a dedicated clean LINING + TABULAR figure face (--font-number) — a display SERIF
+   (Playfair) or COMIC (Bangers) renders big figures unevenly (ornate, varying weight/baseline), so
+   the numeric value roles switch to Space Grotesk / JetBrains Mono digits while WORD headlines above
+   keep --font-display. Placed AFTER the display rule so it wins for these roles by source order.
+   SCOPE — only roles that are DOMINANTLY a numeric VALUE. Deliberately EXCLUDES word-carrying roles
+   (.label / .bar / .stepper .step .st) so a word label ("does not scale", "Editable charts") keeps the
+   style's display face; put a numeric value in .stat / .num (or add .num) to get the clean figures. */
+.stat,.num,.tile .num,.delta,.gauge>.g-val,.waterfall .wval,.bullet .val,.segbar .seg,
+.meter .fill{
+  font-family:var(--font-number,var(--font-display,inherit));
+  font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"lnum" 1,"tnum" 1}
+
+/* ══ MEANING-BEARING COMPONENT MOTION ═══════════════════════════════════════════════════════════
+   Beyond the entrance reveals (.reveal-* and .draw), these animate the ENCODING inside a data archetype so
+   the motion RE-ENACTS the fact (a bar grows = magnitude, a rail fills = progress, a counter ticks =
+   accumulation, a focal cell settles = "this is the one"). Every one is: paused (seek.js freezes it at
+   ?p=), deterministic (a pure function of progress — no JS/wall-clock), and its FINAL frame is
+   byte-identical to the static render, so the clean deck is the resting state. reduced-motion.css maps
+   each to its end-state instantly. Use ONE meaningful motion per component; carry data-cue-index to fire
+   on the spoken word; never stack a second continuous motion over a living backdrop. All OPT-IN. */
+
+/* magnitude: a fill GROWS from the baseline to its authored size (solid fills only — a labelled bar
+   distorts under scale, so fade its label with .reveal instead, or use .reveal-wipe to sweep it). */
+.grow-w{transform-origin:left center;animation:grow-w var(--dur) var(--ease-expo) both;animation-play-state:paused}
+@keyframes grow-w{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.grow-h{transform-origin:bottom center;animation:grow-h var(--dur) var(--ease-expo) both;animation-play-state:paused}
+@keyframes grow-h{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+/* progress: a stepper/timeline rail segment FILLS forward toward the node it leads into (reuses grow-w;
+   author the rail as a real child .rail element and give each segment the cue of the step it leads to). */
+.rail-fill{transform-origin:left center;animation:grow-w var(--dur) var(--ease-expo) both;animation-play-state:paused}
+/* flow direction: a vertical connector EXTENDS from source toward destination (the non-SVG cousin of
+   .draw; for an SVG path use .draw + pathLength="1"). Borrows the destination block's data-cue-index. */
+.draw-down{transform-origin:top center;animation:grow-h var(--dur) var(--ease-expo) both;animation-play-state:paused}
+
+/* emphasis: the focal cell/row/node SETTLES in last, from just-below full size (never scale(0) — a
+   0.96 start reads as a considered landing, not a pop). Pair with the element's static .on ring. */
+.settle{opacity:0;transform:scale(.96) matrix(1,.0009765625,0,1,0,0);animation:settle var(--dur) var(--ease-over) forwards;animation-play-state:paused}
+@keyframes settle{to{opacity:1;transform:scale(1) matrix(1,.0009765625,0,1,0,0)}}
+
+/* comparison: the NON-focal side DIMS as the focal side is named (opacity-only, stays >=.4 = still
+   legible; pairs with .defocus / rtable tr.win / .cell.on). */
+.cross-dim{animation:cross-dim var(--dur) ease forwards;animation-play-state:paused}
+@keyframes cross-dim{from{opacity:1}to{opacity:.42}}
+
+/* accumulation: a pure-CSS COUNT-UP for a value that genuinely accumulates (a total/score — never a
+   static label). Registered <integer> prop interpolates by computed value, so seek.js captures a real
+   intermediate count. Author: <span class="count-up num" style="--count-to:87"></span> (+ an optional
+   sibling .unit for %/×). Modern Chrome (render uses --headless=new) supports @property; reduced-motion
+   jumps to the final value. */
+@property --count-n{syntax:"<integer>";inherits:false;initial-value:0}
+.count-up{counter-reset:cn var(--count-n);animation:count-up var(--dur-slow) var(--ease-expo) forwards;animation-play-state:paused}
+.count-up::after{content:counter(cn)}
+@keyframes count-up{from{--count-n:0}to{--count-n:var(--count-to,0)}}
+
+/* radial magnitude: the .gauge arc SWEEPS to its fraction (registered <angle>, deterministic). Add
+   .sweep to a .gauge; the hole/value stay put. */
+@property --pdeg{syntax:"<angle>";inherits:false;initial-value:0deg}
+.gauge.sweep{background:conic-gradient(var(--accent) var(--pdeg),var(--surface) 0);
+  animation:gauge-sweep var(--dur) var(--ease-expo) forwards;animation-play-state:paused}
+@keyframes gauge-sweep{to{--pdeg:calc(var(--p)*360deg)}}

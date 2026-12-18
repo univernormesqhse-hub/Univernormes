@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "topic-to-video",
+  "owner": {
+    "name": "Addsum",
+    "url": "https://github.com/addsumtech"
+  },
+  "metadata": {
+    "description": "topic-to-video skill: designed, narrated short films (explainers and launch films) from a topic, a product or a slide deck, for Claude Code and Codex",
+    "version": "4.0.0"
+  },
+  "plugins": [
+    {
+      "name": "topic-to-video",
+      "source": "./",
+      "description": "Make a finished short film from a topic, a product or a slide deck: explainers and launch films. It researches and sources every fact, lets you hear the script and pick the voice, designs the film (concepts, hero keyframes, an animatic), builds it in code with real 3D where it fits (Three.js, Blender), adds sound and captions, and checks every rendered frame before copying the MP4 and SRT to your Desktop. Any language; free voice by default.",
+      "version": "4.0.0",
+      "author": {
+        "name": "Addsum",
+        "url": "https://github.com/addsumtech"
+      },
+      "homepage": "https://github.com/addsumtech/topic-to-video",
+      "repository": "https://github.com/addsumtech/topic-to-video",
+      "license": "MIT",
+      "keywords": [
+        "agent-skill",
+        "explainer-video",
+        "launch-video",
+        "video-generation",
+        "narration",
+        "voiceover",
+        "subtitles",
+        "blender",
+        "threejs",
+        "remotion",
+        "edge-tts",
+        "ffmpeg",
+        "pptx",
+        "multilingual",
+        "cjk"
+      ],
+      "category": "productivity"
+    }
+  ]
+}

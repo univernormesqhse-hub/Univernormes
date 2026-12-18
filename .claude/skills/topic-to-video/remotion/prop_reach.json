@@ -1,0 +1,1391 @@
+{
+  "_regenerate": "python3 scripts/prop_reach.py",
+  "_what": "fraction of a register's ink that MOVES when every prop it can read changes — how much of the picture the FILM authors, not the register",
+  "_dna": "product",
+  "_offset": 2,
+  "_frame_frac": 0.88,
+  "_low_reach": 0.15,
+  "_min_prop_diff": 0.5,
+  "_untrusted": [
+    "DeviceDemo",
+    "DeviceHero",
+    "EdCompare",
+    "ForkingAnswers",
+    "HeadlineReveal",
+    "KSpaceAnatomy",
+    "LivingMap",
+    "OverlapSeparation",
+    "PageWrite",
+    "VersusSplit"
+  ],
+  "_failed": {},
+  "_universe": 227,
+  "_source": {
+    "AcceptanceStamp": "e2c64319e93db69b",
+    "Aliasing": "b712f016b8fc5ec4",
+    "AnalogTape": "afaad312e1b86b07",
+    "AnswerStream": "8eba27b75bb2b0af",
+    "AntiDesignChaos": "3214a04260d9f637",
+    "AsciiField": "9088e54c61f44a58",
+    "AtomOrbital": "d7aaa3dc6edc90b2",
+    "AuroraFlow": "bf56bcecff1f80c7",
+    "AverageHides": "1001d98cfef65d3c",
+    "BeforeAfterSlider": "76405a96c7db17c2",
+    "BentoReveal": "1cd4dee91d17e7ef",
+    "BlockAssembly": "2b2d16c95a44d8ff",
+    "BlueprintGrid": "e7f95656085eeb39",
+    "BokehPull": "39c4fac06452d9a0",
+    "BreaksWhenAsked": "a77a978d7bdad455",
+    "BrutalistType": "b491a868254943bf",
+    "CardFlip3D": "46a722c3d4055ebb",
+    "CardStack3D": "89c3805d8fdefb51",
+    "CarryOver": "439d29445729b804",
+    "CartoonPop": "b9803bdda236a62f",
+    "ChartLive": "f7ec838c1fd37866",
+    "ChartRace": "b8f1bfb652ae2300",
+    "ChatThread": "a6bc549d13ff49fe",
+    "CinematicTitle": "ae5950baf16bf354",
+    "CircuitTrace": "b475673b710066f6",
+    "ClayStack": "86ca9bfbae5af00b",
+    "ClothWave": "a0a8c215cf242551",
+    "CodeCompose": "6e6660fccf207609",
+    "CodeRain": "6dae135adb7a1056",
+    "CollaborativeCursors": "8a22ead7893f97cc",
+    "ComicPanels": "c42ff0918ec5c2b5",
+    "CommandSummon": "e62adf3e441dbbda",
+    "CompanionCard": "f99a91286d2154b5",
+    "CompressedSensingEq": "1d2aee9e52c4927d",
+    "ConveyorBelt": "b77523de92c03521",
+    "CraneUp": "bb01abb162a89858",
+    "CrashZoom": "8fe3fe9a9406b5e9",
+    "CubeRotate": "67f9fa76bd923918",
+    "CursorStory": "069fb92c41ad329a",
+    "DNAHelix": "40a3872bbcbd2e85",
+    "DataMonolith": "6f34445d57d579a6",
+    "DataOrrery": "e028f0b876b9e14b",
+    "DiffusionDenoise": "5b66c477cd61b04a",
+    "DollyZoom": "055509507a3d2474",
+    "EdCompare": "abf48d7c23f28338",
+    "EdStat": "91cbffd5c90c2c4a",
+    "EdTimeline": "4247b970d90e5841",
+    "ElasticType": "790c221b76456bb8",
+    "EmberFlame": "b3fc18c993dd27f2",
+    "Escalation": "75eedda13421ec0e",
+    "ExplodedSchematic": "62735150c371016b",
+    "FallbackPath": "ec8f11947445fd81",
+    "FlowField": "a87b38bb7a810d76",
+    "FocalIsolation": "aeba7e53c2f3d035",
+    "FractalTree": "6cba019925db229d",
+    "FractureIn": "091825e9a917ddec",
+    "FrequencyEncode": "89b928fd6c98534e",
+    "GFactorNoise": "0eef6bda4a861033",
+    "GameOfLife": "01244bfd88463987",
+    "GaugeCluster": "f2f48a80b1a69964",
+    "GazetteerEntry": "77e0d32491cd275e",
+    "GearTrain": "7761384ac852889a",
+    "GlitchDatamosh": "db5849e3a03a646d",
+    "GlowPick": "41ddd75a1f23ce11",
+    "GradientTilt": "af56e96e05b8b3f2",
+    "GrantedTree": "f15a90637a025ea3",
+    "HalftonePop": "f6ae3dc8123e5f74",
+    "HandDrawn": "f97fcb7faf55caab",
+    "HardBarrier": "a7bc4ceb35002a60",
+    "HeldInstant": "9ddaf1ad059e1b29",
+    "HoloFoil": "2e8b29456ca51dd8",
+    "HudReticle": "454fc7cc663ea023",
+    "InOrder": "0a991cc5f8426d20",
+    "InducedFID": "f4de7e8f1d9df070",
+    "InfiniteCanvas": "4b84f6577187de1d",
+    "InflateType": "38de80d403a33cfe",
+    "InkBloom": "0cd36cc3f03703d6",
+    "Inscription": "923da0ffaacffcd2",
+    "IsoWorld": "d37e7efbf0d07818",
+    "IsometricAssembly": "33f35c0fb762cb0f",
+    "KSpaceAnatomy": "df1a8b65756cea78",
+    "KSpaceReal": "1251d66b43820667",
+    "KSpaceToImage": "dccdf5245a453f0c",
+    "KaleidoMandala": "6242f692ce9eb727",
+    "KineticManifesto": "062b98214d302d90",
+    "KnowledgeGraph": "d8f6d09c78ef5c6d",
+    "LarmorPrecession": "67dc727cda95c9ab",
+    "LastLeg": "681742dee23b2c01",
+    "LightTrails": "b6c3dabf992e5f79",
+    "LiquidChrome": "0870df0a6c724258",
+    "LiquidFill": "d1381d8e485eca28",
+    "LiquidGlass": "99ef561ae63a8a8d",
+    "LiquidMetal": "deb22169c548b260",
+    "LiquidMorph": "f15002f110db1d6a",
+    "LowPolyForm": "c371d49a1ff9326a",
+    "MRIPipeline": "bfd2c186fd0c9bd3",
+    "MadeOf": "a0e92c9478d844dc",
+    "MagazineSpread": "47102b1ad6043e45",
+    "MagnetizationTip": "113771f5bbe722f7",
+    "MapPlate": "da9b9d08decef18d",
+    "MapRoutes": "b47f45acaf511ccc",
+    "MaterialHero": "4d6fa9cce00cae2d",
+    "MetaballMerge": "d479087d78924725",
+    "MoleculeBallStick": "0dae1be425bc6340",
+    "MorphForms": "d67fc1740da51674",
+    "MuseumLabel": "184db5afa242e56c",
+    "NearTheLine": "9069b3eedaabf6e7",
+    "NeonGrid": "25781edc0dcc34b4",
+    "NeonTickerWall": "547492f641b846a3",
+    "NeuralField": "9de8f7c8849d1446",
+    "OdometerRoll": "0ab0037b501cac52",
+    "OpenQuestions": "056ceef1035f1f20",
+    "OverlapSeparation": "a8100a4995efefb5",
+    "PageWrite": "ae938d2a17b4bbea",
+    "PaperCutout": "1e8692c68384e626",
+    "PaperSlot": "9d77fdab27bf76b8",
+    "ParticleForm": "5db3c364bfd6c296",
+    "PhaseEncodeStep": "2e53085f3cc1cac2",
+    "PhotoPlate": "b3bfe67971e153fc",
+    "PhysicsStack": "45e4dc28f0fdff56",
+    "PixelBuild": "1cb0a6a78c1d01b5",
+    "PlanPalimpsest": "aab0c25818509982",
+    "PlaneStack": "3dc2c70d7fd58558",
+    "PlatformSurfaces": "cba7894ff71938c7",
+    "PointerTour": "2423d53df1c22f65",
+    "PortRail": "f6679342d095bc8b",
+    "PositioningMatrix": "d7c73ed895a53870",
+    "ProfileGrowth": "be91e56cd23b4fbb",
+    "PulledThread": "d15291c3c8adec17",
+    "QuadSplit": "8bd40c789478bbb5",
+    "RackFocus": "cf828c79ec8c7923",
+    "RadialBurst": "8bae55943b7b4017",
+    "RainGlass": "5df59d3276f75c8b",
+    "RansomZine": "9edaea88153cb6cc",
+    "RealVersus": "00d979905d0faef9",
+    "RestsOn": "5afdc26176276d4e",
+    "RidgeField": "5ad202dc10fc4bc3",
+    "RisoPrint": "72c07f7f4926994d",
+    "ScanReconstruct": "0db9781eef89da7c",
+    "ScreenBubble": "2935dd3fdd0c2cd0",
+    "SeamBetween": "1febcf6c406f338d",
+    "SectionRoute": "e16d9a20e3c892d6",
+    "SharedBlindspot": "955687a2aec502f7",
+    "ShorteningHold": "092792f487dfbe92",
+    "SourceDeal": "1c180af83fe15012",
+    "SpatialSlides": "827e277834dcfc72",
+    "SpectrumPulse": "8094b06d2a6551eb",
+    "SpeedLimit": "6ca95d8b61f60f2c",
+    "SpinningProton": "71d73474813162c5",
+    "SpinsAlign": "d4d11993cd3b0a5d",
+    "SplitFlap": "6bf5d9422615c4f4",
+    "SpotlightStage": "447a42a855cb4abd",
+    "StarfieldWarp": "59eec4d3133d8201",
+    "StateSheet": "f298df26c4c67883",
+    "StatedBy": "ee2808a8875deccb",
+    "StrataColumn": "ed2594b91858d396",
+    "SurfaceCarousel": "9ed44231ee84854d",
+    "SwissEditorial": "41f8f93c0c9c0657",
+    "TallyLedger": "dbfbe66defddf35a",
+    "TaskFold": "517c9dab7e047c3f",
+    "TechnicalPlate": "8b3fec7f78c1f0e2",
+    "TemporalAccelerate": "f9ab94510fb921d3",
+    "TensionScale": "b15a44f6d956f85d",
+    "TermBars": "85ec07327e30657d",
+    "TermCounter": "726b59b2495b7c07",
+    "TermDiff": "759c512796ff8652",
+    "TermGitLog": "81fb87b95c350e14",
+    "TermLog": "20220897c6a21b64",
+    "TermSpace": "0eed890b7d82735c",
+    "TermTable": "fe4765f0e238d34b",
+    "TermThink": "d8eaa7aa55cde2ef",
+    "TermTree": "f6cb0fc2110efe91",
+    "TerrainFly": "4eb976d5b62c5f7d",
+    "TimelineTravel": "4fca7c039c921c1f",
+    "UndersampledKspace": "ee98a24c1bdb085d",
+    "VariableTypeMorph": "5b514f103cb03ce8",
+    "VelocitySnap": "debfdefe1acbcd33",
+    "VersusSplit": "2a1f629717ecc184",
+    "ViewSwitch": "1d13d164440bcfcf",
+    "VoiceSignal": "6b52d4cb4d68ff0c",
+    "VoxelBuild": "585a70f2a00e7c74",
+    "WireGlobe": "9e4b7e2e98269adf",
+    "WordTunnel": "7397156c2ac92d27",
+    "WorksThrough": "f77dd19cb4e3a66c",
+    "SameStuffChanged": "feb7209f273c929a",
+    "ObjectCompare": "ddb09946c7fd0f84",
+    "ObjectPath": "b71967759c497e90",
+    "ObjectStage": "ffd1cf1cee1d3c3f",
+    "ObjectTurntable": "71cb8b14da295de8",
+    "KSpaceToPicture": "922da8590777b01c",
+    "ExtractionFlow": "b8057b0ee829f268",
+    "PourSync": "c10bb2e59c9fc0a1",
+    "RangeSpheres": "28694853b1fcc111",
+    "LightShellOrbit": "0664c555f4fbbe8f",
+    "OrbitClockGain": "a9ebe12c4e544153",
+    "ReplyWindow": "407d2fe9bb3f0792",
+    "WeightedWheel": "1df271a5480a96c8",
+    "ForkingAnswers": "bd8c601d48ddba8d",
+    "CroppedType": "92db1c6fa65c78fe",
+    "HeadlineReveal": "ff8346ddb4a560a9",
+    "TypeOnPath": "a5f3ffd00deb9d74",
+    "WordRoll": "fd41d83685c70552",
+    "EquationMorph": "6c1f7a63b66c08f2",
+    "FunctionPlot": "532b41855239e12d",
+    "GrowingFigure": "bf05b7f4d561a6ac",
+    "FlowCounter": "6e64eb2a549103af",
+    "FlightArcs": "6065ffbe527f8fe6",
+    "FlowSankey": "00e4a92fd365fd9d",
+    "GlobeFocus": "b4e0a6541e0e72f6",
+    "RankRace": "46c094440f9c25e2",
+    "LitMedium": "8d1acb1efb1a12ff",
+    "LandscapeWell": "9d850d482ccb0e6e",
+    "MagicMoveType": "fb07ca8b513b53f5",
+    "AuroraCurtain": "4606b4cbf655b772",
+    "LightShafts": "2feccf8087fdb629",
+    "NebulaField": "2cdd9305cf0cfcf1",
+    "DeviceDemo": "f16c494d77f592e4",
+    "DeviceHero": "945e3475e86a9340",
+    "Callback": "060b310a5ac653dc",
+    "ColdOpen": "4d32acf7624d2038",
+    "PhotoToDiagram": "5e06b739673b9939",
+    "Rearrange": "2c505029e261c310",
+    "WordDust": "4551d3ba2d69ccbd",
+    "LivingMap": "6cfce7b6622e5277",
+    "FilmScreen": "d114c8dc6ffa4239",
+    "ChapterCard": "aeccee653f887b3d",
+    "ProductPage": "a3b6c8c4f008483f"
+  },
+  "_props": {
+    "AcceptanceStamp": "12e20d0740fa7a78",
+    "Aliasing": "add568392d66d009",
+    "AnalogTape": "4d5e52e503af171e",
+    "AnswerStream": "54f6cc24911b8f1a",
+    "AntiDesignChaos": "8761cc32411db959",
+    "AsciiField": "53d508cd3d3211c4",
+    "AtomOrbital": "a109fca86fa180b9",
+    "AuroraFlow": "a47eaaa05b5ef31a",
+    "AverageHides": "36a7fa4f0f1cc8b1",
+    "BeforeAfterSlider": "8ba1ff7fb1fbfd18",
+    "BentoReveal": "b90750cd6b9050a2",
+    "BlockAssembly": "4f90f29d3166b544",
+    "BlueprintGrid": "e84dd9a23ac37428",
+    "BokehPull": "a109fca86fa180b9",
+    "BreaksWhenAsked": "68a0d2713216d85c",
+    "BrutalistType": "24344f092124c92e",
+    "CardFlip3D": "c07e97f3d2741d62",
+    "CardStack3D": "880bb84c7e235d58",
+    "CarryOver": "9670004fb8d449dc",
+    "CartoonPop": "c5e5501470b3856d",
+    "ChartLive": "abad258c7eb04bdf",
+    "ChartRace": "a174cc3f2a14167c",
+    "ChatThread": "f0a98d0836bc7fd3",
+    "CinematicTitle": "80fd67cf87b605b5",
+    "CircuitTrace": "5128da77383a8dd2",
+    "ClayStack": "c5e5501470b3856d",
+    "ClothWave": "a109fca86fa180b9",
+    "CodeCompose": "aa3a52fafa7d53f5",
+    "CodeRain": "a109fca86fa180b9",
+    "CollaborativeCursors": "4332f4c0af0ebfaf",
+    "ComicPanels": "dfd0c4e3fd6f5e3e",
+    "CommandSummon": "0d6e071f942dd45f",
+    "CompanionCard": "6ce238cd87cf36a3",
+    "CompressedSensingEq": "c5e5501470b3856d",
+    "ConveyorBelt": "2d324531a853dc12",
+    "CraneUp": "4a1171e999e703cd",
+    "CrashZoom": "dee70c9dc1df6c9b",
+    "CubeRotate": "9fcfe91651f8dc1b",
+    "CursorStory": "e4ce7b934aabe963",
+    "DNAHelix": "a109fca86fa180b9",
+    "DataMonolith": "f25cfd742d1f66b2",
+    "DataOrrery": "43026484956a45e4",
+    "DiffusionDenoise": "be31202709d407ea",
+    "DollyZoom": "3e0b82dd8119335f",
+    "EdCompare": "dab0359b31001d89",
+    "EdStat": "aad302ff54267b31",
+    "EdTimeline": "97788686bb6965dd",
+    "ElasticType": "ad3d8781dd1ad26b",
+    "EmberFlame": "a109fca86fa180b9",
+    "Escalation": "202f4d50d19263ee",
+    "ExplodedSchematic": "f95ab592aa4d7442",
+    "FallbackPath": "77c5a2231657a7e3",
+    "FlowField": "a109fca86fa180b9",
+    "FocalIsolation": "55541bcd78acdc47",
+    "FractalTree": "c5883cf7c8f91b66",
+    "FractureIn": "a109fca86fa180b9",
+    "FrequencyEncode": "c5e5501470b3856d",
+    "GFactorNoise": "08d5c7b810d6ec73",
+    "GameOfLife": "a109fca86fa180b9",
+    "GaugeCluster": "be86335da7bd987f",
+    "GazetteerEntry": "e817e0f0e607f845",
+    "GearTrain": "57bf840ed5164023",
+    "GlitchDatamosh": "ad3d8781dd1ad26b",
+    "GlowPick": "1a1126b706b5fe95",
+    "GradientTilt": "c5e5501470b3856d",
+    "GrantedTree": "b23d2fad0128f443",
+    "HalftonePop": "13feaaa83009f60c",
+    "HandDrawn": "b0c7c35cd6eb62fd",
+    "HardBarrier": "f5660160b6ace48c",
+    "HeldInstant": "399cd7f44b46dbf4",
+    "HoloFoil": "ad3d8781dd1ad26b",
+    "HudReticle": "73c314b2a55e9624",
+    "InOrder": "48d5de019e3a7696",
+    "InducedFID": "c5e5501470b3856d",
+    "InfiniteCanvas": "43026484956a45e4",
+    "InflateType": "ad3d8781dd1ad26b",
+    "InkBloom": "16edf40df847f243",
+    "Inscription": "c3fe6cdeea9e1280",
+    "IsoWorld": "f25cfd742d1f66b2",
+    "IsometricAssembly": "7cde67e77d5deb2e",
+    "KSpaceAnatomy": "15445870e12308c2",
+    "KSpaceReal": "be31202709d407ea",
+    "KSpaceToImage": "9ea42d40f86b06c2",
+    "KaleidoMandala": "a109fca86fa180b9",
+    "KineticManifesto": "48cec96b4bbe6bb6",
+    "KnowledgeGraph": "43026484956a45e4",
+    "LarmorPrecession": "f141098672934091",
+    "LastLeg": "fe3a94077cfb33a5",
+    "LightTrails": "c5e5501470b3856d",
+    "LiquidChrome": "ad3d8781dd1ad26b",
+    "LiquidFill": "c5e5501470b3856d",
+    "LiquidGlass": "f25cfd742d1f66b2",
+    "LiquidMetal": "a109fca86fa180b9",
+    "LiquidMorph": "4f05f1fc9d56bd31",
+    "LowPolyForm": "a109fca86fa180b9",
+    "MRIPipeline": "c5e5501470b3856d",
+    "MadeOf": "cf9cd9cdd6e231be",
+    "MagazineSpread": "b2b699335767ded3",
+    "MagnetizationTip": "c5e5501470b3856d",
+    "MapPlate": "16a7da6caad34c80",
+    "MapRoutes": "43026484956a45e4",
+    "MaterialHero": "332f99d5579ef5f9",
+    "MetaballMerge": "a109fca86fa180b9",
+    "MoleculeBallStick": "a43b95297879e24e",
+    "MorphForms": "a109fca86fa180b9",
+    "MuseumLabel": "f8da3d73688d0bba",
+    "NearTheLine": "3eb693822018feb6",
+    "NeonGrid": "a109fca86fa180b9",
+    "NeonTickerWall": "70dc58364850ceb3",
+    "NeuralField": "f4d99a9d31ee4506",
+    "OdometerRoll": "54d36e8ddc648983",
+    "OpenQuestions": "3f0172f8b8f667af",
+    "OverlapSeparation": "a0d5f9d57a717988",
+    "PageWrite": "44024f9a4a826542",
+    "PaperCutout": "67c9d5b43f434343",
+    "PaperSlot": "87f4cc04a7c8d979",
+    "ParticleForm": "c5e5501470b3856d",
+    "PhaseEncodeStep": "c5e5501470b3856d",
+    "PhotoPlate": "e9a97f71a26ea514",
+    "PhysicsStack": "49fb8eebffb51eaa",
+    "PixelBuild": "ebe8c0c1ccbaaa4a",
+    "PlanPalimpsest": "79586521fd485927",
+    "PlaneStack": "50d26856b247e3c9",
+    "PlatformSurfaces": "5a700a43f29a4567",
+    "PointerTour": "3fe7a80170d2050d",
+    "PortRail": "3a730baee6878ed8",
+    "PositioningMatrix": "c107985cf603bf5d",
+    "ProfileGrowth": "8f7e394bcf67485a",
+    "PulledThread": "e2367c16b8e39097",
+    "QuadSplit": "7636e85069137f1e",
+    "RackFocus": "a626217f16ae3f83",
+    "RadialBurst": "642d831fbb696cba",
+    "RainGlass": "a109fca86fa180b9",
+    "RansomZine": "ad3d8781dd1ad26b",
+    "RealVersus": "37550b0761f71841",
+    "RestsOn": "44bfa5f30ed74b36",
+    "RidgeField": "a109fca86fa180b9",
+    "RisoPrint": "a109fca86fa180b9",
+    "ScanReconstruct": "be31202709d407ea",
+    "ScreenBubble": "328c5039585173ee",
+    "SeamBetween": "07ee59f1960ddf6f",
+    "SectionRoute": "cd271196d087f58f",
+    "SharedBlindspot": "1f002037e629a79c",
+    "ShorteningHold": "2147fba525b11c71",
+    "SourceDeal": "b6c0b5470135ee9d",
+    "SpatialSlides": "0e73c9172427f260",
+    "SpectrumPulse": "a109fca86fa180b9",
+    "SpeedLimit": "7d41f32d508016aa",
+    "SpinningProton": "025c46653e5968e6",
+    "SpinsAlign": "7045eb4f8ec8916e",
+    "SplitFlap": "4b94243436b51d43",
+    "SpotlightStage": "31cf89eb692c8727",
+    "StarfieldWarp": "a109fca86fa180b9",
+    "StateSheet": "dcc2ded1822c8381",
+    "StatedBy": "e2f456a7bb3683e9",
+    "StrataColumn": "18d4b06f2165bb2e",
+    "SurfaceCarousel": "e4e12ac9742530c9",
+    "SwissEditorial": "f3c3c5a54b62a2e3",
+    "TallyLedger": "aabd4e4f182b8576",
+    "TaskFold": "8c96e37347c9fb1c",
+    "TechnicalPlate": "c4e671b83e9d012c",
+    "TemporalAccelerate": "f57acfe333dc55ed",
+    "TensionScale": "e6bbb6a9ab040013",
+    "TermBars": "8f59b3c489b3a3d7",
+    "TermCounter": "d6e797c7db758a40",
+    "TermDiff": "518f5b08f3e1fbd8",
+    "TermGitLog": "24bf305429eaebff",
+    "TermLog": "119b82595f1acfa2",
+    "TermSpace": "bc696ae51f426682",
+    "TermTable": "c0e209a1c0502467",
+    "TermThink": "fde88ce0babcb16e",
+    "TermTree": "bce9934a94f14b00",
+    "TerrainFly": "a109fca86fa180b9",
+    "TimelineTravel": "8c298d5009150a6e",
+    "UndersampledKspace": "29f5fc85e4164ac7",
+    "VariableTypeMorph": "ef4df08701ee2e72",
+    "VelocitySnap": "83bfb2ffe1958fc9",
+    "VersusSplit": "6efb312286c50dde",
+    "ViewSwitch": "3cf7ebde3546b0d1",
+    "VoiceSignal": "b002111347e66619",
+    "VoxelBuild": "a109fca86fa180b9",
+    "WireGlobe": "4fbdd2f39326045c",
+    "WordTunnel": "eec2973d2fc8dcb6",
+    "WorksThrough": "f62d819aea214f09",
+    "SameStuffChanged": "2a38e543f0976890",
+    "ObjectCompare": "e53ddce0b8f1d353",
+    "ObjectPath": "fc562b2332d8c98f",
+    "ObjectStage": "3054bdc2c957d88c",
+    "ObjectTurntable": "1afd6f0831bd4ffe",
+    "KSpaceToPicture": "bb2bce19caaf3cf2",
+    "ExtractionFlow": "b91f8947ce5f73c6",
+    "PourSync": "0162cd8065b74a14",
+    "RangeSpheres": "0266185abff030d2",
+    "LightShellOrbit": "6011668b45511fa3",
+    "OrbitClockGain": "b3a6d1ef1d11340d",
+    "ReplyWindow": "a6f079a868e1852d",
+    "WeightedWheel": "e8b07c6de983fde6",
+    "ForkingAnswers": "edde5e900d2b05ff",
+    "CroppedType": "6724aa07c65cbebb",
+    "HeadlineReveal": "8310a6aa01eb8064",
+    "TypeOnPath": "f6c5d19736bde437",
+    "WordRoll": "88b5eccc7006dcb2",
+    "EquationMorph": "b2117e2df586042d",
+    "FunctionPlot": "f094a34bcaf51cfa",
+    "GrowingFigure": "b658680bad3ac44b",
+    "FlowCounter": "7693b34f97dc3fb7",
+    "FlightArcs": "41eaea94b76b81fe",
+    "FlowSankey": "1b4dc4851855d918",
+    "GlobeFocus": "8fe392bef7bfd45d",
+    "RankRace": "65d48938c5ccb4c1",
+    "LitMedium": "525a26476c373eb6",
+    "LandscapeWell": "f9eca27145746dc9",
+    "MagicMoveType": "196f1e0f70b03fbd",
+    "AuroraCurtain": "12fe4972e0d76f62",
+    "LightShafts": "72e8db4e6e0657c5",
+    "NebulaField": "70552a8bcb98f72f",
+    "DeviceDemo": "06d58b283ec3de16",
+    "DeviceHero": "921666e8c8995ee6",
+    "Callback": "6b7cbcb58f83de13",
+    "ColdOpen": "bfe9794d02ea3e0d",
+    "PhotoToDiagram": "12bcd8046d7b2024",
+    "Rearrange": "7ad8029a62330219",
+    "WordDust": "56a48ba09249bf13",
+    "LivingMap": "42ec6fec805de50e",
+    "FilmScreen": "a378cea7838b2b15",
+    "ChapterCard": "62321fca5733e9e0",
+    "ProductPage": "cff6c00d685cabed"
+  },
+  "registers": {
+    "AcceptanceStamp": {
+      "reach": 0.738,
+      "prop_diff": 1.0
+    },
+    "Aliasing": {
+      "reach": 0.045,
+      "prop_diff": 1.0
+    },
+    "AnalogTape": {
+      "reach": 0.675,
+      "prop_diff": 1.0
+    },
+    "AnswerStream": {
+      "reach": 0.688,
+      "prop_diff": 1.0
+    },
+    "AntiDesignChaos": {
+      "reach": 0.832,
+      "prop_diff": 1.0
+    },
+    "AsciiField": {
+      "reach": 0.543,
+      "prop_diff": 1.0
+    },
+    "AtomOrbital": {
+      "reach": 0.525,
+      "prop_diff": 1.0
+    },
+    "AuroraCurtain": {
+      "reach": 0.306,
+      "prop_diff": 0.67
+    },
+    "AuroraFlow": {
+      "reach": 0.254,
+      "prop_diff": 1.0
+    },
+    "AverageHides": {
+      "reach": 0.456,
+      "prop_diff": 1.0
+    },
+    "BeforeAfterSlider": {
+      "reach": 0.543,
+      "prop_diff": 0.8
+    },
+    "BentoReveal": {
+      "reach": 0.177,
+      "prop_diff": 1.0
+    },
+    "BlockAssembly": {
+      "reach": 0.568,
+      "prop_diff": 1.0
+    },
+    "BlueprintGrid": {
+      "reach": 0.535,
+      "prop_diff": 1.0
+    },
+    "BokehPull": {
+      "reach": 0.732,
+      "prop_diff": 1.0
+    },
+    "BreaksWhenAsked": {
+      "reach": 0.798,
+      "prop_diff": 0.88
+    },
+    "BrutalistType": {
+      "reach": 0.548,
+      "prop_diff": 1.0
+    },
+    "Callback": {
+      "reach": 0.262,
+      "prop_diff": 1.0
+    },
+    "CardFlip3D": {
+      "reach": 0.043,
+      "prop_diff": 1.0
+    },
+    "CardStack3D": {
+      "reach": 0.062,
+      "prop_diff": 1.0
+    },
+    "CarryOver": {
+      "reach": 0.732,
+      "prop_diff": 1.0
+    },
+    "CartoonPop": {
+      "reach": 0.131,
+      "prop_diff": 1.0
+    },
+    "ChapterCard": {
+      "reach": 0.707,
+      "prop_diff": 1.0
+    },
+    "ChartLive": {
+      "reach": 0.735,
+      "prop_diff": 1.0
+    },
+    "ChartRace": {
+      "reach": 0.579,
+      "prop_diff": 1.0
+    },
+    "ChatThread": {
+      "reach": 1.002,
+      "prop_diff": 1.0
+    },
+    "CinematicTitle": {
+      "reach": 0.602,
+      "prop_diff": 1.0
+    },
+    "CircuitTrace": {
+      "reach": 0.398,
+      "prop_diff": 1.0
+    },
+    "ClayStack": {
+      "reach": 0.042,
+      "prop_diff": 1.0
+    },
+    "ClothWave": {
+      "reach": 0.122,
+      "prop_diff": 1.0
+    },
+    "CodeCompose": {
+      "reach": 0.664,
+      "prop_diff": 1.0
+    },
+    "CodeRain": {
+      "reach": 0.464,
+      "prop_diff": 1.0
+    },
+    "ColdOpen": {
+      "reach": 0.699,
+      "prop_diff": 0.67
+    },
+    "CollaborativeCursors": {
+      "reach": 0.732,
+      "prop_diff": 1.0
+    },
+    "ComicPanels": {
+      "reach": 0.455,
+      "prop_diff": 1.0
+    },
+    "CommandSummon": {
+      "reach": 0.508,
+      "prop_diff": 1.0
+    },
+    "CompanionCard": {
+      "reach": 0.773,
+      "prop_diff": 1.0
+    },
+    "CompressedSensingEq": {
+      "reach": 0.177,
+      "prop_diff": 1.0
+    },
+    "ConveyorBelt": {
+      "reach": 0.207,
+      "prop_diff": 1.0
+    },
+    "CraneUp": {
+      "reach": 0.272,
+      "prop_diff": 1.0
+    },
+    "CrashZoom": {
+      "reach": 0.08,
+      "prop_diff": 0.75
+    },
+    "CroppedType": {
+      "reach": 0.735,
+      "prop_diff": 0.6
+    },
+    "CubeRotate": {
+      "reach": 0.486,
+      "prop_diff": 1.0
+    },
+    "CursorStory": {
+      "reach": 0.389,
+      "prop_diff": 1.0
+    },
+    "DNAHelix": {
+      "reach": 0.523,
+      "prop_diff": 1.0
+    },
+    "DataMonolith": {
+      "reach": 0.078,
+      "prop_diff": 1.0
+    },
+    "DataOrrery": {
+      "reach": 0.281,
+      "prop_diff": 1.0
+    },
+    "DeviceDemo": {
+      "reach": 0.047,
+      "prop_diff": 0.2
+    },
+    "DeviceHero": {
+      "reach": 0.047,
+      "prop_diff": 0.25
+    },
+    "DiffusionDenoise": {
+      "reach": 0.03,
+      "prop_diff": 0.67
+    },
+    "DollyZoom": {
+      "reach": 0.777,
+      "prop_diff": 0.8
+    },
+    "EdCompare": {
+      "reach": 0.012,
+      "prop_diff": 0.33
+    },
+    "EdStat": {
+      "reach": 0.397,
+      "prop_diff": 0.75
+    },
+    "EdTimeline": {
+      "reach": 0.672,
+      "prop_diff": 1.0
+    },
+    "ElasticType": {
+      "reach": 0.583,
+      "prop_diff": 1.0
+    },
+    "EmberFlame": {
+      "reach": 0.41,
+      "prop_diff": 1.0
+    },
+    "EquationMorph": {
+      "reach": 0.567,
+      "prop_diff": 0.8
+    },
+    "Escalation": {
+      "reach": 0.836,
+      "prop_diff": 1.0
+    },
+    "ExplodedSchematic": {
+      "reach": 0.692,
+      "prop_diff": 1.0
+    },
+    "ExtractionFlow": {
+      "reach": 0.487,
+      "prop_diff": 1.0
+    },
+    "FallbackPath": {
+      "reach": 0.713,
+      "prop_diff": 1.0
+    },
+    "FilmScreen": {
+      "reach": 0.069,
+      "prop_diff": 1.0
+    },
+    "FlightArcs": {
+      "reach": 0.146,
+      "prop_diff": 0.75
+    },
+    "FlowCounter": {
+      "reach": 0.385,
+      "prop_diff": 1.0
+    },
+    "FlowField": {
+      "reach": 0.317,
+      "prop_diff": 1.0
+    },
+    "FlowSankey": {
+      "reach": 0.278,
+      "prop_diff": 0.75
+    },
+    "FocalIsolation": {
+      "reach": 0.253,
+      "prop_diff": 0.67
+    },
+    "ForkingAnswers": {
+      "reach": 0.011,
+      "prop_diff": 0.29
+    },
+    "FractalTree": {
+      "reach": 0.322,
+      "prop_diff": 1.0
+    },
+    "FractureIn": {
+      "reach": 0.106,
+      "prop_diff": 1.0
+    },
+    "FrequencyEncode": {
+      "reach": 0.109,
+      "prop_diff": 1.0
+    },
+    "FunctionPlot": {
+      "reach": 0.599,
+      "prop_diff": 1.0
+    },
+    "GFactorNoise": {
+      "reach": 0.345,
+      "prop_diff": 1.0
+    },
+    "GameOfLife": {
+      "reach": 0.226,
+      "prop_diff": 1.0
+    },
+    "GaugeCluster": {
+      "reach": 0.715,
+      "prop_diff": 0.8
+    },
+    "GazetteerEntry": {
+      "reach": 0.724,
+      "prop_diff": 1.0
+    },
+    "GearTrain": {
+      "reach": 0.269,
+      "prop_diff": 1.0
+    },
+    "GlitchDatamosh": {
+      "reach": 0.626,
+      "prop_diff": 1.0
+    },
+    "GlobeFocus": {
+      "reach": 0.044,
+      "prop_diff": 1.0
+    },
+    "GlowPick": {
+      "reach": 0.678,
+      "prop_diff": 0.8
+    },
+    "GradientTilt": {
+      "reach": 0.03,
+      "prop_diff": 1.0
+    },
+    "GrantedTree": {
+      "reach": 0.928,
+      "prop_diff": 1.0
+    },
+    "GrowingFigure": {
+      "reach": 0.551,
+      "prop_diff": 1.0
+    },
+    "HalftonePop": {
+      "reach": 0.226,
+      "prop_diff": 1.0
+    },
+    "HandDrawn": {
+      "reach": 0.482,
+      "prop_diff": 1.0
+    },
+    "HardBarrier": {
+      "reach": 0.129,
+      "prop_diff": 1.0
+    },
+    "HeadlineReveal": {
+      "reach": 0.753,
+      "prop_diff": 0.43
+    },
+    "HeldInstant": {
+      "reach": 0.99,
+      "prop_diff": 0.8
+    },
+    "HoloFoil": {
+      "reach": 0.684,
+      "prop_diff": 1.0
+    },
+    "HudReticle": {
+      "reach": 0.593,
+      "prop_diff": 1.0
+    },
+    "InOrder": {
+      "reach": 0.07,
+      "prop_diff": 1.0
+    },
+    "InducedFID": {
+      "reach": 0.196,
+      "prop_diff": 1.0
+    },
+    "InfiniteCanvas": {
+      "reach": 0.295,
+      "prop_diff": 1.0
+    },
+    "InflateType": {
+      "reach": 0.887,
+      "prop_diff": 1.0
+    },
+    "InkBloom": {
+      "reach": 0.279,
+      "prop_diff": 1.0
+    },
+    "Inscription": {
+      "reach": 0.204,
+      "prop_diff": 1.0
+    },
+    "IsoWorld": {
+      "reach": 0.091,
+      "prop_diff": 1.0
+    },
+    "IsometricAssembly": {
+      "reach": 0.159,
+      "prop_diff": 1.0
+    },
+    "KSpaceAnatomy": {
+      "reach": 0.025,
+      "prop_diff": 0.4
+    },
+    "KSpaceReal": {
+      "reach": 0.021,
+      "prop_diff": 0.67
+    },
+    "KSpaceToImage": {
+      "reach": 0.024,
+      "prop_diff": 0.5
+    },
+    "KSpaceToPicture": {
+      "reach": 0.166,
+      "prop_diff": 0.89
+    },
+    "KaleidoMandala": {
+      "reach": 0.321,
+      "prop_diff": 1.0
+    },
+    "KineticManifesto": {
+      "reach": 0.983,
+      "prop_diff": 1.0
+    },
+    "KnowledgeGraph": {
+      "reach": 0.284,
+      "prop_diff": 1.0
+    },
+    "LandscapeWell": {
+      "reach": 0.05,
+      "prop_diff": 1.0
+    },
+    "LarmorPrecession": {
+      "reach": 0.649,
+      "prop_diff": 1.0
+    },
+    "LastLeg": {
+      "reach": 0.582,
+      "prop_diff": 1.0
+    },
+    "LightShafts": {
+      "reach": 0.091,
+      "prop_diff": 0.6
+    },
+    "LightShellOrbit": {
+      "reach": 0.15,
+      "prop_diff": 0.91
+    },
+    "LightTrails": {
+      "reach": 0.095,
+      "prop_diff": 1.0
+    },
+    "LiquidChrome": {
+      "reach": 0.696,
+      "prop_diff": 1.0
+    },
+    "LiquidFill": {
+      "reach": 0.264,
+      "prop_diff": 1.0
+    },
+    "LiquidGlass": {
+      "reach": 0.201,
+      "prop_diff": 1.0
+    },
+    "LiquidMetal": {
+      "reach": 0.431,
+      "prop_diff": 1.0
+    },
+    "LiquidMorph": {
+      "reach": 0.059,
+      "prop_diff": 1.0
+    },
+    "LitMedium": {
+      "reach": 0.162,
+      "prop_diff": 1.0
+    },
+    "LivingMap": {
+      "reach": 0.329,
+      "prop_diff": 0.29
+    },
+    "LowPolyForm": {
+      "reach": 0.275,
+      "prop_diff": 1.0
+    },
+    "MRIPipeline": {
+      "reach": 0.2,
+      "prop_diff": 1.0
+    },
+    "MadeOf": {
+      "reach": 0.171,
+      "prop_diff": 1.0
+    },
+    "MagazineSpread": {
+      "reach": 0.279,
+      "prop_diff": 1.0
+    },
+    "MagicMoveType": {
+      "reach": 0.776,
+      "prop_diff": 0.67
+    },
+    "MagnetizationTip": {
+      "reach": 0.277,
+      "prop_diff": 1.0
+    },
+    "MapPlate": {
+      "reach": 0.893,
+      "prop_diff": 1.0
+    },
+    "MapRoutes": {
+      "reach": 0.318,
+      "prop_diff": 1.0
+    },
+    "MaterialHero": {
+      "reach": 0.131,
+      "prop_diff": 1.0
+    },
+    "MetaballMerge": {
+      "reach": 0.411,
+      "prop_diff": 1.0
+    },
+    "MoleculeBallStick": {
+      "reach": 0.259,
+      "prop_diff": 0.5
+    },
+    "MorphForms": {
+      "reach": 0.304,
+      "prop_diff": 1.0
+    },
+    "MuseumLabel": {
+      "reach": 0.157,
+      "prop_diff": 0.86
+    },
+    "NearTheLine": {
+      "reach": 0.089,
+      "prop_diff": 1.0
+    },
+    "NebulaField": {
+      "reach": 0.075,
+      "prop_diff": 1.0
+    },
+    "NeonGrid": {
+      "reach": 0.455,
+      "prop_diff": 1.0
+    },
+    "NeonTickerWall": {
+      "reach": 0.415,
+      "prop_diff": 1.0
+    },
+    "NeuralField": {
+      "reach": 0.182,
+      "prop_diff": 0.8
+    },
+    "ObjectCompare": {
+      "reach": 0.217,
+      "prop_diff": 1.0
+    },
+    "ObjectPath": {
+      "reach": 0.431,
+      "prop_diff": 0.75
+    },
+    "ObjectStage": {
+      "reach": 0.462,
+      "prop_diff": 1.0
+    },
+    "ObjectTurntable": {
+      "reach": 0.283,
+      "prop_diff": 1.0
+    },
+    "OdometerRoll": {
+      "reach": 0.211,
+      "prop_diff": 0.67
+    },
+    "OpenQuestions": {
+      "reach": 0.744,
+      "prop_diff": 1.0
+    },
+    "OrbitClockGain": {
+      "reach": 0.466,
+      "prop_diff": 1.0
+    },
+    "OverlapSeparation": {
+      "reach": 0.043,
+      "prop_diff": 0.4
+    },
+    "PageWrite": {
+      "reach": 0.0,
+      "prop_diff": 0.0
+    },
+    "PaperCutout": {
+      "reach": 0.091,
+      "prop_diff": 1.0
+    },
+    "PaperSlot": {
+      "reach": 0.456,
+      "prop_diff": 1.0
+    },
+    "ParticleForm": {
+      "reach": 0.321,
+      "prop_diff": 1.0
+    },
+    "PhaseEncodeStep": {
+      "reach": 0.101,
+      "prop_diff": 1.0
+    },
+    "PhotoPlate": {
+      "reach": 0.256,
+      "prop_diff": 0.8
+    },
+    "PhotoToDiagram": {
+      "reach": 0.45,
+      "prop_diff": 0.6
+    },
+    "PhysicsStack": {
+      "reach": 0.135,
+      "prop_diff": 1.0
+    },
+    "PixelBuild": {
+      "reach": 0.152,
+      "prop_diff": 1.0
+    },
+    "PlanPalimpsest": {
+      "reach": 0.916,
+      "prop_diff": 1.0
+    },
+    "PlaneStack": {
+      "reach": 0.829,
+      "prop_diff": 1.0
+    },
+    "PlatformSurfaces": {
+      "reach": 0.084,
+      "prop_diff": 1.0
+    },
+    "PointerTour": {
+      "reach": 0.52,
+      "prop_diff": 1.0
+    },
+    "PortRail": {
+      "reach": 0.356,
+      "prop_diff": 1.0
+    },
+    "PositioningMatrix": {
+      "reach": 0.902,
+      "prop_diff": 1.0
+    },
+    "PourSync": {
+      "reach": 0.075,
+      "prop_diff": 0.75
+    },
+    "ProductPage": {
+      "reach": 0.0,
+      "prop_diff": 0.5
+    },
+    "ProfileGrowth": {
+      "reach": 0.092,
+      "prop_diff": 1.0
+    },
+    "PulledThread": {
+      "reach": 0.288,
+      "prop_diff": 0.75
+    },
+    "QuadSplit": {
+      "reach": 0.478,
+      "prop_diff": 1.0
+    },
+    "RackFocus": {
+      "reach": 0.849,
+      "prop_diff": 1.0
+    },
+    "RadialBurst": {
+      "reach": 0.127,
+      "prop_diff": 1.0
+    },
+    "RainGlass": {
+      "reach": 0.384,
+      "prop_diff": 1.0
+    },
+    "RangeSpheres": {
+      "reach": 0.425,
+      "prop_diff": 0.89
+    },
+    "RankRace": {
+      "reach": 0.122,
+      "prop_diff": 1.0
+    },
+    "RansomZine": {
+      "reach": 0.817,
+      "prop_diff": 1.0
+    },
+    "RealVersus": {
+      "reach": 0.023,
+      "prop_diff": 0.67
+    },
+    "Rearrange": {
+      "reach": 0.314,
+      "prop_diff": 1.0
+    },
+    "ReplyWindow": {
+      "reach": 0.724,
+      "prop_diff": 0.8
+    },
+    "RestsOn": {
+      "reach": 0.13,
+      "prop_diff": 1.0
+    },
+    "RidgeField": {
+      "reach": 0.164,
+      "prop_diff": 1.0
+    },
+    "RisoPrint": {
+      "reach": 0.75,
+      "prop_diff": 1.0
+    },
+    "SameStuffChanged": {
+      "reach": 0.819,
+      "prop_diff": 1.0
+    },
+    "ScanReconstruct": {
+      "reach": 0.025,
+      "prop_diff": 0.67
+    },
+    "ScreenBubble": {
+      "reach": 0.463,
+      "prop_diff": 1.0
+    },
+    "SeamBetween": {
+      "reach": 0.703,
+      "prop_diff": 1.0
+    },
+    "SectionRoute": {
+      "reach": 0.865,
+      "prop_diff": 1.0
+    },
+    "SharedBlindspot": {
+      "reach": 0.055,
+      "prop_diff": 0.5
+    },
+    "ShorteningHold": {
+      "reach": 0.757,
+      "prop_diff": 1.0
+    },
+    "SourceDeal": {
+      "reach": 0.592,
+      "prop_diff": 1.0
+    },
+    "SpatialSlides": {
+      "reach": 0.786,
+      "prop_diff": 1.0
+    },
+    "SpectrumPulse": {
+      "reach": 0.274,
+      "prop_diff": 1.0
+    },
+    "SpeedLimit": {
+      "reach": 0.35,
+      "prop_diff": 0.8
+    },
+    "SpinningProton": {
+      "reach": 0.21,
+      "prop_diff": 1.0
+    },
+    "SpinsAlign": {
+      "reach": 0.571,
+      "prop_diff": 1.0
+    },
+    "SplitFlap": {
+      "reach": 0.41,
+      "prop_diff": 1.0
+    },
+    "SpotlightStage": {
+      "reach": 0.009,
+      "prop_diff": 0.5
+    },
+    "StarfieldWarp": {
+      "reach": 0.349,
+      "prop_diff": 1.0
+    },
+    "StateSheet": {
+      "reach": 0.078,
+      "prop_diff": 0.6
+    },
+    "StatedBy": {
+      "reach": 0.494,
+      "prop_diff": 1.0
+    },
+    "StrataColumn": {
+      "reach": 0.644,
+      "prop_diff": 1.0
+    },
+    "SurfaceCarousel": {
+      "reach": 0.635,
+      "prop_diff": 1.0
+    },
+    "SwissEditorial": {
+      "reach": 0.49,
+      "prop_diff": 1.0
+    },
+    "TallyLedger": {
+      "reach": 0.604,
+      "prop_diff": 0.86
+    },
+    "TaskFold": {
+      "reach": 0.747,
+      "prop_diff": 1.0
+    },
+    "TechnicalPlate": {
+      "reach": 0.83,
+      "prop_diff": 0.83
+    },
+    "TemporalAccelerate": {
+      "reach": 0.679,
+      "prop_diff": 1.0
+    },
+    "TensionScale": {
+      "reach": 0.632,
+      "prop_diff": 1.0
+    },
+    "TermBars": {
+      "reach": 0.603,
+      "prop_diff": 1.0
+    },
+    "TermCounter": {
+      "reach": 0.421,
+      "prop_diff": 0.75
+    },
+    "TermDiff": {
+      "reach": 0.748,
+      "prop_diff": 1.0
+    },
+    "TermGitLog": {
+      "reach": 0.838,
+      "prop_diff": 1.0
+    },
+    "TermLog": {
+      "reach": 0.889,
+      "prop_diff": 1.0
+    },
+    "TermSpace": {
+      "reach": 0.2,
+      "prop_diff": 1.0
+    },
+    "TermTable": {
+      "reach": 0.812,
+      "prop_diff": 0.75
+    },
+    "TermThink": {
+      "reach": 0.853,
+      "prop_diff": 1.0
+    },
+    "TermTree": {
+      "reach": 0.743,
+      "prop_diff": 1.0
+    },
+    "TerrainFly": {
+      "reach": 0.244,
+      "prop_diff": 1.0
+    },
+    "TimelineTravel": {
+      "reach": 0.107,
+      "prop_diff": 1.0
+    },
+    "TypeOnPath": {
+      "reach": 0.77,
+      "prop_diff": 0.75
+    },
+    "UndersampledKspace": {
+      "reach": 0.33,
+      "prop_diff": 1.0
+    },
+    "VariableTypeMorph": {
+      "reach": 0.418,
+      "prop_diff": 1.0
+    },
+    "VelocitySnap": {
+      "reach": 0.107,
+      "prop_diff": 0.67
+    },
+    "VersusSplit": {
+      "reach": 0.005,
+      "prop_diff": 0.33
+    },
+    "ViewSwitch": {
+      "reach": 0.589,
+      "prop_diff": 1.0
+    },
+    "VoiceSignal": {
+      "reach": 0.347,
+      "prop_diff": 1.0
+    },
+    "VoxelBuild": {
+      "reach": 0.271,
+      "prop_diff": 1.0
+    },
+    "WeightedWheel": {
+      "reach": 0.247,
+      "prop_diff": 0.77
+    },
+    "WireGlobe": {
+      "reach": 0.371,
+      "prop_diff": 1.0
+    },
+    "WordDust": {
+      "reach": 0.755,
+      "prop_diff": 0.75
+    },
+    "WordRoll": {
+      "reach": 0.854,
+      "prop_diff": 0.67
+    },
+    "WordTunnel": {
+      "reach": 0.692,
+      "prop_diff": 1.0
+    },
+    "WorksThrough": {
+      "reach": 0.269,
+      "prop_diff": 1.0
+    }
+  }
+}

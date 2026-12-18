@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "topic-to-video",
+  "displayName": "Topic to Video",
+  "description": "Make a finished short film from a topic, a product or a slide deck: explainers and launch films. It researches and sources every fact, lets you hear the script and pick the voice, designs the film (concepts, hero keyframes, an animatic), builds it in code with real 3D where it fits (Three.js, Blender), adds sound and captions, and checks every rendered frame before copying the MP4 and SRT to your Desktop. Any language; free voice by default.",
+  "version": "4.0.0",
+  "author": {
+    "name": "Addsum",
+    "url": "https://github.com/addsumtech"
+  },
+  "homepage": "https://github.com/addsumtech/topic-to-video",
+  "repository": "https://github.com/addsumtech/topic-to-video",
+  "license": "MIT",
+  "keywords": [
+    "agent-skill",
+    "explainer-video",
+    "launch-video",
+    "video-generation",
+    "narration",
+    "voiceover",
+    "subtitles",
+    "blender",
+    "threejs",
+    "remotion",
+    "edge-tts",
+    "ffmpeg",
+    "pptx",
+    "multilingual",
+    "cjk"
+  ]
+}

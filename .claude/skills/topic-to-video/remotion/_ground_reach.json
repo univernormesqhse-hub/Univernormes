@@ -1,0 +1,3572 @@
+{
+ "rows": [
+  {
+   "shot": "AcceptanceStamp",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0009105809731408954
+   },
+   "moved": 0.9920700455580865,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "Aliasing",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0006070539820939302
+   },
+   "moved": 0.79562215261959,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "AnalogTape",
+   "bandY": {
+    "light": 0.008780711330473423,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.019753415137529373,
+    "dark": 0.0
+   },
+   "moved": 2.8473804100227792e-05,
+   "ok": false,
+   "why": [
+    "band ink light wants #ffffff",
+    "field light reads dark",
+    "only 0% of the frame moved"
+   ]
+  },
+  {
+   "shot": "AnswerStream",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0006070539820939302
+   },
+   "moved": 0.9934700075930144,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "AntiDesignChaos",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0003035269910469651
+   },
+   "moved": 0.9562737281700835,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "AsciiField",
+   "bandY": {
+    "light": 0.0038436567410826683,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.004693781491369009,
+    "dark": 0.0006070539820939302
+   },
+   "moved": 0.0,
+   "ok": false,
+   "why": [
+    "band ink light wants #ffffff",
+    "field light reads dark",
+    "only 0% of the frame moved"
+   ]
+  },
+  {
+   "shot": "AtomOrbital",
+   "bandY": {
+    "light": 0.854992687702179,
+    "dark": 0.0019700401462614536
+   },
+   "fieldY": {
+    "light": 0.921582043170929,
+    "dark": 0.005065725184977055
+   },
+   "moved": 0.9976082004555809,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "AuroraCurtain",
+   "bandY": {
+    "light": 0.0008253505802713335,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.004026676528155804,
+    "dark": 0.002428215928375721
+   },
+   "moved": 0.0,
+   "ok": false,
+   "why": [
+    "band ink light wants #ffffff",
+    "field light reads dark",
+    "only 0% of the frame moved"
+   ]
+  },
+  {
+   "shot": "AuroraFlow",
+   "bandY": {
+    "light": 0.0516333244740963,
+    "dark": 0.0448610857129097
+   },
+   "fieldY": {
+    "light": 0.13391020894050598,
+    "dark": 0.12530118227005005
+   },
+   "moved": 0.0,
+   "ok": false,
+   "why": [
+    "band ink light wants #ffffff",
+    "field light reads dark",
+    "only 0% of the frame moved"
+   ]
+  },
+  {
+   "shot": "AverageHides",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.999091211085801,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "BeforeAfterSlider",
+   "bandY": {
+    "light": 0.8468732833862305,
+    "dark": 0.0003254416224081069
+   },
+   "fieldY": {
+    "light": 0.9046613574028015,
+    "dark": 0.003346535377204418
+   },
+   "moved": 0.9739725702353834,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "BentoReveal",
+   "bandY": {
+    "light": 0.8637499809265137,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.9204677939414978,
+    "dark": 0.002715027192607522
+   },
+   "moved": 0.9736973234624146,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "BlockAssembly",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9964075550493546,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "BlueprintGrid",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0003035269910469651
+   },
+   "moved": 0.9930452733485193,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "BokehPull",
+   "bandY": {
+    "light": 0.0044673411175608635,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.006956826895475388,
+    "dark": 0.0
+   },
+   "moved": 0.0,
+   "ok": false,
+   "why": [
+    "band ink light wants #ffffff",
+    "field light reads dark",
+    "only 0% of the frame moved"
+   ]
+  },
+  {
+   "shot": "BreaksWhenAsked",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.9301108717918396,
+    "dark": 0.002428215928375721
+   },
+   "moved": 0.9908100797266515,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "BrutalistType",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9787822703113136,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "Callback",
+   "bandY": {
+    "light": 0.8713672161102295,
+    "dark": 0.0003473562828730792
+   },
+   "fieldY": {
+    "light": 0.9210968613624573,
+    "dark": 0.0029776482842862606
+   },
+   "moved": 0.9996891609719059,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "CardFlip3D",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.9559735059738159,
+    "dark": 0.002428215928375721
+   },
+   "moved": 0.7546436028853455,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "CardStack3D",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.9386858940124512,
+    "dark": 0.0030352699104696512
+   },
+   "moved": 0.9932066249050873,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "CarryOver",
+   "bandY": {
+    "light": 0.8796223998069763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.9559735059738159,
+    "dark": 0.002428215928375721
+   },
+   "moved": 0.9956577448747153,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "CartoonPop",
+   "bandY": {
+    "light": 0.5837445259094238,
+    "dark": 0.03481299430131912
+   },
+   "fieldY": {
+    "light": 0.7730574607849121,
+    "dark": 0.0
+   },
+   "moved": 0.9645501138952164,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "ChapterCard",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.9898627996444702,
+    "dark": 0.002083846367895603
+   },
+   "moved": 0.9981420842824601,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "ChartLive",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0009105809731408954
+   },
+   "moved": 0.9951641989369779,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "ChartRace",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.002428215928375721
+   },
+   "moved": 0.9344129650721337,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "ChatThread",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0006070539820939302
+   },
+   "moved": 0.9138975892179195,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "CinematicTitle",
+   "bandY": {
+    "light": 0.8551360368728638,
+    "dark": 0.0012153220595791936
+   },
+   "fieldY": {
+    "light": 0.8847382664680481,
+    "dark": 0.006652565207332373
+   },
+   "moved": 0.9964336560364465,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "CircuitTrace",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.00023899714869912714
+   },
+   "moved": 0.9398111237661352,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "ClayStack",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9131335421412301,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "ClothWave",
+   "bandY": {
+    "light": 0.8528231382369995,
+    "dark": 0.0015407637692987919
+   },
+   "fieldY": {
+    "light": 0.14558088779449463,
+    "dark": 0.0617239847779274
+   },
+   "moved": 0.40247010250569476,
+   "ok": false,
+   "why": [
+    "field light reads dark",
+    "only 40% of the frame moved"
+   ]
+  },
+  {
+   "shot": "CodeCompose",
+   "bandY": {
+    "light": 0.6288671493530273,
+    "dark": 0.0020613730885088444
+   },
+   "fieldY": {
+    "light": 0.01263905968517065,
+    "dark": 0.005483249668031931
+   },
+   "moved": 0.4341899202733485,
+   "ok": false,
+   "why": [
+    "field light reads dark",
+    "only 43% of the frame moved"
+   ]
+  },
+  {
+   "shot": "CodeRain",
+   "bandY": {
+    "light": 0.001497298595495522,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.001497298595495522,
+    "dark": 0.0003035269910469651
+   },
+   "moved": 0.01074886104783599,
+   "ok": false,
+   "why": [
+    "band ink light wants #ffffff",
+    "field light reads dark",
+    "only 1% of the frame moved",
+    "ink: title+glow fall from 19.2:1 to 6.1:1 and the dark glow halo becomes a brown smudge on cream"
+   ]
+  },
+  {
+   "shot": "ColdOpen",
+   "bandY": {
+    "light": 0.1907295286655426,
+    "dark": 0.0005644387565553188
+   },
+   "fieldY": {
+    "light": 0.3919931650161743,
+    "dark": 0.0021328111179172993
+   },
+   "moved": 0.9993545937737282,
+   "ok": false,
+   "why": [
+    "band ink light wants #ffffff",
+    "field light reads mid"
+   ]
+  },
+  {
+   "shot": "CollaborativeCursors",
+   "bandY": {
+    "light": 0.8796223998069763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0015833788784220815
+   },
+   "moved": 0.9850393887623387,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "ComicPanels",
+   "bandY": {
+    "light": 0.8713672161102295,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.8412414789199829,
+    "dark": 0.008967172354459763
+   },
+   "moved": 0.9063211845102506,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "CommandSummon",
+   "bandY": {
+    "light": 0.7122814059257507,
+    "dark": 0.0006508832448162138
+   },
+   "fieldY": {
+    "light": 0.6154696941375732,
+    "dark": 0.009653331711888313
+   },
+   "moved": 0.580744589977221,
+   "ok": false,
+   "why": [
+    "only 58% of the frame moved"
+   ]
+  },
+  {
+   "shot": "CompanionCard",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0003035269910469651
+   },
+   "moved": 0.9988586750189825,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "CompressedSensingEq",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9947204821564161,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "ConveyorBelt",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0009105809731408954
+   },
+   "moved": 0.8342539863325741,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "CraneUp",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9990722285497342,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "CrashZoom",
+   "bandY": {
+    "light": 0.8293725252151489,
+    "dark": 0.0020193166565150023
+   },
+   "fieldY": {
+    "light": 0.2952516973018646,
+    "dark": 0.007761762477457523
+   },
+   "moved": 0.49989796886864085,
+   "ok": false,
+   "why": [
+    "field light reads mid",
+    "only 50% of the frame moved"
+   ]
+  },
+  {
+   "shot": "CroppedType",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0003035269910469651
+   },
+   "moved": 0.9174283409263477,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "CubeRotate",
+   "bandY": {
+    "light": 0.36625269055366516,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0009105809731408954
+   },
+   "moved": 0.9992976461655277,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "CursorStory",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.002124688820913434
+   },
+   "moved": 0.9986807137433561,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "DNAHelix",
+   "bandY": {
+    "light": 0.412254273891449,
+    "dark": 0.0020037514623254538
+   },
+   "fieldY": {
+    "light": 0.2033843696117401,
+    "dark": 0.004724034573882818
+   },
+   "moved": 0.7558917046317388,
+   "ok": false,
+   "why": [
+    "field light reads mid"
+   ]
+  },
+  {
+   "shot": "DataMonolith",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.002124688820913434
+   },
+   "moved": 0.9750237281700835,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "DataOrrery",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9920795368261199,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "DeviceDemo",
+   "bandY": {
+    "light": 0.8796223998069763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9816249050873197,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "DeviceHero",
+   "bandY": {
+    "light": 0.8796223998069763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.9473065733909607,
+    "dark": 0.0030352699104696512
+   },
+   "moved": 0.9076831814730448,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "DiffusionDenoise",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0003035269910469651
+   },
+   "moved": 0.807590641609719,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "DollyZoom",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.9917446374893188,
+    "dark": 0.0009105809731408954
+   },
+   "moved": 0.9976295558086561,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "EdCompare",
+   "bandY": {
+    "light": 0.7396329045295715,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.8713672161102295,
+    "dark": 0.0043653324246406555
+   },
+   "moved": 0.9970244874715262,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "EdStat",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9987091875474563,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "EdTimeline",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.998538344722855,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "ElasticType",
+   "bandY": {
+    "light": 0.7385101318359375,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.81303471326828,
+    "dark": 0.006180109456181526
+   },
+   "moved": 0.974252562642369,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "EmberFlame",
+   "bandY": {
+    "light": 0.20310567319393158,
+    "dark": 0.004693551454693079
+   },
+   "fieldY": {
+    "light": 0.7390385270118713,
+    "dark": 0.0025137122720479965
+   },
+   "moved": 0.8280561883067578,
+   "ok": false,
+   "why": [
+    "ink: 'BUILT WITH FIRE' at 2.35:1, under ACCENT_CONTRAST_MIN"
+   ]
+  },
+  {
+   "shot": "EquationMorph",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9947181093394077,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "Escalation",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9987352885345482,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "ExplodedSchematic",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0009105809731408954
+   },
+   "moved": 0.997919039483675,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "ExtractionFlow",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0012141079641878605
+   },
+   "moved": 0.9803151100987092,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "FallbackPath",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9987281700835231,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "FilmScreen",
+   "bandY": {
+    "light": 0.8713672161102295,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.9386858940124512,
+    "dark": 0.002124688820913434
+   },
+   "moved": 1.0,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "FlightArcs",
+   "bandY": {
+    "light": 0.8714196681976318,
+    "dark": 0.0006082680774852633
+   },
+   "fieldY": {
+    "light": 0.9573096036911011,
+    "dark": 0.0021328111179172993
+   },
+   "moved": 0.9988895216400911,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "FlowCounter",
+   "bandY": {
+    "light": 0.8790692090988159,
+    "dark": 0.0005644387565553188
+   },
+   "fieldY": {
+    "light": 0.9474552273750305,
+    "dark": 0.002715027192607522
+   },
+   "moved": 0.997999715261959,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "FlowField",
+   "bandY": {
+    "light": 0.8468732833862305,
+    "dark": 0.001802234211936593
+   },
+   "fieldY": {
+    "light": 0.921582043170929,
+    "dark": 0.003912078216671944
+   },
+   "moved": 0.9862115603644647,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "FlowSankey",
+   "bandY": {
+    "light": 0.8719632625579834,
+    "dark": 0.0003035269910469651
+   },
+   "fieldY": {
+    "light": 0.5633368492126465,
+    "dark": 0.044772520661354065
+   },
+   "moved": 0.9934059415337889,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "FocalIsolation",
+   "bandY": {
+    "light": 0.7141379117965698,
+    "dark": 0.0011934073409065604
+   },
+   "fieldY": {
+    "light": 0.8313496708869934,
+    "dark": 0.003304184414446354
+   },
+   "moved": 0.9492549354593773,
+   "ok": false,
+   "why": [
+    "ink: receded card labels 1.07:1 on their own card, by design (the sub-headline and the #060910 vignette were repaired 2026-09-21) \u2014 render read"
+   ]
+  },
+  {
+   "shot": "ForkingAnswers",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9196801442672741,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "FractalTree",
+   "bandY": {
+    "light": 0.8069523572921753,
+    "dark": 0.007858505472540855
+   },
+   "fieldY": {
+    "light": 0.9559735059738159,
+    "dark": 0.0036765066906809807
+   },
+   "moved": 0.9776267084282461,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "FractureIn",
+   "bandY": {
+    "light": 0.8796223998069763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.9473065733909607,
+    "dark": 0.003346535377204418
+   },
+   "moved": 0.5689540622627183,
+   "ok": false,
+   "why": [
+    "only 57% of the frame moved"
+   ]
+  },
+  {
+   "shot": "FrequencyEncode",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0009105809731408954
+   },
+   "moved": 0.8074648823082764,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "FunctionPlot",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9921222475322703,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "GFactorNoise",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9222760060744115,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "GameOfLife",
+   "bandY": {
+    "light": 0.8468732833862305,
+    "dark": 0.0021481818985193968
+   },
+   "fieldY": {
+    "light": 0.921582043170929,
+    "dark": 0.004539121873676777
+   },
+   "moved": 0.9864037585421412,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "GaugeCluster",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9737732536066819,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "GazetteerEntry",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9965760250569476,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "GearTrain",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9746583143507973,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "GlitchDatamosh",
+   "bandY": {
+    "light": 0.00219043274410069,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.0022129060234874487,
+    "dark": 0.0
+   },
+   "moved": 0.0,
+   "ok": false,
+   "why": [
+    "band ink light wants #ffffff",
+    "field light reads dark",
+    "only 0% of the frame moved",
+    "ink: display word 'SIGNAL' is #ffffff \u2014 1.14:1 on paper; the frame is empty (render read)"
+   ]
+  },
+  {
+   "shot": "GlobeFocus",
+   "bandY": {
+    "light": 0.848048985004425,
+    "dark": 0.0006508832448162138
+   },
+   "fieldY": {
+    "light": 0.8134512901306152,
+    "dark": 0.0033558025024831295
+   },
+   "moved": 0.9681686598329536,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "GlowPick",
+   "bandY": {
+    "light": 0.41180112957954407,
+    "dark": 0.000867965747602284
+   },
+   "fieldY": {
+    "light": 0.4556242525577545,
+    "dark": 0.003304184414446354
+   },
+   "moved": 0.9959685839028094,
+   "ok": false,
+   "why": [
+    "field light reads mid"
+   ]
+  },
+  {
+   "shot": "GradientTilt",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9625759301442672,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "GrantedTree",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9956838458618071,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "GrowingFigure",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9918588648443432,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "HalftonePop",
+   "bandY": {
+    "light": 0.8796223998069763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0018211619462817907
+   },
+   "moved": 0.9579323272589217,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "HandDrawn",
+   "bandY": {
+    "light": 0.7529423236846924,
+    "dark": 0.002125903032720089
+   },
+   "fieldY": {
+    "light": 0.8461137413978577,
+    "dark": 0.007476942613720894
+   },
+   "moved": 0.9968204252088079,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "HardBarrier",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9944903189066059,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "HeadlineReveal",
+   "bandY": {
+    "light": 0.7454043626785278,
+    "dark": 0.001040854724124074
+   },
+   "fieldY": {
+    "light": 0.8154844641685486,
+    "dark": 0.006043577566742897
+   },
+   "moved": 0.9695140470766894,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "HeldInstant",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9967231397114654,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "HoloFoil",
+   "bandY": {
+    "light": 0.7818933725357056,
+    "dark": 0.004164542071521282
+   },
+   "fieldY": {
+    "light": 0.8727333545684814,
+    "dark": 0.007871007546782494
+   },
+   "moved": 0.991002277904328,
+   "ok": false,
+   "why": [
+    "ink: subtitle is #fff \u2014 1.01:1 on paper"
+   ]
+  },
+  {
+   "shot": "HudReticle",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9980519172361427,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "InOrder",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.7162252068519592,
+    "dark": 0.017641952261328697
+   },
+   "moved": 0.7054479878511769,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "InducedFID",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9959021450265756,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "InfiniteCanvas",
+   "bandY": {
+    "light": 0.8796223998069763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0006070539820939302
+   },
+   "moved": 0.9763145406226272,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "InflateType",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9705224943052392,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "InkBloom",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0009105809731408954
+   },
+   "moved": 0.9908765186028854,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "Inscription",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.9301108717918396,
+    "dark": 0.0036765066906809807
+   },
+   "moved": 0.9981847949886105,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "IsoWorld",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0012141079641878605
+   },
+   "moved": 0.920130979498861,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "IsometricAssembly",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.8870206909643128,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "KSpaceAnatomy",
+   "bandY": {
+    "light": 0.8796223998069763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0009105809731408954
+   },
+   "moved": 0.7908551632498102,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "KSpaceReal",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0012141079641878605
+   },
+   "moved": 0.7248078018223235,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "KSpaceToImage",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0003035269910469651
+   },
+   "moved": 0.837163059984814,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "KSpaceToPicture",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.13563334941864014,
+    "dark": 0.0015176349552348256
+   },
+   "moved": 0.39650484054669705,
+   "ok": false,
+   "why": [
+    "field light reads dark",
+    "only 40% of the frame moved"
+   ]
+  },
+  {
+   "shot": "KaleidoMandala",
+   "bandY": {
+    "light": 0.31291356682777405,
+    "dark": 0.0018232041038572788
+   },
+   "fieldY": {
+    "light": 0.1977994441986084,
+    "dark": 0.0035585425794124603
+   },
+   "moved": 0.7322916666666667,
+   "ok": false,
+   "why": [
+    "field light reads mid"
+   ]
+  },
+  {
+   "shot": "KineticManifesto",
+   "bandY": {
+    "light": 0.2341809868812561,
+    "dark": 0.2341809868812561
+   },
+   "fieldY": {
+    "light": 0.28979429602622986,
+    "dark": 0.28979429602622986
+   },
+   "moved": 0.0,
+   "ok": false,
+   "why": [
+    "field light reads mid",
+    "band ink dark wants #141414",
+    "field dark reads mid",
+    "only 0% of the frame moved"
+   ]
+  },
+  {
+   "shot": "KnowledgeGraph",
+   "bandY": {
+    "light": 0.7304608821868896,
+    "dark": 0.0017562678549438715
+   },
+   "fieldY": {
+    "light": 0.830769956111908,
+    "dark": 0.005670829210430384
+   },
+   "moved": 0.9667853075170842,
+   "ok": false,
+   "why": [
+    "ink: hub label was hardcoded near-white (17.41:1 native, 1.07:1 on the light key, render read); repaired 2026-09-21 and awaiting a re-measure by this sweep"
+   ]
+  },
+  {
+   "shot": "LandscapeWell",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0009105809731408954
+   },
+   "moved": 0.9976176917236143,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "LarmorPrecession",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9992027334851936,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "LastLeg",
+   "bandY": {
+    "light": 0.8796223998069763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.2737453877925873,
+    "dark": 0.2587102949619293
+   },
+   "moved": 0.27069333712984056,
+   "ok": false,
+   "why": [
+    "field light reads mid",
+    "field dark reads mid",
+    "only 27% of the frame moved"
+   ]
+  },
+  {
+   "shot": "LightShafts",
+   "bandY": {
+    "light": 0.003172883065417409,
+    "dark": 0.0018637770554050803
+   },
+   "fieldY": {
+    "light": 0.006059261504560709,
+    "dark": 0.0033942139707505703
+   },
+   "moved": 0.0,
+   "ok": false,
+   "why": [
+    "band ink light wants #ffffff",
+    "field light reads dark",
+    "only 0% of the frame moved"
+   ]
+  },
+  {
+   "shot": "LightShellOrbit",
+   "bandY": {
+    "light": 0.764705240726471,
+    "dark": 0.01279593538492918
+   },
+   "fieldY": {
+    "light": 0.8007716536521912,
+    "dark": 0.019256705418229103
+   },
+   "moved": 0.9472641419893698,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "LightTrails",
+   "bandY": {
+    "light": 0.0031276026275008917,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.00455993227660656,
+    "dark": 0.0
+   },
+   "moved": 0.0,
+   "ok": false,
+   "why": [
+    "band ink light wants #ffffff",
+    "field light reads dark",
+    "only 0% of the frame moved"
+   ]
+  },
+  {
+   "shot": "LiquidChrome",
+   "bandY": {
+    "light": 0.06835830211639404,
+    "dark": 0.0014969344483688474
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0009324956336058676
+   },
+   "moved": 0.9619827258921791,
+   "ok": false,
+   "why": [
+    "band ink light wants #ffffff"
+   ]
+  },
+  {
+   "shot": "LiquidFill",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0003035269910469651
+   },
+   "moved": 0.8151978929384965,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "LiquidGlass",
+   "bandY": {
+    "light": 0.8796223998069763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.9911022186279297,
+    "dark": 0.003346535377204418
+   },
+   "moved": 0.9942221905846621,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "LiquidMetal",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.8908836370539104,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "LiquidMorph",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0006070539820939302
+   },
+   "moved": 0.8628915148063782,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "LitMedium",
+   "bandY": {
+    "light": 0.6413999795913696,
+    "dark": 0.6413999795913696
+   },
+   "fieldY": {
+    "light": 0.7119143605232239,
+    "dark": 0.7119143605232239
+   },
+   "moved": 0.0,
+   "ok": false,
+   "why": [
+    "band ink dark wants #141414",
+    "field dark reads light",
+    "only 0% of the frame moved"
+   ]
+  },
+  {
+   "shot": "LivingMap",
+   "bandY": {
+    "light": 0.8802217245101929,
+    "dark": 0.0003254416224081069
+   },
+   "fieldY": {
+    "light": 0.9554768800735474,
+    "dark": 0.0020682814065366983
+   },
+   "moved": 0.9912727790432802,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "LowPolyForm",
+   "bandY": {
+    "light": 0.5235415101051331,
+    "dark": 0.20504707098007202
+   },
+   "fieldY": {
+    "light": 0.5920320749282837,
+    "dark": 0.21881678700447083
+   },
+   "moved": 0.9994684889901291,
+   "ok": false,
+   "why": [
+    "band ink dark wants #141414",
+    "field dark reads mid"
+   ]
+  },
+  {
+   "shot": "MRIPipeline",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0015176349552348256
+   },
+   "moved": 0.7229570045558087,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "MadeOf",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.28545069694519043,
+    "dark": 0.16803871095180511
+   },
+   "moved": 0.45148775626423693,
+   "ok": false,
+   "why": [
+    "field light reads mid",
+    "only 45% of the frame moved"
+   ]
+  },
+  {
+   "shot": "MagazineSpread",
+   "bandY": {
+    "light": 0.8713672161102295,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0012141079641878605
+   },
+   "moved": 0.7987376613515565,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "MagicMoveType",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9853881928625664,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "MagnetizationTip",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9984078397873956,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "MapPlate",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9967255125284739,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "MapRoutes",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.00023899714869912714
+   },
+   "moved": 0.9873149202733486,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "MaterialHero",
+   "bandY": {
+    "light": 0.6019852757453918,
+    "dark": 0.001539549557492137
+   },
+   "fieldY": {
+    "light": 0.6924009919166565,
+    "dark": 0.002753657754510641
+   },
+   "moved": 0.7900958618071374,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "MetaballMerge",
+   "bandY": {
+    "light": 0.392070472240448,
+    "dark": 0.0016106234397739172
+   },
+   "fieldY": {
+    "light": 0.20619191229343414,
+    "dark": 0.003992707934230566
+   },
+   "moved": 0.7299781700835232,
+   "ok": false,
+   "why": [
+    "field light reads mid"
+   ]
+  },
+  {
+   "shot": "MoleculeBallStick",
+   "bandY": {
+    "light": 0.854992687702179,
+    "dark": 0.00191572867333889
+   },
+   "fieldY": {
+    "light": 0.921582043170929,
+    "dark": 0.005065725184977055
+   },
+   "moved": 0.9817506643887624,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "MorphForms",
+   "bandY": {
+    "light": 0.8532664775848389,
+    "dark": 0.00191572867333889
+   },
+   "fieldY": {
+    "light": 0.921582043170929,
+    "dark": 0.005135477054864168
+   },
+   "moved": 0.9893816438876234,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "MuseumLabel",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.002124688820913434
+   },
+   "moved": 0.6708428246013668,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "NearTheLine",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0009105809731408954
+   },
+   "moved": 0.9952567388003037,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "NebulaField",
+   "bandY": {
+    "light": 0.007879960350692272,
+    "dark": 0.007879960350692272
+   },
+   "fieldY": {
+    "light": 0.01835975982248783,
+    "dark": 0.01835975982248783
+   },
+   "moved": 0.0,
+   "ok": false,
+   "why": [
+    "band ink light wants #ffffff",
+    "field light reads dark",
+    "only 0% of the frame moved"
+   ]
+  },
+  {
+   "shot": "NeonGrid",
+   "bandY": {
+    "light": 0.0023721065372228622,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.01042307261377573,
+    "dark": 0.0015176349552348256
+   },
+   "moved": 0.01975132877752468,
+   "ok": false,
+   "why": [
+    "band ink light wants #ffffff",
+    "field light reads dark",
+    "only 2% of the frame moved"
+   ]
+  },
+  {
+   "shot": "NeonTickerWall",
+   "bandY": {
+    "light": 0.0029750498943030834,
+    "dark": 0.0012153220595791936
+   },
+   "fieldY": {
+    "light": 0.006801883690059185,
+    "dark": 0.004820270463824272
+   },
+   "moved": 0.0,
+   "ok": false,
+   "why": [
+    "band ink light wants #ffffff",
+    "field light reads dark",
+    "only 0% of the frame moved"
+   ]
+  },
+  {
+   "shot": "NeuralField",
+   "bandY": {
+    "light": 0.86320960521698,
+    "dark": 0.0012153220595791936
+   },
+   "fieldY": {
+    "light": 0.9376729130744934,
+    "dark": 0.003249860368669033
+   },
+   "moved": 0.9795937737281701,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "ObjectCompare",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9991339217919514,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "ObjectPath",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9994020501138953,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "ObjectStage",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9993095102505695,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "ObjectTurntable",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9997176347760061,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "OdometerRoll",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9063283029612756,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "OpenQuestions",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9991007023538345,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "OrbitClockGain",
+   "bandY": {
+    "light": 0.8548138737678528,
+    "dark": 0.0005644387565553188
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0009105809731408954
+   },
+   "moved": 0.9929859529233106,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "OverlapSeparation",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.921582043170929,
+    "dark": 0.002731743035838008
+   },
+   "moved": 0.9905799164768413,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "PageWrite",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 1.0
+   },
+   "moved": 0.3395643507972665,
+   "ok": false,
+   "why": [
+    "field dark reads light",
+    "only 34% of the frame moved"
+   ]
+  },
+  {
+   "shot": "PaperCutout",
+   "bandY": {
+    "light": 0.6629728078842163,
+    "dark": 0.016963787376880646
+   },
+   "fieldY": {
+    "light": 0.7366871237754822,
+    "dark": 0.003346535377204418
+   },
+   "moved": 0.9584258731966591,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "PaperSlot",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.7269695401191711
+   },
+   "fieldY": {
+    "light": 0.973445475101471,
+    "dark": 0.811108410358429
+   },
+   "moved": 0.6608152999240698,
+   "ok": false,
+   "why": [
+    "band ink dark wants #141414",
+    "field dark reads light"
+   ]
+  },
+  {
+   "shot": "ParticleForm",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9882735383447229,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "PhaseEncodeStep",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9949743735763098,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "PhotoPlate",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.7645482420921326,
+    "dark": 0.06246340274810791
+   },
+   "moved": 0.4761389521640091,
+   "ok": false,
+   "why": [
+    "only 48% of the frame moved"
+   ]
+  },
+  {
+   "shot": "PhotoToDiagram",
+   "bandY": {
+    "light": 0.8702178001403809,
+    "dark": 0.0003254416224081069
+   },
+   "fieldY": {
+    "light": 0.946099579334259,
+    "dark": 0.003319106763228774
+   },
+   "moved": 0.9928981586940016,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "PhysicsStack",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0009105809731408954
+   },
+   "moved": 0.9335255315110099,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "PixelBuild",
+   "bandY": {
+    "light": 0.00579962320625782,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.005872131325304508,
+    "dark": 0.0
+   },
+   "moved": 0.0,
+   "ok": false,
+   "why": [
+    "band ink light wants #ffffff",
+    "field light reads dark",
+    "only 0% of the frame moved"
+   ]
+  },
+  {
+   "shot": "PlanPalimpsest",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9980020880789674,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "PlaneStack",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0009105809731408954
+   },
+   "moved": 0.9964360288534548,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "PlatformSurfaces",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.6568931937217712,
+    "dark": 0.004501659423112869
+   },
+   "moved": 0.7546958048595293,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "PointerTour",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.9046613574028015,
+    "dark": 0.003346535377204418
+   },
+   "moved": 0.9982939445709947,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "PortRail",
+   "bandY": {
+    "light": 0.7021555304527283,
+    "dark": 0.0036765066906809807
+   },
+   "fieldY": {
+    "light": 0.7907785177230835,
+    "dark": 0.004724202677607536
+   },
+   "moved": 0.7319713363705391,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "PositioningMatrix",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9987352885345482,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "PourSync",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.8780799164768414,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "ProductPage",
+   "bandY": {
+    "light": 0.7545526027679443,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.5002586245536804,
+    "dark": 0.16560684144496918
+   },
+   "moved": 0.3547124145785877,
+   "ok": false,
+   "why": [
+    "only 35% of the frame moved"
+   ]
+  },
+  {
+   "shot": "ProfileGrowth",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0003035269910469651
+   },
+   "moved": 0.9969438116932422,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "PulledThread",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9928554479878512,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "QuadSplit",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0003035269910469651
+   },
+   "moved": 0.9977220956719818,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "RackFocus",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0008898804080672562
+   },
+   "moved": 0.9996939066059225,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "RadialBurst",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9464028094153379,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "RainGlass",
+   "bandY": {
+    "light": 0.05093597620725632,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.051089346408843994,
+    "dark": 0.002124688820913434
+   },
+   "moved": 0.010435649202733484,
+   "ok": false,
+   "why": [
+    "band ink light wants #ffffff",
+    "field light reads dark",
+    "only 1% of the frame moved"
+   ]
+  },
+  {
+   "shot": "RangeSpheres",
+   "bandY": {
+    "light": 0.6118203401565552,
+    "dark": 0.07939708232879639
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.002731743035838008
+   },
+   "moved": 0.9653782270311314,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "RankRace",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.8539275527000427,
+    "dark": 0.0033558025024831295
+   },
+   "moved": 0.9358556378132118,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "RansomZine",
+   "bandY": {
+    "light": 0.7991028428077698,
+    "dark": 0.0043914420530200005
+   },
+   "fieldY": {
+    "light": 0.921582043170929,
+    "dark": 0.006048832554370165
+   },
+   "moved": 0.8590926347760061,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "RealVersus",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.9646862745285034,
+    "dark": 0.002731743035838008
+   },
+   "moved": 0.6214241647684131,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "Rearrange",
+   "bandY": {
+    "light": 0.8796223998069763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.8591061234474182,
+    "dark": 0.004501659423112869
+   },
+   "moved": 0.9844177107061504,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "ReplyWindow",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.9046613574028015,
+    "dark": 0.003346535377204418
+   },
+   "moved": 0.9998908504176158,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "RestsOn",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.45535069704055786,
+    "dark": 0.0909668430685997
+   },
+   "moved": 0.7616742596810934,
+   "ok": false,
+   "why": [
+    "field light reads mid"
+   ]
+  },
+  {
+   "shot": "RidgeField",
+   "bandY": {
+    "light": 0.854992687702179,
+    "dark": 0.001660594018176198
+   },
+   "fieldY": {
+    "light": 0.9386858940124512,
+    "dark": 0.0034110727719962597
+   },
+   "moved": 0.983909927866363,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "RisoPrint",
+   "bandY": {
+    "light": 0.8796223998069763,
+    "dark": 0.0009105809731408954
+   },
+   "fieldY": {
+    "light": 0.9911022186279297,
+    "dark": 0.0012141079641878605
+   },
+   "moved": 0.9813472854973424,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "SameStuffChanged",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.7912980318069458,
+    "dark": 0.01032982300966978
+   },
+   "moved": 0.9981990318906606,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "ScanReconstruct",
+   "bandY": {
+    "light": 0.8796223998069763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0009105809731408954
+   },
+   "moved": 0.7682944191343963,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "ScreenBubble",
+   "bandY": {
+    "light": 0.8233622908592224,
+    "dark": 0.0012798518873751163
+   },
+   "fieldY": {
+    "light": 0.9046613574028015,
+    "dark": 0.003346535377204418
+   },
+   "moved": 0.9807683181473045,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "SeamBetween",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0012141079641878605
+   },
+   "moved": 0.9824458997722095,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "SectionRoute",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9960018033409264,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "SharedBlindspot",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.9046613574028015,
+    "dark": 0.003346535377204418
+   },
+   "moved": 0.9792544608959757,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "ShorteningHold",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9994637433561123,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "SourceDeal",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9993949316628702,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "SpatialSlides",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9998552581624905,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "SpectrumPulse",
+   "bandY": {
+    "light": 0.0029166624881327152,
+    "dark": 0.0014974599471315742
+   },
+   "fieldY": {
+    "light": 0.0042481254786252975,
+    "dark": 0.003329902421683073
+   },
+   "moved": 0.0,
+   "ok": false,
+   "why": [
+    "band ink light wants #ffffff",
+    "field light reads dark",
+    "only 0% of the frame moved"
+   ]
+  },
+  {
+   "shot": "SpeedLimit",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9983271640091116,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "SpinningProton",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9861522399392559,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "SpinsAlign",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9986641040242976,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "SplitFlap",
+   "bandY": {
+    "light": 0.8713672161102295,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.8719632625579834,
+    "dark": 0.0018211619462817907
+   },
+   "moved": 0.970083523158694,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "SpotlightStage",
+   "bandY": {
+    "light": 0.0027761310338974,
+    "dark": 0.0024720451328903437
+   },
+   "fieldY": {
+    "light": 0.0030352699104696512,
+    "dark": 0.0018649912672117352
+   },
+   "moved": 0.0,
+   "ok": false,
+   "why": [
+    "band ink light wants #ffffff",
+    "field light reads dark",
+    "only 0% of the frame moved"
+   ]
+  },
+  {
+   "shot": "StarfieldWarp",
+   "bandY": {
+    "light": 0.001327363308519125,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.0037825258914381266,
+    "dark": 0.0026007392443716526
+   },
+   "moved": 0.0,
+   "ok": false,
+   "why": [
+    "band ink light wants #ffffff",
+    "field light reads dark",
+    "only 0% of the frame moved",
+    "ink: 6607 pure-white streak pixels at 1.10:1 on the light key"
+   ]
+  },
+  {
+   "shot": "StateSheet",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0018211619462817907
+   },
+   "moved": 0.8634657365223994,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "StatedBy",
+   "bandY": {
+    "light": 0.8713672161102295,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.9046613574028015,
+    "dark": 0.003346535377204418
+   },
+   "moved": 0.9962723044798785,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "StrataColumn",
+   "bandY": {
+    "light": 0.7508150935173035,
+    "dark": 2.1914649551035836e-05
+   },
+   "fieldY": {
+    "light": 0.8357241153717041,
+    "dark": 0.006087194196879864
+   },
+   "moved": 0.9237969817767654,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "SurfaceCarousel",
+   "bandY": {
+    "light": 0.8713672161102295,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.9307299852371216,
+    "dark": 0.002124688820913434
+   },
+   "moved": 0.9890233485193621,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "SwissEditorial",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0006070539820939302
+   },
+   "moved": 0.88895453682612,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "TallyLedger",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9980471716021261,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "TaskFold",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0018211619462817907
+   },
+   "moved": 0.9977671791951405,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "TechnicalPlate",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.997373291571754,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "TemporalAccelerate",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9978193811693242,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "TensionScale",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9973353264996203,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "TermBars",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.9646862745285034,
+    "dark": 0.0024042052682489157
+   },
+   "moved": 0.9826357251328778,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "TermCounter",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.9456419944763184,
+    "dark": 0.003346535377204418
+   },
+   "moved": 0.9813544039483675,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "TermDiff",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.9456419944763184,
+    "dark": 0.003346535377204418
+   },
+   "moved": 0.9938899962034928,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "TermGitLog",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.9456419944763184,
+    "dark": 0.0032647952903062105
+   },
+   "moved": 0.9974895596051633,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "TermLog",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.9456419944763184,
+    "dark": 0.0033464066218584776
+   },
+   "moved": 0.9977553151100987,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "TermSpace",
+   "bandY": {
+    "light": 0.7454043626785278,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.8217199444770813,
+    "dark": 0.00401333486661315
+   },
+   "moved": 0.9988444381169325,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "TermTable",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9992952733485193,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "TermThink",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.9456419944763184,
+    "dark": 0.003346535377204418
+   },
+   "moved": 0.9983936028853455,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "TermTree",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.9474552273750305,
+    "dark": 0.0030592598486691713
+   },
+   "moved": 0.9934154328018223,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "TerrainFly",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.8562124967575073,
+    "dark": 0.006641207728534937
+   },
+   "moved": 0.9952733485193622,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "TimelineTravel",
+   "bandY": {
+    "light": 0.7470000982284546,
+    "dark": 0.0010189401218667626
+   },
+   "fieldY": {
+    "light": 0.8458558320999146,
+    "dark": 0.0055218711495399475
+   },
+   "moved": 0.9951380979498861,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "TypeOnPath",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9866291761579347,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "UndersampledKspace",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9934035687167806,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "VariableTypeMorph",
+   "bandY": {
+    "light": 0.8631572127342224,
+    "dark": 0.001040854724124074
+   },
+   "fieldY": {
+    "light": 0.8096944689750671,
+    "dark": 0.01133325882256031
+   },
+   "moved": 0.9428293470007593,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "VelocitySnap",
+   "bandY": {
+    "light": 0.854992687702179,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.9301108717918396,
+    "dark": 0.0030352699104696512
+   },
+   "moved": 0.8993166287015946,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "VersusSplit",
+   "bandY": {
+    "light": 0.3761369585990906,
+    "dark": 0.07317101210355759
+   },
+   "fieldY": {
+    "light": 0.7576895952224731,
+    "dark": 0.016880173236131668
+   },
+   "moved": 0.9957360478359909,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "ViewSwitch",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.9046613574028015,
+    "dark": 0.003346535377204418
+   },
+   "moved": 0.9963956909643128,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "VoiceSignal",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.9559735059738159,
+    "dark": 0.0030712056905031204
+   },
+   "moved": 0.9252823652239939,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "VoxelBuild",
+   "bandY": {
+    "light": 0.5785845518112183,
+    "dark": 0.0015626783715561032
+   },
+   "fieldY": {
+    "light": 0.20403337478637695,
+    "dark": 0.005911640822887421
+   },
+   "moved": 0.7684676347760061,
+   "ok": false,
+   "why": [
+    "field light reads mid"
+   ]
+  },
+  {
+   "shot": "WeightedWheel",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9988539293849659,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "WireGlobe",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0012141079641878605
+   },
+   "moved": 0.99958238420653,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "WordDust",
+   "bandY": {
+    "light": 0.8802217245101929,
+    "dark": 0.0003254416224081069
+   },
+   "fieldY": {
+    "light": 0.9572349786758423,
+    "dark": 0.0021328111179172993
+   },
+   "moved": 0.9339739939255884,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "WordRoll",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 1.0,
+    "dark": 0.0
+   },
+   "moved": 0.9735810554290053,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "WordTunnel",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.9917446374893188,
+    "dark": 0.0009105809731408954
+   },
+   "moved": 0.9429029043280183,
+   "ok": true,
+   "why": []
+  },
+  {
+   "shot": "WorksThrough",
+   "bandY": {
+    "light": 0.8879231810569763,
+    "dark": 0.0
+   },
+   "fieldY": {
+    "light": 0.9473065733909607,
+    "dark": 0.0018211619462817907
+   },
+   "moved": 0.8289792141230068,
+   "ok": true,
+   "why": []
+  }
+ ],
+ "_source": {
+  "AcceptanceStamp": "e2c64319e93db69b",
+  "Aliasing": "09366867c11e91fd",
+  "AnalogTape": "940ce8f034879675",
+  "AnswerStream": "8eba27b75bb2b0af",
+  "AntiDesignChaos": "3214a04260d9f637",
+  "AsciiField": "e9acc125f2eae545",
+  "AtomOrbital": "ca9f7b4206a37bd6",
+  "AuroraFlow": "b86413e9d3a10029",
+  "AverageHides": "1001d98cfef65d3c",
+  "BeforeAfterSlider": "76405a96c7db17c2",
+  "BentoReveal": "1cd4dee91d17e7ef",
+  "BlockAssembly": "2b2d16c95a44d8ff",
+  "BlueprintGrid": "e7f95656085eeb39",
+  "BokehPull": "8dd9ca561dd1e96a",
+  "BreaksWhenAsked": "a77a978d7bdad455",
+  "BrutalistType": "b491a868254943bf",
+  "CardFlip3D": "8149574833cfbea0",
+  "CardStack3D": "89c3805d8fdefb51",
+  "CarryOver": "439d29445729b804",
+  "CartoonPop": "6caa12ab93ae53ac",
+  "ChartLive": "f7ec838c1fd37866",
+  "ChartRace": "b8f1bfb652ae2300",
+  "ChatThread": "a6bc549d13ff49fe",
+  "CinematicTitle": "ae5950baf16bf354",
+  "CircuitTrace": "421bde359cf2c5f0",
+  "ClayStack": "86ca9bfbae5af00b",
+  "ClothWave": "dd151e3586d195ca",
+  "CodeCompose": "6e6660fccf207609",
+  "CodeRain": "267bd5d0abd0b315",
+  "CollaborativeCursors": "8a22ead7893f97cc",
+  "ComicPanels": "c42ff0918ec5c2b5",
+  "CommandSummon": "40c12edde4835c38",
+  "CompanionCard": "f99a91286d2154b5",
+  "CompressedSensingEq": "1d2aee9e52c4927d",
+  "ConveyorBelt": "b77523de92c03521",
+  "CraneUp": "bb01abb162a89858",
+  "CrashZoom": "fe6a4fb0f7ed5bc5",
+  "CubeRotate": "67f9fa76bd923918",
+  "CursorStory": "669fc84fe014d860",
+  "DNAHelix": "40a3872bbcbd2e85",
+  "DataMonolith": "6f34445d57d579a6",
+  "DataOrrery": "e028f0b876b9e14b",
+  "DiffusionDenoise": "3058f9b3691c1491",
+  "DollyZoom": "055509507a3d2474",
+  "EdCompare": "abf48d7c23f28338",
+  "EdStat": "91cbffd5c90c2c4a",
+  "EdTimeline": "4247b970d90e5841",
+  "ElasticType": "790c221b76456bb8",
+  "EmberFlame": "b3fc18c993dd27f2",
+  "Escalation": "75eedda13421ec0e",
+  "ExplodedSchematic": "62735150c371016b",
+  "FallbackPath": "ec8f11947445fd81",
+  "FlowField": "ea5c8372bd925612",
+  "FocalIsolation": "712f3b48d99d1d6c",
+  "FractalTree": "697c87d400b15f4d",
+  "FractureIn": "e8a0bd52800a2c0c",
+  "FrequencyEncode": "620fe687ba7185b2",
+  "GFactorNoise": "97ab27a7a4f0eb31",
+  "GameOfLife": "3dcd3e4c18e91aac",
+  "GaugeCluster": "f2f48a80b1a69964",
+  "GazetteerEntry": "77e0d32491cd275e",
+  "GearTrain": "7761384ac852889a",
+  "GlitchDatamosh": "a06257cc01bc9086",
+  "GlowPick": "41ddd75a1f23ce11",
+  "GradientTilt": "af56e96e05b8b3f2",
+  "GrantedTree": "f15a90637a025ea3",
+  "HalftonePop": "f6ae3dc8123e5f74",
+  "HandDrawn": "f97fcb7faf55caab",
+  "HardBarrier": "a7bc4ceb35002a60",
+  "HeldInstant": "9ddaf1ad059e1b29",
+  "HoloFoil": "5b1347d4b15bde80",
+  "HudReticle": "937a79741f5c5b80",
+  "InOrder": "0a991cc5f8426d20",
+  "InducedFID": "f4de7e8f1d9df070",
+  "InfiniteCanvas": "4b84f6577187de1d",
+  "InflateType": "bdfe3eb3128764ff",
+  "InkBloom": "0cd36cc3f03703d6",
+  "Inscription": "923da0ffaacffcd2",
+  "IsoWorld": "d37e7efbf0d07818",
+  "IsometricAssembly": "f1bd2ba6828064c2",
+  "KSpaceAnatomy": "505da0a1b61b1ef0",
+  "KSpaceReal": "97df1f31a6a08172",
+  "KSpaceToImage": "dccdf5245a453f0c",
+  "KaleidoMandala": "6242f692ce9eb727",
+  "KineticManifesto": "062b98214d302d90",
+  "KnowledgeGraph": "d8f6d09c78ef5c6d",
+  "LarmorPrecession": "67dc727cda95c9ab",
+  "LastLeg": "681742dee23b2c01",
+  "LightTrails": "1096c8ed5c179f5c",
+  "LiquidChrome": "0870df0a6c724258",
+  "LiquidFill": "d1381d8e485eca28",
+  "LiquidGlass": "99ef561ae63a8a8d",
+  "LiquidMetal": "727504b4b462e57e",
+  "LiquidMorph": "f15002f110db1d6a",
+  "LowPolyForm": "334f6ccbe0f47249",
+  "MRIPipeline": "ba3f17c30a66e373",
+  "MadeOf": "a0e92c9478d844dc",
+  "MagazineSpread": "47102b1ad6043e45",
+  "MagnetizationTip": "113771f5bbe722f7",
+  "MapPlate": "da9b9d08decef18d",
+  "MapRoutes": "b47f45acaf511ccc",
+  "MaterialHero": "4d6fa9cce00cae2d",
+  "MetaballMerge": "d479087d78924725",
+  "MoleculeBallStick": "2c22c0aff141fa73",
+  "MorphForms": "33512bbbabbb2073",
+  "MuseumLabel": "184db5afa242e56c",
+  "NearTheLine": "9069b3eedaabf6e7",
+  "NeonGrid": "c18321ffa685bee4",
+  "NeonTickerWall": "6f5bc8cc6cb22aa0",
+  "NeuralField": "9de8f7c8849d1446",
+  "OdometerRoll": "0ab0037b501cac52",
+  "OpenQuestions": "056ceef1035f1f20",
+  "OverlapSeparation": "a8100a4995efefb5",
+  "PageWrite": "ae938d2a17b4bbea",
+  "PaperCutout": "6bb90814b25f7e44",
+  "PaperSlot": "9cd4b1653c041961",
+  "ParticleForm": "5db3c364bfd6c296",
+  "PhaseEncodeStep": "2e53085f3cc1cac2",
+  "PhotoPlate": "b3bfe67971e153fc",
+  "PhysicsStack": "45e4dc28f0fdff56",
+  "PixelBuild": "25e0e74200d01238",
+  "PlanPalimpsest": "aab0c25818509982",
+  "PlaneStack": "3eb6f80cb4d0d460",
+  "PlatformSurfaces": "599a0314871c62f0",
+  "PointerTour": "2423d53df1c22f65",
+  "PortRail": "f6679342d095bc8b",
+  "PositioningMatrix": "d7c73ed895a53870",
+  "ProfileGrowth": "be91e56cd23b4fbb",
+  "PulledThread": "d15291c3c8adec17",
+  "QuadSplit": "8bd40c789478bbb5",
+  "RackFocus": "cf828c79ec8c7923",
+  "RadialBurst": "9f64b95a23871251",
+  "RainGlass": "f845f2042e4794c2",
+  "RansomZine": "9edaea88153cb6cc",
+  "RealVersus": "ba4cb21450567b63",
+  "RestsOn": "5afdc26176276d4e",
+  "RidgeField": "e1541cda62788fe3",
+  "RisoPrint": "755d730e1a0465c8",
+  "SameStuffChanged": "feb7209f273c929a",
+  "ScanReconstruct": "0db9781eef89da7c",
+  "ScreenBubble": "2935dd3fdd0c2cd0",
+  "SeamBetween": "1febcf6c406f338d",
+  "SectionRoute": "e16d9a20e3c892d6",
+  "SharedBlindspot": "955687a2aec502f7",
+  "ShorteningHold": "092792f487dfbe92",
+  "SourceDeal": "1c180af83fe15012",
+  "SpatialSlides": "827e277834dcfc72",
+  "SpectrumPulse": "bef4139279393237",
+  "SpeedLimit": "6ca95d8b61f60f2c",
+  "SpinningProton": "71d73474813162c5",
+  "SpinsAlign": "d4d11993cd3b0a5d",
+  "SplitFlap": "6bf5d9422615c4f4",
+  "SpotlightStage": "f27c0d1e3e3cd3b7",
+  "StarfieldWarp": "4c0761f0741a09a5",
+  "StateSheet": "f298df26c4c67883",
+  "StatedBy": "ee2808a8875deccb",
+  "StrataColumn": "ed2594b91858d396",
+  "SurfaceCarousel": "9ed44231ee84854d",
+  "SwissEditorial": "41f8f93c0c9c0657",
+  "TallyLedger": "dbfbe66defddf35a",
+  "TaskFold": "517c9dab7e047c3f",
+  "TechnicalPlate": "8b3fec7f78c1f0e2",
+  "TemporalAccelerate": "f9ab94510fb921d3",
+  "TensionScale": "b15a44f6d956f85d",
+  "TermBars": "1f3faee796a61fea",
+  "TermCounter": "04a564c4c44c085c",
+  "TermDiff": "81e23d4e15b50b72",
+  "TermGitLog": "24effafc2f060adb",
+  "TermLog": "fed894dca211e0e1",
+  "TermSpace": "0eed890b7d82735c",
+  "TermTable": "ff49f747a3cb2dde",
+  "TermThink": "69f84dacb822b207",
+  "TermTree": "43315f176cf24b10",
+  "TerrainFly": "60819b74089f38d3",
+  "TimelineTravel": "4fca7c039c921c1f",
+  "UndersampledKspace": "ee98a24c1bdb085d",
+  "VariableTypeMorph": "43baf1e4831bbb37",
+  "VelocitySnap": "debfdefe1acbcd33",
+  "VersusSplit": "4779287d205bb78e",
+  "ViewSwitch": "1d13d164440bcfcf",
+  "VoiceSignal": "6b52d4cb4d68ff0c",
+  "VoxelBuild": "585a70f2a00e7c74",
+  "WireGlobe": "9e4b7e2e98269adf",
+  "WordTunnel": "c78c4a5854a88b8c",
+  "WorksThrough": "f77dd19cb4e3a66c",
+  "DeviceDemo": "2aa000dd3b5ed1ff",
+  "DeviceHero": "14b39727af65f7d6",
+  "ObjectStage": "ffd1cf1cee1d3c3f",
+  "ObjectCompare": "ddb09946c7fd0f84",
+  "ObjectPath": "b71967759c497e90",
+  "ObjectTurntable": "71cb8b14da295de8",
+  "KSpaceToPicture": "922da8590777b01c",
+  "ExtractionFlow": "6d663fd3a3d48c44",
+  "PourSync": "b37a114f15796584",
+  "RangeSpheres": "28694853b1fcc111",
+  "LightShellOrbit": "0664c555f4fbbe8f",
+  "OrbitClockGain": "a9ebe12c4e544153",
+  "ReplyWindow": "407d2fe9bb3f0792",
+  "WeightedWheel": "1df271a5480a96c8",
+  "ForkingAnswers": "bd8c601d48ddba8d",
+  "HeadlineReveal": "ff8346ddb4a560a9",
+  "WordRoll": "fd41d83685c70552",
+  "TypeOnPath": "a5f3ffd00deb9d74",
+  "CroppedType": "92db1c6fa65c78fe",
+  "EquationMorph": "6c1f7a63b66c08f2",
+  "GrowingFigure": "bf05b7f4d561a6ac",
+  "FunctionPlot": "532b41855239e12d",
+  "GlobeFocus": "b4e0a6541e0e72f6",
+  "FlightArcs": "6065ffbe527f8fe6",
+  "FlowSankey": "00e4a92fd365fd9d",
+  "FlowCounter": "6e64eb2a549103af",
+  "RankRace": "46c094440f9c25e2",
+  "LitMedium": "8d1acb1efb1a12ff",
+  "LandscapeWell": "9d850d482ccb0e6e",
+  "MagicMoveType": "fb07ca8b513b53f5",
+  "AuroraCurtain": "9f453c235028ae83",
+  "LightShafts": "b1c297c9c4f87f65",
+  "NebulaField": "41f0a7641550cf13",
+  "Rearrange": "2c505029e261c310",
+  "WordDust": "4551d3ba2d69ccbd",
+  "ColdOpen": "4d32acf7624d2038",
+  "Callback": "060b310a5ac653dc",
+  "LivingMap": "6cfce7b6622e5277",
+  "PhotoToDiagram": "5e06b739673b9939",
+  "FilmScreen": "d114c8dc6ffa4239",
+  "ChapterCard": "aeccee653f887b3d",
+  "ProductPage": "a3b6c8c4f008483f"
+ },
+ "failed": {
+  "StatedBy": "ProtocolError: Protocol error (Runtime.callFunctionOn): Target closed. https://www.remotion.dev/docs/target-closed",
+  "SwissEditorial": "TimeoutError: Timed out after 25000 ms while trying to connect to the browser! Chrome logged the following:",
+  "TermBars": "TimeoutError: Timed out after 25000 ms while trying to connect to the browser! Chrome logged the following:",
+  "TermGitLog": "Error: Timed out after 90000ms while setting up the headless browser."
+ },
+ "universe": 227,
+ "inkRefused": {
+  "GlitchDatamosh": "display word 'SIGNAL' is #ffffff \u2014 1.14:1 on paper; the frame is empty (render read)",
+  "HoloFoil": "subtitle is #fff \u2014 1.01:1 on paper",
+  "StarfieldWarp": "6607 pure-white streak pixels at 1.10:1 on the light key",
+  "EmberFlame": "'BUILT WITH FIRE' at 2.35:1, under ACCENT_CONTRAST_MIN",
+  "FocalIsolation": "receded card labels 1.07:1 on their own card, by design (the sub-headline and the #060910 vignette were repaired 2026-09-21) \u2014 render read",
+  "CodeRain": "title+glow fall from 19.2:1 to 6.1:1 and the dark glow halo becomes a brown smudge on cream",
+  "KnowledgeGraph": "hub label was hardcoded near-white (17.41:1 native, 1.07:1 on the light key, render read); repaired 2026-09-21 and awaiting a re-measure by this sweep"
+ },
+ "thresholds": {
+  "MOVED_MIN": 0.6,
+  "MOVED_DY": 0.1
+ }
+}

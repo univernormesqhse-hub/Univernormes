@@ -1,0 +1,35 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.out/
+tests/fixtures/deck.*
+tests/fixtures/images/
+
+# the 3D stage's own toolchain (assets/html/stage3d/package.json; `npm ci` there)
+assets/html/stage3d/node_modules/
+
+# per-project render caches (generated; never commit)
+.assets/
+.clips/
+
+# the energy sweep DRAWS its stand-in photograph (register_energy.ensure_fixture) rather than
+# committing one — a repo-resident fake photo eventually gets mistaken for content
+remotion/public/
+
+# cjk_type_qa / text_safe probe renders
+remotion/.cjk_type_probe*
+remotion/.probe.png*
+remotion/.render.lock
+# tests/_tsprobe.py's scratch TypeScript (removed after each probe; left behind only by a killed run)
+remotion/tsprobe_*
+tests/_promo_ledger_test.json
+
+# local tool state and the root-level Remotion render cache (generated; 193 MB measured 2026-11-16)
+/.claude/
+/.remotion/
+
+# the Mac's own pointers, extracted per machine by scripts/macos_cursors.py (Apple's artwork: never committed)
+assets/html/examples/uikit_site/cursors/
+# the Mac's own app icons and default wallpaper, extracted at film time by scripts/macos_icons.py into <dir>/macos/
+# (Apple's artwork: never committed or shipped)
+macos/

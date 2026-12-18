@@ -1,0 +1,1865 @@
+{
+  "_regenerate": "python3 scripts/register_energy.py",
+  "_source": {
+    "AcceptanceStamp": "e2c64319e93db69b",
+    "Aliasing": "b712f016b8fc5ec4",
+    "AnalogTape": "afaad312e1b86b07",
+    "AnswerStream": "8eba27b75bb2b0af",
+    "AntiDesignChaos": "3214a04260d9f637",
+    "AsciiField": "9088e54c61f44a58",
+    "AtomOrbital": "d7aaa3dc6edc90b2",
+    "AuroraFlow": "bf56bcecff1f80c7",
+    "AverageHides": "1001d98cfef65d3c",
+    "BeforeAfterSlider": "76405a96c7db17c2",
+    "BentoReveal": "1cd4dee91d17e7ef",
+    "BlockAssembly": "2b2d16c95a44d8ff",
+    "BlueprintGrid": "e7f95656085eeb39",
+    "BokehPull": "39c4fac06452d9a0",
+    "BreaksWhenAsked": "a77a978d7bdad455",
+    "BrutalistType": "b491a868254943bf",
+    "CardFlip3D": "46a722c3d4055ebb",
+    "CardStack3D": "89c3805d8fdefb51",
+    "CarryOver": "439d29445729b804",
+    "CartoonPop": "b9803bdda236a62f",
+    "ChartLive": "f7ec838c1fd37866",
+    "ChartRace": "b8f1bfb652ae2300",
+    "ChatThread": "a6bc549d13ff49fe",
+    "CinematicTitle": "ae5950baf16bf354",
+    "CircuitTrace": "b475673b710066f6",
+    "ClayStack": "86ca9bfbae5af00b",
+    "ClothWave": "a0a8c215cf242551",
+    "CodeCompose": "6e6660fccf207609",
+    "CodeRain": "6dae135adb7a1056",
+    "CollaborativeCursors": "8a22ead7893f97cc",
+    "ComicPanels": "c42ff0918ec5c2b5",
+    "CommandSummon": "e62adf3e441dbbda",
+    "CompanionCard": "f99a91286d2154b5",
+    "CompressedSensingEq": "1d2aee9e52c4927d",
+    "ConveyorBelt": "b77523de92c03521",
+    "CraneUp": "bb01abb162a89858",
+    "CrashZoom": "8fe3fe9a9406b5e9",
+    "CubeRotate": "67f9fa76bd923918",
+    "CursorStory": "069fb92c41ad329a",
+    "DNAHelix": "40a3872bbcbd2e85",
+    "DataMonolith": "6f34445d57d579a6",
+    "DataOrrery": "e028f0b876b9e14b",
+    "DiffusionDenoise": "5b66c477cd61b04a",
+    "DollyZoom": "055509507a3d2474",
+    "EdCompare": "abf48d7c23f28338",
+    "EdStat": "91cbffd5c90c2c4a",
+    "EdTimeline": "4247b970d90e5841",
+    "ElasticType": "790c221b76456bb8",
+    "EmberFlame": "b3fc18c993dd27f2",
+    "Escalation": "75eedda13421ec0e",
+    "ExplodedSchematic": "62735150c371016b",
+    "FallbackPath": "ec8f11947445fd81",
+    "FlowField": "a87b38bb7a810d76",
+    "FocalIsolation": "aeba7e53c2f3d035",
+    "FractalTree": "6cba019925db229d",
+    "FractureIn": "091825e9a917ddec",
+    "FrequencyEncode": "89b928fd6c98534e",
+    "GFactorNoise": "0eef6bda4a861033",
+    "GameOfLife": "01244bfd88463987",
+    "GaugeCluster": "f2f48a80b1a69964",
+    "GazetteerEntry": "77e0d32491cd275e",
+    "GearTrain": "7761384ac852889a",
+    "GlitchDatamosh": "db5849e3a03a646d",
+    "GlowPick": "41ddd75a1f23ce11",
+    "GradientTilt": "af56e96e05b8b3f2",
+    "GrantedTree": "f15a90637a025ea3",
+    "HalftonePop": "f6ae3dc8123e5f74",
+    "HandDrawn": "f97fcb7faf55caab",
+    "HardBarrier": "a7bc4ceb35002a60",
+    "HeldInstant": "9ddaf1ad059e1b29",
+    "HoloFoil": "2e8b29456ca51dd8",
+    "HudReticle": "454fc7cc663ea023",
+    "InOrder": "0a991cc5f8426d20",
+    "InducedFID": "f4de7e8f1d9df070",
+    "InfiniteCanvas": "4b84f6577187de1d",
+    "InflateType": "38de80d403a33cfe",
+    "InkBloom": "0cd36cc3f03703d6",
+    "Inscription": "923da0ffaacffcd2",
+    "IsoWorld": "d37e7efbf0d07818",
+    "IsometricAssembly": "33f35c0fb762cb0f",
+    "KSpaceAnatomy": "df1a8b65756cea78",
+    "KSpaceReal": "1251d66b43820667",
+    "KSpaceToImage": "dccdf5245a453f0c",
+    "KaleidoMandala": "6242f692ce9eb727",
+    "KineticManifesto": "062b98214d302d90",
+    "KnowledgeGraph": "d8f6d09c78ef5c6d",
+    "LarmorPrecession": "67dc727cda95c9ab",
+    "LastLeg": "681742dee23b2c01",
+    "LightTrails": "b6c3dabf992e5f79",
+    "LiquidChrome": "0870df0a6c724258",
+    "LiquidFill": "d1381d8e485eca28",
+    "LiquidGlass": "99ef561ae63a8a8d",
+    "LiquidMetal": "deb22169c548b260",
+    "LiquidMorph": "f15002f110db1d6a",
+    "LowPolyForm": "c371d49a1ff9326a",
+    "MRIPipeline": "bfd2c186fd0c9bd3",
+    "MadeOf": "a0e92c9478d844dc",
+    "MagazineSpread": "47102b1ad6043e45",
+    "MagnetizationTip": "113771f5bbe722f7",
+    "MapPlate": "da9b9d08decef18d",
+    "MapRoutes": "b47f45acaf511ccc",
+    "MaterialHero": "4d6fa9cce00cae2d",
+    "MetaballMerge": "d479087d78924725",
+    "MoleculeBallStick": "0dae1be425bc6340",
+    "MorphForms": "d67fc1740da51674",
+    "MuseumLabel": "184db5afa242e56c",
+    "NearTheLine": "9069b3eedaabf6e7",
+    "NeonGrid": "25781edc0dcc34b4",
+    "NeonTickerWall": "547492f641b846a3",
+    "NeuralField": "9de8f7c8849d1446",
+    "OdometerRoll": "0ab0037b501cac52",
+    "OpenQuestions": "056ceef1035f1f20",
+    "OverlapSeparation": "a8100a4995efefb5",
+    "PageWrite": "ae938d2a17b4bbea",
+    "PaperCutout": "1e8692c68384e626",
+    "PaperSlot": "9d77fdab27bf76b8",
+    "ParticleForm": "5db3c364bfd6c296",
+    "PhaseEncodeStep": "2e53085f3cc1cac2",
+    "PhotoPlate": "b3bfe67971e153fc",
+    "PhysicsStack": "45e4dc28f0fdff56",
+    "PixelBuild": "1cb0a6a78c1d01b5",
+    "PlanPalimpsest": "aab0c25818509982",
+    "PlaneStack": "3dc2c70d7fd58558",
+    "PlatformSurfaces": "cba7894ff71938c7",
+    "PointerTour": "2423d53df1c22f65",
+    "PortRail": "f6679342d095bc8b",
+    "PositioningMatrix": "d7c73ed895a53870",
+    "ProfileGrowth": "be91e56cd23b4fbb",
+    "PulledThread": "d15291c3c8adec17",
+    "QuadSplit": "8bd40c789478bbb5",
+    "RackFocus": "cf828c79ec8c7923",
+    "RadialBurst": "8bae55943b7b4017",
+    "RainGlass": "5df59d3276f75c8b",
+    "RansomZine": "9edaea88153cb6cc",
+    "RealVersus": "00d979905d0faef9",
+    "RestsOn": "5afdc26176276d4e",
+    "RidgeField": "5ad202dc10fc4bc3",
+    "RisoPrint": "72c07f7f4926994d",
+    "SameStuffChanged": "feb7209f273c929a",
+    "ScanReconstruct": "0db9781eef89da7c",
+    "ScreenBubble": "2935dd3fdd0c2cd0",
+    "SeamBetween": "1febcf6c406f338d",
+    "SectionRoute": "e16d9a20e3c892d6",
+    "SharedBlindspot": "955687a2aec502f7",
+    "ShorteningHold": "092792f487dfbe92",
+    "SourceDeal": "1c180af83fe15012",
+    "SpatialSlides": "827e277834dcfc72",
+    "SpectrumPulse": "8094b06d2a6551eb",
+    "SpeedLimit": "6ca95d8b61f60f2c",
+    "SpinningProton": "71d73474813162c5",
+    "SpinsAlign": "d4d11993cd3b0a5d",
+    "SplitFlap": "6bf5d9422615c4f4",
+    "SpotlightStage": "447a42a855cb4abd",
+    "StarfieldWarp": "59eec4d3133d8201",
+    "StateSheet": "f298df26c4c67883",
+    "StatedBy": "ee2808a8875deccb",
+    "StrataColumn": "ed2594b91858d396",
+    "SurfaceCarousel": "9ed44231ee84854d",
+    "SwissEditorial": "41f8f93c0c9c0657",
+    "TallyLedger": "dbfbe66defddf35a",
+    "TaskFold": "517c9dab7e047c3f",
+    "TechnicalPlate": "8b3fec7f78c1f0e2",
+    "TemporalAccelerate": "f9ab94510fb921d3",
+    "TensionScale": "b15a44f6d956f85d",
+    "TermBars": "85ec07327e30657d",
+    "TermCounter": "726b59b2495b7c07",
+    "TermDiff": "759c512796ff8652",
+    "TermGitLog": "81fb87b95c350e14",
+    "TermLog": "20220897c6a21b64",
+    "TermSpace": "0eed890b7d82735c",
+    "TermTable": "fe4765f0e238d34b",
+    "TermThink": "d8eaa7aa55cde2ef",
+    "TermTree": "f6cb0fc2110efe91",
+    "TerrainFly": "4eb976d5b62c5f7d",
+    "TimelineTravel": "4fca7c039c921c1f",
+    "UndersampledKspace": "ee98a24c1bdb085d",
+    "VariableTypeMorph": "5b514f103cb03ce8",
+    "VelocitySnap": "debfdefe1acbcd33",
+    "VersusSplit": "2a1f629717ecc184",
+    "ViewSwitch": "1d13d164440bcfcf",
+    "VoiceSignal": "6b52d4cb4d68ff0c",
+    "VoxelBuild": "585a70f2a00e7c74",
+    "WireGlobe": "9e4b7e2e98269adf",
+    "WordTunnel": "7397156c2ac92d27",
+    "WorksThrough": "f77dd19cb4e3a66c",
+    "DeviceDemo": "f16c494d77f592e4",
+    "DeviceHero": "945e3475e86a9340",
+    "ObjectCompare": "ddb09946c7fd0f84",
+    "ObjectPath": "b71967759c497e90",
+    "ObjectStage": "ffd1cf1cee1d3c3f",
+    "ObjectTurntable": "71cb8b14da295de8",
+    "KSpaceToPicture": "922da8590777b01c",
+    "ExtractionFlow": "b8057b0ee829f268",
+    "PourSync": "c10bb2e59c9fc0a1",
+    "RangeSpheres": "28694853b1fcc111",
+    "LightShellOrbit": "0664c555f4fbbe8f",
+    "OrbitClockGain": "a9ebe12c4e544153",
+    "ReplyWindow": "407d2fe9bb3f0792",
+    "WeightedWheel": "1df271a5480a96c8",
+    "ForkingAnswers": "bd8c601d48ddba8d",
+    "CroppedType": "92db1c6fa65c78fe",
+    "HeadlineReveal": "ff8346ddb4a560a9",
+    "TypeOnPath": "a5f3ffd00deb9d74",
+    "WordRoll": "fd41d83685c70552",
+    "EquationMorph": "6c1f7a63b66c08f2",
+    "FunctionPlot": "532b41855239e12d",
+    "GrowingFigure": "bf05b7f4d561a6ac",
+    "FlightArcs": "6065ffbe527f8fe6",
+    "FlowCounter": "6e64eb2a549103af",
+    "FlowSankey": "00e4a92fd365fd9d",
+    "GlobeFocus": "b4e0a6541e0e72f6",
+    "RankRace": "46c094440f9c25e2",
+    "LitMedium": "8d1acb1efb1a12ff",
+    "LandscapeWell": "9d850d482ccb0e6e",
+    "MagicMoveType": "fb07ca8b513b53f5",
+    "AuroraCurtain": "4606b4cbf655b772",
+    "LightShafts": "2feccf8087fdb629",
+    "NebulaField": "2cdd9305cf0cfcf1",
+    "Callback": "060b310a5ac653dc",
+    "ColdOpen": "4d32acf7624d2038",
+    "LivingMap": "6cfce7b6622e5277",
+    "Rearrange": "2c505029e261c310",
+    "WordDust": "4551d3ba2d69ccbd",
+    "PhotoToDiagram": "5e06b739673b9939",
+    "FilmScreen": "d114c8dc6ffa4239",
+    "ChapterCard": "aeccee653f887b3d",
+    "ProductPage": "a3b6c8c4f008483f"
+  },
+  "_fed": {
+    "MuseumLabel": "2f949a3c78",
+    "PageWrite": "7f31008a29",
+    "PhotoPlate": "2f949a3c78",
+    "RealVersus": "8be71ca530",
+    "ScanReconstruct": "2f949a3c78",
+    "StateSheet": "ac4a7dea92",
+    "PhotoToDiagram": "0d8858144a",
+    "DiffusionDenoise": "2f949a3c78",
+    "ForkingAnswers": "e516991f97",
+    "KSpaceAnatomy": "2efbbac650",
+    "KSpaceReal": "2f949a3c78",
+    "KSpaceToImage": "2f949a3c78",
+    "ProductPage": "2f949a3c78"
+  },
+  "_basis": "each register rendered as VIDEO at its own DURATION, 16:9, under dna=product — the themed path, because every delivered film has a design system and the un-themed fallback is a mode none of them use",
+  "_dna": "product",
+  "_fixture": {
+    "registers": [
+      "DiffusionDenoise",
+      "ForkingAnswers",
+      "KSpaceAnatomy",
+      "KSpaceReal",
+      "KSpaceToImage",
+      "MuseumLabel",
+      "PageWrite",
+      "PhotoPlate",
+      "PhotoToDiagram",
+      "ProductPage",
+      "RealVersus",
+      "ScanReconstruct",
+      "StateSheet"
+    ],
+    "why": "these refuse to draw without a real artefact (runtime/evidence.ts); measured with a deterministic stand-in so the row describes the register rather than an empty box"
+  },
+  "_floors": {
+    "motion_p75": 0.0037,
+    "ink_median": 0.022,
+    "luma_range": 0.006
+  },
+  "_failed": [],
+  "_universe": 227,
+  "registers": {
+    "AcceptanceStamp": {
+      "motion_p75": 0.0008,
+      "ink_median": 0.02,
+      "luma_range": 0.013,
+      "seconds": 5.5,
+      "footprint": 0.239
+    },
+    "Aliasing": {
+      "motion_p75": 0.0005,
+      "ink_median": 0.048,
+      "luma_range": 0.017,
+      "seconds": 5.5,
+      "footprint": 0.282
+    },
+    "AnalogTape": {
+      "motion_p75": 0.0115,
+      "ink_median": 0.056,
+      "luma_range": 0.038,
+      "seconds": 5.3,
+      "footprint": 0.694
+    },
+    "AnswerStream": {
+      "motion_p75": 0.0013,
+      "ink_median": 0.081,
+      "luma_range": 0.028,
+      "seconds": 5.5,
+      "footprint": 0.38
+    },
+    "AntiDesignChaos": {
+      "motion_p75": 0.0055,
+      "ink_median": 0.101,
+      "luma_range": 0.079,
+      "seconds": 5.0,
+      "footprint": 0.64
+    },
+    "AsciiField": {
+      "motion_p75": 0.011,
+      "ink_median": 0.084,
+      "luma_range": 0.03,
+      "seconds": 5.0,
+      "footprint": 0.052
+    },
+    "AtomOrbital": {
+      "motion_p75": 0.0013,
+      "ink_median": 0.029,
+      "luma_range": 0.013,
+      "seconds": 5.2,
+      "footprint": 0.159
+    },
+    "AuroraCurtain": {
+      "motion_p75": 0.0011,
+      "ink_median": 0.047,
+      "luma_range": 0.029,
+      "seconds": 6.0,
+      "footprint": 0.685
+    },
+    "AuroraFlow": {
+      "motion_p75": 0.0052,
+      "ink_median": 0.038,
+      "luma_range": 0.018,
+      "seconds": 5.0,
+      "footprint": 1.0
+    },
+    "AverageHides": {
+      "motion_p75": 0.0001,
+      "ink_median": 0.015,
+      "luma_range": 0.01,
+      "seconds": 6.5,
+      "footprint": 0.571
+    },
+    "BeforeAfterSlider": {
+      "motion_p75": 0.0041,
+      "ink_median": 0.039,
+      "luma_range": 0.001,
+      "seconds": 5.0,
+      "footprint": 0.479
+    },
+    "BentoReveal": {
+      "motion_p75": 0.0008,
+      "ink_median": 0.041,
+      "luma_range": 0.064,
+      "seconds": 5.0,
+      "footprint": 0.432
+    },
+    "BlockAssembly": {
+      "motion_p75": 0.0013,
+      "ink_median": 0.056,
+      "luma_range": 0.02,
+      "seconds": 5.5,
+      "footprint": 0.29
+    },
+    "BlueprintGrid": {
+      "motion_p75": 0.0002,
+      "ink_median": 0.036,
+      "luma_range": 0.007,
+      "seconds": 5.5,
+      "footprint": 0.833
+    },
+    "BokehPull": {
+      "motion_p75": 0.0014,
+      "ink_median": 0.013,
+      "luma_range": 0.011,
+      "seconds": 5.3,
+      "footprint": 0.098
+    },
+    "BreaksWhenAsked": {
+      "motion_p75": 0.0095,
+      "ink_median": 0.033,
+      "luma_range": 0.02,
+      "seconds": 7.0,
+      "footprint": 0.375
+    },
+    "BrutalistType": {
+      "motion_p75": 0.0038,
+      "ink_median": 0.104,
+      "luma_range": 0.055,
+      "seconds": 5.2,
+      "footprint": 0.638
+    },
+    "Callback": {
+      "motion_p75": 0.0022,
+      "ink_median": 0.036,
+      "luma_range": 0.038,
+      "seconds": 6.0,
+      "footprint": 0.543
+    },
+    "CardFlip3D": {
+      "motion_p75": 0.0038,
+      "ink_median": 0.036,
+      "luma_range": 0.111,
+      "seconds": 5.0,
+      "footprint": 0.444
+    },
+    "CardStack3D": {
+      "motion_p75": 0.003,
+      "ink_median": 0.011,
+      "luma_range": 0.055,
+      "seconds": 5.2,
+      "footprint": 0.657
+    },
+    "CarryOver": {
+      "motion_p75": 0.0006,
+      "ink_median": 0.052,
+      "luma_range": 0.011,
+      "seconds": 5.5,
+      "footprint": 0.461
+    },
+    "CartoonPop": {
+      "motion_p75": 0.0097,
+      "ink_median": 0.075,
+      "luma_range": 0.056,
+      "seconds": 5.2,
+      "footprint": 0.907
+    },
+    "ChapterCard": {
+      "motion_p75": 0.0024,
+      "ink_median": 0.044,
+      "luma_range": 0.017,
+      "seconds": 3.0,
+      "footprint": 0.424
+    },
+    "ChartLive": {
+      "motion_p75": 0.0047,
+      "ink_median": 0.035,
+      "luma_range": 0.019,
+      "seconds": 5.0,
+      "footprint": 0.428
+    },
+    "ChartRace": {
+      "motion_p75": 0.0042,
+      "ink_median": 0.076,
+      "luma_range": 0.122,
+      "seconds": 5.2,
+      "footprint": 0.507
+    },
+    "ChatThread": {
+      "motion_p75": 0.0015,
+      "ink_median": 0.039,
+      "luma_range": 0.046,
+      "seconds": 5.5,
+      "footprint": 0.434
+    },
+    "CinematicTitle": {
+      "motion_p75": 0.0049,
+      "ink_median": 0.041,
+      "luma_range": 0.044,
+      "seconds": 5.7,
+      "footprint": 0.201
+    },
+    "CircuitTrace": {
+      "motion_p75": 0.0006,
+      "ink_median": 0.038,
+      "luma_range": 0.012,
+      "seconds": 5.2,
+      "footprint": 0.434
+    },
+    "ClayStack": {
+      "motion_p75": 0.0057,
+      "ink_median": 0.018,
+      "luma_range": 0.024,
+      "seconds": 5.3,
+      "footprint": 0.155
+    },
+    "ClothWave": {
+      "motion_p75": 0.0093,
+      "ink_median": 0.031,
+      "luma_range": 0.211,
+      "seconds": 5.2,
+      "footprint": 0.586
+    },
+    "CodeCompose": {
+      "motion_p75": 0.0004,
+      "ink_median": 0.043,
+      "luma_range": 0.011,
+      "seconds": 5.5,
+      "footprint": 0.26
+    },
+    "CodeRain": {
+      "motion_p75": 0.0055,
+      "ink_median": 0.107,
+      "luma_range": 0.015,
+      "seconds": 5.0,
+      "footprint": 0.99
+    },
+    "ColdOpen": {
+      "motion_p75": 0.0013,
+      "ink_median": 0.017,
+      "luma_range": 0.157,
+      "seconds": 4.0,
+      "footprint": 0.048
+    },
+    "CollaborativeCursors": {
+      "motion_p75": 0.0052,
+      "ink_median": 0.046,
+      "luma_range": 0.024,
+      "seconds": 6.0,
+      "footprint": 0.444
+    },
+    "ComicPanels": {
+      "motion_p75": 0.0057,
+      "ink_median": 0.098,
+      "luma_range": 0.229,
+      "seconds": 5.2,
+      "footprint": 0.712
+    },
+    "CommandSummon": {
+      "motion_p75": 0.0007,
+      "ink_median": 0.021,
+      "luma_range": 0.006,
+      "seconds": 5.5,
+      "footprint": 0.24
+    },
+    "CompanionCard": {
+      "motion_p75": 0.0001,
+      "ink_median": 0.009,
+      "luma_range": 0.006,
+      "seconds": 6.2,
+      "footprint": 0.07
+    },
+    "CompressedSensingEq": {
+      "motion_p75": 0.0002,
+      "ink_median": 0.033,
+      "luma_range": 0.008,
+      "seconds": 6.0,
+      "footprint": 0.456
+    },
+    "ConveyorBelt": {
+      "motion_p75": 0.0082,
+      "ink_median": 0.029,
+      "luma_range": 0.003,
+      "seconds": 5.2,
+      "footprint": 0.623
+    },
+    "CraneUp": {
+      "motion_p75": 0.0005,
+      "ink_median": 0.018,
+      "luma_range": 0.011,
+      "seconds": 6.5,
+      "footprint": 0.376
+    },
+    "CrashZoom": {
+      "motion_p75": 0.0085,
+      "ink_median": 0.055,
+      "luma_range": 0.14,
+      "seconds": 4.7,
+      "footprint": 0.386
+    },
+    "CroppedType": {
+      "motion_p75": 0.0106,
+      "ink_median": 0.13,
+      "luma_range": 0.051,
+      "seconds": 5.5,
+      "footprint": 0.523
+    },
+    "CubeRotate": {
+      "motion_p75": 0.0045,
+      "ink_median": 0.014,
+      "luma_range": 0.007,
+      "seconds": 5.5,
+      "footprint": 0.042
+    },
+    "CursorStory": {
+      "motion_p75": 0.0002,
+      "ink_median": 0.03,
+      "luma_range": 0.012,
+      "seconds": 4.5,
+      "footprint": 0.239
+    },
+    "DNAHelix": {
+      "motion_p75": 0.0035,
+      "ink_median": 0.047,
+      "luma_range": 0.02,
+      "seconds": 5.3,
+      "footprint": 0.223
+    },
+    "DataMonolith": {
+      "motion_p75": 0.0027,
+      "ink_median": 0.035,
+      "luma_range": 0.065,
+      "seconds": 5.3,
+      "footprint": 0.458
+    },
+    "DataOrrery": {
+      "motion_p75": 0.0014,
+      "ink_median": 0.027,
+      "luma_range": 0.007,
+      "seconds": 5.7,
+      "footprint": 0.14
+    },
+    "DeviceDemo": {
+      "motion_p75": 0.0,
+      "ink_median": 0.03,
+      "luma_range": 0.0,
+      "seconds": 6.0,
+      "footprint": 0.164
+    },
+    "DeviceHero": {
+      "motion_p75": 0.0,
+      "ink_median": 0.07,
+      "luma_range": 0.056,
+      "seconds": 5.0,
+      "footprint": 0.404
+    },
+    "DiffusionDenoise": {
+      "motion_p75": 0.0021,
+      "ink_median": 0.054,
+      "luma_range": 0.079,
+      "seconds": 5.5,
+      "footprint": 0.19
+    },
+    "DollyZoom": {
+      "motion_p75": 0.0041,
+      "ink_median": 0.038,
+      "luma_range": 0.003,
+      "seconds": 5.8,
+      "footprint": 0.536
+    },
+    "EdCompare": {
+      "motion_p75": 0.0005,
+      "ink_median": 0.049,
+      "luma_range": 0.007,
+      "seconds": 5.3,
+      "footprint": 0.272
+    },
+    "EdStat": {
+      "motion_p75": 0.0001,
+      "ink_median": 0.018,
+      "luma_range": 0.017,
+      "seconds": 5.2,
+      "footprint": 0.064
+    },
+    "EdTimeline": {
+      "motion_p75": 0.0001,
+      "ink_median": 0.011,
+      "luma_range": 0.003,
+      "seconds": 5.5,
+      "footprint": 0.055
+    },
+    "ElasticType": {
+      "motion_p75": 0.0032,
+      "ink_median": 0.025,
+      "luma_range": 0.016,
+      "seconds": 4.8,
+      "footprint": 0.217
+    },
+    "EmberFlame": {
+      "motion_p75": 0.0028,
+      "ink_median": 0.035,
+      "luma_range": 0.011,
+      "seconds": 5.2,
+      "footprint": 0.171
+    },
+    "EquationMorph": {
+      "motion_p75": 0.0008,
+      "ink_median": 0.045,
+      "luma_range": 0.006,
+      "seconds": 11.0,
+      "footprint": 0.351
+    },
+    "Escalation": {
+      "motion_p75": 0.0,
+      "ink_median": 0.011,
+      "luma_range": 0.003,
+      "seconds": 5.5,
+      "footprint": 0.409
+    },
+    "ExplodedSchematic": {
+      "motion_p75": 0.0008,
+      "ink_median": 0.031,
+      "luma_range": 0.008,
+      "seconds": 5.0,
+      "footprint": 0.494
+    },
+    "ExtractionFlow": {
+      "motion_p75": 0.0005,
+      "ink_median": 0.041,
+      "luma_range": 0.004,
+      "seconds": 10.0,
+      "footprint": 0.356
+    },
+    "FallbackPath": {
+      "motion_p75": 0.0001,
+      "ink_median": 0.019,
+      "luma_range": 0.006,
+      "seconds": 6.3,
+      "footprint": 0.262
+    },
+    "FilmScreen": {
+      "motion_p75": 0.0,
+      "ink_median": 0.018,
+      "luma_range": 0.0,
+      "seconds": 6.0,
+      "footprint": 0.075
+    },
+    "FlightArcs": {
+      "motion_p75": 0.0001,
+      "ink_median": 0.04,
+      "luma_range": 0.004,
+      "seconds": 7.0,
+      "footprint": 0.262
+    },
+    "FlowCounter": {
+      "motion_p75": 0.0171,
+      "ink_median": 0.029,
+      "luma_range": 0.008,
+      "seconds": 7.0,
+      "footprint": 0.137
+    },
+    "FlowField": {
+      "motion_p75": 0.0007,
+      "ink_median": 0.242,
+      "luma_range": 0.027,
+      "seconds": 5.3,
+      "footprint": 1.0
+    },
+    "FlowSankey": {
+      "motion_p75": 0.0035,
+      "ink_median": 0.041,
+      "luma_range": 0.124,
+      "seconds": 7.0,
+      "footprint": 0.547
+    },
+    "FocalIsolation": {
+      "motion_p75": 0.0014,
+      "ink_median": 0.028,
+      "luma_range": 0.021,
+      "seconds": 4.5,
+      "footprint": 0.258
+    },
+    "ForkingAnswers": {
+      "motion_p75": 0.0017,
+      "ink_median": 0.095,
+      "luma_range": 0.077,
+      "seconds": 6.0,
+      "footprint": 0.628
+    },
+    "FractalTree": {
+      "motion_p75": 0.0019,
+      "ink_median": 0.096,
+      "luma_range": 0.078,
+      "seconds": 5.3,
+      "footprint": 0.377
+    },
+    "FractureIn": {
+      "motion_p75": 0.0253,
+      "ink_median": 0.07,
+      "luma_range": 0.157,
+      "seconds": 5.0,
+      "footprint": 0.376
+    },
+    "FrequencyEncode": {
+      "motion_p75": 0.0016,
+      "ink_median": 0.08,
+      "luma_range": 0.011,
+      "seconds": 6.0,
+      "footprint": 0.532
+    },
+    "FunctionPlot": {
+      "motion_p75": 0.0005,
+      "ink_median": 0.057,
+      "luma_range": 0.006,
+      "seconds": 8.0,
+      "footprint": 0.528
+    },
+    "GFactorNoise": {
+      "motion_p75": 0.0,
+      "ink_median": 0.04,
+      "luma_range": 0.002,
+      "seconds": 5.5,
+      "footprint": 0.374
+    },
+    "GameOfLife": {
+      "motion_p75": 0.08,
+      "ink_median": 0.222,
+      "luma_range": 0.074,
+      "seconds": 5.2,
+      "footprint": 0.938
+    },
+    "GaugeCluster": {
+      "motion_p75": 0.0006,
+      "ink_median": 0.043,
+      "luma_range": 0.012,
+      "seconds": 4.8,
+      "footprint": 0.45
+    },
+    "GazetteerEntry": {
+      "motion_p75": 0.0003,
+      "ink_median": 0.032,
+      "luma_range": 0.012,
+      "seconds": 5.0,
+      "footprint": 0.251
+    },
+    "GearTrain": {
+      "motion_p75": 0.0108,
+      "ink_median": 0.051,
+      "luma_range": 0.019,
+      "seconds": 5.2,
+      "footprint": 0.267
+    },
+    "GlitchDatamosh": {
+      "motion_p75": 0.003,
+      "ink_median": 0.04,
+      "luma_range": 0.012,
+      "seconds": 4.7,
+      "footprint": 0.152
+    },
+    "GlobeFocus": {
+      "motion_p75": 0.0027,
+      "ink_median": 0.034,
+      "luma_range": 0.028,
+      "seconds": 6.0,
+      "footprint": 0.532
+    },
+    "GlowPick": {
+      "motion_p75": 0.0026,
+      "ink_median": 0.047,
+      "luma_range": 0.009,
+      "seconds": 3.2,
+      "footprint": 0.334
+    },
+    "GradientTilt": {
+      "motion_p75": 0.0012,
+      "ink_median": 0.046,
+      "luma_range": 0.021,
+      "seconds": 5.7,
+      "footprint": 0.489
+    },
+    "GrantedTree": {
+      "motion_p75": 0.0003,
+      "ink_median": 0.029,
+      "luma_range": 0.005,
+      "seconds": 5.0,
+      "footprint": 0.182
+    },
+    "GrowingFigure": {
+      "motion_p75": 0.0008,
+      "ink_median": 0.036,
+      "luma_range": 0.01,
+      "seconds": 9.0,
+      "footprint": 0.397
+    },
+    "HalftonePop": {
+      "motion_p75": 0.0255,
+      "ink_median": 0.379,
+      "luma_range": 0.09,
+      "seconds": 5.2,
+      "footprint": 1.0
+    },
+    "HandDrawn": {
+      "motion_p75": 0.0052,
+      "ink_median": 0.045,
+      "luma_range": 0.019,
+      "seconds": 5.5,
+      "footprint": 0.258
+    },
+    "HardBarrier": {
+      "motion_p75": 0.0002,
+      "ink_median": 0.036,
+      "luma_range": 0.026,
+      "seconds": 5.0,
+      "footprint": 0.526
+    },
+    "HeadlineReveal": {
+      "motion_p75": 0.0014,
+      "ink_median": 0.066,
+      "luma_range": 0.038,
+      "seconds": 5.5,
+      "footprint": 0.281
+    },
+    "HeldInstant": {
+      "motion_p75": 0.0003,
+      "ink_median": 0.034,
+      "luma_range": 0.005,
+      "seconds": 6.5,
+      "footprint": 0.423
+    },
+    "HoloFoil": {
+      "motion_p75": 0.0035,
+      "ink_median": 0.019,
+      "luma_range": 0.074,
+      "seconds": 5.2,
+      "footprint": 0.2
+    },
+    "HudReticle": {
+      "motion_p75": 0.0009,
+      "ink_median": 0.027,
+      "luma_range": 0.006,
+      "seconds": 5.0,
+      "footprint": 0.461
+    },
+    "InOrder": {
+      "motion_p75": 0.0113,
+      "ink_median": 0.056,
+      "luma_range": 0.148,
+      "seconds": 6.0,
+      "footprint": 1.0
+    },
+    "InducedFID": {
+      "motion_p75": 0.0002,
+      "ink_median": 0.042,
+      "luma_range": 0.008,
+      "seconds": 6.0,
+      "footprint": 0.456
+    },
+    "InfiniteCanvas": {
+      "motion_p75": 0.0125,
+      "ink_median": 0.048,
+      "luma_range": 0.082,
+      "seconds": 5.5,
+      "footprint": 1.0
+    },
+    "InflateType": {
+      "motion_p75": 0.0017,
+      "ink_median": 0.027,
+      "luma_range": 0.01,
+      "seconds": 5.0,
+      "footprint": 0.111
+    },
+    "InkBloom": {
+      "motion_p75": 0.0026,
+      "ink_median": 0.042,
+      "luma_range": 0.043,
+      "seconds": 5.2,
+      "footprint": 0.351
+    },
+    "Inscription": {
+      "motion_p75": 0.001,
+      "ink_median": 0.08,
+      "luma_range": 0.05,
+      "seconds": 5.2,
+      "footprint": 0.347
+    },
+    "IsoWorld": {
+      "motion_p75": 0.0035,
+      "ink_median": 0.041,
+      "luma_range": 0.058,
+      "seconds": 5.5,
+      "footprint": 0.34
+    },
+    "IsometricAssembly": {
+      "motion_p75": 0.0016,
+      "ink_median": 0.038,
+      "luma_range": 0.005,
+      "seconds": 5.5,
+      "footprint": 0.369
+    },
+    "KSpaceAnatomy": {
+      "motion_p75": 0.0012,
+      "ink_median": 0.085,
+      "luma_range": 0.041,
+      "seconds": 5.8,
+      "footprint": 0.601
+    },
+    "KSpaceReal": {
+      "motion_p75": 0.0036,
+      "ink_median": 0.065,
+      "luma_range": 0.127,
+      "seconds": 6.0,
+      "footprint": 0.264
+    },
+    "KSpaceToImage": {
+      "motion_p75": 0.0077,
+      "ink_median": 0.051,
+      "luma_range": 0.073,
+      "seconds": 6.0,
+      "footprint": 0.166
+    },
+    "KSpaceToPicture": {
+      "motion_p75": 0.0066,
+      "ink_median": 0.085,
+      "luma_range": 0.068,
+      "seconds": 9.0,
+      "footprint": 0.416
+    },
+    "KaleidoMandala": {
+      "motion_p75": 0.005,
+      "ink_median": 0.06,
+      "luma_range": 0.036,
+      "seconds": 5.2,
+      "footprint": 0.426
+    },
+    "KineticManifesto": {
+      "motion_p75": 0.0185,
+      "ink_median": 0.031,
+      "luma_range": 0.054,
+      "seconds": 5.0,
+      "footprint": 0.134
+    },
+    "KnowledgeGraph": {
+      "motion_p75": 0.0024,
+      "ink_median": 0.03,
+      "luma_range": 0.01,
+      "seconds": 5.5,
+      "footprint": 0.266
+    },
+    "LandscapeWell": {
+      "motion_p75": 0.0005,
+      "ink_median": 0.028,
+      "luma_range": 0.004,
+      "seconds": 8.0,
+      "footprint": 0.213
+    },
+    "LarmorPrecession": {
+      "motion_p75": 0.0021,
+      "ink_median": 0.016,
+      "luma_range": 0.001,
+      "seconds": 5.5,
+      "footprint": 0.128
+    },
+    "LastLeg": {
+      "motion_p75": 0.0092,
+      "ink_median": 0.115,
+      "luma_range": 0.297,
+      "seconds": 5.0,
+      "footprint": 1.0
+    },
+    "LightShafts": {
+      "motion_p75": 0.0002,
+      "ink_median": 0.013,
+      "luma_range": 0.031,
+      "seconds": 5.5,
+      "footprint": 0.938
+    },
+    "LightShellOrbit": {
+      "motion_p75": 0.011,
+      "ink_median": 0.073,
+      "luma_range": 0.051,
+      "seconds": 5.0,
+      "footprint": 1.0
+    },
+    "LightTrails": {
+      "motion_p75": 0.0031,
+      "ink_median": 0.025,
+      "luma_range": 0.016,
+      "seconds": 5.3,
+      "footprint": 0.546
+    },
+    "LiquidChrome": {
+      "motion_p75": 0.0035,
+      "ink_median": 0.048,
+      "luma_range": 0.029,
+      "seconds": 5.2,
+      "footprint": 0.207
+    },
+    "LiquidFill": {
+      "motion_p75": 0.0029,
+      "ink_median": 0.023,
+      "luma_range": 0.067,
+      "seconds": 5.3,
+      "footprint": 0.206
+    },
+    "LiquidGlass": {
+      "motion_p75": 0.0022,
+      "ink_median": 0.056,
+      "luma_range": 0.0,
+      "seconds": 5.5,
+      "footprint": 0.418
+    },
+    "LiquidMetal": {
+      "motion_p75": 0.0072,
+      "ink_median": 0.026,
+      "luma_range": 0.067,
+      "seconds": 5.3,
+      "footprint": 0.112
+    },
+    "LiquidMorph": {
+      "motion_p75": 0.0014,
+      "ink_median": 0.02,
+      "luma_range": 0.001,
+      "seconds": 5.5,
+      "footprint": 0.182
+    },
+    "LitMedium": {
+      "motion_p75": 0.0007,
+      "ink_median": 0.07,
+      "luma_range": 0.021,
+      "seconds": 5.5,
+      "footprint": 0.154
+    },
+    "LivingMap": {
+      "motion_p75": 0.0001,
+      "ink_median": 0.037,
+      "luma_range": 0.015,
+      "seconds": 6.0,
+      "footprint": 0.343
+    },
+    "LowPolyForm": {
+      "motion_p75": 0.0136,
+      "ink_median": 0.022,
+      "luma_range": 0.438,
+      "seconds": 5.2,
+      "footprint": 0.177
+    },
+    "MRIPipeline": {
+      "motion_p75": 0.0003,
+      "ink_median": 0.041,
+      "luma_range": 0.009,
+      "seconds": 6.0,
+      "footprint": 0.483
+    },
+    "MadeOf": {
+      "motion_p75": 0.0087,
+      "ink_median": 0.067,
+      "luma_range": 0.322,
+      "seconds": 5.5,
+      "footprint": 1.0
+    },
+    "MagazineSpread": {
+      "motion_p75": 0.0016,
+      "ink_median": 0.054,
+      "luma_range": 0.107,
+      "seconds": 5.5,
+      "footprint": 0.609
+    },
+    "MagicMoveType": {
+      "motion_p75": 0.0001,
+      "ink_median": 0.04,
+      "luma_range": 0.023,
+      "seconds": 7.0,
+      "footprint": 0.2
+    },
+    "MagnetizationTip": {
+      "motion_p75": 0.0017,
+      "ink_median": 0.034,
+      "luma_range": 0.003,
+      "seconds": 6.0,
+      "footprint": 0.401
+    },
+    "MapPlate": {
+      "motion_p75": 0.0002,
+      "ink_median": 0.018,
+      "luma_range": 0.004,
+      "seconds": 5.3,
+      "footprint": 0.247
+    },
+    "MapRoutes": {
+      "motion_p75": 0.0006,
+      "ink_median": 0.027,
+      "luma_range": 0.007,
+      "seconds": 5.5,
+      "footprint": 0.271
+    },
+    "MaterialHero": {
+      "motion_p75": 0.0139,
+      "ink_median": 0.046,
+      "luma_range": 0.045,
+      "seconds": 5.0,
+      "footprint": 0.545
+    },
+    "MetaballMerge": {
+      "motion_p75": 0.0068,
+      "ink_median": 0.029,
+      "luma_range": 0.078,
+      "seconds": 5.3,
+      "footprint": 0.15
+    },
+    "MoleculeBallStick": {
+      "motion_p75": 0.0016,
+      "ink_median": 0.021,
+      "luma_range": 0.017,
+      "seconds": 5.2,
+      "footprint": 0.212
+    },
+    "MorphForms": {
+      "motion_p75": 0.0278,
+      "ink_median": 0.061,
+      "luma_range": 0.007,
+      "seconds": 5.5,
+      "footprint": 0.365
+    },
+    "MuseumLabel": {
+      "motion_p75": 0.0003,
+      "ink_median": 0.08,
+      "luma_range": 0.09,
+      "seconds": 5.5,
+      "footprint": 0.501
+    },
+    "NearTheLine": {
+      "motion_p75": 0.0003,
+      "ink_median": 0.042,
+      "luma_range": 0.021,
+      "seconds": 6.5,
+      "footprint": 0.578
+    },
+    "NebulaField": {
+      "motion_p75": 0.001,
+      "ink_median": 0.055,
+      "luma_range": 0.081,
+      "seconds": 6.0,
+      "footprint": 1.0
+    },
+    "NeonGrid": {
+      "motion_p75": 0.0001,
+      "ink_median": 0.154,
+      "luma_range": 0.022,
+      "seconds": 5.3,
+      "footprint": 0.412
+    },
+    "NeonTickerWall": {
+      "motion_p75": 0.0169,
+      "ink_median": 0.153,
+      "luma_range": 0.034,
+      "seconds": 5.2,
+      "footprint": 0.704
+    },
+    "NeuralField": {
+      "motion_p75": 0.0005,
+      "ink_median": 0.099,
+      "luma_range": 0.016,
+      "seconds": 5.2,
+      "footprint": 0.514
+    },
+    "ObjectCompare": {
+      "motion_p75": 0.0017,
+      "ink_median": 0.022,
+      "luma_range": 0.007,
+      "seconds": 5.5,
+      "footprint": 0.189
+    },
+    "ObjectPath": {
+      "motion_p75": 0.0003,
+      "ink_median": 0.014,
+      "luma_range": 0.001,
+      "seconds": 6.0,
+      "footprint": 0.152
+    },
+    "ObjectStage": {
+      "motion_p75": 0.0018,
+      "ink_median": 0.013,
+      "luma_range": 0.006,
+      "seconds": 5.5,
+      "footprint": 0.078
+    },
+    "ObjectTurntable": {
+      "motion_p75": 0.0008,
+      "ink_median": 0.015,
+      "luma_range": 0.004,
+      "seconds": 6.0,
+      "footprint": 0.072
+    },
+    "OdometerRoll": {
+      "motion_p75": 0.0022,
+      "ink_median": 0.025,
+      "luma_range": 0.005,
+      "seconds": 4.7,
+      "footprint": 0.114
+    },
+    "OpenQuestions": {
+      "motion_p75": 0.0012,
+      "ink_median": 0.028,
+      "luma_range": 0.012,
+      "seconds": 5.7,
+      "footprint": 0.21
+    },
+    "OrbitClockGain": {
+      "motion_p75": 0.0039,
+      "ink_median": 0.087,
+      "luma_range": 0.006,
+      "seconds": 7.0,
+      "footprint": 0.512
+    },
+    "OverlapSeparation": {
+      "motion_p75": 0.001,
+      "ink_median": 0.056,
+      "luma_range": 0.031,
+      "seconds": 5.0,
+      "footprint": 0.577
+    },
+    "PageWrite": {
+      "motion_p75": 0.0099,
+      "ink_median": 0.052,
+      "luma_range": 0.315,
+      "seconds": 5.5,
+      "footprint": 0.498
+    },
+    "PaperCutout": {
+      "motion_p75": 0.0008,
+      "ink_median": 0.054,
+      "luma_range": 0.01,
+      "seconds": 5.5,
+      "footprint": 0.787
+    },
+    "PaperSlot": {
+      "motion_p75": 0.002,
+      "ink_median": 0.039,
+      "luma_range": 0.003,
+      "seconds": 5.5,
+      "footprint": 0.26
+    },
+    "ParticleForm": {
+      "motion_p75": 0.0008,
+      "ink_median": 0.018,
+      "luma_range": 0.003,
+      "seconds": 5.0,
+      "footprint": 0.22
+    },
+    "PhaseEncodeStep": {
+      "motion_p75": 0.0002,
+      "ink_median": 0.065,
+      "luma_range": 0.006,
+      "seconds": 5.5,
+      "footprint": 0.486
+    },
+    "PhotoPlate": {
+      "motion_p75": 0.0001,
+      "ink_median": 0.077,
+      "luma_range": 0.132,
+      "seconds": 5.8,
+      "footprint": 0.446
+    },
+    "PhotoToDiagram": {
+      "motion_p75": 0.0019,
+      "ink_median": 0.098,
+      "luma_range": 0.14,
+      "seconds": 7.0,
+      "footprint": 0.302
+    },
+    "PhysicsStack": {
+      "motion_p75": 0.0055,
+      "ink_median": 0.047,
+      "luma_range": 0.102,
+      "seconds": 5.5,
+      "footprint": 0.387
+    },
+    "PixelBuild": {
+      "motion_p75": 0.0007,
+      "ink_median": 0.079,
+      "luma_range": 0.026,
+      "seconds": 5.2,
+      "footprint": 0.954
+    },
+    "PlanPalimpsest": {
+      "motion_p75": 0.0013,
+      "ink_median": 0.035,
+      "luma_range": 0.014,
+      "seconds": 5.3,
+      "footprint": 0.371
+    },
+    "PlaneStack": {
+      "motion_p75": 0.001,
+      "ink_median": 0.024,
+      "luma_range": 0.01,
+      "seconds": 5.5,
+      "footprint": 0.162
+    },
+    "PlatformSurfaces": {
+      "motion_p75": 0.0011,
+      "ink_median": 0.058,
+      "luma_range": 0.055,
+      "seconds": 5.5,
+      "footprint": 0.424
+    },
+    "PointerTour": {
+      "motion_p75": 0.0018,
+      "ink_median": 0.059,
+      "luma_range": 0.021,
+      "seconds": 6.0,
+      "footprint": 0.601
+    },
+    "PortRail": {
+      "motion_p75": 0.004,
+      "ink_median": 0.063,
+      "luma_range": 0.008,
+      "seconds": 5.5,
+      "footprint": 0.381
+    },
+    "PositioningMatrix": {
+      "motion_p75": 0.0001,
+      "ink_median": 0.012,
+      "luma_range": 0.004,
+      "seconds": 5.0,
+      "footprint": 0.339
+    },
+    "PourSync": {
+      "motion_p75": 0.0014,
+      "ink_median": 0.045,
+      "luma_range": 0.007,
+      "seconds": 14.0,
+      "footprint": 0.438
+    },
+    "ProductPage": {
+      "motion_p75": 0.0,
+      "ink_median": 0.093,
+      "luma_range": 0.0,
+      "seconds": 5.0,
+      "footprint": 1.0
+    },
+    "ProfileGrowth": {
+      "motion_p75": 0.0005,
+      "ink_median": 0.018,
+      "luma_range": 0.023,
+      "seconds": 5.3,
+      "footprint": 0.337
+    },
+    "PulledThread": {
+      "motion_p75": 0.0001,
+      "ink_median": 0.074,
+      "luma_range": 0.008,
+      "seconds": 6.5,
+      "footprint": 0.592
+    },
+    "QuadSplit": {
+      "motion_p75": 0.0024,
+      "ink_median": 0.024,
+      "luma_range": 0.016,
+      "seconds": 5.0,
+      "footprint": 0.12
+    },
+    "RackFocus": {
+      "motion_p75": 0.0029,
+      "ink_median": 0.019,
+      "luma_range": 0.005,
+      "seconds": 5.7,
+      "footprint": 0.061
+    },
+    "RadialBurst": {
+      "motion_p75": 0.0086,
+      "ink_median": 0.062,
+      "luma_range": 0.036,
+      "seconds": 5.5,
+      "footprint": 0.594
+    },
+    "RainGlass": {
+      "motion_p75": 0.0018,
+      "ink_median": 0.038,
+      "luma_range": 0.013,
+      "seconds": 5.2,
+      "footprint": 0.942
+    },
+    "RangeSpheres": {
+      "motion_p75": 0.0026,
+      "ink_median": 0.064,
+      "luma_range": 0.037,
+      "seconds": 6.0,
+      "footprint": 0.769
+    },
+    "RankRace": {
+      "motion_p75": 0.0036,
+      "ink_median": 0.071,
+      "luma_range": 0.03,
+      "seconds": 9.0,
+      "footprint": 0.557
+    },
+    "RansomZine": {
+      "motion_p75": 0.0046,
+      "ink_median": 0.036,
+      "luma_range": 0.053,
+      "seconds": 4.8,
+      "footprint": 0.297
+    },
+    "RealVersus": {
+      "motion_p75": 0.0048,
+      "ink_median": 0.094,
+      "luma_range": 0.16,
+      "seconds": 5.5,
+      "footprint": 0.313
+    },
+    "Rearrange": {
+      "motion_p75": 0.0042,
+      "ink_median": 0.072,
+      "luma_range": 0.065,
+      "seconds": 8.0,
+      "footprint": 0.464
+    },
+    "ReplyWindow": {
+      "motion_p75": 0.0,
+      "ink_median": 0.009,
+      "luma_range": 0.008,
+      "seconds": 6.0,
+      "footprint": 0.475
+    },
+    "RestsOn": {
+      "motion_p75": 0.0064,
+      "ink_median": 0.077,
+      "luma_range": 0.216,
+      "seconds": 5.8,
+      "footprint": 0.635
+    },
+    "RidgeField": {
+      "motion_p75": 0.0096,
+      "ink_median": 0.313,
+      "luma_range": 0.03,
+      "seconds": 5.2,
+      "footprint": 0.562
+    },
+    "RisoPrint": {
+      "motion_p75": 0.0005,
+      "ink_median": 0.037,
+      "luma_range": 0.005,
+      "seconds": 4.8,
+      "footprint": 0.833
+    },
+    "SameStuffChanged": {
+      "motion_p75": 0.0031,
+      "ink_median": 0.025,
+      "luma_range": 0.054,
+      "seconds": 6.5,
+      "footprint": 0.541
+    },
+    "ScanReconstruct": {
+      "motion_p75": 0.0029,
+      "ink_median": 0.046,
+      "luma_range": 0.099,
+      "seconds": 6.0,
+      "footprint": 0.177
+    },
+    "ScreenBubble": {
+      "motion_p75": 0.0002,
+      "ink_median": 0.033,
+      "luma_range": 0.002,
+      "seconds": 5.5,
+      "footprint": 0.664
+    },
+    "SeamBetween": {
+      "motion_p75": 0.0006,
+      "ink_median": 0.032,
+      "luma_range": 0.017,
+      "seconds": 6.0,
+      "footprint": 0.407
+    },
+    "SectionRoute": {
+      "motion_p75": 0.0002,
+      "ink_median": 0.036,
+      "luma_range": 0.003,
+      "seconds": 5.0,
+      "footprint": 0.543
+    },
+    "SharedBlindspot": {
+      "motion_p75": 0.0008,
+      "ink_median": 0.117,
+      "luma_range": 0.03,
+      "seconds": 5.0,
+      "footprint": 0.613
+    },
+    "ShorteningHold": {
+      "motion_p75": 0.0,
+      "ink_median": 0.022,
+      "luma_range": 0.002,
+      "seconds": 7.0,
+      "footprint": 0.14
+    },
+    "SourceDeal": {
+      "motion_p75": 0.0013,
+      "ink_median": 0.021,
+      "luma_range": 0.016,
+      "seconds": 5.8,
+      "footprint": 0.192
+    },
+    "SpatialSlides": {
+      "motion_p75": 0.004,
+      "ink_median": 0.011,
+      "luma_range": 0.004,
+      "seconds": 6.0,
+      "footprint": 0.222
+    },
+    "SpectrumPulse": {
+      "motion_p75": 0.0093,
+      "ink_median": 0.06,
+      "luma_range": 0.023,
+      "seconds": 5.2,
+      "footprint": 0.141
+    },
+    "SpeedLimit": {
+      "motion_p75": 0.0004,
+      "ink_median": 0.023,
+      "luma_range": 0.01,
+      "seconds": 5.5,
+      "footprint": 0.389
+    },
+    "SpinningProton": {
+      "motion_p75": 0.0002,
+      "ink_median": 0.024,
+      "luma_range": 0.002,
+      "seconds": 6.0,
+      "footprint": 0.256
+    },
+    "SpinsAlign": {
+      "motion_p75": 0.0003,
+      "ink_median": 0.022,
+      "luma_range": 0.003,
+      "seconds": 5.7,
+      "footprint": 0.369
+    },
+    "SplitFlap": {
+      "motion_p75": 0.0048,
+      "ink_median": 0.062,
+      "luma_range": 0.007,
+      "seconds": 5.2,
+      "footprint": 0.29
+    },
+    "SpotlightStage": {
+      "motion_p75": 0.0046,
+      "ink_median": 0.024,
+      "luma_range": 0.056,
+      "seconds": 5.8,
+      "footprint": 0.296
+    },
+    "StarfieldWarp": {
+      "motion_p75": 0.0111,
+      "ink_median": 0.097,
+      "luma_range": 0.058,
+      "seconds": 5.0,
+      "footprint": 1.0
+    },
+    "StateSheet": {
+      "motion_p75": 0.0014,
+      "ink_median": 0.07,
+      "luma_range": 0.06,
+      "seconds": 6.7,
+      "footprint": 0.376
+    },
+    "StatedBy": {
+      "motion_p75": 0.0006,
+      "ink_median": 0.024,
+      "luma_range": 0.034,
+      "seconds": 5.5,
+      "footprint": 0.314
+    },
+    "StrataColumn": {
+      "motion_p75": 0.0006,
+      "ink_median": 0.014,
+      "luma_range": 0.036,
+      "seconds": 5.2,
+      "footprint": 0.463
+    },
+    "SurfaceCarousel": {
+      "motion_p75": 0.0212,
+      "ink_median": 0.054,
+      "luma_range": 0.004,
+      "seconds": 4.0,
+      "footprint": 0.54
+    },
+    "SwissEditorial": {
+      "motion_p75": 0.0051,
+      "ink_median": 0.088,
+      "luma_range": 0.053,
+      "seconds": 5.5,
+      "footprint": 0.704
+    },
+    "TallyLedger": {
+      "motion_p75": 0.0001,
+      "ink_median": 0.01,
+      "luma_range": 0.003,
+      "seconds": 5.2,
+      "footprint": 0.356
+    },
+    "TaskFold": {
+      "motion_p75": 0.0038,
+      "ink_median": 0.029,
+      "luma_range": 0.012,
+      "seconds": 7.0,
+      "footprint": 0.178
+    },
+    "TechnicalPlate": {
+      "motion_p75": 0.0003,
+      "ink_median": 0.021,
+      "luma_range": 0.009,
+      "seconds": 5.3,
+      "footprint": 0.535
+    },
+    "TemporalAccelerate": {
+      "motion_p75": 0.0081,
+      "ink_median": 0.031,
+      "luma_range": 0.01,
+      "seconds": 4.5,
+      "footprint": 0.266
+    },
+    "TensionScale": {
+      "motion_p75": 0.0022,
+      "ink_median": 0.041,
+      "luma_range": 0.006,
+      "seconds": 5.8,
+      "footprint": 0.519
+    },
+    "TermBars": {
+      "motion_p75": 0.0,
+      "ink_median": 0.044,
+      "luma_range": 0.01,
+      "seconds": 5.5,
+      "footprint": 0.184
+    },
+    "TermCounter": {
+      "motion_p75": 0.0,
+      "ink_median": 0.014,
+      "luma_range": 0.007,
+      "seconds": 5.0,
+      "footprint": 0.049
+    },
+    "TermDiff": {
+      "motion_p75": 0.0003,
+      "ink_median": 0.026,
+      "luma_range": 0.007,
+      "seconds": 5.3,
+      "footprint": 0.128
+    },
+    "TermGitLog": {
+      "motion_p75": 0.0002,
+      "ink_median": 0.023,
+      "luma_range": 0.004,
+      "seconds": 5.5,
+      "footprint": 0.072
+    },
+    "TermLog": {
+      "motion_p75": 0.0003,
+      "ink_median": 0.015,
+      "luma_range": 0.005,
+      "seconds": 5.5,
+      "footprint": 0.071
+    },
+    "TermSpace": {
+      "motion_p75": 0.0032,
+      "ink_median": 0.015,
+      "luma_range": 0.008,
+      "seconds": 6.3,
+      "footprint": 0.133
+    },
+    "TermTable": {
+      "motion_p75": 0.0002,
+      "ink_median": 0.014,
+      "luma_range": 0.003,
+      "seconds": 5.3,
+      "footprint": 0.19
+    },
+    "TermThink": {
+      "motion_p75": 0.0002,
+      "ink_median": 0.015,
+      "luma_range": 0.004,
+      "seconds": 5.8,
+      "footprint": 0.104
+    },
+    "TermTree": {
+      "motion_p75": 0.0004,
+      "ink_median": 0.023,
+      "luma_range": 0.008,
+      "seconds": 5.5,
+      "footprint": 0.277
+    },
+    "TerrainFly": {
+      "motion_p75": 0.0059,
+      "ink_median": 0.179,
+      "luma_range": 0.008,
+      "seconds": 5.3,
+      "footprint": 0.907
+    },
+    "TimelineTravel": {
+      "motion_p75": 0.0063,
+      "ink_median": 0.026,
+      "luma_range": 0.004,
+      "seconds": 5.5,
+      "footprint": 0.306
+    },
+    "TypeOnPath": {
+      "motion_p75": 0.0023,
+      "ink_median": 0.071,
+      "luma_range": 0.026,
+      "seconds": 6.0,
+      "footprint": 0.41
+    },
+    "UndersampledKspace": {
+      "motion_p75": 0.0007,
+      "ink_median": 0.104,
+      "luma_range": 0.007,
+      "seconds": 6.0,
+      "footprint": 0.472
+    },
+    "VariableTypeMorph": {
+      "motion_p75": 0.0048,
+      "ink_median": 0.036,
+      "luma_range": 0.024,
+      "seconds": 5.2,
+      "footprint": 0.454
+    },
+    "VelocitySnap": {
+      "motion_p75": 0.0011,
+      "ink_median": 0.024,
+      "luma_range": 0.04,
+      "seconds": 4.0,
+      "footprint": 0.344
+    },
+    "VersusSplit": {
+      "motion_p75": 0.0011,
+      "ink_median": 0.033,
+      "luma_range": 0.007,
+      "seconds": 5.2,
+      "footprint": 0.932
+    },
+    "ViewSwitch": {
+      "motion_p75": 0.0052,
+      "ink_median": 0.039,
+      "luma_range": 0.031,
+      "seconds": 6.0,
+      "footprint": 0.554
+    },
+    "VoiceSignal": {
+      "motion_p75": 0.0666,
+      "ink_median": 0.238,
+      "luma_range": 0.178,
+      "seconds": 5.0,
+      "footprint": 0.31
+    },
+    "VoxelBuild": {
+      "motion_p75": 0.0026,
+      "ink_median": 0.022,
+      "luma_range": 0.024,
+      "seconds": 5.2,
+      "footprint": 0.216
+    },
+    "WeightedWheel": {
+      "motion_p75": 0.0,
+      "ink_median": 0.013,
+      "luma_range": 0.017,
+      "seconds": 6.0,
+      "footprint": 0.173
+    },
+    "WireGlobe": {
+      "motion_p75": 0.0009,
+      "ink_median": 0.023,
+      "luma_range": 0.007,
+      "seconds": 5.5,
+      "footprint": 0.24
+    },
+    "WordDust": {
+      "motion_p75": 0.0115,
+      "ink_median": 0.044,
+      "luma_range": 0.048,
+      "seconds": 6.0,
+      "footprint": 0.135
+    },
+    "WordRoll": {
+      "motion_p75": 0.0008,
+      "ink_median": 0.034,
+      "luma_range": 0.018,
+      "seconds": 7.0,
+      "footprint": 0.174
+    },
+    "WordTunnel": {
+      "motion_p75": 0.0074,
+      "ink_median": 0.02,
+      "luma_range": 0.018,
+      "seconds": 5.5,
+      "footprint": 0.142
+    },
+    "WorksThrough": {
+      "motion_p75": 0.0011,
+      "ink_median": 0.032,
+      "luma_range": 0.07,
+      "seconds": 6.0,
+      "footprint": 0.564
+    }
+  }
+}
