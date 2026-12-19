@@ -16,6 +16,7 @@ import {Iso45001TB, ISO45001TB_FRAMES} from './iso45001tb/Iso45001TB';
 import {QhseDemarche, QHSEDEMARCHE_FRAMES} from './qhsedemarche/QhseDemarche';
 import {ResponsableHse, RESPONSABLEHSE_FRAMES} from './responsablehse/ResponsableHse';
 import {SiglesQhseTB, SIGLESQHSE_FRAMES} from './siglesqhse/SiglesQhseTB';
+import {SiglesListeTB, SIGLESLISTE_FRAMES} from './siglesliste/SiglesListe';
 import {NormesClimat, NORMESCLIMAT_FRAMES} from './normesclimat/NormesClimat';
 import {InductionCourte, INDUCTION2_FRAMES} from './induction2/InductionCourte';
 import {NeufPrincipes, PRINCIPES_FRAMES} from './principes/NeufPrincipes';
@@ -265,6 +266,7 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="InductionCourteTB" component={InductionCourte} durationInFrames={INDUCTION2_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="NormesClimatTB" component={NormesClimat} durationInFrames={NORMESCLIMAT_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="SiglesQhseTB" component={SiglesQhseTB} durationInFrames={SIGLESQHSE_FRAMES} fps={FPS} width={1080} height={1920} />
+  <Composition id="SiglesListeTB" component={SiglesListeTB} durationInFrames={SIGLESLISTE_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="ResponsableHseTB" component={ResponsableHse} durationInFrames={RESPONSABLEHSE_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="QhseDemarcheTB" component={QhseDemarche} durationInFrames={QHSEDEMARCHE_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="Iso45001TB" component={Iso45001TB} durationInFrames={ISO45001TB_FRAMES} fps={FPS} width={1080} height={1920} />
