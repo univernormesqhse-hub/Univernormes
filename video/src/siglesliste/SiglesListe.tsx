@@ -17,7 +17,7 @@ import {CHEMINS} from '../siglesqhse/chemins';
 const BLEU = '#1F4E9C';
 const ROUGE = '#C62828';
 
-type Sigle = {sigle: string; def: string[]; at: number; fin: number};
+export type Sigle = {sigle: string; def: string[]; at: number; fin: number};
 const SIGLES: Sigle[] = [
   {sigle: 'AT', def: ['Accident du *travail*'], at: 3.4, fin: 6.2},
   {sigle: 'PA', def: ['*Presque* accident'], at: 6.2, fin: 7.6},
@@ -52,40 +52,40 @@ const X_SIGLE = 70;
 const X_DEF = 330;
 const T_DEF = 36;
 
-const TitreEncadre: React.FC<{apparition: number}> = ({apparition}) => {
+export const TitreEncadre: React.FC<{apparition: number; texte?: string}> = ({apparition, texte = 'Les sigles QHSE'}) => {
   const t = useT();
   const p = easeInOut(prog(t, apparition, apparition + 0.35));
   return (
     <div style={{position: 'absolute', top: 318, left: 0, right: 0, display: 'flex', justifyContent: 'center', opacity: p}}>
       <div style={{border: `5px solid ${ROUGE}`, borderRadius: 6, padding: '10px 34px', fontFamily: sansFont, fontWeight: 900, fontSize: 60, color: ROUGE, background: '#fff', boxShadow: '4px 4px 0 rgba(198,40,40,0.18)'}}>
-        Les sigles QHSE
+        {texte}
       </div>
     </div>
   );
 };
 
 /** Un tableau : titre encadré, colonne des sigles (déjà inscrits), définitions écrites à la main au fil de la voix. */
-const Tableau: React.FC<{tb: (typeof TABLEAUX)[number]; premier: boolean}> = ({tb, premier}) => (
+export const TableauListe: React.FC<{tb: {debut: number; fin: number; sigles: Sigle[]}; titre?: string; sousTitre?: string; initiales?: boolean; efface?: boolean}> = ({tb, titre, sousTitre, initiales, efface = true}) => (
   <AbsoluteFill style={{background: TB.fond}}>
-    <TitreEncadre apparition={premier ? 0.1 : 0.05} />
-    {premier && <Ecriture lignes={['importants à *connaître*']} at={1.2} lps={16} taille={44} y={440} />}
+    <TitreEncadre apparition={0.05} texte={titre} />
+    {sousTitre && <Ecriture lignes={[sousTitre]} at={1.2} lps={16} taille={44} y={440} />}
     {tb.sigles.map((sg, k) => {
       const y = Y0 + k * PAS;
       const at = sg.at - tb.debut + 0.12;
       const n = sg.def.join('').replace(/\*/g, '').length;
       const lps = Math.max(12, n / Math.max(0.6, sg.fin - sg.at - 0.55));
-      const yDef = sg.def.length === 1 ? y + 8 : y - 14;
+      const yDef = y + 8 - (sg.def.length - 1) * 21;
       return (
         <React.Fragment key={k}>
           <div style={{position: 'absolute', left: X_SIGLE, top: y, fontFamily: sansFont, fontWeight: 900, fontSize: 50, color: TB.encre, whiteSpace: 'pre'}}>
             <span style={{color: ROUGE}}>• </span>
             {sg.sigle}
           </div>
-          <Ecriture lignes={sg.def} at={at} lps={lps} taille={T_DEF} y={yDef} x={X_DEF} couleur={BLEU} />
+          <Ecriture lignes={sg.def} at={at} lps={lps} taille={T_DEF} y={yDef} x={X_DEF} couleur={BLEU} initiales={initiales} />
         </React.Fragment>
       );
     })}
-    <Effaceur at={tb.fin - tb.debut - 0.34} />
+    {efface && <Effaceur at={tb.fin - tb.debut - 0.34} />}
   </AbsoluteFill>
 );
 
@@ -118,7 +118,7 @@ export const SiglesListeTB: React.FC = () => {
     <AvecCouverture couverture={D.couverture} cadre={<Cadre />}>
       {TABLEAUX.map((tb, i) => (
         <Sequence key={i} from={s(tb.debut)} durationInFrames={s(tb.fin - tb.debut)} layout="none">
-          <Tableau tb={tb} premier={i === 0} />
+          <TableauListe tb={tb} sousTitre={i === 0 ? 'importants à *connaître*' : undefined} />
         </Sequence>
       ))}
       <Sequence from={s(D.finAt)} durationInFrames={s(D.fin - D.finAt)} layout="none">
