@@ -1,6 +1,6 @@
 {
  "generated": "build-library.mjs — ne pas éditer",
- "count": 241,
+ "count": 242,
  "items": [
   {
    "section": "templates",
@@ -5807,6 +5807,30 @@
    "hash": "31cba6b64257",
    "path": "assets/tableau-periodique-3d/index.md",
    "preview": "assets/tableau-periodique-3d/preview.mp4"
+  },
+  {
+   "section": "assets",
+   "slug": "tableau-prevu-realite",
+   "name": "Tableau « Prévu / Réalité » par secteur — l'écart de jure / de facto qui se révèle ligne par ligne",
+   "description": "\"`DjTable` affiche un tableau à trois colonnes (Secteur / Prévu / Réalité). Chaque ligne entre au mot-repère de la voix : pictogramme du secteur, ce que dit la procédure (bleu, coche), puis ce qui se passe sur le terrain (rouge, croix) qui glisse en décalé. Idéal pour montrer l'écart entre le système documenté (de jure) et la pratique réelle (de facto).\"",
+   "quand": "Quand la voix énumère des exemples sectoriels qui opposent une règle écrite et une pratique réelle (procédure vs terrain, prévu vs constaté, papier vs réalité).",
+   "component": "src/deJureDeFactoMetro/DeJureDeFactoMetro.tsx",
+   "demo": "Demo-TableauPrevuRealite",
+   "audio": null,
+   "tags": [
+    "tableau",
+    "comparaison",
+    "de jure",
+    "de facto",
+    "prévu",
+    "réalité",
+    "écart",
+    "terrain",
+    "métro"
+   ],
+   "hash": "a24e314f8daa",
+   "path": "assets/tableau-prevu-realite/index.md",
+   "preview": null
   },
   {
    "section": "assets",
