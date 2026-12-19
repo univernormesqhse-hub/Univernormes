@@ -2,7 +2,7 @@
 
 Fichier livré : `quinze-documents-qhse-hd.mp4` (vertical HD, version unique, voix off d'origine).
 
-Mise en scène : couverture premium sur fond clair (étagère de classeurs semi-réalistes), puis un plan de cours « Au programme » qui annonce les 6 parties avec la voix d'origine. Chaque document a ensuite sa fiche animée : un classeur coloré, « DOCUMENT n / 15 » et une frise des 15 qui se remplit. Les transitions sont en rubalise, avec le gyrophare bleu.
+Mise en scène : couverture premium sur fond clair (étagère de classeurs semi-réalistes), puis un plan de cours « Au programme » : les 6 parties sont présentées sous forme de questions, d'après le script fourni (voix de synthèse française), suivies d'une phrase de transition, puis la voix d'origine prend le relais. Chaque document a ensuite sa fiche animée : un classeur coloré, « DOCUMENT n / 15 » et une frise des 15 qui se remplit. Les transitions sont en rubalise, avec le gyrophare bleu.
 
 ## Titre
 Les 15 documents essentiels d'un système de management QHSE (ISO 9001, 14001, 45001)
@@ -22,15 +22,15 @@ Un système efficace ne se mesure pas au nombre de documents, mais à sa capacit
 Références affichées à l'écran : ISO 9001:2015 (§ 4.1 à 4.4, 5.2, 6.1) ; ISO 14001:2015 (§ 6.1.2, 6.1.3) ; ISO 45001:2018 (§ 7.2, 7.5, 8.1, 9.1, 9.1.2, 9.2, 9.3).
 
 ## Chapitres
-0:00 Au programme
-0:36 Le rôle du nouveau responsable QHSE
-1:02 Partie 1 : stratégie et contexte (documents 1 à 3)
-2:08 Partie 2 : cartographie et risques (documents 4 à 6)
-3:20 Partie 3 : conformité et plan d'action (documents 7 et 8)
-4:09 Partie 4 : documentation terrain (documents 9 et 10)
-4:56 Partie 5 : audits et indicateurs (documents 11 à 13)
-5:43 Partie 6 : revue de direction et formation (documents 14 et 15)
-6:47 Fiche réflexe et mini-quiz
+0:00 Au programme : les 6 questions
+0:51 Le rôle du nouveau responsable QHSE
+1:18 Partie 1 : stratégie et contexte (documents 1 à 3)
+2:23 Partie 2 : cartographie et risques (documents 4 à 6)
+3:35 Partie 3 : conformité et plan d'action (documents 7 et 8)
+4:25 Partie 4 : documentation terrain (documents 9 et 10)
+5:11 Partie 5 : audits et indicateurs (documents 11 à 13)
+5:58 Partie 6 : revue de direction et formation (documents 14 et 15)
+7:02 Fiche réflexe et mini-quiz
 
 ## Mots-clés
 documents QHSE, système de management intégré, ISO 9001, ISO 14001, ISO 45001, politique QHSE, analyse du contexte, cartographie des processus, registre légal, plan d'action, procédures, tableau de bord, revue de direction, programme de formation

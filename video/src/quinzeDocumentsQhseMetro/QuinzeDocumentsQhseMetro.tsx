@@ -88,22 +88,22 @@ const VIO = '#6D4BD8';
 const GOLD = '#E0A100';
 const GLASS = '#BFD7EA';
 const MONO = '"JetBrains Mono", "IBM Plex Mono", "DejaVu Sans Mono", monospace';
-const OUTRO_AT = 422.96;
+const OUTRO_AT = 438.57;
 export const QUINZE_DOCUMENTS_QHSE_METRO_FRAMES = s(OUTRO_AT + 3.8);
 type TK = 'tube' | 'gyro' | 'loupe' | 'store' | 'none';
 type SX = {at: number; n: string; title: string; s: string; c: string; g: string; k: TK; lab: string};
 const SECT: SX[] = [
   {at: 0.3, n: '!', title: "15 documents", s: "Essentiels", c: NAVY, g: "Intro", k: 'none', lab: 'INTRODUCTION'},
-  {at: 62.46, n: '1', title: "Stratégie et contexte", s: "Documents 1 à 3", c: '#0FA3A3', g: "Stratégie", k: 'gyro', lab: 'PARTIE 1'},
-  {at: 127.76, n: '2', title: "Cartographie et risques", s: "Documents 4 à 6", c: '#1F5BD8', g: "Risques", k: 'gyro', lab: 'PARTIE 2'},
-  {at: 200.26, n: '3', title: "Conformité et plan d'action", s: "Documents 7 et 8", c: '#F28C28', g: "Conformité", k: 'gyro', lab: 'PARTIE 3'},
-  {at: 249.46, n: '4', title: "Documentation terrain", s: "Documents 9 et 10", c: '#7A3EB1', g: "Terrain", k: 'gyro', lab: 'PARTIE 4'},
-  {at: 295.86, n: '5', title: "Audits et indicateurs", s: "Documents 11 à 13", c: '#14A35A', g: "Audits", k: 'gyro', lab: 'PARTIE 5'},
-  {at: 343.36, n: '6', title: "Supervision", s: "Documents 14 et 15", c: NAVY, g: "Pilotage", k: 'gyro', lab: 'PARTIE 6'},
+  {at: 78.07, n: '1', title: "Stratégie et contexte", s: "Documents 1 à 3", c: '#0FA3A3', g: "Stratégie", k: 'gyro', lab: 'PARTIE 1'},
+  {at: 143.37, n: '2', title: "Cartographie et risques", s: "Documents 4 à 6", c: '#1F5BD8', g: "Risques", k: 'gyro', lab: 'PARTIE 2'},
+  {at: 215.87, n: '3', title: "Conformité et plan d'action", s: "Documents 7 et 8", c: '#F28C28', g: "Conformité", k: 'gyro', lab: 'PARTIE 3'},
+  {at: 265.07, n: '4', title: "Documentation terrain", s: "Documents 9 et 10", c: '#7A3EB1', g: "Terrain", k: 'gyro', lab: 'PARTIE 4'},
+  {at: 311.47, n: '5', title: "Audits et indicateurs", s: "Documents 11 à 13", c: '#14A35A', g: "Audits", k: 'gyro', lab: 'PARTIE 5'},
+  {at: 358.97, n: '6', title: "Supervision", s: "Documents 14 et 15", c: NAVY, g: "Pilotage", k: 'gyro', lab: 'PARTIE 6'},
 ];
 const SECTX = SECT;
 const sectIdx = (t: number) => SECT.reduce((k, x, i) => (t >= x.at ? i : k), -1);
-const ALLDONE = 422.6;
+const ALLDONE = 438.2;
 const Count: React.FC<{n: number; a: number; b: number; from?: number; dec?: number; suf?: string}> = ({n, a, b, from = 0, dec = 0, suf = ''}) => {
   const t = useT();
   const v = lerp(from, n, prog(t, a, b, easeOut));
@@ -429,18 +429,18 @@ const LoupeSweep: React.FC<{x0: number; y0: number; x1: number; y1: number; a: n
 
 /* ═════════════ La ligne de métro (6 stations = 6 maillons) ═════════════ */
 const STATIONS = [
-  {n: 1, l: "Politique", s: "Politique", at: 68.26},
-  {n: 2, l: "Contexte", s: "Contexte", at: 88.46},
-  {n: 3, l: "Domaine", s: "Domaine", at: 107.96},
-  {n: 4, l: "Processus", s: "Processus", at: 136.26},
-  {n: 5, l: "Matrice", s: "Matrice", at: 155.86},
-  {n: 6, l: "SST · Env.", s: "SST·Env.", at: 178.36},
-  {n: 7, l: "Registre", s: "Registre", at: 205.66},
-  {n: 8, l: "Plan d’action", s: "Plan", at: 227.26},
-  {n: 9, l: "Procédures", s: "Procéd.", at: 256.46},
-  {n: 10, l: "Consignes", s: "Consignes", at: 275.76},
-  {n: 11, l: "Audits", s: "Audits", at: 302.26},
-  {n: 12, l: "Revue · Formation", s: "Revue", at: 350.06},
+  {n: 1, l: "Politique", s: "Politique", at: 83.87},
+  {n: 2, l: "Contexte", s: "Contexte", at: 104.07},
+  {n: 3, l: "Domaine", s: "Domaine", at: 123.57},
+  {n: 4, l: "Processus", s: "Processus", at: 151.87},
+  {n: 5, l: "Matrice", s: "Matrice", at: 171.47},
+  {n: 6, l: "SST · Env.", s: "SST·Env.", at: 193.97},
+  {n: 7, l: "Registre", s: "Registre", at: 221.27},
+  {n: 8, l: "Plan d’action", s: "Plan", at: 242.87},
+  {n: 9, l: "Procédures", s: "Procéd.", at: 272.07},
+  {n: 10, l: "Consignes", s: "Consignes", at: 291.37},
+  {n: 11, l: "Audits", s: "Audits", at: 317.87},
+  {n: 12, l: "Revue · Formation", s: "Revue", at: 365.67},
 ];
 const Metro: React.FC = () => {
   const t = useT();
@@ -5589,9 +5589,9 @@ const StEnd: React.FC = () => {
 };
 
 /* ═════════════ Pack « 25 techniques » : caméra, lumière, texture, typographie et transitions posées sur toute la capsule ═════════════ */
-const SW_IMPACT = [245.76];
-const SW_SCENE = [2.2, 36.26, 49.46, 62.56, 68.06, 88.26, 107.76, 127.86, 136.06, 155.66, 178.16, 200.36, 205.46, 227.06, 249.56, 256.26, 275.66, 295.96, 302.06, 324.66, 343.46, 349.86, 370.56, 392.16, 406.76, 413.76];
-const SW_GYRO = [62.46, 127.76, 200.26, 249.46, 295.86, 343.36];
+const SW_IMPACT = [261.37];
+const SW_SCENE = [2.2, 51.87, 65.07, 78.17, 83.67, 103.87, 123.37, 143.47, 151.67, 171.27, 193.77, 215.97, 221.07, 242.67, 265.17, 271.87, 291.27, 311.57, 317.67, 340.27, 359.07, 365.47, 386.17, 407.77, 422.37, 429.37];
+const SW_GYRO = [78.07, 143.37, 215.87, 265.07, 311.47, 358.97];
 const swDecay = (t: number, a: number, d = 0.35) => (t >= a && t < a + d ? 1 - (t - a) / d : 0);
 
 /* T1 + T2 + T3 — caméra : secousse amortie sur chaque impact, travelling avant continu dans chaque scène, punch-in ciblé sur la case verrouillée */
@@ -7283,7 +7283,7 @@ const AtAudit: React.FC<{x: number; y: number; at: number; cls: string; clause: 
   </div>;
 };
 /* 3 — fil rouge PDCA (haut gauche) + 10 contexte local + 9 badge de mise à jour */
-const AT_PDCA: [number, number][] = [[0.3, 0], [62.46, 0], [127.76, 0], [200.26, 0], [249.46, 1], [295.86, 2], [343.36, 3]];
+const AT_PDCA: [number, number][] = [[0.3, 0], [78.07, 0], [143.37, 0], [215.87, 0], [265.07, 1], [311.47, 2], [358.97, 3]];
 const AT_PDCA_L = [['P', 'PLANIFIER', AT_B], ['D', 'FAIRE', AT_G], ['C', 'VÉRIFIER', AT_O], ['A', 'AGIR', AT_R]] as const;
 const AtPdca: React.FC = () => {
   const t = useT();
@@ -12246,16 +12246,17 @@ const AcGrid: React.FC<{y: number; cols: number[]; rows: [number, string, string
   </div>;
 };
 /* ═════════════ « 15 documents essentiels » — composants (temps absolus) ═════════════ */
-const DX_CLIPS = [2.6, 7.74, 12.45, 17.2, 23.63, 29.17];
-const DX_END = 35.4;
+const DX_CLIPS = [10.2, 16.34, 22.86, 28.61, 35.18, 41.75];
+const DX_END = 51.0;
+const DX_GO = 47.85;
 const DX_C = ['#0FA3A3', '#1F5BD8', '#F28C28', '#7A3EB1', '#14A35A', '#0E2A5C'];
 const DX_PARTS: [string, string, string][] = [
-  ['Stratégie et contexte', 'Documents 1 à 3', 'Compass'],
-  ['Cartographie et évaluation des risques', 'Documents 4 à 6', 'Network'],
-  ["Conformité et plan d'action", 'Documents 7 et 8', 'Scale'],
-  ['La documentation du terrain', 'Documents 9 et 10', 'FileText'],
-  ['Vérification et performances', 'Documents 11 à 13', 'ChartBar'],
-  ['Supervision et longévité', 'Documents 14 et 15', 'Crown'],
+  ['Quels sont les fondements et les orientations de votre système de management QHSE ?', 'Documents 1 à 3', 'Compass'],
+  ['Comment identifier les processus et maîtriser les risques de votre organisation ?', 'Documents 4 à 6', 'Network'],
+  ['Comment évaluer votre conformité et planifier les actions nécessaires ?', 'Documents 7 et 8', 'Scale'],
+  ["Quels documents permettent d'encadrer et de maîtriser les activités opérationnelles ?", 'Documents 9 et 10', 'FileText'],
+  ["Comment mesurer, contrôler et évaluer l'efficacité de votre système QHSE ?", 'Documents 11 à 13', 'ChartBar'],
+  ['Comment piloter votre système et garantir son amélioration dans la durée ?', 'Documents 14 et 15', 'Crown'],
 ];
 
 /* classeur semi-réaliste (groupe SVG, centre 0,0, ~ 90 × 220) */
@@ -12315,8 +12316,10 @@ const DxPlanScene: React.FC = () => {
   const t = useT();
   if (t < 2.0 || t > DX_END + 0.2) return null;
   const o = 1 - prog(t, DX_END - 0.4, DX_END, easeIn);
-  const cur = DX_CLIPS.reduce((m, a, i) => (t >= a - 0.1 ? i : m), -1);
+  const cur = t >= DX_GO ? 6 : DX_CLIPS.reduce((m, a, i) => (t >= a - 0.1 ? i : m), -1);
+  const gk = prog(t, DX_GO, DX_GO + 0.5, easeOut);
   return <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, zIndex: 8, opacity: o}}>
+    {gk > 0 && <div style={{position: 'absolute', left: 90, right: 90, top: 1310 - 20 * gk, display: 'flex', justifyContent: 'center', zIndex: 12, opacity: gk}}><div style={{background: AT_R, color: '#fff', fontFamily: sansFont, fontWeight: 900, fontSize: 36, padding: '10px 26px', borderRadius: 14, border: `4px solid ${NBK}`, boxShadow: `6px 6px 0 ${NBK}`, transform: `scale(${0.8 + 0.2 * gk})`}}>Entrons dans le vif du sujet</div></div>}
     <div style={{position: 'absolute', left: 90, top: 470, width: 900, display: 'flex', alignItems: 'center', gap: 18, opacity: prog(t, 2.2, 2.6, easeOut)}}>
       <div style={{background: NAVY, color: '#fff', fontFamily: sansFont, fontWeight: 900, fontSize: 30, letterSpacing: 6, padding: '8px 20px', borderRadius: 10}}>AU PROGRAMME</div>
       <div style={{flex: 1, height: 6, background: `linear-gradient(90deg, ${NAVY}, transparent)`, borderRadius: 3}} />
@@ -12328,11 +12331,11 @@ const DxPlanScene: React.FC = () => {
       const k = Math.min(1, eo3((t - a) / 0.45));
       const on = i === cur, done = i < cur;
       const lk = prog(t, DX_CLIPS[i] - 0.1, DX_CLIPS[i] + 0.3, easeOut);
-      return <div key={i} style={{position: 'absolute', left: 90, top: 550 + i * 122, width: 900, height: 108, opacity: k * (cur >= 0 && !on && !done ? 0.55 : 1), transform: `translateX(${(1 - k) * -90}px) scale(${on ? 1 + 0.03 * lk : 1})`, transformOrigin: '0 50%', ...nb(on ? '#fff' : '#FAFBFD', on ? 7 : 4), borderColor: on ? c : NBK, boxShadow: on ? `8px 8px 0 ${c}, 0 0 30px ${c}55` : `4px 4px 0 ${c}88`, overflow: 'hidden', zIndex: on ? 9 : 8}}>
+      return <div key={i} style={{position: 'absolute', left: 90, top: 545 + i * 124, width: 900, height: 112, opacity: k * (cur >= 0 && !on && !done ? 0.55 : 1), transform: `translateX(${(1 - k) * -90}px) scale(${on ? 1 + 0.03 * lk : 1})`, transformOrigin: '0 50%', ...nb(on ? '#fff' : '#FAFBFD', on ? 7 : 4), borderColor: on ? c : NBK, boxShadow: on ? `8px 8px 0 ${c}, 0 0 30px ${c}55` : `4px 4px 0 ${c}88`, overflow: 'hidden', zIndex: on ? 9 : 8}}>
         <div style={{position: 'absolute', left: 0, top: 0, width: 100, height: '100%', background: c, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: sansFont, fontWeight: 900, fontSize: 58, color: '#fff'}}>{i + 1}</div>
-        <div style={{position: 'absolute', left: 122, top: 12, right: 90}}>
-          <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 34, color: INK, lineHeight: 1.1}}>{l}</div>
-          <div style={{fontFamily: sansFont, fontWeight: 700, fontSize: 24, color: '#4A5568', marginTop: 6}}>{sub}</div>
+        <div style={{position: 'absolute', left: 122, top: 10, right: 86}}>
+          <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 27, color: INK, lineHeight: 1.12}}>{l}</div>
+          <div style={{fontFamily: sansFont, fontWeight: 700, fontSize: 21, color: '#4A5568', marginTop: 4}}>{sub}</div>
         </div>
         <div style={{position: 'absolute', right: 22, top: 24}}>{done ? <Ico n="CircleCheck" size={54} c={AT_G} /> : <Ico n={ic} size={54} c={c} />}</div>
       </div>;
@@ -12368,148 +12371,148 @@ const DY = {
 const C1 = '#0FA3A3', C2 = '#1F5BD8', C3 = '#F28C28', C4 = '#7A3EB1', C5 = '#14A35A', C6 = '#0E2A5C';
 
 const DxIntro: React.FC = () => <>
-  <Floaters icons={['FileText', 'FolderOpen', 'ClipboardList', 'Search', 'ShieldCheck', 'Leaf']} a={35.66} b={62.36} c={NAVY} />
-  <RubaliseWipes ts={[35.66, 49.46]} />
-  <CamWin a={35.66} b={49.36} push={0} punch={[37.16, 41.16, 43.26, 44.86, 47.06]}>
-    <PvSwiss y={470} at={36.26} lines={[[36.26, 'UN NOUVEAU', false], [38.26, 'RESPONSABLE QHSE', true]]} />
-    <QdChips items={[[43.06, 220, 900, 'ISO 9001', AT_B, 'BadgeCheck'], [44.06, 540, 900, 'ISO 14001', AT_G, 'Leaf'], [44.86, 860, 900, 'ISO 45001', AT_O, 'HardHat']]} fs={30} />
-    <PopChip x={540} y={1040} at={47.06} l="Première mission : comprendre l'organisation" c={NAVY} ic="Building2" fs={28} />
+  <Floaters icons={['FileText', 'FolderOpen', 'ClipboardList', 'Search', 'ShieldCheck', 'Leaf']} a={51.27} b={77.97} c={NAVY} />
+  <RubaliseWipes ts={[51.27, 65.07]} />
+  <CamWin a={51.27} b={64.97} push={0} punch={[52.77, 56.77, 58.87, 60.47, 62.67]}>
+    <PvSwiss y={470} at={51.87} lines={[[51.87, 'UN NOUVEAU', false], [53.87, 'RESPONSABLE QHSE', true]]} />
+    <QdChips items={[[58.67, 220, 900, 'ISO 9001', AT_B, 'BadgeCheck'], [59.67, 540, 900, 'ISO 14001', AT_G, 'Leaf'], [60.47, 860, 900, 'ISO 45001', AT_O, 'HardHat']]} fs={30} />
+    <PopChip x={540} y={1040} at={62.67} l="Première mission : comprendre l'organisation" c={NAVY} ic="Building2" fs={28} />
   </CamWin>
-  <CamWin a={49.46} b={62.36} push={0} punch={[49.86, 53.06, 55.56, 57.86, 60.36]}>
-    <AcChain y={480} items={[[49.86, 'Identifier ses risques', 'Search', AT_R], [53.06, 'Maîtriser ses activités', 'ShieldCheck', AT_O], [55.56, 'Piloter le système', 'Gauge', AT_B]]} />
-    <PopChip x={540} y={820} at={57.86} l="Des outils vraiment pratiques" c={NAVY} ic="Wrench" fs={30} />
-    <K6.KineticWord x={0} y={960} w={1080} at={60.36} text="15 DOCUMENTS ESSENTIELS" fs={66} under={`${TO_GOLD}66`} ff={sansFont} />
+  <CamWin a={65.07} b={77.97} push={0} punch={[65.47, 68.67, 71.17, 73.47, 75.97]}>
+    <AcChain y={480} items={[[65.47, 'Identifier ses risques', 'Search', AT_R], [68.67, 'Maîtriser ses activités', 'ShieldCheck', AT_O], [71.17, 'Piloter le système', 'Gauge', AT_B]]} />
+    <PopChip x={540} y={820} at={73.47} l="Des outils vraiment pratiques" c={NAVY} ic="Wrench" fs={30} />
+    <K6.KineticWord x={0} y={960} w={1080} at={75.97} text="15 DOCUMENTS ESSENTIELS" fs={66} under={`${TO_GOLD}66`} ff={sansFont} />
   </CamWin>
 </>;
 
 const Dx1: React.FC = () => <>
-  <Floaters icons={['Compass', 'Target', 'Users', 'Building2', 'MapPin', 'Flag']} a={62.46} b={127.66} c={C1} />
-  <RubaliseWipes ts={[68.06, 88.26, 107.76]} />
-  <CamWin a={62.46} b={67.96} push={0} punch={[63.66, 64.66, 66.56]}>
-    <OxHead n={1} at={62.66} name="Stratégie et contexte" sub="Le domaine d'application" src={DY.direction} c={C1} kicker="PARTIE 1" />
+  <Floaters icons={['Compass', 'Target', 'Users', 'Building2', 'MapPin', 'Flag']} a={78.07} b={143.27} c={C1} />
+  <RubaliseWipes ts={[83.67, 103.87, 123.37]} />
+  <CamWin a={78.07} b={83.57} push={0} punch={[79.27, 80.27, 82.17]}>
+    <OxHead n={1} at={78.27} name="Stratégie et contexte" sub="Le domaine d'application" src={DY.direction} c={C1} kicker="PARTIE 1" />
   </CamWin>
-  <CamWin a={68.06} b={88.16} push={0} punch={[68.56, 75.56, 77.66, 79.46, 81.86, 84.86]}>
-    <DxDoc y={470} at={68.26} n={1} title="La politique QHSE" sub="Le document stratégique de la direction" c={C1} />
-    <QdChips items={[[75.56, 300, 880, 'Les engagements de la direction', C1, 'Handshake'], [77.66, 780, 880, 'Les orientations', AT_B, 'Compass'], [79.46, 540, 980, 'La base des objectifs', AT_O, 'Target']]} fs={24} />
-    <PopChip x={540} y={1110} at={81.46} l="La feuille de route de l'organisation" c={NAVY} ic="Map" fs={30} />
+  <CamWin a={83.67} b={103.77} push={0} punch={[84.17, 91.17, 93.27, 95.07, 97.47, 100.47]}>
+    <DxDoc y={470} at={83.87} n={1} title="La politique QHSE" sub="Le document stratégique de la direction" c={C1} />
+    <QdChips items={[[91.17, 300, 880, 'Les engagements de la direction', C1, 'Handshake'], [93.27, 780, 880, 'Les orientations', AT_B, 'Compass'], [95.07, 540, 980, 'La base des objectifs', AT_O, 'Target']]} fs={24} />
+    <PopChip x={540} y={1110} at={97.07} l="La feuille de route de l'organisation" c={NAVY} ic="Map" fs={30} />
   </CamWin>
-  <CamWin a={88.26} b={107.66} push={0} punch={[88.86, 92.26, 94.06, 95.66, 98.96, 102.76]}>
-    <DxDoc y={470} at={88.46} n={2} title="L'analyse du contexte" sub="Ce qui influence l'organisation" c={C1} />
-    <QdChips items={[[92.26, 300, 880, 'Facteurs internes', C1, 'Building2'], [92.86, 780, 880, 'Facteurs externes', AT_B, 'Globe'], [94.06, 300, 975, 'Parties intéressées', AT_O, 'Users'], [95.66, 780, 975, 'Besoins et attentes', AT_V, 'MessageSquare']]} fs={26} />
-    <PopChip x={540} y={1110} at={98.86} l="Ex. agroalimentaire : exigences clients et réglementation" c={NAVY} ic="Factory" fs={24} />
+  <CamWin a={103.87} b={123.27} push={0} punch={[104.47, 107.87, 109.67, 111.27, 114.57, 118.37]}>
+    <DxDoc y={470} at={104.07} n={2} title="L'analyse du contexte" sub="Ce qui influence l'organisation" c={C1} />
+    <QdChips items={[[107.87, 300, 880, 'Facteurs internes', C1, 'Building2'], [108.47, 780, 880, 'Facteurs externes', AT_B, 'Globe'], [109.67, 300, 975, 'Parties intéressées', AT_O, 'Users'], [111.27, 780, 975, 'Besoins et attentes', AT_V, 'MessageSquare']]} fs={26} />
+    <PopChip x={540} y={1110} at={114.47} l="Ex. agroalimentaire : exigences clients et réglementation" c={NAVY} ic="Factory" fs={24} />
   </CamWin>
-  <CamWin a={107.76} b={127.66} push={0} punch={[108.26, 114.56, 116.16, 117.96, 124.06, 126.36]}>
-    <DxDoc y={470} at={107.96} n={3} title="Le domaine d'application" sub="Les limites et l'applicabilité du système" c={C1} />
-    <QdChips items={[[114.56, 300, 880, 'Activités', C1, 'Activity'], [115.46, 780, 880, 'Produits', AT_B, 'Package'], [116.16, 300, 970, 'Services', AT_O, 'Handshake'], [116.86, 780, 970, 'Sites', AT_V, 'MapPin']]} fs={28} />
-    <AtAsk y={1060} at={119.46} out={127.56} q="Quel est le domaine d'application de votre système, et pourquoi ?" clause={ASK_CLAUSE} />
+  <CamWin a={123.37} b={143.27} push={0} punch={[123.87, 130.17, 131.77, 133.57, 139.67, 141.97]}>
+    <DxDoc y={470} at={123.57} n={3} title="Le domaine d'application" sub="Les limites et l'applicabilité du système" c={C1} />
+    <QdChips items={[[130.17, 300, 880, 'Activités', C1, 'Activity'], [131.07, 780, 880, 'Produits', AT_B, 'Package'], [131.77, 300, 970, 'Services', AT_O, 'Handshake'], [132.47, 780, 970, 'Sites', AT_V, 'MapPin']]} fs={28} />
+    <AtAsk y={1060} at={135.07} out={143.17} q="Quel est le domaine d'application de votre système, et pourquoi ?" clause={ASK_CLAUSE} />
   </CamWin>
 </>;
 
 const Dx2: React.FC = () => <>
-  <Floaters icons={['Network', 'Grid3x3', 'TriangleAlert', 'Lightbulb', 'Leaf', 'HardHat']} a={127.76} b={200.16} c={C2} />
-  <RubaliseWipes ts={[136.06, 155.66, 178.16]} />
-  <CamWin a={127.76} b={135.96} push={0} punch={[128.86, 130.26, 131.16, 133.06]}>
-    <OxHead n={2} at={127.96} name="Cartographie et risques" sub="Comment les activités interagissent au quotidien" src={DY.plans} c={C2} kicker="PARTIE 2" />
+  <Floaters icons={['Network', 'Grid3x3', 'TriangleAlert', 'Lightbulb', 'Leaf', 'HardHat']} a={143.37} b={215.77} c={C2} />
+  <RubaliseWipes ts={[151.67, 171.27, 193.77]} />
+  <CamWin a={143.37} b={151.57} push={0} punch={[144.47, 145.87, 146.77, 148.67]}>
+    <OxHead n={2} at={143.57} name="Cartographie et risques" sub="Comment les activités interagissent au quotidien" src={DY.plans} c={C2} kicker="PARTIE 2" />
   </CamWin>
-  <CamWin a={136.06} b={155.56} push={0} punch={[136.66, 140.16, 141.26, 142.86, 148.36, 152.06]}>
-    <DxDoc y={470} at={136.26} n={4} title="La cartographie des processus" sub="Comment les activités s'articulent" c={C2} />
-    <AcChain y={860} items={[[140.16, 'Processus de management', 'Crown', C2], [141.26, 'Processus opérationnels', 'Cog', AT_O], [142.86, 'Processus support', 'LifeBuoy', AT_G]]} />
-    <PopChip x={540} y={1180} at={148.36} l="Achats, production et maintenance interagissent" c={NAVY} ic="Network" fs={26} />
+  <CamWin a={151.67} b={171.17} push={0} punch={[152.27, 155.77, 156.87, 158.47, 163.97, 167.67]}>
+    <DxDoc y={470} at={151.87} n={4} title="La cartographie des processus" sub="Comment les activités s'articulent" c={C2} />
+    <AcChain y={860} items={[[155.77, 'Processus de management', 'Crown', C2], [156.87, 'Processus opérationnels', 'Cog', AT_O], [158.47, 'Processus support', 'LifeBuoy', AT_G]]} />
+    <PopChip x={540} y={1180} at={163.97} l="Achats, production et maintenance interagissent" c={NAVY} ic="Network" fs={26} />
   </CamWin>
-  <CamWin a={155.66} b={178.06} push={0} punch={[157.06, 161.86, 163.66, 166.66, 169.96, 173.96]}>
-    <DxDoc y={470} at={155.86} n={5} title="La matrice des risques et opportunités" sub="Identifier et évaluer les deux dimensions" c={C2} />
-    <QdChips items={[[161.86, 540, 880, 'Un risque : une panne de machine', AT_R, 'TriangleAlert'], [166.66, 540, 975, 'Une opportunité : une nouvelle technologie', AT_G, 'Lightbulb']]} fs={28} />
-    <PopChip x={540} y={1110} at={173.96} l="Évaluer les deux pour planifier des actions adaptées" c={NAVY} ic="Scale" fs={26} />
+  <CamWin a={171.27} b={193.67} push={0} punch={[172.67, 177.47, 179.27, 182.27, 185.57, 189.57]}>
+    <DxDoc y={470} at={171.47} n={5} title="La matrice des risques et opportunités" sub="Identifier et évaluer les deux dimensions" c={C2} />
+    <QdChips items={[[177.47, 540, 880, 'Un risque : une panne de machine', AT_R, 'TriangleAlert'], [182.27, 540, 975, 'Une opportunité : une nouvelle technologie', AT_G, 'Lightbulb']]} fs={28} />
+    <PopChip x={540} y={1110} at={189.57} l="Évaluer les deux pour planifier des actions adaptées" c={NAVY} ic="Scale" fs={26} />
   </CamWin>
-  <CamWin a={178.16} b={200.16} push={0} punch={[179.16, 186.16, 188.86, 192.86, 195.56, 198.76]}>
-    <DxDoc y={470} at={178.36} n={6} title="Risques professionnels et environnement" sub="Une double nécessité" c={C2} />
-    <PopChip x={300} y={870} at={186.16} l="Protéger les travailleurs" c={AT_O} ic="HardHat" fs={24} />
-    <PopChip x={780} y={870} at={192.86} l="Évaluer les impacts" c={AT_G} ic="Leaf" fs={24} />
-    <QdChips items={[[188.86, 300, 960, 'Travaux en hauteur', AT_O, 'TriangleAlert'], [189.86, 300, 1050, 'Manutention manuelle', AT_O, 'Package'], [190.96, 300, 1140, 'Produits chimiques', AT_O, 'FlaskConical'], [195.56, 780, 960, 'Eau et énergie', AT_G, 'Droplets'], [197.36, 780, 1050, 'Rejets et émissions', AT_G, 'Factory'], [198.76, 780, 1140, 'Déchets', AT_G, 'Trash2']]} fs={24} />
+  <CamWin a={193.77} b={215.77} push={0} punch={[194.77, 201.77, 204.47, 208.47, 211.17, 214.37]}>
+    <DxDoc y={470} at={193.97} n={6} title="Risques professionnels et environnement" sub="Une double nécessité" c={C2} />
+    <PopChip x={300} y={870} at={201.77} l="Protéger les travailleurs" c={AT_O} ic="HardHat" fs={24} />
+    <PopChip x={780} y={870} at={208.47} l="Évaluer les impacts" c={AT_G} ic="Leaf" fs={24} />
+    <QdChips items={[[204.47, 300, 960, 'Travaux en hauteur', AT_O, 'TriangleAlert'], [205.47, 300, 1050, 'Manutention manuelle', AT_O, 'Package'], [206.57, 300, 1140, 'Produits chimiques', AT_O, 'FlaskConical'], [211.17, 780, 960, 'Eau et énergie', AT_G, 'Droplets'], [212.97, 780, 1050, 'Rejets et émissions', AT_G, 'Factory'], [214.37, 780, 1140, 'Déchets', AT_G, 'Trash2']]} fs={24} />
   </CamWin>
 </>;
 
 const Dx3: React.FC = () => <>
-  <Floaters icons={['Scale', 'BookOpen', 'ListChecks', 'CalendarDays', 'UserCheck', 'Target']} a={200.26} b={249.36} c={C3} />
-  <RubaliseWipes ts={[205.46, 227.06]} />
-  <CamWin a={200.26} b={205.36} push={0} punch={[201.66, 202.86, 203.76]}>
-    <OxHead n={3} at={200.46} name="Conformité et plan d'action" sub="La planification des actions" src={DY.docs} c={C3} kicker="PARTIE 3" />
+  <Floaters icons={['Scale', 'BookOpen', 'ListChecks', 'CalendarDays', 'UserCheck', 'Target']} a={215.87} b={264.97} c={C3} />
+  <RubaliseWipes ts={[221.07, 242.67]} />
+  <CamWin a={215.87} b={220.97} push={0} punch={[217.27, 218.47, 219.37]}>
+    <OxHead n={3} at={216.07} name="Conformité et plan d'action" sub="La planification des actions" src={DY.docs} c={C3} kicker="PARTIE 3" />
   </CamWin>
-  <CamWin a={205.46} b={226.96} push={0} punch={[206.76, 209.56, 211.06, 212.46, 214.06, 215.96, 221.76]}>
-    <DxDoc y={470} at={205.66} n={7} title="Le registre des exigences légales" sub="Les textes et leur suivi" c={C3} />
-    <QdChips items={[[209.56, 300, 870, 'Textes réglementaires', C3, 'BookOpen'], [211.06, 780, 870, 'Exigences applicables', AT_B, 'ListChecks'], [212.46, 300, 960, 'Activités concernées', AT_V, 'Activity'], [214.06, 780, 960, 'Responsables du suivi', AT_G, 'UserCheck'], [215.96, 540, 1050, 'Évaluation de la conformité', AT_R, 'Scale']]} fs={24} />
-    <AtAudit x={540} y={1190} at={222.26} out={226.86} cls="REGISTRE DES EXIGENCES LÉGALES NON À JOUR" clause={AUDIT_CLAUSE} c={AT_R} />
+  <CamWin a={221.07} b={242.57} push={0} punch={[222.37, 225.17, 226.67, 228.07, 229.67, 231.57, 237.37]}>
+    <DxDoc y={470} at={221.27} n={7} title="Le registre des exigences légales" sub="Les textes et leur suivi" c={C3} />
+    <QdChips items={[[225.17, 300, 870, 'Textes réglementaires', C3, 'BookOpen'], [226.67, 780, 870, 'Exigences applicables', AT_B, 'ListChecks'], [228.07, 300, 960, 'Activités concernées', AT_V, 'Activity'], [229.67, 780, 960, 'Responsables du suivi', AT_G, 'UserCheck'], [231.57, 540, 1050, 'Évaluation de la conformité', AT_R, 'Scale']]} fs={24} />
+    <AtAudit x={540} y={1190} at={237.87} out={242.47} cls="REGISTRE DES EXIGENCES LÉGALES NON À JOUR" clause={AUDIT_CLAUSE} c={AT_R} />
   </CamWin>
-  <CamWin a={227.06} b={249.36} push={0} punch={[228.66, 230.26, 231.56, 232.86, 233.56, 234.86, 242.16, 245.76]}>
-    <DxDoc y={470} at={227.26} n={8} title="Le plan d'action" sub="Transformer les problèmes en étapes concrètes" c={C3} />
-    <QdChips items={[[230.26, 300, 870, 'Action à réaliser', C3, 'ListChecks'], [231.56, 780, 870, 'Responsable', AT_B, 'UserCheck'], [232.86, 300, 960, 'Délai', AT_R, 'Clock'], [233.56, 780, 960, 'Ressources', AT_V, 'Boxes'], [234.86, 540, 1050, 'Indicateur de suivi', AT_G, 'Gauge']]} fs={26} />
-    <PopChip x={540} y={1160} at={241.06} l="Ex. : non-conformité sur le port des EPI" c={NAVY} ic="HardHat" fs={26} />
-    <Stamp2 x={540} y={1260} at={245.76} l="DÉMARCHE CORRECTIVE MESURABLE" c={AT_G} fs={34} rot={-3} />
+  <CamWin a={242.67} b={264.97} push={0} punch={[244.27, 245.87, 247.17, 248.47, 249.17, 250.47, 257.77, 261.37]}>
+    <DxDoc y={470} at={242.87} n={8} title="Le plan d'action" sub="Transformer les problèmes en étapes concrètes" c={C3} />
+    <QdChips items={[[245.87, 300, 870, 'Action à réaliser', C3, 'ListChecks'], [247.17, 780, 870, 'Responsable', AT_B, 'UserCheck'], [248.47, 300, 960, 'Délai', AT_R, 'Clock'], [249.17, 780, 960, 'Ressources', AT_V, 'Boxes'], [250.47, 540, 1050, 'Indicateur de suivi', AT_G, 'Gauge']]} fs={26} />
+    <PopChip x={540} y={1160} at={256.67} l="Ex. : non-conformité sur le port des EPI" c={NAVY} ic="HardHat" fs={26} />
+    <Stamp2 x={540} y={1260} at={261.37} l="DÉMARCHE CORRECTIVE MESURABLE" c={AT_G} fs={34} rot={-3} />
   </CamWin>
 </>;
 
 const Dx4: React.FC = () => <>
-  <Floaters icons={['FileText', 'Wrench', 'ShieldCheck', 'Siren', 'ClipboardList', 'Cog']} a={249.46} b={295.76} c={C4} />
-  <RubaliseWipes ts={[256.26, 275.66]} />
-  <CamWin a={249.46} b={256.16} push={0} punch={[250.66, 251.76, 253.96]}>
-    <OxHead n={4} at={249.66} name="La documentation du terrain" sub="Comment les tâches sont exécutées" src={DY.controle} c={C4} kicker="PARTIE 4" />
+  <Floaters icons={['FileText', 'Wrench', 'ShieldCheck', 'Siren', 'ClipboardList', 'Cog']} a={265.07} b={311.37} c={C4} />
+  <RubaliseWipes ts={[271.87, 291.27]} />
+  <CamWin a={265.07} b={271.77} push={0} punch={[266.27, 267.37, 269.57]}>
+    <OxHead n={4} at={265.27} name="La documentation du terrain" sub="Comment les tâches sont exécutées" src={DY.controle} c={C4} kicker="PARTIE 4" />
   </CamWin>
-  <CamWin a={256.26} b={275.56} push={0} punch={[257.66, 262.26, 263.66, 264.66, 267.46, 271.86]}>
-    <DxDoc y={470} at={256.46} n={9} title="Les procédures QHSE" sub="Comment une activité est organisée" c={C4} />
-    <QdChips items={[[262.26, 300, 870, 'Responsabilités', C4, 'UserCheck'], [263.66, 780, 870, "Étapes d'exécution", AT_B, 'ListOrdered'], [264.66, 540, 960, 'Mesures de contrôle', AT_G, 'CircleCheck']]} fs={26} />
-    <PopChip x={540} y={1080} at={267.26} l="Ex. : non-conformités, situations d'urgence" c={NAVY} ic="Siren" fs={26} />
-    <IxStrike x={540} y={1200} at={271.86} s={273.26} l="Une procédure écrite pour chaque activité" ic="FileText" fs={26} />
+  <CamWin a={271.87} b={291.17} push={0} punch={[273.27, 277.87, 279.27, 280.27, 283.07, 287.47]}>
+    <DxDoc y={470} at={272.07} n={9} title="Les procédures QHSE" sub="Comment une activité est organisée" c={C4} />
+    <QdChips items={[[277.87, 300, 870, 'Responsabilités', C4, 'UserCheck'], [279.27, 780, 870, "Étapes d'exécution", AT_B, 'ListOrdered'], [280.27, 540, 960, 'Mesures de contrôle', AT_G, 'CircleCheck']]} fs={26} />
+    <PopChip x={540} y={1080} at={282.87} l="Ex. : non-conformités, situations d'urgence" c={NAVY} ic="Siren" fs={26} />
+    <IxStrike x={540} y={1200} at={287.47} s={288.87} l="Une procédure écrite pour chaque activité" ic="FileText" fs={26} />
   </CamWin>
-  <CamWin a={275.66} b={295.76} push={0} punch={[276.96, 281.76, 285.16, 288.66, 291.46]}>
-    <DxDoc y={470} at={275.76} n={10} title="Instructions et consignes" sub="Deux documents à bien distinguer" c={C4} />
-    <AcIssues y={850} items={[[281.76, 'Instruction de travail', 'Une opération précise : machine, nettoyage, produit', 'Wrench', AT_B], [288.66, 'Consigne de sécurité', 'Des comportements et précautions communs', 'ShieldCheck', AT_R]]} />
+  <CamWin a={291.27} b={311.37} push={0} punch={[292.57, 297.37, 300.77, 304.27, 307.07]}>
+    <DxDoc y={470} at={291.37} n={10} title="Instructions et consignes" sub="Deux documents à bien distinguer" c={C4} />
+    <AcIssues y={850} items={[[297.37, 'Instruction de travail', 'Une opération précise : machine, nettoyage, produit', 'Wrench', AT_B], [304.27, 'Consigne de sécurité', 'Des comportements et précautions communs', 'ShieldCheck', AT_R]]} />
   </CamWin>
 </>;
 
 const Dx5: React.FC = () => <>
-  <Floaters icons={['ClipboardCheck', 'Search', 'ChartBar', 'Gauge', 'TrendingUp', 'CalendarDays']} a={295.86} b={343.26} c={C5} />
-  <RubaliseWipes ts={[302.06, 324.66]} />
-  <CamWin a={295.86} b={301.96} push={0} punch={[296.86, 298.86, 300.66]}>
-    <OxHead n={5} at={296.06} name="Audits et indicateurs" sub="La vérification et le suivi des performances" src={DY.notes} c={C5} kicker="PARTIE 5" />
+  <Floaters icons={['ClipboardCheck', 'Search', 'ChartBar', 'Gauge', 'TrendingUp', 'CalendarDays']} a={311.47} b={358.87} c={C5} />
+  <RubaliseWipes ts={[317.67, 340.27]} />
+  <CamWin a={311.47} b={317.57} push={0} punch={[312.47, 314.47, 316.27]}>
+    <OxHead n={5} at={311.67} name="Audits et indicateurs" sub="La vérification et le suivi des performances" src={DY.notes} c={C5} kicker="PARTIE 5" />
   </CamWin>
-  <CamWin a={302.06} b={324.56} push={0} punch={[303.06, 305.86, 309.96, 312.96, 316.36, 321.66]}>
-    <DxDoc y={470} at={302.26} n={11} n2={12} title="Programme et rapport d'audit" sub="Ils fonctionnent ensemble" c={C5} />
-    <AcChain y={860} items={[[305.86, "Le programme d'audit", 'CalendarDays', C5], [309.96, "Le rapport d'audit", 'FileText', AT_B], [321.66, 'Les actions correctives', 'Wrench', AT_O]]} />
-    <PopChip x={540} y={1180} at={314.86} l="Ex. : des audits trimestriels" c={NAVY} ic="CalendarDays" fs={28} />
+  <CamWin a={317.67} b={340.17} push={0} punch={[318.67, 321.47, 325.57, 328.57, 331.97, 337.27]}>
+    <DxDoc y={470} at={317.87} n={11} n2={12} title="Programme et rapport d'audit" sub="Ils fonctionnent ensemble" c={C5} />
+    <AcChain y={860} items={[[321.47, "Le programme d'audit", 'CalendarDays', C5], [325.57, "Le rapport d'audit", 'FileText', AT_B], [337.27, 'Les actions correctives', 'Wrench', AT_O]]} />
+    <PopChip x={540} y={1180} at={330.47} l="Ex. : des audits trimestriels" c={NAVY} ic="CalendarDays" fs={28} />
   </CamWin>
-  <CamWin a={324.66} b={343.26} push={0} punch={[325.26, 328.26, 329.96, 331.86, 333.66, 338.16]}>
-    <DxDoc y={470} at={324.86} n={13} title="Le tableau de bord" sub="Trois métriques clés à visualiser" c={C5} />
-    <AcChain y={860} items={[[329.96, 'Taux de fréquence des accidents', 'Activity', AT_R], [331.86, 'Taux de réalisation des audits', 'ClipboardCheck', AT_B], [333.66, 'Taux de clôture des actions correctives', 'CircleCheck', AT_G]]} />
-    <PopChip x={540} y={1180} at={337.76} l="Des décisions fondées sur les faits" c={NAVY} ic="Scale" fs={30} />
+  <CamWin a={340.27} b={358.87} push={0} punch={[340.87, 343.87, 345.57, 347.47, 349.27, 353.77]}>
+    <DxDoc y={470} at={340.47} n={13} title="Le tableau de bord" sub="Trois métriques clés à visualiser" c={C5} />
+    <AcChain y={860} items={[[345.57, 'Taux de fréquence des accidents', 'Activity', AT_R], [347.47, 'Taux de réalisation des audits', 'ClipboardCheck', AT_B], [349.27, 'Taux de clôture des actions correctives', 'CircleCheck', AT_G]]} />
+    <PopChip x={540} y={1180} at={353.37} l="Des décisions fondées sur les faits" c={NAVY} ic="Scale" fs={30} />
   </CamWin>
 </>;
 
 const Dx6: React.FC = () => {
   const t = useT();
   return <>
-    <Floaters icons={['Crown', 'GraduationCap', 'TrendingUp', 'Users', 'Target', 'BadgeCheck']} a={343.36} b={OUTRO_AT} c={C6} />
-    <RubaliseWipes ts={[349.86, 370.56, 392.16, 406.76, 413.76]} />
-    <CamWin a={343.36} b={349.76} push={0} punch={[344.06, 345.56, 347.26]}>
-      <OxHead n={6} at={343.56} name="Supervision et longévité" sub="Les outils qui font durer le système" src={DY.direction} c={C6} kicker="PARTIE 6" />
+    <Floaters icons={['Crown', 'GraduationCap', 'TrendingUp', 'Users', 'Target', 'BadgeCheck']} a={358.97} b={OUTRO_AT} c={C6} />
+    <RubaliseWipes ts={[365.47, 386.17, 407.77, 422.37, 429.37]} />
+    <CamWin a={358.97} b={365.37} push={0} punch={[359.67, 361.17, 362.87]}>
+      <OxHead n={6} at={359.17} name="Supervision et longévité" sub="Les outils qui font durer le système" src={DY.direction} c={C6} kicker="PARTIE 6" />
     </CamWin>
-    <CamWin a={349.86} b={370.46} push={0} punch={[351.36, 353.76, 358.96, 361.56, 364.76, 366.96]}>
-      <DxDoc y={470} at={350.06} n={14} title="Le rapport de revue de direction" sub="Une évaluation périodique par la direction" c={C6} />
-      <QdChips items={[[358.96, 300, 870, 'Performances', C6, 'TrendingUp'], [360.16, 780, 870, 'Audits', AT_B, 'ClipboardCheck'], [361.06, 300, 960, 'Risques', AT_R, 'TriangleAlert'], [361.56, 780, 960, 'Ressources', AT_V, 'Boxes']]} fs={26} />
-      <PopChip x={540} y={1070} at={364.46} l="Décider des améliorations futures" c={AT_G} ic="TrendingUp" fs={28} />
-      <QdChips items={[[366.96, 300, 1180, 'Investir dans un équipement', AT_O, 'Wrench'], [368.56, 780, 1180, 'Ajuster un processus', AT_B, 'RefreshCw']]} fs={24} />
+    <CamWin a={365.47} b={386.07} push={0} punch={[366.97, 369.37, 374.57, 377.17, 380.37, 382.57]}>
+      <DxDoc y={470} at={365.67} n={14} title="Le rapport de revue de direction" sub="Une évaluation périodique par la direction" c={C6} />
+      <QdChips items={[[374.57, 300, 870, 'Performances', C6, 'TrendingUp'], [375.77, 780, 870, 'Audits', AT_B, 'ClipboardCheck'], [376.67, 300, 960, 'Risques', AT_R, 'TriangleAlert'], [377.17, 780, 960, 'Ressources', AT_V, 'Boxes']]} fs={26} />
+      <PopChip x={540} y={1070} at={380.07} l="Décider des améliorations futures" c={AT_G} ic="TrendingUp" fs={28} />
+      <QdChips items={[[382.57, 300, 1180, 'Investir dans un équipement', AT_O, 'Wrench'], [384.17, 780, 1180, 'Ajuster un processus', AT_B, 'RefreshCw']]} fs={24} />
     </CamWin>
-    <CamWin a={370.56} b={392.06} push={0} punch={[372.06, 374.36, 375.76, 376.86, 377.56, 378.66, 379.86, 382.86]}>
-      <DxDoc y={470} at={370.76} n={15} title="Le programme de formation" sub="Garantir l'efficacité globale du système" c={C6} />
-      <QdChips items={[[374.36, 300, 870, 'Compétences requises', C6, 'GraduationCap'], [375.76, 780, 870, 'Besoins', AT_B, 'Target'], [376.86, 300, 960, 'Thèmes', AT_O, 'BookOpen'], [377.56, 780, 960, 'Populations', AT_V, 'Users'], [378.66, 300, 1050, 'Périodes', AT_T, 'CalendarDays'], [379.46, 780, 1050, "Méthodes d'évaluation", AT_G, 'ClipboardCheck']]} fs={24} />
-      <PopChip x={540} y={1170} at={382.86} l="Opérateurs formés, auditeurs compétents" c={NAVY} ic="BadgeCheck" fs={28} />
+    <CamWin a={386.17} b={407.67} push={0} punch={[387.67, 389.97, 391.37, 392.47, 393.17, 394.27, 395.47, 398.47]}>
+      <DxDoc y={470} at={386.37} n={15} title="Le programme de formation" sub="Garantir l'efficacité globale du système" c={C6} />
+      <QdChips items={[[389.97, 300, 870, 'Compétences requises', C6, 'GraduationCap'], [391.37, 780, 870, 'Besoins', AT_B, 'Target'], [392.47, 300, 960, 'Thèmes', AT_O, 'BookOpen'], [393.17, 780, 960, 'Populations', AT_V, 'Users'], [394.27, 300, 1050, 'Périodes', AT_T, 'CalendarDays'], [395.07, 780, 1050, "Méthodes d'évaluation", AT_G, 'ClipboardCheck']]} fs={24} />
+      <PopChip x={540} y={1170} at={398.47} l="Opérateurs formés, auditeurs compétents" c={NAVY} ic="BadgeCheck" fs={28} />
     </CamWin>
-    <CamWin a={392.16} b={406.66} push={0} punch={[393.26, 394.86, 397.06, 400.06, 404.06]}>
-      <IxStrike x={540} y={510} at={394.46} s={396.06} l="Le nombre de documents" ic="FolderOpen" fs={34} />
-      <K6.KineticWord x={0} y={680} w={1080} at={396.86} text="DES RÉSULTATS CONCRETS" fs={70} under={`${AT_G}55`} ff={sansFont} />
-      <PopChip x={540} y={900} at={402.16} l="Appliqué au quotidien, sur le terrain" c={NAVY} ic="HardHat" fs={30} />
+    <CamWin a={407.77} b={422.27} push={0} punch={[408.87, 410.47, 412.67, 415.67, 419.67]}>
+      <IxStrike x={540} y={510} at={410.07} s={411.67} l="Le nombre de documents" ic="FolderOpen" fs={34} />
+      <K6.KineticWord x={0} y={680} w={1080} at={412.47} text="DES RÉSULTATS CONCRETS" fs={70} under={`${AT_G}55`} ff={sansFont} />
+      <PopChip x={540} y={900} at={417.77} l="Appliqué au quotidien, sur le terrain" c={NAVY} ic="HardHat" fs={30} />
     </CamWin>
-    {t >= 406.76 && t < 413.76 && <AtFiche at={406.76} />}
-    {t >= 413.76 && t < OUTRO_AT && <AtQuiz at={413.76} go={415.76} ans={418.76} out={OUTRO_AT - 1 / 5} q="Quel document fixe les limites du système : activités, produits, services et sites ?" opts={[['A', 'La politique QHSE'], ['B', "Le domaine d'application"], ['C', 'Le tableau de bord']]} ok="B" refl="Le domaine d'application définit les frontières du système de management" />}
+    {t >= 422.37 && t < 429.37 && <AtFiche at={422.37} />}
+    {t >= 429.37 && t < OUTRO_AT && <AtQuiz at={429.37} go={431.37} ans={434.37} out={OUTRO_AT - 1 / 5} q="Quel document fixe les limites du système : activités, produits, services et sites ?" opts={[['A', 'La politique QHSE'], ['B', "Le domaine d'application"], ['C', 'Le tableau de bord']]} ok="B" refl="Le domaine d'application définit les frontières du système de management" />}
   </>;
 };
 
@@ -12518,15 +12521,15 @@ const AUDIT_CLAUSE = 'ISO 14001:2015 · § 6.1.3';
 const ASK_CLAUSE = 'ISO 9001:2015 · § 4.3';
 type AtRef = [string, string, string];
 const AT_BANDS: [number, number, AtRef[]][] = [
-  [36.96, 62.36, [['ISO 9001', 'ISO 9001:2015, § 4.4', 'Système de management et ses processus'], ['ISO 45001', 'ISO 45001:2018, § 7.5', 'Informations documentées']]],
-  [63.96, 127.66, [['ISO 9001', 'ISO 9001:2015, § 5.2', 'Politique'], ['ISO 9001', 'ISO 9001:2015, § 4.1 à 4.3', 'Contexte, parties intéressées, domaine d’application']]],
-  [129.26, 200.16, [['ISO 9001', 'ISO 9001:2015, § 6.1', 'Actions face aux risques et opportunités'], ['ISO 14001', 'ISO 14001:2015, § 6.1.2', 'Aspects environnementaux']]],
-  [201.76, 249.36, [['ISO 14001', 'ISO 14001:2015, § 6.1.3', 'Obligations de conformité'], ['ISO 45001', 'ISO 45001:2018, § 9.1.2', 'Évaluation de la conformité']]],
-  [250.96, 295.76, [['ISO 45001', 'ISO 45001:2018, § 8.1', 'Planification et maîtrise opérationnelles'], ['ISO 45001', 'ISO 45001:2018, § 7.5', 'Informations documentées']]],
-  [297.36, 343.26, [['ISO 45001', 'ISO 45001:2018, § 9.2', 'Audit interne'], ['ISO 45001', 'ISO 45001:2018, § 9.1', 'Surveillance, mesure, analyse et évaluation des performances']]],
-  [344.86, 422.76, [['ISO 45001', 'ISO 45001:2018, § 9.3', 'Revue de direction'], ['ISO 45001', 'ISO 45001:2018, § 7.2', 'Compétences']]],
+  [52.57, 77.97, [['ISO 9001', 'ISO 9001:2015, § 4.4', 'Système de management et ses processus'], ['ISO 45001', 'ISO 45001:2018, § 7.5', 'Informations documentées']]],
+  [79.57, 143.27, [['ISO 9001', 'ISO 9001:2015, § 5.2', 'Politique'], ['ISO 9001', 'ISO 9001:2015, § 4.1 à 4.3', 'Contexte, parties intéressées, domaine d’application']]],
+  [144.87, 215.77, [['ISO 9001', 'ISO 9001:2015, § 6.1', 'Actions face aux risques et opportunités'], ['ISO 14001', 'ISO 14001:2015, § 6.1.2', 'Aspects environnementaux']]],
+  [217.37, 264.97, [['ISO 14001', 'ISO 14001:2015, § 6.1.3', 'Obligations de conformité'], ['ISO 45001', 'ISO 45001:2018, § 9.1.2', 'Évaluation de la conformité']]],
+  [266.57, 311.37, [['ISO 45001', 'ISO 45001:2018, § 8.1', 'Planification et maîtrise opérationnelles'], ['ISO 45001', 'ISO 45001:2018, § 7.5', 'Informations documentées']]],
+  [312.97, 358.87, [['ISO 45001', 'ISO 45001:2018, § 9.2', 'Audit interne'], ['ISO 45001', 'ISO 45001:2018, § 9.1', 'Surveillance, mesure, analyse et évaluation des performances']]],
+  [360.47, 438.37, [['ISO 45001', 'ISO 45001:2018, § 9.3', 'Revue de direction'], ['ISO 45001', 'ISO 45001:2018, § 7.2', 'Compétences']]],
 ];
-const AT_PROOF: Record<number, string> = {36.96: 'Liste maîtresse des documents', 63.96: 'Politique QHSE signée et diffusée', 129.26: 'Cartographie et matrice des risques à jour', 201.76: 'Registre légal et évaluation de conformité', 250.96: 'Procédures et instructions en vigueur', 297.36: 'Programme, rapports d’audit et tableau de bord', 344.86: 'Compte rendu de revue de direction, plan de formation'};
+const AT_PROOF: Record<number, string> = {52.57: 'Liste maîtresse des documents', 79.57: 'Politique QHSE signée et diffusée', 144.87: 'Cartographie et matrice des risques à jour', 217.37: 'Registre légal et évaluation de conformité', 266.57: 'Procédures et instructions en vigueur', 312.97: 'Programme, rapports d’audit et tableau de bord', 360.47: 'Compte rendu de revue de direction, plan de formation'};
 const AT_TAGC: Record<string, string> = {'ISO 9001': '#9FD3FF', 'ISO 14001': '#9FE8B5', 'ISO 45001': '#FFB37A'};
 const AtBands: React.FC = () => {
   const t = useT();
@@ -12552,51 +12555,51 @@ const AtBands: React.FC = () => {
   })}</>;
 };
 const W0: React.FC = () => (
-  <Out end={35.56}>
+  <Out end={51.17}>
     <Heads h={[[2.2, ["Au", "programme"], [1]]]} />
-    <Ph a={0.2} b={35.61}><DxPlanScene /></Ph>
+    <Ph a={0.2} b={51.22}><DxPlanScene /></Ph>
   </Out>
 );
 const W1: React.FC = () => (
-  <Out end={62.46}>
-    <Heads h={[[36.26, ["Un responsable", "QHSE désigné"], [1]], [49.46, ["Identifier,", "maîtriser, piloter"], [1]]]} />
-    <Ph a={35.61} b={62.51}><DxIntro /></Ph>
+  <Out end={78.07}>
+    <Heads h={[[51.87, ["Un responsable", "QHSE désigné"], [1]], [65.07, ["Identifier,", "maîtriser, piloter"], [1]]]} />
+    <Ph a={51.22} b={78.12}><DxIntro /></Ph>
   </Out>
 );
 const W2: React.FC = () => (
-  <Out end={127.76}>
-    <Heads h={[[62.56, ["Partie 1", "Stratégie et contexte"], [1]], [68.06, ["Document 1", "Politique QHSE"], [1]], [88.26, ["Document 2", "Analyse du contexte"], [1]], [107.76, ["Document 3", "Domaine d'application"], [1]]]} />
-    <Ph a={62.51} b={127.81}><Dx1 /></Ph>
+  <Out end={143.37}>
+    <Heads h={[[78.17, ["Partie 1", "Stratégie et contexte"], [1]], [83.67, ["Document 1", "Politique QHSE"], [1]], [103.87, ["Document 2", "Analyse du contexte"], [1]], [123.37, ["Document 3", "Domaine d'application"], [1]]]} />
+    <Ph a={78.12} b={143.42}><Dx1 /></Ph>
   </Out>
 );
 const W3: React.FC = () => (
-  <Out end={200.26}>
-    <Heads h={[[127.86, ["Partie 2", "Cartographie et risques"], [1]], [136.06, ["Document 4", "Cartographie"], [1]], [155.66, ["Document 5", "Risques et opportunités"], [1]], [178.16, ["Document 6", "SST et environnement"], [1]]]} />
-    <Ph a={127.81} b={200.31}><Dx2 /></Ph>
+  <Out end={215.87}>
+    <Heads h={[[143.47, ["Partie 2", "Cartographie et risques"], [1]], [151.67, ["Document 4", "Cartographie"], [1]], [171.27, ["Document 5", "Risques et opportunités"], [1]], [193.77, ["Document 6", "SST et environnement"], [1]]]} />
+    <Ph a={143.42} b={215.92}><Dx2 /></Ph>
   </Out>
 );
 const W4: React.FC = () => (
-  <Out end={249.46}>
-    <Heads h={[[200.36, ["Partie 3", "Conformité et plan d'action"], [1]], [205.46, ["Document 7", "Registre légal"], [1]], [227.06, ["Document 8", "Plan d'action"], [1]]]} />
-    <Ph a={200.31} b={249.51}><Dx3 /></Ph>
+  <Out end={265.07}>
+    <Heads h={[[215.97, ["Partie 3", "Conformité et plan d'action"], [1]], [221.07, ["Document 7", "Registre légal"], [1]], [242.67, ["Document 8", "Plan d'action"], [1]]]} />
+    <Ph a={215.92} b={265.12}><Dx3 /></Ph>
   </Out>
 );
 const W5: React.FC = () => (
-  <Out end={295.86}>
-    <Heads h={[[249.56, ["Partie 4", "Documentation terrain"], [1]], [256.26, ["Document 9", "Procédures"], [1]], [275.66, ["Document 10", "Instructions et consignes"], [1]]]} />
-    <Ph a={249.51} b={295.91}><Dx4 /></Ph>
+  <Out end={311.47}>
+    <Heads h={[[265.17, ["Partie 4", "Documentation terrain"], [1]], [271.87, ["Document 9", "Procédures"], [1]], [291.27, ["Document 10", "Instructions et consignes"], [1]]]} />
+    <Ph a={265.12} b={311.52}><Dx4 /></Ph>
   </Out>
 );
 const W6: React.FC = () => (
-  <Out end={343.36}>
-    <Heads h={[[295.96, ["Partie 5", "Audits et indicateurs"], [1]], [302.06, ["Documents 11 et 12", "Programme et rapport"], [1]], [324.66, ["Document 13", "Tableau de bord"], [1]]]} />
-    <Ph a={295.91} b={343.41}><Dx5 /></Ph>
+  <Out end={358.97}>
+    <Heads h={[[311.57, ["Partie 5", "Audits et indicateurs"], [1]], [317.67, ["Documents 11 et 12", "Programme et rapport"], [1]], [340.27, ["Document 13", "Tableau de bord"], [1]]]} />
+    <Ph a={311.52} b={359.02}><Dx5 /></Ph>
   </Out>
 );
 const W7: React.FC = () => (
   <Out end={OUTRO_AT}>
-    <Heads h={[[343.46, ["Partie 6", "Supervision"], [1]], [349.86, ["Document 14", "Revue de direction"], [1]], [370.56, ["Document 15", "Programme de formation"], [1]], [392.16, ["Des résultats", "concrets"], [1]], [406.76, ["Fiche", "réflexe"], [1]], [413.76, ["Mini", "quiz"], [1]]]} />
-    <Ph a={343.41} b={OUTRO_AT}><Dx6 /></Ph>
+    <Heads h={[[359.07, ["Partie 6", "Supervision"], [1]], [365.47, ["Document 14", "Revue de direction"], [1]], [386.17, ["Document 15", "Programme de formation"], [1]], [407.77, ["Des résultats", "concrets"], [1]], [422.37, ["Fiche", "réflexe"], [1]], [429.37, ["Mini", "quiz"], [1]]]} />
+    <Ph a={359.02} b={OUTRO_AT}><Dx6 /></Ph>
   </Out>
 );
 
@@ -12677,28 +12680,28 @@ const CUES: Sfx[] = [
   {at: 0.05, s: 'sfx/pop', v: 0.35}, {at: 0.1, s: 'sfx/rise', v: 0.25, dur: 1.8}, ...rep(0.2, 3, 0.18, 'sfx/swish', 0.12),
   ...SECT.filter((x) => x.k !== 'none').flatMap(trans), {at: ALLDONE, s: 'validation', v: 0.3},
   ...STATIONS.map((r) => ({at: r.at + 0.15, s: 'sfx/bell', v: 0.1})),
-  ...[245.76].map((at) => ({at, s: 'tampon', v: 0.32})),
-  ...[36.26, 60.36, 62.66, 68.26, 88.46, 107.96, 119.46, 127.96, 136.26, 155.86, 178.36, 200.46, 205.66, 227.26, 249.66, 256.46, 275.76, 296.06, 302.26, 324.86, 343.56, 350.06, 370.76, 396.86, 406.76, 413.76].map((at) => ({at, s: 'sfx/swish', v: 0.18})),
-  ...pops([47.06, 57.86, 81.46, 98.86, 148.36, 173.96, 186.16, 192.86, 241.06, 267.26, 314.86, 337.76, 364.46, 382.86, 402.16], 0.15),
+  ...[261.37].map((at) => ({at, s: 'tampon', v: 0.32})),
+  ...[51.87, 75.97, 78.27, 83.87, 104.07, 123.57, 135.07, 143.57, 151.87, 171.47, 193.97, 216.07, 221.27, 242.87, 265.27, 272.07, 291.37, 311.67, 317.87, 340.47, 359.17, 365.67, 386.37, 412.47, 422.37, 429.37].map((at) => ({at, s: 'sfx/swish', v: 0.18})),
+  ...pops([62.67, 73.47, 97.07, 114.47, 163.97, 189.57, 201.77, 208.47, 256.67, 282.87, 330.47, 353.37, 380.07, 398.47, 417.77], 0.15),
   ...[].map((at) => ({at, s: 'sfx/thud', v: 0.3})),
-  ...[2.2, 36.26, 49.46, 62.56, 68.06, 88.26, 107.76, 136.06, 155.66, 178.16, 200.36, 205.46, 227.06, 249.56, 256.26, 275.66, 302.06, 324.66, 349.86, 370.56, 392.16, 406.76, 413.76].map((at) => ({at: at - 0.05, s: 'sfx/whoosh', v: 0.16})),
-  ...[2.2, 36.26, 49.46, 62.56, 68.06, 88.26, 107.76, 136.06, 155.66, 178.16, 200.36, 205.46, 227.06, 249.56, 256.26, 275.66, 302.06, 324.66, 349.86, 370.56, 392.16, 406.76, 413.76].map((at) => ({at, s: 'gyro-tinte', v: 0.24, dur: 1.0})),
+  ...[2.2, 51.87, 65.07, 83.67, 103.87, 123.37, 143.47, 151.67, 171.27, 193.77, 215.97, 221.07, 242.67, 265.17, 271.87, 291.27, 311.57, 317.67, 340.27, 359.07, 365.47, 386.17, 407.77, 422.37, 429.37].map((at) => ({at: at - 0.05, s: 'sfx/whoosh', v: 0.16})),
+  ...[2.2, 51.87, 65.07, 83.67, 103.87, 123.37, 143.47, 151.67, 171.27, 193.77, 215.97, 221.07, 242.67, 265.17, 271.87, 291.27, 311.57, 317.67, 340.27, 359.07, 365.47, 386.17, 407.77, 422.37, 429.37].map((at) => ({at, s: 'gyro-tinte', v: 0.24, dur: 1.0})),
   ...[].map((at) => ({at: at - 0.05, s: 'soft-whoosh', v: 0.26, dur: 1})),
   ...[].map((at) => ({at: at + 0.42, s: 'sfx/pop', v: 0.18})),
   ...[].map((at) => ({at, s: 'sfx/click', v: 0.2})),
   ...[].map((at) => ({at, s: 'tampon', v: 0.28})),
   ...[].map((at) => ({at, s: 'sfx/click', v: 0.14})),
-  ...[43.06, 44.06, 44.86, 49.86, 53.06, 55.56, 75.56, 77.66, 79.46, 92.26, 92.86, 94.06, 95.66, 114.56, 115.46, 116.16, 116.86, 140.16, 141.26, 142.86, 161.86, 166.66, 188.86, 189.86, 190.96, 195.56, 197.36, 198.76, 209.56, 211.06, 212.46, 214.06, 215.96, 230.26, 231.56, 232.86, 233.56, 234.86, 262.26, 263.66, 264.66, 281.76, 288.66, 305.86, 309.96, 321.66, 329.96, 331.86, 333.66, 358.96, 360.16, 361.06, 361.56, 366.96, 368.56, 374.36, 375.76, 376.86, 377.56, 378.66, 379.46].map((at) => ({at, s: 'sfx/pop', v: 0.2})),
+  ...[58.67, 59.67, 60.47, 65.47, 68.67, 71.17, 91.17, 93.27, 95.07, 107.87, 108.47, 109.67, 111.27, 130.17, 131.07, 131.77, 132.47, 155.77, 156.87, 158.47, 177.47, 182.27, 204.47, 205.47, 206.57, 211.17, 212.97, 214.37, 225.17, 226.67, 228.07, 229.67, 231.57, 245.87, 247.17, 248.47, 249.17, 250.47, 277.87, 279.27, 280.27, 297.37, 304.27, 321.47, 325.57, 337.27, 345.57, 347.47, 349.27, 374.57, 375.77, 376.67, 377.17, 382.57, 384.17, 389.97, 391.37, 392.47, 393.17, 394.27, 395.07].map((at) => ({at, s: 'sfx/pop', v: 0.2})),
   ...[].map((at) => ({at, s: 'sfx/click', v: 0.16})),
   ...[].map((at) => ({at, s: 'sfx/thud', v: 0.32})),
-  ...[35.16, 48.96, 62.76, 67.56, 87.76, 107.26, 128.06, 135.56, 155.16, 177.66, 200.56, 204.96, 226.56, 249.76, 255.76, 275.16, 296.16, 301.56, 324.16, 343.66, 349.36, 370.06, 391.66, 406.26, 413.26].map((at) => ({at, s: 'soft-whoosh', v: 0.22, dur: 1})),
-  ...[62.56, 127.86, 200.36, 249.56, 295.96, 343.46, 0.4].map((at) => ({at, s: 'gyro-tinte', v: 0.2, dur: 1.0})),
-  {at: 0.4, s: 'sfx/rise', v: 0.18, dur: 1.4}, {at: 396.86, s: 'sfx/rise', v: 0.18, dur: 1.4},
-  ...rep(415.76, 3, 1.0, 'sfx/click', 0.22), {at: 418.76, s: 'validation', v: 0.3}, {at: 406.96, s: 'validation', v: 0.3},
+  ...[50.77, 64.57, 78.37, 83.17, 103.37, 122.87, 143.67, 151.17, 170.77, 193.27, 216.17, 220.57, 242.17, 265.37, 271.37, 290.77, 311.77, 317.17, 339.77, 359.27, 364.97, 385.67, 407.27, 421.87, 428.87].map((at) => ({at, s: 'soft-whoosh', v: 0.22, dur: 1})),
+  ...[78.17, 143.47, 215.97, 265.17, 311.57, 359.07, 0.4].map((at) => ({at, s: 'gyro-tinte', v: 0.2, dur: 1.0})),
+  {at: 0.4, s: 'sfx/rise', v: 0.18, dur: 1.4}, {at: 412.47, s: 'sfx/rise', v: 0.18, dur: 1.4},
+  ...rep(431.37, 3, 1.0, 'sfx/click', 0.22), {at: 434.37, s: 'validation', v: 0.3}, {at: 422.57, s: 'validation', v: 0.3},
   {at: OUTRO_AT + 0.2, s: 'signature-marque', v: 0.6, dur: 3.2},
 ];
 const TRANS: Record<string, React.FC<{i: number}>> = {gyro: Gyro, loupe: Loupe, tube: Pneumatique, store: Store};
-const SCN: [React.FC, number, number][] = [[W0, 0.2, 35.56], [W1, 35.61, 62.46], [W2, 62.51, 127.76], [W3, 127.81, 200.26], [W4, 200.31, 249.46], [W5, 249.51, 295.86], [W6, 295.91, 343.36], [W7, 343.41, OUTRO_AT]];
+const SCN: [React.FC, number, number][] = [[W0, 0.2, 51.17], [W1, 51.22, 78.07], [W2, 78.12, 143.37], [W3, 143.42, 215.87], [W4, 215.92, 265.07], [W5, 265.12, 311.47], [W6, 311.52, 358.97], [W7, 359.02, OUTRO_AT]];
 /* bruitages discrets : présents en fond, la voix reste parfaitement claire (demande du 10/12) */
 const SFX_GAIN = 0.25;
 export const QuinzeDocumentsQhseMetro: React.FC = () => (
@@ -12727,16 +12730,16 @@ export const QuinzeDocumentsQhseMetro: React.FC = () => (
     <AbsoluteFill style={{zIndex: 99}}><AtBands /><AtPdca /></AbsoluteFill>
     <AbsoluteFill style={{zIndex: 100}}><Gate from={0.05} to={OUTRO_AT - 0.1}><NeoCaptions captions={captions} /></Gate></AbsoluteFill>
     <SwBlinds />
-    <BlueBeacon times={[2.4, 2.2, 36.26, 49.46, 62.56, 68.06, 88.26, 107.76, 136.06, 155.66, 178.16, 200.36, 205.46, 227.06, 249.56, 256.26, 275.66, 302.06, 324.66, 349.86, 370.56, 392.16, 406.76, 413.76]} />
+    <BlueBeacon times={[2.4, 2.2, 51.87, 65.07, 83.67, 103.87, 123.37, 143.47, 151.67, 171.27, 193.77, 215.97, 221.07, 242.67, 265.17, 271.87, 291.27, 311.57, 317.67, 340.27, 359.07, 365.47, 386.17, 407.77, 422.37, 429.37]} />
     <DxCover />
-    <RubaliseFX times={[62.66, 127.96, 200.46, 249.66, 296.06, 343.56]} />
+    <RubaliseFX times={[78.27, 143.57, 216.07, 265.27, 311.67, 359.17]} />
     <SwNeon />
     <SwLaser />
     <SwSonar />
     <SwChecker />
     <SwProgress />
     <AbsoluteFill style={{zIndex: 120}}><SwHazardFrame /></AbsoluteFill>
-    <Audio src={staticFile('voix-quinze-documents-qhse-origine.m4a')} trimAfter={s(OUTRO_AT)} />
+    <Audio src={staticFile('voix-quinze-documents-qhse-plan.m4a')} trimAfter={s(OUTRO_AT)} />
     <SoundDesign cues={CUES.map((c) => (c.s === 'signature-marque' ? c : {...c, v: (c.v ?? 0.3) * SFX_GAIN}))} />
   </AbsoluteFill>
 );
