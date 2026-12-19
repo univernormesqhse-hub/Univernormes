@@ -1,6 +1,6 @@
 {
  "generated": "build-library.mjs — ne pas éditer",
- "count": 240,
+ "count": 241,
  "items": [
   {
    "section": "templates",
@@ -2481,7 +2481,7 @@
     "ISO 45001",
     "métro"
    ],
-   "hash": "59446db08261",
+   "hash": "905f860d329e",
    "path": "assets/fiche-document-classeur/index.md",
    "preview": null
   },
@@ -4227,6 +4227,29 @@
    "hash": "5b103cd3545f",
    "path": "assets/plan-architecte/index.md",
    "preview": "assets/plan-architecte/preview.mp4"
+  },
+  {
+   "section": "assets",
+   "slug": "plan-de-cours-questions-script",
+   "name": "Plan de cours « Au programme » en questions, lu par une voix de synthèse, puis transition vers la voix d'origine",
+   "description": "\"Juste après la couverture, une voix de synthèse française (ElevenLabs « Rose – Calme & engageante », non clonée) lit un script court : « Bienvenue dans la présentation de notre programme… », puis une question par partie, puis « Sans plus attendre, entrons dans le vif du sujet ». À l'écran, `PsPlanScene` (ou `DxPlanScene`) affiche une carte par question : elle s'allume au mot-repère (« Un. », « Deux. »…), puis passe à la coche verte, et un bandeau rouge « Entrons dans le vif du sujet » arrive sur la transition. Les temps des mots fournis par ElevenLabs alimentent directement les sous-titres du plan. La voix d'origine démarre ensuite, décalée de P secondes.\"",
+   "quand": "Quand l'utilisateur veut un sommaire parlé sous forme de questions après la couverture, et que la voix source n'annonce pas ses parties de façon exploitable, ou que l'utilisateur fournit son propre script.",
+   "component": "src/prisePosteQhseMetro/PrisePosteQhseMetro.tsx",
+   "demo": "Demo-PlanDeCoursQuestionsScript",
+   "audio": null,
+   "tags": [
+    "plan de cours",
+    "sommaire",
+    "questions",
+    "voix de synthèse",
+    "ElevenLabs",
+    "transition",
+    "couverture",
+    "métro"
+   ],
+   "hash": "f55b72ad5d58",
+   "path": "assets/plan-de-cours-questions-script/index.md",
+   "preview": null
   },
   {
    "section": "assets",
