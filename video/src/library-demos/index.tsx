@@ -84,6 +84,7 @@ import {PresqueAccidentsIgnoresMetro} from '../presqueAccidentsIgnoresMetro/Pres
 import {QuinzeDocumentsQhseMetro} from '../quinzeDocumentsQhseMetro/QuinzeDocumentsQhseMetro';
 import {PrisePosteQhseMetro} from '../prisePosteQhseMetro/PrisePosteQhseMetro';
 import {DeJureDeFactoMetro} from '../deJureDeFactoMetro/DeJureDeFactoMetro';
+import {SitesSevesoClassementMetro} from '../sitesSevesoClassementMetro/SitesSevesoClassementMetro';
 import {NeufPictogrammesSghMetro} from '../neufPictogrammesSghMetro/NeufPictogrammesSghMetro';
 import {ManagerQhseRolesMetro} from '../managerQhseRolesMetro/ManagerQhseRolesMetro';
 import {PreventeurSanteSecuriteMetro} from '../preventeurSanteSecuriteMetro/PreventeurSanteSecuriteMetro';
@@ -449,6 +450,7 @@ const DEMOS: {id: string; C: React.FC; at: number; dur: number}[] = [
   {id: 'Demo-FicheDocumentClasseur', C: QuinzeDocumentsQhseMetro, at: 205.4, dur: 18.0},
   {id: 'Demo-PlanDeCoursQuestionsScript', C: PrisePosteQhseMetro, at: 0.0, dur: 33.0},
   {id: 'Demo-TableauPrevuRealite', C: DeJureDeFactoMetro, at: 180.0, dur: 18.0},
+  {id: 'Demo-PyramideObligationsSeveso', C: SitesSevesoClassementMetro, at: 281.5, dur: 19.0},
 ];
 
 export const LibraryDemos: React.FC = () => (
