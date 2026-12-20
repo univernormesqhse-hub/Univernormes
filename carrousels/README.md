@@ -1,7 +1,15 @@
 # Carrousels UNIVERSNORMES
 
-Gabarit de marque pour les carrousels LinkedIn, Instagram et Facebook (1080 × 1350, format 4:5).
-Il reprend la charte de la brochure : logo, marine #0A2669, vert #00A078, polices Manrope, Source Sans 3 et IBM Plex Sans.
+Gabarit « Édition premium » pour les carrousels LinkedIn, Instagram et Facebook (format 4:5).
+
+- **Typographie :** titres en Fraunces, une serif éditoriale ; les mots-clés passent en italique vert. Le texte courant est en Plus Jakarta Sans. Les deux polices sont sous licence OFL et se trouvent dans `gabarit/fonts/`.
+- **Fonds :**
+  - « ivoire » : papier chaud avec un grain fin ;
+  - « blanc » ;
+  - « nuit » : marine profond avec des halos verts ;
+  - couverture photo sous un voile marine.
+- **Décor :** une orbite (rappel de l'emblème) court d'une slide à l'autre, dans les marges, pour que le carrousel se lise comme un panorama. Le filigrane du globe apparaît sur les slides d'énoncé, de chiffre, de citation et d'appel à l'action.
+- **Couleurs :** celles du logo, marine #0A2669 et vert #00A078.
 
 ## Produire un carrousel
 
@@ -10,7 +18,7 @@ node carrousels/gabarit/build.mjs carrousels/contenu/<slug>.json
 ```
 
 Les fichiers sont créés dans `carrousels/livraisons/<slug>/` :
-- `slide-01.png` … : pour Instagram et Facebook ;
+- `slide-01.png` … : pour Instagram et Facebook, rendu en 2160 × 2700 (2x) pour une netteté maximale ;
 - `<slug>.pdf` : document LinkedIn, à publier comme « document » ;
 - `<slug>.html` : aperçu.
 
@@ -28,11 +36,12 @@ Les fichiers sont créés dans `carrousels/livraisons/<slug>/` :
 | `cta` | Appel à l'action final | `titre`, `texte`, `bouton`, `contact` |
 
 Options communes :
-- `fond` : `""` pour un fond blanc, `"sand"` pour un fond sable.
+- `fond` : `"ivoire"`, `"blanc"` ou `"nuit"`. Ce champ est facultatif, car chaque type a déjà un fond par défaut. Les points numérotés alternent blanc et ivoire.
+- `photo` et `cadrage` : sur `cover` et `point`, par exemple `"../brochure/assets/photos/source/securite-briefing.jpg"` avec `"50% 35%"`.
 - `norme` : `["ISO 45001 · §5.4", "Intitulé"]` affiche une étiquette de référence normative.
 
 Mise en forme du texte :
-- `**mot**` met le mot en vert de marque ;
+- `**mot**` passe le mot en italique vert dans les titres, en gras vert dans le texte ;
 - `==mot==` le surligne ;
 - `__mot__` le met en gras.
 

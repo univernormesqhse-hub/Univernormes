@@ -23,16 +23,25 @@
       "titre": "Une évaluation des risques **figée**",
       "texte": "Le document unique a été rédigé une fois, puis rangé. Entre-temps : nouvelles machines, nouveaux postes, nouveaux produits.",
       "conseil": "Mettez l'évaluation à jour à chaque changement, et revoyez-la au moins une fois par an avec les équipes.",
-      "norme": ["ISO 45001 · §6.1.2", "Identification des dangers"]
+      "norme": [
+        "ISO 45001 · §6.1.2",
+        "Identification des dangers"
+      ],
+      "photo": "../brochure/assets/photos/source/audit-terrain.jpg",
+      "cadrage": "50% 30%"
     },
     {
       "type": "point",
       "num": "02",
-      "fond": "sand",
       "titre": "Des travailleurs **jamais consultés**",
       "texte": "Les procédures sont écrites au bureau. Sur le terrain, personne ne les connaît, et personne n'a été associé à leur conception.",
       "conseil": "Gardez des preuves de consultation : réunions, causeries sécurité, remontées terrain et suites données.",
-      "norme": ["ISO 45001 · §5.4", "Consultation et participation"]
+      "norme": [
+        "ISO 45001 · §5.4",
+        "Consultation et participation"
+      ],
+      "photo": "../brochure/assets/photos/source/securite-briefing.jpg",
+      "cadrage": "50% 35%"
     },
     {
       "type": "point",
@@ -40,7 +49,12 @@
       "titre": "Des actions qui traitent le **symptôme**",
       "texte": "« Rappel des consignes au salarié. » L'incident est clos… et il revient trois mois plus tard.",
       "conseil": "Cherchez la cause racine (5 Pourquoi, Ishikawa), puis vérifiez l'efficacité de l'action.",
-      "norme": ["ISO 45001 · §10.2", "Actions correctives"]
+      "norme": [
+        "ISO 45001 · §10.2",
+        "Actions correctives"
+      ],
+      "photo": "../brochure/assets/photos/source/methodologie-atelier.jpg",
+      "cadrage": "60% 30%"
     },
     {
       "type": "stat",
@@ -55,24 +69,52 @@
       "type": "compare",
       "label": "Deux approches",
       "titre": "Audit **subi** ou audit **préparé** ?",
-      "gauche": { "titre": "Subi", "items": ["Documents remplis la veille", "Équipes découvrent l'auditeur", "Écarts découverts le jour J"] },
-      "droite": { "titre": "Préparé", "items": ["Système vivant toute l'année", "Équipes impliquées et formées", "Audit interne et revue faits"] }
+      "gauche": {
+        "titre": "Subi",
+        "items": [
+          "Documents remplis la veille",
+          "Équipes découvrent l'auditeur",
+          "Écarts découverts le jour J"
+        ]
+      },
+      "droite": {
+        "titre": "Préparé",
+        "items": [
+          "Système vivant toute l'année",
+          "Équipes impliquées et formées",
+          "Audit interne et revue faits"
+        ]
+      }
     },
     {
       "type": "checklist",
       "label": "Check-list",
       "titre": "5 vérifications avant l'auditeur",
       "items": [
-        ["Évaluation des risques à jour", "§6.1.2"],
-        ["Preuves de consultation des travailleurs", "§5.4"],
-        ["Audit interne réalisé", "§9.2"],
-        ["Revue de direction tenue", "§9.3"],
-        ["Actions correctives suivies et efficaces", "§10.2"]
+        [
+          "Évaluation des risques à jour",
+          "§6.1.2"
+        ],
+        [
+          "Preuves de consultation des travailleurs",
+          "§5.4"
+        ],
+        [
+          "Audit interne réalisé",
+          "§9.2"
+        ],
+        [
+          "Revue de direction tenue",
+          "§9.3"
+        ],
+        [
+          "Actions correctives suivies et efficaces",
+          "§10.2"
+        ]
       ]
     },
     {
       "type": "quote",
-      "fond": "sand",
       "citation": "Des normes **aujourd'hui**, un avenir durable **demain**.",
       "auteur": "UNIVERSNORMES"
     },
