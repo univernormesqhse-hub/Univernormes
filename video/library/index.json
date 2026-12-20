@@ -1,6 +1,6 @@
 {
  "generated": "build-library.mjs — ne pas éditer",
- "count": 242,
+ "count": 243,
  "items": [
   {
    "section": "templates",
@@ -4767,6 +4767,31 @@
    "hash": "4b396a264fb4",
    "path": "assets/pyramide-domino/index.md",
    "preview": "assets/pyramide-domino/preview.mp4"
+  },
+  {
+   "section": "assets",
+   "slug": "pyramide-obligations-seveso",
+   "name": "Pyramide des obligations — trois étages qui se posent au mot-repère, du socle au sommet",
+   "description": "\"`SvPyramid` empile trois trapèzes colorés (vert, orange, rouge). Chaque étage passe du gris au plein au moment où la voix le nomme, et une étiquette blanche facultative précise ce qu'il ajoute (« + PPAM et POI », « + préparation externe : PPI »). Idéal pour un classement par niveaux où chaque niveau cumule les obligations du précédent. La capsule ajoute aussi `SvCycle` (échéances année 1 / 5 / 10 reliées par une ligne qui se trace) et `SvPerimeter` (périmètre du site pour le POI, zone autour avec habitations pour le PPI).\"",
+   "quand": "Quand la voix décrit des niveaux qui s'accumulent (non Seveso / seuil bas / seuil haut, régimes ICPE, niveaux de maturité, pyramide de Bird…), ou un calendrier d'échéances, ou l'opposition interne / externe.",
+   "component": "src/sitesSevesoClassementMetro/SitesSevesoClassementMetro.tsx",
+   "demo": "Demo-PyramideObligationsSeveso",
+   "audio": null,
+   "tags": [
+    "pyramide",
+    "niveaux",
+    "classement",
+    "Seveso",
+    "ICPE",
+    "POI",
+    "PPI",
+    "cycle",
+    "échéances",
+    "métro"
+   ],
+   "hash": "edf5d551df33",
+   "path": "assets/pyramide-obligations-seveso/index.md",
+   "preview": null
   },
   {
    "section": "assets",
