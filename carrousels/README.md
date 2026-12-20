@@ -1,17 +1,15 @@
 # Carrousels UNIVERSNORMES
 
-Gabarit sobre, dans l'esprit d'un document imprimé de cabinet, pour LinkedIn, Instagram et Facebook (format 4:5).
+Gabarit « Édition premium » pour les carrousels LinkedIn, Instagram et Facebook (format 4:5).
 
-- **Police unique :** Cambria. Si elle n'est pas installée sur la machine, le build utilise Caladea, son équivalent libre aux mêmes métriques, qui se trouve dans `gabarit/fonts/`. Pour utiliser la vraie Cambria, copiez `cambria.ttc` (C:\Windows\Fonts) dans `gabarit/fonts/`, ou installez-la sur la machine de build.
-- **Texte courant justifié**, avec une césure française automatique (paquet `hyphen`), pour des lignes régulières sans espaces irréguliers. Les titres ne sont jamais coupés.
-- **Fonds en aplat :** blanc, papier (#F6F3EC) et marine (#0A2669). Pas de dégradé ni de lueur : seulement des filets fins et la couleur du logo.
-- **Photos :** uniquement de vraies photos (équipe, missions, sites clients avec autorisation). Aucune image générée.
-
-Installation, une seule fois :
-
-```bash
-cd carrousels && npm install
-```
+- **Typographie :** une seule police, Cambria. Si elle n'est pas installée sur la machine de build, c'est Caladea qui est utilisée : son équivalent libre, aux mêmes métriques, rangé dans `gabarit/fonts/`. Pour la vraie Cambria, copiez `cambria.ttc` (C:\Windows\Fonts) dans `gabarit/fonts/` ou installez-la. Les mots-clés des titres passent en italique vert. Le texte courant est justifié, avec une césure française automatique (paquet `hyphen`, à installer une fois avec `cd carrousels && npm install`). Les titres ne sont jamais coupés.
+- **Fonds :**
+  - « ivoire » : papier chaud avec un grain fin ;
+  - « blanc » ;
+  - « nuit » : marine profond avec des halos verts ;
+  - couverture photo sous un voile marine.
+- **Décor :** une orbite (rappel de l'emblème) court d'une slide à l'autre, dans les marges, pour que le carrousel se lise comme un panorama. Le filigrane du globe apparaît sur les slides d'énoncé, de chiffre, de citation et d'appel à l'action.
+- **Couleurs :** celles du logo, marine #0A2669 et vert #00A078.
 
 ## Produire un carrousel
 
@@ -35,16 +33,17 @@ Les fichiers sont créés dans `carrousels/livraisons/<slug>/` :
 | `compare` | Avant / après, erreur / bonne pratique | `titre`, `gauche{titre,items}`, `droite{titre,items}` |
 | `checklist` | Liste à cocher | `titre`, `items` (texte ou `[texte, détail]`) |
 | `quote` | Citation | `citation`, `auteur` |
-| `cta` | Appel à l'action final | `titre`, `texte`, `coordonnees` (`[["WhatsApp", "+226 …"]]`) |
+| `cta` | Appel à l'action final | `titre`, `texte`, `bouton`, `contact` |
 
 Options communes :
-- `fond` : `"blanc"`, `"papier"` ou `"marine"`. Ce champ est facultatif, car chaque type a déjà un fond par défaut.
+- `fond` : `"ivoire"`, `"blanc"` ou `"nuit"`. Ce champ est facultatif, car chaque type a déjà un fond par défaut. Les points numérotés alternent blanc et ivoire.
 - `photo` et `cadrage` : sur `cover` et `point`, par exemple `"../brochure/assets/photos/source/securite-briefing.jpg"` avec `"50% 35%"`.
 - `norme` : `["ISO 45001 · §5.4", "Intitulé"]` affiche une étiquette de référence normative.
 
 Mise en forme du texte :
-- `**mot**` met le mot en gras ;
-- `_mot_` le met en italique.
+- `**mot**` passe le mot en italique vert dans les titres, en gras vert dans le texte ;
+- `==mot==` le surligne ;
+- `__mot__` le met en gras.
 
 ## Brief à fournir pour chaque carrousel
 
