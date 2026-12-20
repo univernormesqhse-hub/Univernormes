@@ -1,6 +1,6 @@
 {
  "generated": "build-library.mjs — ne pas éditer",
- "count": 243,
+ "count": 244,
  "items": [
   {
    "section": "templates",
@@ -583,6 +583,30 @@
    "hash": "f8ffcbbc7f8e",
    "path": "assets/audit-interne-bonnes-pratiques/index.md",
    "preview": "assets/audit-interne-bonnes-pratiques/preview.mp4"
+  },
+  {
+   "section": "assets",
+   "slug": "balance-dilemme-production",
+   "name": "Balance « procédures / raccourci » qui penche vers la production, et équipe qui contamine le nouveau",
+   "description": "\"`PqBalance` dessine une balance en SVG : plateau vert « Appliquer les procédures », plateau rouge « Prendre un raccourci ». Elle oscille pendant le dilemme, puis penche franchement vers la production au mot-repère (« le management valorise les résultats »). La capsule ajoute `PqCrowd` (une équipe déjà « en raccourci », un nouveau arrive en bleu, observe, puis passe au rouge : Observer / Imiter / Être accepté) et `PqRepeat` (compteur « × 500 sans accident » avec une jauge de confiance qui grimpe : l'illusion de maîtrise).\"",
+   "quand": "Quand la voix oppose deux priorités (sécurité / production, qualité / délai), décrit la pression du groupe ou l'habituation au risque.",
+   "component": "src/reglesContourneesMetro/ReglesContourneesMetro.tsx",
+   "demo": "Demo-BalanceDilemmeProduction",
+   "audio": null,
+   "tags": [
+    "balance",
+    "dilemme",
+    "production",
+    "sécurité",
+    "pression du groupe",
+    "imitation",
+    "habituation",
+    "comportement",
+    "métro"
+   ],
+   "hash": "1dd96e46b922",
+   "path": "assets/balance-dilemme-production/index.md",
+   "preview": null
   },
   {
    "section": "assets",
