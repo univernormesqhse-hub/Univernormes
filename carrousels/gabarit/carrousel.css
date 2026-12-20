@@ -1,0 +1,158 @@
+/* ═══════════ UNIVERSNORMES — gabarit de carrousel (1080 × 1350, format 4:5) ═══════════
+   Charte reprise de la brochure : marine #0A2669 / #061A47, vert #00A078 / #6FD3B3, sable #F4F2ED.
+   Manrope (titres), Source Sans 3 (texte), IBM Plex Sans (chiffres, étiquettes).
+   Règle de lisibilité mobile : aucun texte sous 26 px. */
+@font-face { font-family: 'Manrope'; font-weight: 500; src: url('../../brochure/assets/fonts/Manrope-Medium.ttf'); }
+@font-face { font-family: 'Manrope'; font-weight: 600; src: url('../../brochure/assets/fonts/Manrope-SemiBold.ttf'); }
+@font-face { font-family: 'Manrope'; font-weight: 700; src: url('../../brochure/assets/fonts/Manrope-Bold.ttf'); }
+@font-face { font-family: 'Manrope'; font-weight: 800; src: url('../../brochure/assets/fonts/Manrope-ExtraBold.ttf'); }
+@font-face { font-family: 'Source Sans 3'; font-weight: 400; src: url('../../brochure/assets/fonts/SourceSans3-Regular.ttf'); }
+@font-face { font-family: 'Source Sans 3'; font-weight: 400; font-style: italic; src: url('../../brochure/assets/fonts/SourceSans3-Italic.ttf'); }
+@font-face { font-family: 'Source Sans 3'; font-weight: 600; src: url('../../brochure/assets/fonts/SourceSans3-SemiBold.ttf'); }
+@font-face { font-family: 'Source Sans 3'; font-weight: 700; src: url('../../brochure/assets/fonts/SourceSans3-Bold.ttf'); }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 500; src: url('../../brochure/assets/fonts/IBMPlexSans-Medium.ttf'); }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 600; src: url('../../brochure/assets/fonts/IBMPlexSans-SemiBold.ttf'); }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 700; src: url('../../brochure/assets/fonts/IBMPlexSans-Bold.ttf'); }
+
+:root {
+  --navy: #0A2669; --navy-deep: #061A47; --navy-mid: #13357F;
+  --green: #00A078; --green-light: #6FD3B3; --green-soft: #E8F5F0;
+  --sand: #F4F2ED; --ink: #18233A; --slate: #55617A; --mute: #8A94A7; --line: #DCE1E8;
+  --red: #D64545; --red-soft: #FBECEC;
+  --m: 88px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #888; }
+body { font-family: 'Source Sans 3', sans-serif; color: var(--ink); font-kerning: normal; -webkit-font-smoothing: antialiased; }
+@page { size: 1080px 1350px; margin: 0; }
+@media print { body { background: none; } .slide { margin: 0 !important; } }
+
+.slide { width: 1080px; height: 1350px; position: relative; overflow: hidden; background: #fff; margin: 0 auto 40px; break-after: page; }
+.slide.sand { background: var(--sand); }
+.slide.dark { background: var(--navy-deep); color: #fff; }
+.body { position: absolute; left: var(--m); right: var(--m); top: 200px; bottom: 190px; display: flex; flex-direction: column; justify-content: center; }
+
+/* ───── Trame de fond discrète : arcs du globe, rappel de l'emblème ───── */
+.arcs { position: absolute; right: -260px; bottom: -300px; width: 900px; height: 900px; opacity: .5; pointer-events: none; }
+.arcs circle { fill: none; stroke: var(--line); stroke-width: 1.4; }
+.dark .arcs circle { stroke: rgba(111,211,179,.16); }
+
+/* ───── En-tête et pied ───── */
+.head { position: absolute; top: 64px; left: var(--m); right: var(--m); display: flex; justify-content: space-between; align-items: center; z-index: 5; }
+.brand { display: flex; align-items: center; gap: 16px; font-family: 'Manrope'; font-weight: 800; font-size: 26px; letter-spacing: .04em; color: var(--navy); }
+.brand img { height: 50px; }
+.dark .brand, .photo-slide .brand { color: #fff; }
+.serie { font-family: 'IBM Plex Sans'; font-weight: 600; font-size: 20px; letter-spacing: .18em; text-transform: uppercase; color: var(--mute); }
+.dark .serie, .photo-slide .serie { color: rgba(255,255,255,.7); }
+
+.foot { position: absolute; bottom: 64px; left: var(--m); right: var(--m); display: flex; justify-content: space-between; align-items: center; z-index: 5; }
+.prog { display: flex; gap: 8px; }
+.prog i { width: 34px; height: 6px; border-radius: 3px; background: var(--line); display: block; }
+.prog i.on { background: var(--green); width: 60px; }
+.dark .prog i, .photo-slide .prog i { background: rgba(255,255,255,.22); }
+.dark .prog i.on, .photo-slide .prog i.on { background: var(--green-light); }
+.pn { font-family: 'IBM Plex Sans'; font-weight: 600; font-size: 24px; color: var(--navy); letter-spacing: .04em; display: flex; align-items: center; gap: 22px; }
+.pn span { color: var(--mute); font-weight: 500; }
+.dark .pn, .photo-slide .pn { color: #fff; }
+.swipe { display: inline-flex; align-items: center; gap: 10px; background: var(--navy); color: #fff; border-radius: 40px; padding: 12px 22px 12px 26px; font-family: 'Manrope'; font-weight: 700; font-size: 22px; letter-spacing: .02em; }
+.swipe svg { width: 26px; height: 26px; }
+.dark .swipe, .photo-slide .swipe { background: var(--green); }
+
+/* ───── Typographie ───── */
+.label { font-family: 'IBM Plex Sans'; font-weight: 600; font-size: 24px; letter-spacing: .2em; text-transform: uppercase; color: var(--green); display: flex; align-items: center; gap: 18px; margin-bottom: 34px; }
+.label::before { content: ''; width: 56px; height: 4px; background: currentColor; flex: none; }
+.dark .label, .photo-slide .label { color: var(--green-light); }
+h1, h2, h3 { font-family: 'Manrope'; color: var(--navy); text-wrap: balance; }
+.dark h1, .dark h2, .dark h3, .photo-slide h1 { color: #fff; }
+h1 { font-weight: 800; font-size: 96px; line-height: 1.02; letter-spacing: -.03em; }
+h2 { font-weight: 800; font-size: 68px; line-height: 1.06; letter-spacing: -.025em; }
+h3 { font-weight: 700; font-size: 40px; line-height: 1.18; letter-spacing: -.01em; }
+p, li { font-size: 34px; line-height: 1.42; color: var(--ink); text-wrap: pretty; }
+.dark p, .dark li { color: #D3DCEB; }
+.lead { font-family: 'Manrope'; font-weight: 500; font-size: 38px; line-height: 1.4; color: var(--slate); margin-top: 36px; }
+.dark .lead, .photo-slide .lead { color: #D3DCEB; }
+em.hl { font-style: normal; color: var(--green); }
+.dark em.hl, .photo-slide em.hl { color: var(--green-light); }
+mark { background: linear-gradient(transparent 58%, rgba(0,160,120,.28) 58%); color: inherit; padding: 0 4px; }
+.dark mark { background: linear-gradient(transparent 58%, rgba(111,211,179,.35) 58%); }
+b, strong { font-weight: 700; color: var(--navy); }
+.dark b, .dark strong { color: #fff; }
+
+.norm { display: inline-flex; align-items: stretch; border-radius: 10px; overflow: hidden; margin-top: 44px; align-self: flex-start; }
+.norm .a { background: var(--navy); color: #fff; font-family: 'IBM Plex Sans'; font-weight: 600; font-size: 24px; padding: 14px 20px; letter-spacing: .04em; }
+.norm .b { background: var(--green-soft); color: var(--navy); font-family: 'Source Sans 3'; font-weight: 600; font-size: 26px; padding: 14px 22px; }
+.dark .norm .b { background: var(--navy-mid); color: #fff; }
+
+/* ───── 1. Couverture (photo + voile marine) ───── */
+.photo-slide { background: var(--navy-deep); }
+.photo-slide .ph { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.photo-slide .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,26,71,.55) 0%, rgba(6,26,71,.35) 30%, rgba(6,26,71,.88) 58%, #061A47 80%); }
+.cover .body { top: auto; bottom: 200px; justify-content: flex-end; }
+.cover h1 { font-size: 100px; }
+.kicker { display: inline-flex; align-self: flex-start; align-items: center; gap: 12px; background: var(--green); color: #fff; font-family: 'IBM Plex Sans'; font-weight: 700; font-size: 24px; letter-spacing: .16em; text-transform: uppercase; padding: 12px 22px; border-radius: 8px; margin-bottom: 36px; }
+
+/* ───── 2. Énoncé (contexte, problème) ───── */
+.statement h2 { font-size: 76px; }
+
+/* ───── 3. Point numéroté ───── */
+.point .body { justify-content: flex-start; padding-top: 30px; }
+.bignum { font-family: 'Manrope'; font-weight: 800; font-size: 300px; line-height: .8; letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 3px var(--green); margin-bottom: 56px; margin-left: -10px; }
+.point h2 { font-size: 64px; margin-bottom: 34px; }
+.point .why { margin-top: 40px; padding: 30px 34px; background: var(--green-soft); border-left: 8px solid var(--green); border-radius: 0 16px 16px 0; }
+.point .why p { font-size: 31px; }
+.point .why .k { font-family: 'IBM Plex Sans'; font-weight: 700; font-size: 22px; letter-spacing: .16em; text-transform: uppercase; color: var(--green); margin-bottom: 8px; display: block; }
+.sand .point .why, .slide.sand .why { background: #fff; }
+
+/* ───── 4. Chiffre clé ───── */
+.stat .body { align-items: flex-start; }
+.stat .fig { font-family: 'Manrope'; font-weight: 800; font-size: 330px; line-height: .86; letter-spacing: -.06em; color: var(--green-light); }
+.stat .fig small { font-size: 120px; letter-spacing: -.02em; margin-left: 8px; }
+.stat h2 { margin-top: 40px; font-size: 60px; }
+.stat .src { margin-top: 48px; font-family: 'IBM Plex Sans'; font-weight: 500; font-size: 22px; letter-spacing: .06em; color: rgba(255,255,255,.55); text-transform: uppercase; }
+
+/* ───── 5. Comparaison ───── */
+.compare h2 { font-size: 58px; margin-bottom: 50px; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.col { border-radius: 24px; padding: 38px 36px; }
+.col.bad { background: var(--red-soft); }
+.col.good { background: var(--navy); color: #fff; }
+.col .t { display: flex; align-items: center; gap: 14px; font-family: 'Manrope'; font-weight: 800; font-size: 32px; margin-bottom: 26px; }
+.col.bad .t { color: var(--red); }
+.col.good .t { color: var(--green-light); }
+.col .t svg { width: 40px; height: 40px; flex: none; }
+.col ul { list-style: none; display: flex; flex-direction: column; gap: 20px; }
+.col li { font-size: 30px; line-height: 1.32; }
+.col.good li { color: #fff; }
+
+/* ───── 6. Liste à cocher ───── */
+.checklist h2 { font-size: 60px; margin-bottom: 50px; }
+.checks { list-style: none; display: flex; flex-direction: column; gap: 22px; }
+.checks li { display: flex; gap: 26px; align-items: center; background: #fff; border: 2px solid var(--line); border-radius: 20px; padding: 26px 30px; font-size: 32px; line-height: 1.3; }
+.checks li .c { width: 56px; height: 56px; border-radius: 50%; background: var(--green); color: #fff; display: flex; align-items: center; justify-content: center; flex: none; }
+.checks li .c svg { width: 32px; height: 32px; }
+.checks li small { display: block; font-size: 26px; color: var(--slate); margin-top: 4px; }
+
+/* ───── 7. Citation ───── */
+.quote .body { justify-content: center; }
+.quote .qm { font-family: 'Manrope'; font-weight: 800; font-size: 260px; line-height: .6; color: var(--green); height: 130px; }
+.quote blockquote { font-family: 'Manrope'; font-weight: 700; font-size: 66px; line-height: 1.16; letter-spacing: -.02em; color: var(--navy); text-wrap: balance; }
+.quote .who { margin-top: 50px; display: flex; align-items: center; gap: 20px; font-family: 'IBM Plex Sans'; font-weight: 600; font-size: 24px; letter-spacing: .14em; text-transform: uppercase; color: var(--slate); }
+.quote .who::before { content: ''; width: 56px; height: 4px; background: var(--green); }
+
+/* ───── 8. Appel à l'action ───── */
+.cta .body { align-items: center; text-align: center; }
+.cta .logo { width: 560px; margin-bottom: 70px; }
+.cta h2 { font-size: 70px; }
+.cta .lead { margin-top: 28px; }
+.cta .btn { margin-top: 60px; display: inline-flex; align-items: center; gap: 18px; background: var(--green); color: #fff; font-family: 'Manrope'; font-weight: 800; font-size: 36px; padding: 28px 44px; border-radius: 60px; }
+.cta .btn svg { width: 40px; height: 40px; }
+.cta .contact { margin-top: 34px; font-family: 'IBM Plex Sans'; font-weight: 600; font-size: 30px; letter-spacing: .04em; color: #fff; }
+.cta .actions { margin-top: 70px; display: flex; gap: 46px; justify-content: center; }
+.cta .actions div { display: flex; flex-direction: column; align-items: center; gap: 12px; font-family: 'IBM Plex Sans'; font-weight: 600; font-size: 22px; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.72); }
+.cta .actions svg { width: 52px; height: 52px; color: var(--green-light); }
+
+/* ───── Correctifs après relecture ───── */
+.pn .swipe { color: #fff; }
+.cta .head .brand { visibility: hidden; }
+.col li { font-size: 32px; }
+.col { padding: 42px 38px; }

@@ -1,0 +1,87 @@
+{
+  "slug": "exemple-audit-iso-45001",
+  "titre": "3 erreurs qui font échouer votre audit ISO 45001",
+  "serie": "Santé & Sécurité",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "Audit · ISO 45001",
+      "titre": "3 erreurs qui font **échouer** votre audit ISO 45001",
+      "sous_titre": "Et comment les corriger avant le passage de l'auditeur.",
+      "photo": "gabarit/assets/audit-inspection.jpg",
+      "cadrage": "62% 20%"
+    },
+    {
+      "type": "statement",
+      "label": "Le constat",
+      "titre": "Un audit ne juge pas vos **classeurs**. Il juge ce qui se passe **sur le terrain**.",
+      "texte": "La plupart des écarts ne viennent pas d'un manque de documents, mais d'un système qui n'est pas vraiment vivant."
+    },
+    {
+      "type": "point",
+      "num": "01",
+      "titre": "Une évaluation des risques **figée**",
+      "texte": "Le document unique a été rédigé une fois, puis rangé. Entre-temps : nouvelles machines, nouveaux postes, nouveaux produits.",
+      "conseil": "Mettez l'évaluation à jour à chaque changement, et revoyez-la au moins une fois par an avec les équipes.",
+      "norme": ["ISO 45001 · §6.1.2", "Identification des dangers"]
+    },
+    {
+      "type": "point",
+      "num": "02",
+      "fond": "sand",
+      "titre": "Des travailleurs **jamais consultés**",
+      "texte": "Les procédures sont écrites au bureau. Sur le terrain, personne ne les connaît, et personne n'a été associé à leur conception.",
+      "conseil": "Gardez des preuves de consultation : réunions, causeries sécurité, remontées terrain et suites données.",
+      "norme": ["ISO 45001 · §5.4", "Consultation et participation"]
+    },
+    {
+      "type": "point",
+      "num": "03",
+      "titre": "Des actions qui traitent le **symptôme**",
+      "texte": "« Rappel des consignes au salarié. » L'incident est clos… et il revient trois mois plus tard.",
+      "conseil": "Cherchez la cause racine (5 Pourquoi, Ishikawa), puis vérifiez l'efficacité de l'action.",
+      "norme": ["ISO 45001 · §10.2", "Actions correctives"]
+    },
+    {
+      "type": "stat",
+      "label": "À retenir",
+      "chiffre": "7",
+      "unite": "chapitres",
+      "titre": "d'exigences auditables, du §4 au §10.",
+      "texte": "Contexte, leadership, planification, support, réalisation, évaluation, amélioration : l'auditeur les relie entre eux.",
+      "source": "ISO 45001:2018"
+    },
+    {
+      "type": "compare",
+      "label": "Deux approches",
+      "titre": "Audit **subi** ou audit **préparé** ?",
+      "gauche": { "titre": "Subi", "items": ["Documents remplis la veille", "Équipes découvrent l'auditeur", "Écarts découverts le jour J"] },
+      "droite": { "titre": "Préparé", "items": ["Système vivant toute l'année", "Équipes impliquées et formées", "Audit interne et revue faits"] }
+    },
+    {
+      "type": "checklist",
+      "label": "Check-list",
+      "titre": "5 vérifications avant l'auditeur",
+      "items": [
+        ["Évaluation des risques à jour", "§6.1.2"],
+        ["Preuves de consultation des travailleurs", "§5.4"],
+        ["Audit interne réalisé", "§9.2"],
+        ["Revue de direction tenue", "§9.3"],
+        ["Actions correctives suivies et efficaces", "§10.2"]
+      ]
+    },
+    {
+      "type": "quote",
+      "fond": "sand",
+      "citation": "Des normes **aujourd'hui**, un avenir durable **demain**.",
+      "auteur": "UNIVERSNORMES"
+    },
+    {
+      "type": "cta",
+      "titre": "Votre audit approche ?",
+      "texte": "Faites le point avec un **diagnostic QHSE** avant le jour J.",
+      "bouton": "Écrivez-nous sur WhatsApp",
+      "contact": "+226 67 96 74 19"
+    }
+  ]
+}
