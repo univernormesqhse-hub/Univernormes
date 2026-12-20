@@ -1,0 +1,7 @@
+{
+  "name": "universnormes-carrousels",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node gabarit/build.mjs" },
+  "dependencies": { "hyphen": "^1.10.6" }
+}
