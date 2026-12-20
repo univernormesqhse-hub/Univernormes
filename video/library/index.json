@@ -1,6 +1,6 @@
 {
  "generated": "build-library.mjs — ne pas éditer",
- "count": 244,
+ "count": 245,
  "items": [
   {
    "section": "templates",
@@ -6265,6 +6265,29 @@
    "hash": "0f5ed7b0d885",
    "path": "assets/vingt-etapes-iso9001/index.md",
    "preview": "assets/vingt-etapes-iso9001/preview.mp4"
+  },
+  {
+   "section": "assets",
+   "slug": "vue-eclatee-extincteur",
+   "name": "Vue éclatée animée d'un objet en SVG semi-réaliste (démontage, pièces nommées, remontage)",
+   "description": "\"Un extincteur mobile sur roues, dessiné pièce par pièce en SVG semi-réaliste (dégradés de matière, ombres, reflets), se démonte sur fond de studio sombre éclairé par un spot. Chaque pièce a son décalage et sa rotation en vue éclatée, avec un ordre de démontage décalé. Les pièces flottent doucement, des vis et rondelles s'échappent, une étiquette jaune nomme chaque pièce, puis tout se remonte dans l'ordre inverse avec un clic par pièce. Équivalent gratuit, en code, d'une vue éclatée générée par IA.\"",
+   "quand": "Quand on veut montrer de quoi est fait un équipement (extincteur, harnais, ARI, moteur, vanne, EPI) en quelques secondes, façon publicité produit.",
+   "component": "src/extincteurEclate/ExtincteurEclate.tsx",
+   "demo": "Demo-VueEclateeExtincteur",
+   "audio": null,
+   "tags": [
+    "vue éclatée",
+    "démontage",
+    "produit",
+    "extincteur",
+    "SVG semi-réaliste",
+    "studio sombre",
+    "pièces",
+    "étiquettes"
+   ],
+   "hash": "819b19324de7",
+   "path": "assets/vue-eclatee-extincteur/index.md",
+   "preview": null
   },
   {
    "section": "assets",
