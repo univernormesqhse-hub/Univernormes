@@ -68,3 +68,15 @@ Photo souhaitée (dans brochure/assets/photos/source/ ou fournie) :
 ```
 
 Exemple complet : `contenu/exemple-audit-iso-45001.json`.
+
+## Publication automatique sur Instagram
+
+Règle convenue : **après chaque carrousel généré, il est publié directement sur le compte Instagram** (via Zapier, action « Instagram for Business – Publish Photo(s) »).
+
+1. Générer le carrousel, puis commiter et pousser `livraisons/<slug>/instagram/*.jpg` (le dépôt est public).
+2. Les images sont passées à Instagram par leurs URL publiques :
+   `https://raw.githubusercontent.com/univernormesqhse-hub/Univernormes/<branche>/carrousels/livraisons/<slug>/instagram/NN.jpg`
+   (10 images maximum par carrousel, ordre 01 → 10).
+3. Légende : contenu de `livraisons/<slug>/legende-instagram.md` (2 200 caractères maximum).
+
+Prérequis : compte Instagram **professionnel (Business)** relié à une Page Facebook dont vous êtes administrateur, connecté une fois à Zapier.
