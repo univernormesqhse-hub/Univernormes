@@ -1,6 +1,6 @@
 {
  "generated": "build-library.mjs — ne pas éditer",
- "count": 247,
+ "count": 248,
  "items": [
   {
    "section": "templates",
@@ -408,6 +408,28 @@
    "hash": "e8b7694ecce8",
    "path": "assets/arete-camera/index.md",
    "preview": "assets/arete-camera/preview.mp4"
+  },
+  {
+   "section": "assets",
+   "slug": "arretes-poisson-ishikawa",
+   "name": "Arêtes de poisson animées (Ishikawa) + suivi des 5M",
+   "description": "\"`IkFish` trace la colonne vertébrale d'un diagramme d'Ishikawa, allume la tête « PROBLÈME (effet) » avec un halo rouge qui pulse, puis branche les arêtes une à une (au-dessus / en dessous), chacune avec son étiquette colorée. `IkMTrack` affiche cinq pastilles M1 à M5 : la piste en cours s'allume dans sa couleur, les précédentes sont cochées. Pratique pour un exposé d'analyse des causes (5M, 6M, 8M).\"",
+   "quand": "Quand la voix explique Ishikawa, les 5M ou une analyse des causes, ou toute famille de causes qui se branche sur un problème.",
+   "component": "src/ishikawaEpureMetro/IshikawaEpureMetro.tsx",
+   "demo": "Demo-ArretesPoissonIshikawa",
+   "audio": null,
+   "tags": [
+    "Ishikawa",
+    "arêtes de poisson",
+    "5M",
+    "8M",
+    "cause et effet",
+    "analyse des causes",
+    "diagramme"
+   ],
+   "hash": "9a60501c704b",
+   "path": "assets/arretes-poisson-ishikawa/index.md",
+   "preview": null
   },
   {
    "section": "assets",

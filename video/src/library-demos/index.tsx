@@ -89,6 +89,7 @@ import {ReglesContourneesMetro} from '../reglesContourneesMetro/ReglesContournee
 import {ExtincteurEclate} from '../extincteurEclate/ExtincteurEclate';
 import {EpiProtectionMetro} from '../epiProtectionMetro/EpiProtectionMetro';
 import {ReglesContourneesEpureMetro} from '../reglesContourneesEpureMetro/ReglesContourneesEpureMetro';
+import {IshikawaEpureMetro} from '../ishikawaEpureMetro/IshikawaEpureMetro';
 import {NeufPictogrammesSghMetro} from '../neufPictogrammesSghMetro/NeufPictogrammesSghMetro';
 import {ManagerQhseRolesMetro} from '../managerQhseRolesMetro/ManagerQhseRolesMetro';
 import {PreventeurSanteSecuriteMetro} from '../preventeurSanteSecuriteMetro/PreventeurSanteSecuriteMetro';
@@ -459,6 +460,7 @@ const DEMOS: {id: string; C: React.FC; at: number; dur: number}[] = [
   {id: 'Demo-VueEclateeExtincteur', C: ExtincteurEclate, at: 0.0, dur: 12.0},
   {id: 'Demo-RouesDemingCoins', C: EpiProtectionMetro, at: 29.0, dur: 12.0},
   {id: 'Demo-TransitionChapitrePremium', C: ReglesContourneesEpureMetro, at: 66.5, dur: 6.0},
+  {id: 'Demo-ArretesPoissonIshikawa', C: IshikawaEpureMetro, at: 14.2, dur: 14.0},
 ];
 
 export const LibraryDemos: React.FC = () => (
