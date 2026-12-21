@@ -51,7 +51,7 @@ const fmtp = (s) => fmt(hyphenateSync(String(s ?? ''), { minWordLength: 7 }));
 
 const assets = relative(OUT, resolve(HERE, 'assets'));
 // Puces : une image déposée dans gabarit/assets/puces/<nom>.png remplace l'icône vectorielle correspondante.
-const puce = (nom) => existsSync(resolve(HERE, 'assets', 'puces', `${nom}.png`)) ? `<img class="puce" src="${assets}/puces/${nom}.png" alt="">` : I[nom];
+const puce = (nom) => existsSync(resolve(HERE, 'assets', 'puces', `${nom}.png`)) ? `<img class="puce" src="${assets}/puces/${nom}.png" alt="">` : (I[nom] || '');
 const css = relative(OUT, resolve(HERE, 'carrousel.css'));
 const img = (p) => p.startsWith('/') ? p : relative(OUT, resolve(ROOT, p));
 const N = data.slides.length;
@@ -97,7 +97,7 @@ const R = {
       ${s.conseil ? `<div class="tip"><span class="ic">${puce('bulb')}</span><div><span class="k">${esc(s.conseil_label || 'À faire')}</span><p>${fmtp(s.conseil)}</p></div></div>` : ''}${chip(s)}</div>` }),
   profil: (s) => ({ fond: (pointCount++ % 2) ? 'ivoire' : 'blanc', html: `
     <div class="body profil">
-      <div class="ptop">${s.portrait ? `<span class="pic-face" style="background-image:url('${img(s.portrait)}');background-position:${s.cadrage || 'center 30%'}"></span>` : `<span class="pic-ico">${I[s.icone] || ''}</span>`}<div><div class="label">${esc(s.label || '')}</div><h2>${fmt(s.titre)}</h2></div></div>
+      <div class="ptop">${s.portrait ? `<span class="pic-face" style="background-image:url('${img(s.portrait)}');background-position:${s.cadrage || 'center 30%'}"></span>` : `<span class="pic-ico">${puce(s.icone) || ''}</span>`}<div><div class="label">${esc(s.label || '')}</div><h2>${fmt(s.titre)}</h2></div></div>
       <div class="phrase"><span>«\u00a0${fmt(s.phrase)}\u00a0»</span></div>
       <div class="k2">Comment le reconnaître</div><p>${fmtp(s.reconnaitre)}</p>
       <div class="tip"><span class="ic">${puce('bulb')}</span><div><span class="k">Comment agir</span><p>${fmtp(s.agir)}</p></div></div></div>` }),
@@ -115,7 +115,7 @@ const R = {
   cta: (s) => ({ fond: 'nuit', globe: true, html: `
     <div class="body cta"><img class="logo" src="${assets}/logo-blanc.png" alt="UNIVERSNORMES"><h2>${fmt(s.titre)}</h2>${s.texte ? `<p class="lead">${fmtp(s.texte)}</p>` : ''}
     ${s.bouton ? `<div class="btn">${puce('phone')}${esc(s.bouton)}</div>` : ''}${s.contact ? `<div class="contact">${esc(s.contact)}</div>` : ''}
-    <div class="actions"><div>${I.bookmark}Enregistrer</div><div>${I.comment}Commenter</div><div>${I.share}Partager</div></div></div>` }),
+    <div class="actions"><div>${puce('bookmark')}Enregistrer</div><div>${puce('comment')}Commenter</div><div>${puce('share')}Partager</div></div></div>` }),
 };
 
 const slides = data.slides.map((s, i) => {

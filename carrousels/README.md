@@ -39,7 +39,7 @@ Les fichiers sont créés dans `carrousels/livraisons/<slug>/` :
 
 Images personnalisées :
 - `portrait` (sur `profil`) : un visage remplace le pictogramme, par exemple `"portraits/negateur.jpg"`, avec un `cadrage` facultatif.
-- Puces : une image déposée dans `gabarit/assets/puces/` remplace l'icône vectorielle du même nom : `check`, `x`, `ok`, `bulb`, `phone`, `arrow` (en `.png`). Les prompts se trouvent dans `prompts/`.
+- Puces : une image déposée dans `gabarit/assets/puces/` remplace l'icône vectorielle du même nom : `check`, `x`, `ok`, `bulb`, `phone`, `arrow`, `bookmark`, `comment`, `share`, `eyeoff`, `clipboard`, `dices`, `repeat` (en `.png`). Les prompts du jeu complet sont dans `prompts/puces-gabarit.md`. Les prompts se trouvent dans `prompts/`.
 
 Options communes :
 - `texture: "metal"` (au niveau du carrousel, à côté de `serie`) : fond en métal brossé sur les slides claires ; les slides marine ne changent pas.
