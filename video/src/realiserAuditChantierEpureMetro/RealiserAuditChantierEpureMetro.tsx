@@ -11964,10 +11964,10 @@ const AcCover: React.FC = () => {
         <MqDefs /><PvDefs />
         <defs><filter id="acCovSh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16" /></filter></defs>
         <ellipse cx={540} cy={600} rx={380} ry={34} fill="#0E2A5C" opacity={0.18} filter="url(#acCovSh)" />
-        <g transform={`translate(540 330) scale(3.4) rotate(${-4 + Math.sin(t * 1.4) * 1.2})`}><PvClip t={t} k={1} /></g>
-        <g transform={`translate(255 455) scale(1.9)`}><AcHelmetG /></g>
-        <g transform={`translate(830 250) scale(2.3)`}><PvLoupe t={t} /></g>
       </svg>
+      <div style={{position: 'absolute', left: 300, top: 760, width: 470, height: 560, transform: `rotate(${-4 + Math.sin(t * 1.4) * 1.2}deg)`}}><Img src={staticFile('regles-reels/checklist.png')} style={{width: 470, height: 560, objectFit: 'contain', filter: 'drop-shadow(0 18px 22px rgba(14,42,92,0.28))'}} /></div>
+      <div style={{position: 'absolute', left: 40, top: 1110, width: 330, height: 270, transform: `rotate(${-8 + Math.sin(t * 1.2) * 2}deg)`}}><Img src={staticFile('epi-reels/casque.png')} style={{width: 330, height: 270, objectFit: 'contain', filter: 'drop-shadow(0 16px 18px rgba(14,42,92,0.28))'}} /></div>
+      <div style={{position: 'absolute', left: 650, top: 820, width: 420, height: 315, transform: `rotate(${-18 + Math.sin(t * 1.6) * 3}deg)`}}><Img src={staticFile('audit-reels/loupe.jpg')} style={{width: 420, height: 315, objectFit: 'contain', mixBlendMode: 'multiply', WebkitMaskImage: 'radial-gradient(ellipse 62% 62% at 50% 50%, #000 55%, transparent 100%)', maskImage: 'radial-gradient(ellipse 62% 62% at 50% 50%, #000 55%, transparent 100%)', filter: 'brightness(1.03) contrast(1.05)'}} /></div>
       <div style={{position: 'absolute', left: 0, right: 0, top: 1440, display: 'flex', justifyContent: 'center', gap: 24}}>
         {chips.map(([n, l, c]) => <div key={l} style={{display: 'flex', alignItems: 'center', gap: 12, background: '#fff', border: `4px solid ${c}`, borderRadius: 16, padding: '8px 22px', boxShadow: '0 8px 20px rgba(14,42,92,0.15)'}}><span style={{fontFamily: sansFont, fontWeight: 900, fontSize: 64, color: c, lineHeight: 1}}>{n}</span><span style={{fontFamily: sansFont, fontWeight: 900, fontSize: 28, color: NAVY, letterSpacing: 1}}>{l}</span></div>)}
       </div>
@@ -12079,7 +12079,7 @@ const AcVs: React.FC<{y: number; a: number; b: number; la: [string, string]; lb:
 };
 
 /* bâtiment isométrique : ouvriers sur la toiture sans protection, puis garde-corps de mise en sécurité */
-const AcRoof: React.FC<{y: number; at: number; safe?: number; n?: number; label?: string; out?: number}> = ({y, at, safe, n = 3, label, out}) => {
+const AcRoof: React.FC<{y: number; at: number; safe?: number; n?: number; label?: string; out?: number}> = ({y, at, safe, label, out}) => {
   const t = useT();
   if (t < at) return null;
   const o = out !== undefined ? 1 - prog(t, out, out + 0.4, easeIn) : 1;
@@ -12087,46 +12087,13 @@ const AcRoof: React.FC<{y: number; at: number; safe?: number; n?: number; label?
   const sk = safe !== undefined ? prog(t, safe, safe + 0.9, easeOut) : 0;
   const danger = 1 - sk;
   const pulse = 0.5 + 0.5 * Math.sin(t * 7);
-  // toit losange : sommets (0,-90) (220,20) (0,130) (-220,20)
-  const rail = (x1: number, y1: number, x2: number, y2: number) => {
-    const N = 7;
-    return <g>{Array.from({length: N + 1}, (_, i) => { const xx = x1 + (x2 - x1) * i / N, yy = y1 + (y2 - y1) * i / N; return <line key={i} x1={xx} y1={yy} x2={xx} y2={yy - 34 * sk} stroke="#D7263D" strokeWidth={4} />; })}
-      <line x1={x1} y1={y1 - 34 * sk} x2={x2} y2={y2 - 34 * sk} stroke="#F2B705" strokeWidth={6} />
-      <line x1={x1} y1={y1 - 17 * sk} x2={x2} y2={y2 - 17 * sk} stroke="#F2B705" strokeWidth={4} />
-    </g>;
-  };
-  return <div style={{position: 'absolute', left: 90, top: y, width: 900, height: 640, zIndex: 8, opacity: o, transform: `scale(${k})`, ...nb('#F3F6FA', 7), borderColor: NBK, boxShadow: `8px 8px 0 ${sk > 0.5 ? AT_G : AT_R}`, overflow: 'hidden'}}>
-    <svg width={900} height={640} viewBox="-480 -300 960 640" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <linearGradient id="acWallL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#8ea3c0" /><stop offset="1" stopColor="#b4c4da" /></linearGradient>
-        <linearGradient id="acWallR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#dbe4f0" /><stop offset="1" stopColor="#c4d1e3" /></linearGradient>
-        <linearGradient id="acRoof" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#eef2f7" /><stop offset="1" stopColor="#cdd7e4" /></linearGradient>
-        <linearGradient id="acSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#dfeaf7" /><stop offset="1" stopColor="#f6f8fb" /></linearGradient>
-        <filter id="acSh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14" /></filter>
-      </defs>
-      <rect x={-480} y={-300} width={960} height={640} fill="url(#acSky)" />
-      {Array.from({length: 16}, (_, i) => <line key={i} x1={-480} y1={-300 + i * 44} x2={480} y2={-300 + i * 44 + 240} stroke="#0E2A5C" strokeOpacity={0.04} />)}
-      <ellipse cx={0} cy={300} rx={330} ry={36} fill="#0E2A5C" opacity={0.25} filter="url(#acSh)" />
-      {/* murs */}
-      <path d="M -220 20 L 0 130 L 0 310 L -220 200 Z" fill="url(#acWallL)" stroke="#3b4a63" strokeWidth={2} />
-      <path d="M 0 130 L 220 20 L 220 200 L 0 310 Z" fill="url(#acWallR)" stroke="#3b4a63" strokeWidth={2} />
-      {[0, 1, 2].map((r) => [0, 1, 2, 3].map((c) => <path key={`l${r}${c}`} d={`M ${-200 + c * 50} ${50 + c * 25 + r * 55} l 30 15 l 0 30 l -30 -15 Z`} fill="#33507a" opacity={0.85} />))}
-      {[0, 1, 2].map((r) => [0, 1, 2, 3].map((c) => <path key={`r${r}${c}`} d={`M ${20 + c * 50} ${130 - c * 25 + r * 55 + 5} l 30 -15 l 0 30 l -30 15 Z`} fill="#5a79a6" opacity={0.75} />))}
-      {/* toit */}
-      <path d="M 0 -90 L 220 20 L 0 130 L -220 20 Z" fill="url(#acRoof)" stroke="#3b4a63" strokeWidth={2} />
-      {danger > 0.02 && <path d="M 0 -90 L 220 20 L 0 130 L -220 20 Z" fill="none" stroke="#D7263D" strokeWidth={6 + 4 * pulse} strokeDasharray="18 12" opacity={danger * (0.5 + 0.5 * pulse)} />}
-      {sk > 0 && <>{rail(-220, 20, 0, -90)}{rail(0, -90, 220, 20)}{rail(220, 20, 0, 130)}{rail(0, 130, -220, 20)}</>}
-      {/* ouvriers */}
-      {Array.from({length: n}, (_, i) => <g key={i} transform={`translate(${[-90, 10, 100][i % 3]} ${[30, -20, 40][i % 3]}) scale(1.5)`}><AcWorker t={t} ph={i * 1.7} /></g>)}
-      {danger > 0.02 && <g opacity={danger} transform={`translate(300 -150) scale(${1 + 0.06 * pulse})`}>
-        <path d="M 0 -64 L 60 44 L -60 44 Z" fill="#F2B705" stroke="#1a1a1a" strokeWidth={6} strokeLinejoin="round" />
-        <rect x={-6} y={-28} width={12} height={42} rx={4} fill="#1a1a1a" /><circle cx={0} cy={28} r={7} fill="#1a1a1a" />
-      </g>}
-      {sk > 0.02 && <g opacity={sk} transform={`translate(300 -150) scale(${sk})`}>
-        <circle r={62} fill="#14A35A" stroke="#fff" strokeWidth={6} /><path d="M -28 2 L -8 22 L 30 -20" fill="none" stroke="#fff" strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" />
-      </g>}
-    </svg>
-    {label && <div style={{position: 'absolute', left: 24, top: 20, background: sk > 0.5 ? AT_G : AT_R, color: '#fff', fontFamily: sansFont, fontWeight: 900, fontSize: 28, padding: '6px 16px', borderRadius: 10, border: `3px solid ${NBK}`}}>{sk > 0.5 ? 'ZONE MISE EN SÉCURITÉ' : label}</div>}
+  const zoom = 1.04 + 0.04 * prog(t, at, at + 8);
+  return <div style={{position: 'absolute', left: 90, top: y, width: 900, height: 640, zIndex: 8, opacity: o, transform: `scale(${k})`, borderRadius: 24, overflow: 'hidden', boxShadow: `0 22px 44px rgba(14,42,92,0.25), 0 0 0 ${danger > 0.02 ? 6 + 3 * pulse * danger : 6}px ${sk > 0.5 ? AT_G : AT_R}`}}>
+    <Img src={staticFile('audit-reels/toit-danger.jpg')} style={{position: 'absolute', left: 0, top: 0, width: 900, height: 640, objectFit: 'cover', objectPosition: 'center 22%', transform: `scale(${zoom})`}} />
+    <Img src={staticFile('audit-reels/toit-securise.jpg')} style={{position: 'absolute', left: 0, top: 0, width: 900, height: 640, objectFit: 'cover', objectPosition: 'center 22%', transform: `scale(${zoom})`, opacity: sk}} />
+    {danger > 0.02 && <div style={{position: 'absolute', right: 28, top: 24, opacity: danger, transform: `scale(${1 + 0.06 * pulse})`}}><svg width={120} height={108} viewBox="-60 -64 120 108"><path d="M 0 -64 L 60 44 L -60 44 Z" fill="#F2B705" stroke="#1a1a1a" strokeWidth={6} strokeLinejoin="round" /><rect x={-6} y={-28} width={12} height={42} rx={4} fill="#1a1a1a" /><circle cx={0} cy={28} r={7} fill="#1a1a1a" /></svg></div>}
+    {sk > 0.02 && <div style={{position: 'absolute', right: 28, top: 24, opacity: sk, transform: `scale(${sk})`}}><svg width={124} height={124} viewBox="-62 -62 124 124"><circle r={58} fill="#14A35A" stroke="#fff" strokeWidth={6} /><path d="M -28 2 L -8 22 L 30 -20" fill="none" stroke="#fff" strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" /></svg></div>}
+    {label && <div style={{position: 'absolute', left: 24, top: 24, background: sk > 0.5 ? AT_G : AT_R, color: '#fff', fontFamily: sansFont, fontWeight: 900, fontSize: 28, padding: '6px 16px', borderRadius: 10, boxShadow: '0 6px 16px rgba(0,0,0,0.25)'}}>{sk > 0.5 ? 'ZONE MISE EN SÉCURITÉ' : label}</div>}
   </div>;
 };
 
@@ -12187,22 +12154,11 @@ const AcStop: React.FC<{cx: number; cy: number; at: number; s?: number; out?: nu
   if (t < at) return null;
   const o = out !== undefined ? 1 - prog(t, out, out + 0.4, easeIn) : 1;
   const k = Math.min(1.06, sp(t, at, 9, 10)), d = t - at;
-  const pts = Array.from({length: 8}, (_, i) => { const a = Math.PI / 8 + i * Math.PI / 4; return `${Math.cos(a) * 150},${Math.sin(a) * 150}`; }).join(' ');
-  const pts2 = Array.from({length: 8}, (_, i) => { const a = Math.PI / 8 + i * Math.PI / 4; return `${Math.cos(a) * 132},${Math.sin(a) * 132}`; }).join(' ');
-  return <svg width={460} height={460} viewBox="-230 -230 460 460" style={{position: 'absolute', left: cx - 230 * s, top: cy - 230 * s, width: 460 * s, height: 460 * s, zIndex: 8, opacity: o}}>
-    <defs>
-      <radialGradient id="acStop" cx="0.35" cy="0.3" r="0.9"><stop offset="0" stopColor="#ff6b6b" /><stop offset="0.45" stopColor="#D7263D" /><stop offset="1" stopColor="#7a0d1b" /></radialGradient>
-      <filter id="acStopSh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12" /></filter>
-    </defs>
-    <circle r={190} fill="#D7263D" opacity={0.12 + 0.1 * Math.abs(Math.sin(d * 4))} />
-    <g transform={`scale(${k}) rotate(${(1 - Math.min(1, k)) * -40})`}>
-      <polygon points={pts} fill="#000" opacity={0.3} transform="translate(10 16)" filter="url(#acStopSh)" />
-      <polygon points={pts} fill="#f3f4f6" stroke="#9aa5ae" strokeWidth={3} />
-      <polygon points={pts2} fill="url(#acStop)" />
-      <path d="M -110 -60 Q -40 -120 60 -112" fill="none" stroke="#fff" strokeWidth={14} strokeLinecap="round" opacity={0.35} />
-      <text x={0} y={30} textAnchor="middle" fontFamily={sansFont} fontWeight={900} fontSize={92} fill="#fff" letterSpacing={4}>STOP</text>
-    </g>
-  </svg>;
+  const W = 460 * s;
+  return <div style={{position: 'absolute', left: cx - W / 2, top: cy - W / 2, width: W, height: W, zIndex: 8, opacity: o}}>
+    <div style={{position: 'absolute', left: W * 0.05, top: W * 0.02, width: W * 0.9, height: W * 0.9, borderRadius: '50%', background: '#D7263D', opacity: 0.1 + 0.08 * Math.abs(Math.sin(d * 4))}} />
+    <Img src={staticFile('audit-reels/stop.jpg')} style={{position: 'absolute', left: 0, top: 0, width: W, height: W, objectFit: 'contain', mixBlendMode: 'multiply', transform: `scale(${k}) rotate(${(1 - Math.min(1, k)) * -30}deg)`}} />
+  </div>;
 };
 
 /* trois issues possibles d'un constat */
