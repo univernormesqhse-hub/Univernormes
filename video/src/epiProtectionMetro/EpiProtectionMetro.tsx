@@ -1,4 +1,5 @@
 import React, {useMemo} from 'react';
+import {loadFont as epLoadFont} from '@remotion/fonts';
 import * as IP from '../promoParcoursIphone/kit';
 import * as IP2 from '../promoParcoursIphone/kit2';
 import * as IP3 from '../promoParcoursIphone/kit3';
@@ -20,7 +21,8 @@ import {Bars3D, Hub, Tag} from '../respQhseRecordMetro/RqGL';
 import {Beacon, Conveyor, EStop, LightCurtain, Padlock, Balance} from '../securiteRecordMetro/SafeGL';
 import {CurlCard, GrowTube} from '../ishikawaRecordMetro/FishGL';
 import {DemingCorner, DemingFrame, PDCA} from '../demarchePreventionHse/WhiteDecor';
-import {WhiteStudioBg as PaperGoldBg, PAPER_BLANC as PAPER_CREME} from '../cinemaKit/WhiteBg';
+const PaperGoldBg: React.FC = () => <AbsoluteFill style={{background: '#FFFFFF'}} />;
+const PAPER_CREME = '#FFFFFF';
 import * as THREE from 'three';
 import {gridPts} from '../swotRecordMetro/SwotGL';
 import {textPts} from '../swotRecordMetro/SwotGL';
@@ -161,7 +163,7 @@ const Header: React.FC = () => {
   return (
     <AbsoluteFill style={{zIndex: 40, pointerEvents: 'none'}}>
       <div style={{position: 'absolute', left: '50%', top: 56, transform: 'translateX(-50%)', background: '#fff', borderRadius: 26, padding: '10px 28px', boxShadow: '0 8px 24px rgba(20,33,61,0.12)'}}><Img src={staticFile(LOGO)} style={{height: 76, display: 'block'}} /></div>
-      {t > 2.6 && t < OUTRO_AT && (
+      {false && t > 2.6 && t < OUTRO_AT && (
         <div style={{position: 'absolute', left: 36, right: 36, top: 178, height: 108, borderRadius: 20, background: '#fff', border: `5px solid ${INK}`, boxShadow: `7px 7px 0 ${BURG}`, opacity: pop(t, 2.6), overflow: 'hidden'}}>
           <Tube x={30} y={26} w={940} h={26} />
           {SECT.map((x, k) => {
@@ -12264,8 +12266,7 @@ const EpCover: React.FC = () => {
   const sweep = (t * 0.55) % 1;
   const stripes = 'repeating-linear-gradient(-45deg, #D7263D 0 38px, #fff 38px 76px)';
   return <>
-    <AbsoluteFill style={{zIndex: 110, WebkitMaskImage: mask, maskImage: mask, overflow: 'hidden', background: 'linear-gradient(180deg, #FFFFFF 0%, #F4F6F9 52%, #E4E9F0 100%)'}}>
-      <AbsoluteFill style={{backgroundImage: 'linear-gradient(rgba(14,42,92,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(14,42,92,0.05) 1px, transparent 1px)', backgroundSize: '60px 60px'}} />
+    <AbsoluteFill style={{zIndex: 110, WebkitMaskImage: mask, maskImage: mask, overflow: 'hidden', background: '#FFFFFF'}}>
       <EpDeming id="cvA" cx={1060} cy={20} r={250} rot={t * 22} />
       <EpDeming id="cvB" cx={20} cy={1900} r={250} rot={t * 22 + 45} />
       <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 8, background: `linear-gradient(90deg, ${NAVY}, #1F5BD8 60%, ${TO_GOLD})`}} />
@@ -12339,6 +12340,48 @@ const EpGrid: React.FC<{y: number; items: [number, string, string][]; out?: numb
   </div>;
 };
 
+/* sous-titres façon vidéo de référence : mots à venir grisés, mot-clé final en italique serif qui sort du flou */
+epLoadFont({family: 'Caladea', url: staticFile('fonts/Caladea-BoldItalic.ttf'), weight: '700', style: 'italic'});
+const EP_SERIF = "'Caladea', serif";
+const EpCaptions: React.FC<{captions: {text: string; start: number; end: number}[]}> = ({captions}) => {
+  const t = useT() + 0.15;
+  const cap = captions.find((c) => t >= c.start && t < c.end + 0.2);
+  if (!cap) return null;
+  const words = cap.text.split(' ');
+  const core = (w: string) => w.replace(/[.,?:;!…»«\u00a0]+/g, '');
+  const hasKey = words.length >= 2 && core(words[words.length - 1]).length >= 4;
+  const body = hasKey ? words.slice(0, -1) : words;
+  const total = cap.text.length, dur = Math.max(0.3, cap.end - cap.start);
+  let acc = 0;
+  const at = words.map((w) => { const a = cap.start + (acc / total) * dur; acc += w.length + 1; return a; });
+  const k0 = prog(t, cap.start, cap.start + 0.2, easeOut);
+  const kk = hasKey ? prog(t, at[words.length - 1] - 0.05, at[words.length - 1] + 0.3, easeOut) : 0;
+  const halo = '0 0 14px #fff, 0 0 28px #fff, 0 0 4px #fff';
+  return <div style={{position: 'absolute', left: 60, right: 60, top: 1628, textAlign: 'center', opacity: k0}}>
+    {body.length > 0 && <div style={{fontFamily: sansFont, fontWeight: 700, fontSize: 46, letterSpacing: -0.5, lineHeight: 1.2, textShadow: halo}}>{body.map((w, i) => <span key={i} style={{color: t >= at[i] ? '#111' : '#C4C9D2', marginRight: 12}}>{w}</span>)}</div>}
+    {hasKey && <div style={{fontFamily: EP_SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: 84, lineHeight: 1.05, color: NAVY, opacity: kk, transform: `translateY(${(1 - kk) * 14}px)`, filter: `blur(${(1 - kk) * 6}px)`, textShadow: halo}}>{words[words.length - 1]}</div>}
+  </div>;
+};
+
+/* barre de recherche qui se tape, puis cartes de résultats blanches à ombre douce et pastille noire */
+const EpSearch: React.FC<{y: number; at: number; q: string; typeA: number; typeB: number; rows: [number, string, string, string][]; out?: number}> = ({y, at, q, typeA, typeB, rows, out}) => {
+  const t = useT();
+  if (t < at || (out !== undefined && t > out + 0.3)) return null;
+  const k = prog(t, at, at + 0.4, easeOut);
+  const n = Math.round(q.length * prog(t, typeA, typeB, (x: number) => x));
+  const soft = '0 18px 40px rgba(14,42,92,0.14), 0 2px 6px rgba(14,42,92,0.08)';
+  return <div style={{position: 'absolute', left: 120, top: y, width: 840, zIndex: 9, opacity: k * atOut(t, out), filter: `blur(${(1 - k) * 8}px)`}}>
+    <div style={{height: 96, borderRadius: 48, background: '#fff', boxShadow: soft, display: 'flex', alignItems: 'center', gap: 18, padding: '0 34px'}}>
+      <Ico n="Search" size={40} c="#111" />
+      <span style={{fontFamily: sansFont, fontWeight: 600, fontSize: 40, color: '#111'}}>{q.slice(0, n)}<span style={{opacity: Math.sin(t * 10) > 0 ? 1 : 0, fontWeight: 300}}>|</span></span>
+    </div>
+    {rows.map(([a, l, s2, pill], i) => { const kk = prog(t, a, a + 0.45, easeOut); return <div key={i} style={{marginTop: 22, height: 104, borderRadius: 24, background: '#fff', boxShadow: soft, display: 'flex', alignItems: 'center', gap: 20, padding: '0 26px', opacity: kk, transform: `translateY(${(1 - kk) * 26}px)`, filter: `blur(${(1 - kk) * 6}px)`}}>
+      <div style={{width: 62, height: 62, borderRadius: 16, background: '#111', display: 'flex', alignItems: 'center', justifyContent: 'center'}}><Ico n={['ShieldCheck', 'HardHat', 'Hand'][i % 3]} size={34} c="#fff" /></div>
+      <div style={{flex: 1}}><div style={{fontFamily: sansFont, fontWeight: 800, fontSize: 30, color: '#111'}}>{l}</div><div style={{fontFamily: sansFont, fontWeight: 500, fontSize: 21, color: '#8A919C'}}>{s2}</div></div>
+      <span style={{background: '#111', color: '#fff', fontFamily: sansFont, fontWeight: 800, fontSize: 20, padding: '6px 16px', borderRadius: 20}}>{pill}</span>
+    </div>; })}
+  </div>;
+};
 const EP_DM: [string, string, string, string][] = [
   ['P', 'PLANIFIER', '#1F5BD8', '#123c99'], ['D', 'RÉALISER', '#14A35A', '#0b6b3a'],
   ['C', 'VÉRIFIER', '#F2B705', '#a87a00'], ['A', 'AGIR', '#D7263D', '#8a0f1f'],
@@ -12408,8 +12451,8 @@ const EpIntro: React.FC = () => <>
   <CamWin a={14.36} b={20.46} push={0} punch={[14.72, 15.92, 16.88, 18.24, 19.84]}>
     <K6.KineticWord x={0} y={480} w={1080} at={14.56} text="L'EPI" fs={120} under={`${AT_B}55`} ff={sansFont} />
     <PopChip x={540} y={660} at={15.86} l="La protection individuelle" c={AT_B} ic="ShieldCheck" fs={32} />
-    <OxCine src="epiepc/operatrice.jpg" x={90} y={740} w={900} h={360} at={16.56} label="Équipement de protection individuelle" sub="EPI" c={AT_B} />
-    <QdChips items={[[17.56, 300, 1180, "C'est quoi ?", AT_O, 'CircleHelp'], [19.66, 780, 1180, 'Ça sert quand ?', AT_R, 'Clock']]} fs={30} />
+    <EpSearch y={740} at={16.76} q="EPI" typeA={17.46} typeB={18.36} rows={[[18.46, 'Équipement de protection individuelle', 'Définition officielle', 'Définition'], [18.96, 'Casque, gants, harnais…', 'On en connaît tous', 'Exemples']]} />
+    <QdChips items={[[17.56, 300, 1200, "C'est quoi ?", AT_O, 'CircleHelp'], [19.66, 780, 1200, 'Ça sert quand ?', AT_R, 'Clock']]} fs={30} />
   </CamWin>
 </>;
 
@@ -12616,7 +12659,7 @@ const CUES: Sfx[] = [
   ...SECT.filter((x) => x.k !== 'none').flatMap(trans), {at: ALLDONE, s: 'validation', v: 0.3},
   ...STATIONS.map((r) => ({at: r.at + 0.15, s: 'sfx/bell', v: 0.1})),
   ...[29.66, 49.56].map((at) => ({at, s: 'tampon', v: 0.32})),
-  ...[14.56, 16.56, 20.66, 26.36, 30.76, 30.96, 35.96, 51.86, 54.26, 57.96, 64.96].map((at) => ({at, s: 'sfx/swish', v: 0.18})),
+  ...[14.56, 16.76, 20.66, 26.36, 30.76, 30.96, 35.96, 51.86, 54.26, 57.96, 64.96].map((at) => ({at, s: 'sfx/swish', v: 0.18})),
   ...pops([15.86, 22.86, 25.46, 27.56, 38.46, 41.06], 0.15),
   ...[].map((at) => ({at, s: 'sfx/thud', v: 0.3})),
   ...[2.2, 14.36, 39.76, 51.76, 57.96, 64.96].map((at) => ({at: at - 0.05, s: 'sfx/whoosh', v: 0.16})),
@@ -12664,7 +12707,7 @@ export const EpiProtectionMetro: React.FC = () => (
     <Gate from={ALLDONE} to={OUTRO_AT + 0.3}><JCrtOff at={ALLDONE + 0.05} /></Gate>
     <Gate from={OUTRO_AT} to={9999}><AbsoluteFill style={{zIndex: 81}}><Outro at={OUTRO_AT} logo={LOGO} /></AbsoluteFill></Gate>
     <AbsoluteFill style={{zIndex: 99}}><AtBands /><AtPdca /></AbsoluteFill>
-    <AbsoluteFill style={{zIndex: 100}}><Gate from={0.05} to={OUTRO_AT - 0.1}><NeoCaptions captions={captions} /></Gate></AbsoluteFill>
+    <AbsoluteFill style={{zIndex: 100}}><Gate from={0.05} to={OUTRO_AT - 0.1}><EpCaptions captions={captions} /></Gate></AbsoluteFill>
     <SwBlinds />
     <BlueBeacon times={[2.4, 2.2, 14.36, 39.76, 51.76, 57.96, 64.96]} />
     <EpCover />
