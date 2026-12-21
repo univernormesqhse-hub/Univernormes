@@ -47,7 +47,7 @@ const fmt = (s) => esc(s)
   .replace(/ ([:;!?»])/g, '\u00a0$1').replace(/« /g, '«\u00a0')
   .replace(/\n/g, '<br>');
 // Texte courant justifié : césures conditionnelles françaises (les titres ne sont jamais coupés).
-const fmtp = (s) => fmt(hyphenateSync(String(s ?? ''), { minWordLength: 7 }));
+const fmtp = (s) => fmt(hyphenateSync(String(s ?? ''), { minWordLength: 5 }));
 
 const assets = relative(OUT, resolve(HERE, 'assets'));
 // Puces : une image déposée dans gabarit/assets/puces/<nom>.png remplace l'icône vectorielle correspondante.
@@ -113,7 +113,7 @@ const R = {
   quote: (s, dark) => ({ fond: 'blanc', globe: true, html: `
     <div class="body quote"><div class="qm">“</div><blockquote>${fmt(s.citation)}</blockquote><div class="who"><img src="${assets}/${dark ? 'embleme-blanc' : 'embleme'}.png" alt="">${esc(s.auteur)}</div></div>` }),
   cta: (s) => ({ fond: 'nuit', globe: true, html: `
-    <div class="body cta"><img class="logo" src="${assets}/logo-blanc.png" alt="UNIVERSNORMES"><h2>${fmt(s.titre)}</h2>${s.texte ? `<p class="lead">${fmtp(s.texte)}</p>` : ''}
+    <div class="body cta"><img class="logo" src="${assets}/logo-blanc.png" alt="UNIVERSNORMES"><h2>${fmt(s.titre)}</h2>${s.texte ? `<p class="lead">${fmt(s.texte)}</p>` : ''}
     ${s.bouton ? `<div class="btn">${puce('phone')}${esc(s.bouton)}</div>` : ''}${s.contact ? `<div class="contact">${esc(s.contact)}</div>` : ''}
     <div class="actions"><div>${puce('bookmark')}Enregistrer</div><div>${puce('comment')}Commenter</div><div>${puce('share')}Partager</div></div></div>` }),
 };
