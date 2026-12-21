@@ -21,7 +21,7 @@ import {Bars3D, Hub, Tag} from '../respQhseRecordMetro/RqGL';
 import {Beacon, Conveyor, EStop, LightCurtain, Padlock, Balance} from '../securiteRecordMetro/SafeGL';
 import {CurlCard, GrowTube} from '../ishikawaRecordMetro/FishGL';
 import {DemingCorner, DemingFrame, PDCA} from '../demarchePreventionHse/WhiteDecor';
-const PaperGoldBg: React.FC = () => <AbsoluteFill style={{background: '#FFFFFF'}} />;
+const PaperGoldBg: React.FC = () => <AbsoluteFill style={{background: '#D9DCDF'}}><Img src={staticFile('epi-reels/fond-alu.jpg')} style={{width: 1080, height: 1920, objectFit: 'cover'}} /></AbsoluteFill>;
 const PAPER_CREME = '#FFFFFF';
 import * as THREE from 'three';
 import {gridPts} from '../swotRecordMetro/SwotGL';
@@ -7293,7 +7293,7 @@ const AtPdca: React.FC = () => {
   const pulse = 1 + 0.12 * Math.max(0, 1 - (t - since) / 0.6);
   const [, lab, col] = AT_PDCA_L[cur];
   const o = prog(t, 2.0, 2.5);
-  return <div style={{position: 'absolute', left: 54, top: 40, zIndex: 98, opacity: o, display: 'flex', alignItems: 'center', gap: 10, transform: 'scale(1.3)', transformOrigin: '0 0', background: 'rgba(255,255,255,0.85)', border: `3px solid ${NBK}`, borderRadius: 14, padding: '4px 12px 4px 6px', boxShadow: `4px 4px 0 ${col}`}}>
+  return <div style={{position: 'absolute', left: 54, top: 56, zIndex: 98, opacity: o, display: 'flex', alignItems: 'center', gap: 10, transform: 'scale(1.263)', transformOrigin: '0 0', background: '#fff', borderRadius: 20, padding: '7px 16px 7px 8px', boxShadow: '0 6px 19px rgba(20,33,61,0.12)'}}>
     <svg width={62} height={62} viewBox="-42 -42 84 84" style={{transform: `scale(${pulse})`, filter: 'drop-shadow(2px 3px 0 rgba(0,0,0,0.3))'}}>
       {AT_PDCA_L.map(([l, , c], i) => { const a0 = -90 + i * 90, a1 = a0 + 90, r = 38; const p = (a: number) => [Math.cos(a * Math.PI / 180) * r, Math.sin(a * Math.PI / 180) * r]; const [x0, y0] = p(a0), [x1, y1] = p(a1); const m = p(a0 + 45); return <g key={l}><path d={`M 0 0 L ${x0} ${y0} A ${r} ${r} 0 0 1 ${x1} ${y1} Z`} fill={i === cur ? c : '#E7E3D6'} stroke={NBK} strokeWidth={2.5} /><text x={m[0] * 0.58} y={m[1] * 0.58 + 6} textAnchor="middle" fontFamily={sansFont} fontWeight={900} fontSize={17} fill={i === cur ? '#fff' : '#8C8676'}>{l}</text></g>; })}
       <circle r={9} fill="#fff" stroke={NBK} strokeWidth={2.5} />
@@ -12267,6 +12267,7 @@ const EpCover: React.FC = () => {
   const stripes = 'repeating-linear-gradient(-45deg, #D7263D 0 38px, #fff 38px 76px)';
   return <>
     <AbsoluteFill style={{zIndex: 110, WebkitMaskImage: mask, maskImage: mask, overflow: 'hidden', background: '#FFFFFF'}}>
+      <Img src={staticFile('epi-reels/fond-alu.jpg')} style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, objectFit: 'cover'}} />
       <EpDeming id="cvA" cx={1060} cy={20} r={250} rot={t * 22} />
       <EpDeming id="cvB" cx={20} cy={1900} r={250} rot={t * 22 + 45} />
       <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 8, background: `linear-gradient(90deg, ${NAVY}, #1F5BD8 60%, ${TO_GOLD})`}} />
@@ -12278,9 +12279,9 @@ const EpCover: React.FC = () => {
       </div>
       <div style={{position: 'absolute', left: -100, top: 690, width: 1280, height: 54, background: stripes, backgroundPosition: `${t * 120}px 0`, transform: 'rotate(-3deg)', boxShadow: '0 8px 20px rgba(14,42,92,0.25)', borderTop: '3px solid #8a0f1f', borderBottom: '3px solid #8a0f1f'}} />
       <div style={{position: 'absolute', left: 0, top: 800, width: 1080, height: 600}}>
-        <div style={{position: 'absolute', left: 290, top: 40, width: 500, height: 500, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `rotate(${Math.sin(t * 1.3) * 4}deg) translateY(${Math.sin(t * 1.7) * 10}px)`}}><Img src={staticFile('epiepc/casque-d.png')} style={{width: 500, height: 500, objectFit: 'contain', filter: 'drop-shadow(0 30px 30px rgba(14,42,92,0.3))'}} /></div>
-        <div style={{position: 'absolute', left: 60, top: 260, width: 280, height: 280, transform: `rotate(${-10 + Math.sin(t * 1.5) * 3}deg)`}}><Img src={staticFile('epiepc/gants-d.png')} style={{width: 280, height: 280, objectFit: 'contain', filter: 'drop-shadow(0 20px 20px rgba(14,42,92,0.3))'}} /></div>
-        <div style={{position: 'absolute', left: 740, top: 280, width: 280, height: 280, transform: `rotate(${8 + Math.sin(t * 1.2) * 3}deg)`}}><Img src={staticFile('epiepc/bouchons-d.png')} style={{width: 280, height: 280, objectFit: 'contain', filter: 'drop-shadow(0 20px 20px rgba(14,42,92,0.3))'}} /></div>
+        <div style={{position: 'absolute', left: 290, top: 40, width: 500, height: 500, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `rotate(${Math.sin(t * 1.3) * 4}deg) translateY(${Math.sin(t * 1.7) * 10}px)`}}><Img src={staticFile('epi-reels/casque.png')} style={{width: 500, height: 500, objectFit: 'contain', filter: 'drop-shadow(0 30px 30px rgba(14,42,92,0.3))'}} /></div>
+        <div style={{position: 'absolute', left: 60, top: 260, width: 280, height: 280, transform: `rotate(${-10 + Math.sin(t * 1.5) * 3}deg)`}}><Img src={staticFile('epi-reels/gants.png')} style={{width: 280, height: 280, objectFit: 'contain', filter: 'drop-shadow(0 20px 20px rgba(14,42,92,0.3))'}} /></div>
+        <div style={{position: 'absolute', left: 740, top: 280, width: 280, height: 280, transform: `rotate(${8 + Math.sin(t * 1.2) * 3}deg)`}}><Img src={staticFile('epi-reels/bouchons.png')} style={{width: 280, height: 280, objectFit: 'contain', filter: 'drop-shadow(0 20px 20px rgba(14,42,92,0.3))'}} /></div>
       </div>
       <div style={{position: 'absolute', left: 0, right: 0, top: 1460, display: 'flex', justifyContent: 'center', gap: 26}}>
         {[['CASQUE', AT_B, 'HardHat'], ['GANTS', AT_O, 'Hand'], ['HARNAIS', AT_V, 'Anchor']].map(([l, c, ic]) => <div key={l} style={{display: 'flex', alignItems: 'center', gap: 10, background: '#fff', border: `4px solid ${c}`, borderRadius: 16, padding: '10px 16px', boxShadow: '0 8px 20px rgba(14,42,92,0.15)'}}><Ico n={ic} size={34} c={c} /><span style={{fontFamily: sansFont, fontWeight: 900, fontSize: 26, color: NAVY}}>{l}</span></div>)}
@@ -12320,8 +12321,8 @@ const EpShield: React.FC<{y: number; at: number; sh: number; dg: number; me: num
         <path d="M -110 -130 L 0 -175 V 180 Q -110 120 -110 0 Z" fill="#fff" opacity={0.15} />
         <path d="M -60 0 L -15 45 L 70 -50" fill="none" stroke="#fff" strokeWidth={22} strokeLinecap="round" strokeLinejoin="round" />
       </g>
-      <g transform="translate(760 470) scale(6.2)"><AcWorker t={t} /></g>
     </svg>
+    <div style={{position: 'absolute', left: 615, top: -20, width: 285, height: 520, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', transform: `translateY(${Math.sin(t * 1.4) * 5}px)`}}><Img src={staticFile('epi-reels/travailleur.png')} style={{height: 520, objectFit: 'contain', filter: 'drop-shadow(0 16px 18px rgba(14,42,92,0.25))'}} /></div>
     <div style={{position: 'absolute', left: 300, top: 520, width: 340, display: 'flex', justifyContent: 'center', opacity: prog(t, sh + 0.3, sh + 0.7)}}><span style={{background: NAVY, color: '#fff', fontFamily: sansFont, fontWeight: 900, fontSize: 26, padding: '6px 16px', borderRadius: 10}}>BARRIÈRE PHYSIQUE</span></div>
     <div style={{position: 'absolute', left: 0, top: 520, opacity: prog(t, dg, dg + 0.4)}}><span style={{background: AT_R, color: '#fff', fontFamily: sansFont, fontWeight: 900, fontSize: 26, padding: '6px 16px', borderRadius: 10}}>LE DANGER</span></div>
     <div style={{position: 'absolute', right: 0, top: 520, opacity: prog(t, me, me + 0.4)}}><span style={{background: AT_G, color: '#fff', fontFamily: sansFont, fontWeight: 900, fontSize: 26, padding: '6px 16px', borderRadius: 10}}>SOI-MÊME</span></div>
@@ -12495,7 +12496,7 @@ const Ep4: React.FC = () => {
     </CamWin>
     <CamWin a={39.76} b={51.66} push={0} punch={[39.8, 41.92, 43.32, 44.28, 45.36, 46.8, 48.08, 49.6]}>
       <PopChip x={540} y={480} at={41.06} l="Mais la liste est longue" c={NAVY} ic="ListOrdered" fs={30} />
-      <EpGrid y={560} items={[[39.8, 'epiepc/casque-d.png', 'Casque de chantier'], [41.92, 'fluent/lunettes.png', 'Lunettes'], [43.32, 'epiepc/gants-d.png', 'Gants de sécurité'], [44.28, 'fluent/chaussure.png', 'Chaussures renforcées'], [45.36, 'epi/masque.png', 'Masque respiratoire'], [46.8, 'epiepc/bouchons-d.png', "Bouchons d'oreilles"], [48.08, 'epiepc/harnais-d.png', 'Harnais']]} />
+      <EpGrid y={560} items={[[39.8, 'epi-reels/casque.png', 'Casque de chantier'], [41.92, 'epi-reels/lunettes.png', 'Lunettes'], [43.32, 'epi-reels/gants.png', 'Gants de sécurité'], [44.28, 'epi-reels/chaussures.png', 'Chaussures renforcées'], [45.36, 'epi-reels/masque.png', 'Masque respiratoire'], [46.8, 'epi-reels/bouchons.png', "Bouchons d'oreilles"], [48.08, 'epi-reels/harnais.png', 'Harnais antichute']]} />
       <Stamp2 x={540} y={1200} at={49.56} l="CHAQUE PIÈCE, UN RISQUE" c={AT_R} fs={46} rot={-4} />
     </CamWin>
     <CamWin a={51.76} b={57.86} push={0} punch={[51.96, 52.36, 54.36]}>
