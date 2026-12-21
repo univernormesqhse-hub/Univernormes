@@ -125,7 +125,7 @@ const slides = data.slides.map((s, i) => {
   const o = r(s, dark);
   const fond = s.fond || o.fond;
   const isDark = fond === 'nuit' || fond === 'photo';
-  return `<section class="slide ${fond} ${s.type} ${o.extra || ''}"><div class="grain"></div>${o.globe ? globe : ''}${o.html}${orbit(i)}${chrome(i, isDark)}</section>`;
+  return `<section class="slide ${fond} ${s.type} ${o.extra || ''} ${data.texture ? 'tex-' + data.texture : ''}"><div class="grain"></div>${o.globe ? globe : ''}${o.html}${orbit(i)}${chrome(i, isDark)}</section>`;
 }).join('\n');
 
 const html = `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>${esc(data.titre || slug)}</title>

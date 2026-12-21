@@ -42,6 +42,7 @@ Images personnalisées :
 - Puces : une image déposée dans `gabarit/assets/puces/` remplace l'icône vectorielle du même nom : `check`, `x`, `ok`, `bulb`, `phone`, `arrow` (en `.png`). Les prompts se trouvent dans `prompts/`.
 
 Options communes :
+- `texture: "metal"` (au niveau du carrousel, à côté de `serie`) : fond en métal brossé sur les slides claires ; les slides marine ne changent pas.
 - `bandeau: true` (sur `cover`) : la photo occupe le haut de la slide sur toute sa largeur, ce qui est idéal pour une photo de groupe en paysage.
 - `fond` : `"ivoire"`, `"blanc"` ou `"nuit"`. Ce champ est facultatif, car chaque type a déjà un fond par défaut. Les points numérotés alternent blanc et ivoire.
 - `photo` et `cadrage` : sur `cover` et `point`, par exemple `"../brochure/assets/photos/source/securite-briefing.jpg"` avec `"50% 35%"`.

@@ -231,3 +231,15 @@ img.puce { width: 100%; height: 100%; object-fit: contain; display: block; }
 .col li img.puce { width: 34px; height: 34px; flex: none; margin-top: 2px; }
 .cta .btn img.puce { width: 40px; height: 40px; }
 .next:has(img.puce) { background: none; box-shadow: none; }
+
+/* ───── Texture « métal brossé » (option de carrousel : "texture": "metal") ─────
+   Appliquée aux fonds clairs ; un voile blanc léger garantit la lisibilité du texte. */
+.slide.tex-metal.ivoire, .slide.tex-metal.blanc { background:
+    linear-gradient(180deg, rgba(255,255,255,.38) 0%, rgba(255,255,255,.22) 45%, rgba(255,255,255,.34) 100%),
+    url('assets/fond-metal-brosse.jpg') center / cover no-repeat, #E9EAEC; }
+.slide.tex-metal.blanc { background-position: 0 0, 30% 50%, 0 0; }
+.tex-metal .grain { display: none; }
+.tex-metal .globe * { opacity: .09; }
+.tex-metal.ivoire .serie, .tex-metal.blanc .serie { background: rgba(255,255,255,.7); }
+.tex-metal.ivoire p, .tex-metal.blanc p { color: #3A4458; }
+.tex-metal .tip, .tex-metal .checks li, .tex-metal .col.bad { background: rgba(255,255,255,.94); }
