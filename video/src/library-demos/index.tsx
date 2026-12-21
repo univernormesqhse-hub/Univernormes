@@ -87,6 +87,7 @@ import {DeJureDeFactoMetro} from '../deJureDeFactoMetro/DeJureDeFactoMetro';
 import {SitesSevesoClassementMetro} from '../sitesSevesoClassementMetro/SitesSevesoClassementMetro';
 import {ReglesContourneesMetro} from '../reglesContourneesMetro/ReglesContourneesMetro';
 import {ExtincteurEclate} from '../extincteurEclate/ExtincteurEclate';
+import {EpiProtectionMetro} from '../epiProtectionMetro/EpiProtectionMetro';
 import {NeufPictogrammesSghMetro} from '../neufPictogrammesSghMetro/NeufPictogrammesSghMetro';
 import {ManagerQhseRolesMetro} from '../managerQhseRolesMetro/ManagerQhseRolesMetro';
 import {PreventeurSanteSecuriteMetro} from '../preventeurSanteSecuriteMetro/PreventeurSanteSecuriteMetro';
@@ -455,6 +456,7 @@ const DEMOS: {id: string; C: React.FC; at: number; dur: number}[] = [
   {id: 'Demo-PyramideObligationsSeveso', C: SitesSevesoClassementMetro, at: 281.5, dur: 19.0},
   {id: 'Demo-BalanceDilemmeProduction', C: ReglesContourneesMetro, at: 213.4, dur: 25.0},
   {id: 'Demo-VueEclateeExtincteur', C: ExtincteurEclate, at: 0.0, dur: 12.0},
+  {id: 'Demo-RouesDemingCoins', C: EpiProtectionMetro, at: 29.0, dur: 12.0},
 ];
 
 export const LibraryDemos: React.FC = () => (
