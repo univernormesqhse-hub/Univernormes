@@ -50,6 +50,8 @@ const fmt = (s) => esc(s)
 const fmtp = (s) => fmt(hyphenateSync(String(s ?? ''), { minWordLength: 7 }));
 
 const assets = relative(OUT, resolve(HERE, 'assets'));
+// Puces : une image déposée dans gabarit/assets/puces/<nom>.png remplace l'icône vectorielle correspondante.
+const puce = (nom) => existsSync(resolve(HERE, 'assets', 'puces', `${nom}.png`)) ? `<img class="puce" src="${assets}/puces/${nom}.png" alt="">` : I[nom];
 const css = relative(OUT, resolve(HERE, 'carrousel.css'));
 const img = (p) => p.startsWith('/') ? p : relative(OUT, resolve(ROOT, p));
 const N = data.slides.length;
@@ -75,7 +77,7 @@ function chrome(i, dark) {
   return `
   <div class="head"><div class="brand"><img src="${assets}/${dark ? 'embleme-blanc' : 'embleme'}.png" alt="">UNIVERSNORMES</div><div class="serie">${serie}</div></div>
   <div class="foot"><div class="track"><b style="width:${((i + 1) / N) * 100}%"></b></div>
-    <div class="pn">${String(i + 1).padStart(2, '0')}<em>/ ${String(N).padStart(2, '0')}</em>${last ? '' : `<span class="next">${I.arrow}</span>`}</div></div>`;
+    <div class="pn">${String(i + 1).padStart(2, '0')}<em>/ ${String(N).padStart(2, '0')}</em>${last ? '' : `<span class="next">${puce('arrow')}</span>`}</div></div>`;
 }
 const chip = (s) => s.norme ? `<div class="chip"><span class="a">${esc(s.norme[0])}</span><span class="b">${fmt(s.norme[1] || '')}</span></div>` : '';
 const label = (s) => s.label ? `<div class="label">${esc(s.label)}</div>` : '';
@@ -92,27 +94,27 @@ const R = {
     <div class="body point">
       ${s.photo ? `<div class="pic" style="background-image:url('${img(s.photo)}');background-position:${s.cadrage || 'center'}"><span class="num">${esc(s.num)}</span></div>` : `<div class="bignum">${esc(s.num)}</div>`}
       <h2>${fmt(s.titre)}</h2><p>${fmtp(s.texte)}</p>
-      ${s.conseil ? `<div class="tip"><span class="ic">${I.bulb}</span><div><span class="k">${esc(s.conseil_label || 'À faire')}</span><p>${fmtp(s.conseil)}</p></div></div>` : ''}${chip(s)}</div>` }),
+      ${s.conseil ? `<div class="tip"><span class="ic">${puce('bulb')}</span><div><span class="k">${esc(s.conseil_label || 'À faire')}</span><p>${fmtp(s.conseil)}</p></div></div>` : ''}${chip(s)}</div>` }),
   profil: (s) => ({ fond: (pointCount++ % 2) ? 'ivoire' : 'blanc', html: `
     <div class="body profil">
-      <div class="ptop"><span class="pic-ico">${I[s.icone] || ''}</span><div><div class="label">${esc(s.label || '')}</div><h2>${fmt(s.titre)}</h2></div></div>
+      <div class="ptop">${s.portrait ? `<span class="pic-face" style="background-image:url('${img(s.portrait)}');background-position:${s.cadrage || 'center 30%'}"></span>` : `<span class="pic-ico">${I[s.icone] || ''}</span>`}<div><div class="label">${esc(s.label || '')}</div><h2>${fmt(s.titre)}</h2></div></div>
       <div class="phrase"><span>«\u00a0${fmt(s.phrase)}\u00a0»</span></div>
       <div class="k2">Comment le reconnaître</div><p>${fmtp(s.reconnaitre)}</p>
-      <div class="tip"><span class="ic">${I.bulb}</span><div><span class="k">Comment agir</span><p>${fmtp(s.agir)}</p></div></div></div>` }),
+      <div class="tip"><span class="ic">${puce('bulb')}</span><div><span class="k">Comment agir</span><p>${fmtp(s.agir)}</p></div></div></div>` }),
   stat: (s) => ({ fond: 'nuit', globe: true, html: `
     <div class="body stat">${label(s)}<div class="fig">${esc(s.chiffre)}${s.unite ? `<small>${esc(s.unite)}</small>` : ''}</div><h2>${fmt(s.titre)}</h2>${s.texte ? `<p class="lead">${fmtp(s.texte)}</p>` : ''}${s.source ? `<div class="src">Source · ${esc(s.source)}</div>` : ''}</div>` }),
   compare: (s) => ({ fond: 'ivoire', html: `
     <div class="body compare">${label(s)}<h2>${fmt(s.titre)}</h2>
-    <div class="cols"><div class="col bad"><div class="t">${esc(s.gauche.titre)}</div><ul>${s.gauche.items.map(x => `<li>${I.x}<span>${fmt(x)}</span></li>`).join('')}</ul></div>
-    <div class="col good"><div class="t">${esc(s.droite.titre)}</div><ul>${s.droite.items.map(x => `<li>${I.ok}<span>${fmt(x)}</span></li>`).join('')}</ul></div></div></div>` }),
+    <div class="cols"><div class="col bad"><div class="t">${esc(s.gauche.titre)}</div><ul>${s.gauche.items.map(x => `<li>${puce('x')}<span>${fmt(x)}</span></li>`).join('')}</ul></div>
+    <div class="col good"><div class="t">${esc(s.droite.titre)}</div><ul>${s.droite.items.map(x => `<li>${puce('ok')}<span>${fmt(x)}</span></li>`).join('')}</ul></div></div></div>` }),
   checklist: (s) => ({ fond: 'ivoire', html: `
     <div class="body checklist">${label(s)}<h2>${fmt(s.titre)}</h2>
-    <ul class="checks">${s.items.map(x => { const [a, b] = Array.isArray(x) ? x : [x]; return `<li><span class="c">${I.check}</span><span class="tx">${fmt(a)}</span>${b ? `<span class="ref">${esc(b)}</span>` : ''}</li>`; }).join('')}</ul></div>` }),
+    <ul class="checks">${s.items.map(x => { const [a, b] = Array.isArray(x) ? x : [x]; return `<li><span class="c">${puce('check')}</span><span class="tx">${fmt(a)}</span>${b ? `<span class="ref">${esc(b)}</span>` : ''}</li>`; }).join('')}</ul></div>` }),
   quote: (s, dark) => ({ fond: 'blanc', globe: true, html: `
     <div class="body quote"><div class="qm">“</div><blockquote>${fmt(s.citation)}</blockquote><div class="who"><img src="${assets}/${dark ? 'embleme-blanc' : 'embleme'}.png" alt="">${esc(s.auteur)}</div></div>` }),
   cta: (s) => ({ fond: 'nuit', globe: true, html: `
     <div class="body cta"><img class="logo" src="${assets}/logo-blanc.png" alt="UNIVERSNORMES"><h2>${fmt(s.titre)}</h2>${s.texte ? `<p class="lead">${fmtp(s.texte)}</p>` : ''}
-    ${s.bouton ? `<div class="btn">${I.phone}${esc(s.bouton)}</div>` : ''}${s.contact ? `<div class="contact">${esc(s.contact)}</div>` : ''}
+    ${s.bouton ? `<div class="btn">${puce('phone')}${esc(s.bouton)}</div>` : ''}${s.contact ? `<div class="contact">${esc(s.contact)}</div>` : ''}
     <div class="actions"><div>${I.bookmark}Enregistrer</div><div>${I.comment}Commenter</div><div>${I.share}Partager</div></div></div>` }),
 };
 

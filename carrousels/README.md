@@ -37,6 +37,10 @@ Les fichiers sont créés dans `carrousels/livraisons/<slug>/` :
 | `quote` | Citation | `citation`, `auteur` |
 | `cta` | Appel à l'action final | `titre`, `texte`, `bouton`, `contact` |
 
+Images personnalisées :
+- `portrait` (sur `profil`) : un visage remplace le pictogramme, par exemple `"portraits/negateur.jpg"`, avec un `cadrage` facultatif.
+- Puces : une image déposée dans `gabarit/assets/puces/` remplace l'icône vectorielle du même nom : `check`, `x`, `ok`, `bulb`, `phone`, `arrow` (en `.png`). Les prompts se trouvent dans `prompts/`.
+
 Options communes :
 - `bandeau: true` (sur `cover`) : la photo occupe le haut de la slide sur toute sa largeur, ce qui est idéal pour une photo de groupe en paysage.
 - `fond` : `"ivoire"`, `"blanc"` ou `"nuit"`. Ce champ est facultatif, car chaque type a déjà un fond par défaut. Les points numérotés alternent blanc et ivoire.
