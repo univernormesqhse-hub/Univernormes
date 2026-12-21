@@ -2,7 +2,7 @@
 
 Fichier livré : `epi-protection-hd.mp4` (vertical HD, version unique).
 
-Mise en scène : décor habituel (bordure barrière jaune et noire, en-tête, ligne de métro, bandeaux, sous-titres). Deux grandes roues de Deming tournent dans les coins, en haut à droite et en bas à gauche ; la petite roue de l'en-tête est retirée. La couverture premium sur fond clair (« L'EPI, la protection individuelle », « Porté ou tenu ? ») est suivie d'un plan de cours en 4 parties, lu avec les propres phrases de la voix d'origine, puis de « Entrons dans le vif du sujet ». Le contenu suit : la définition, « porté » ou « tenu », le bouclier personnel entre le danger et soi, et une grille de 7 EPI.
+Mise en scène : décor habituel sur fond blanc uni (bordure barrière jaune et noire, en-tête, ligne de métro, bandeaux), sans la barre de progression du haut. Deux roues de Deming tournent dans les coins et une grande roue de Deming tourne en filigrane au centre. Sous-titres et cartes dans le style de la vidéo de référence (mots à venir grisés, mot-clé en italique, barre de recherche). Vrais EPI et travailleur équipé fournis. La couverture premium sur fond clair (« L'EPI, la protection individuelle », « Porté ou tenu ? ») est suivie d'un plan de cours en 4 parties, lu avec les propres phrases de la voix d'origine, puis de « Entrons dans le vif du sujet ». Le contenu suit : la définition, « porté » ou « tenu », le bouclier personnel entre le danger et soi, et une grille de 7 EPI.
 
 ## Titre
 L'EPI en 1 minute : c'est quoi exactement, et à quoi ça sert ?

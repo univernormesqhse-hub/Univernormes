@@ -1,6 +1,6 @@
 {
  "generated": "build-library.mjs — ne pas éditer",
- "count": 245,
+ "count": 246,
  "items": [
   {
    "section": "templates",
@@ -5255,6 +5255,28 @@
    "hash": "4b396a264fb4",
    "path": "assets/roue-pdca/index.md",
    "preview": "assets/roue-pdca/preview.mp4"
+  },
+  {
+   "section": "assets",
+   "slug": "roues-deming-coins",
+   "name": "Roues de Deming qui tournent dans deux coins (haut droite, bas gauche)",
+   "description": "\"Deux grandes roues PDCA (P Planifier bleu, D Réaliser vert, C Vérifier jaune, A Agir rouge), à moitié hors cadre, tournent lentement en continu avec une ombre douce, en haut à droite et en bas à gauche, sous la bordure barrière. Elles remplacent la petite roue de l'en-tête. Inspiré d'une vidéo de référence à formes noires tournantes dans les coins. Existe aussi en version épurée sur fond blanc (`src/epiApercu/EpiApercu.tsx`).\"",
+   "quand": "Sur toute capsule du gabarit métro quand on veut un décor plus vivant, ou une capsule sur le PDCA, l'amélioration continue ou les systèmes de management.",
+   "component": "src/epiProtectionMetro/EpiProtectionMetro.tsx",
+   "demo": "Demo-RouesDemingCoins",
+   "audio": null,
+   "tags": [
+    "PDCA",
+    "roue de Deming",
+    "coins",
+    "décor",
+    "rotation",
+    "gabarit métro",
+    "amélioration continue"
+   ],
+   "hash": "961bc5d94b1d",
+   "path": "assets/roues-deming-coins/index.md",
+   "preview": null
   },
   {
    "section": "assets",
