@@ -1,0 +1,91 @@
+{
+  "slug": "4-visages-face-au-risque",
+  "titre": "4 visages face au risque",
+  "serie": "Culture sécurité",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "Culture sécurité",
+      "titre": "4 visages **face au risque**",
+      "sous_titre": "Le négateur, le conformiste, le fataliste et l'expert inconscient : les reconnaître pour mieux agir.",
+      "photo": "../brochure/assets/photos/source/presentation-equipe-site.jpg",
+      "cadrage": "50% 20%",
+      "bandeau": true
+    },
+    {
+      "type": "statement",
+      "label": "Le constat",
+      "titre": "Face au même danger, chacun réagit **à sa manière**.",
+      "texte": "Les consignes sont identiques pour toute l'équipe. Pourtant, la façon de percevoir le risque varie d'une personne à l'autre, et elle explique une grande partie des comportements observés sur le terrain."
+    },
+    {
+      "type": "profil",
+      "label": "Profil 1 sur 4",
+      "icone": "eyeoff",
+      "titre": "Le **négateur**",
+      "phrase": "Ça ne m'arrivera pas.",
+      "reconnaitre": "Il minimise le danger, se croit à l'abri et trouve les EPI inutiles ou gênants. Pour lui, l'accident concerne surtout les autres.",
+      "agir": "Le confronter à des faits concrets : presque-accidents survenus sur le site, retours d'expérience, conséquences réelles pour les victimes."
+    },
+    {
+      "type": "profil",
+      "label": "Profil 2 sur 4",
+      "icone": "clipboard",
+      "titre": "Le **conformiste**",
+      "phrase": "Je fais ce qu'on me dit.",
+      "reconnaitre": "Il applique les consignes à la lettre, tant qu'elles existent. Devant une situation imprévue, il hésite, attend un ordre ou suit le groupe.",
+      "agir": "Expliquer la raison de chaque règle et l'entraîner à analyser les situations nouvelles, par exemple avec une minute d'arrêt avant la tâche."
+    },
+    {
+      "type": "profil",
+      "label": "Profil 3 sur 4",
+      "icone": "dices",
+      "titre": "Le **fataliste**",
+      "phrase": "Si ça doit arriver, ça arrivera.",
+      "reconnaitre": "Il attribue l'accident à la malchance ou au destin. À ses yeux, la prévention ne change pas grand-chose.",
+      "agir": "Montrer qu'un accident a des causes identifiables, avec l'arbre des causes, et valoriser les situations où la prévention a évité le pire."
+    },
+    {
+      "type": "profil",
+      "label": "Profil 4 sur 4",
+      "icone": "repeat",
+      "titre": "L'expert **inconscient**",
+      "phrase": "Je fais ça depuis vingt ans.",
+      "reconnaitre": "Son expérience est réelle, mais l'habitude lui fait sous-estimer le danger. Il prend des raccourcis et les transmet aux nouveaux.",
+      "agir": "L'impliquer comme référent : accueillir les nouveaux ou mener une analyse de poste l'oblige à formuler les risques qu'il ne voit plus."
+    },
+    {
+      "type": "compare",
+      "label": "Management",
+      "titre": "Adapter son **discours**",
+      "gauche": { "titre": "À éviter", "items": ["Sanctionner sans expliquer", "Le même message pour tous", "Afficher les consignes et s'arrêter là"] },
+      "droite": { "titre": "À privilégier", "items": ["Adapter le message au profil", "S'appuyer sur des faits du site", "Faire participer à l'analyse"] }
+    },
+    {
+      "type": "checklist",
+      "label": "Causerie sécurité",
+      "titre": "5 idées pour votre prochaine causerie",
+      "items": [
+        "Partager un fait réel survenu sur le site",
+        "Expliquer la raison d'une règle",
+        "Donner la parole aux plus anciens",
+        "Analyser un presque-accident en groupe",
+        "Souligner un bon comportement observé"
+      ]
+    },
+    {
+      "type": "statement",
+      "fond": "nuit",
+      "label": "À vous",
+      "titre": "Et dans **votre équipe** ?",
+      "texte": "Une même personne peut passer d'un profil à l'autre selon la fatigue, la pression ou l'ancienneté au poste. Ces profils servent à ajuster l'accompagnement de chacun. Dites-nous en commentaire celui que vous rencontrez le plus souvent."
+    },
+    {
+      "type": "cta",
+      "titre": "Renforcez la **culture sécurité** de vos équipes",
+      "texte": "UNIVERSNORMES vous accompagne en formation, en audit et en conseil QHSE.",
+      "bouton": "Écrivez-nous sur WhatsApp",
+      "contact": "+226 67 96 74 19"
+    }
+  ]
+}

@@ -29,6 +29,10 @@ const I = {
   bookmark: ico('<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>'),
   comment: ico('<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>'),
   share: ico('<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>'),
+  eyeoff: ico('<path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/>', 1.8),
+  clipboard: ico('<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/>', 1.8),
+  dices: ico('<rect width="12" height="12" x="2" y="10" rx="2" ry="2"/><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6"/><path d="M6 18h.01"/><path d="M10 14h.01"/><path d="M15 6h.01"/><path d="M18 9h.01"/>', 1.8),
+  repeat: ico('<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>', 1.8),
   phone: ico('<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>'),
 };
 
@@ -79,7 +83,7 @@ const label = (s) => s.label ? `<div class="label">${esc(s.label)}</div>` : '';
 // Chaque rendu renvoie : fond par défaut, html du contenu, décor (globe) éventuel.
 let pointCount = 0;
 const R = {
-  cover: (s) => ({ fond: 'photo', html: `
+  cover: (s) => ({ fond: 'photo', extra: s.bandeau ? 'bandeau' : '', html: `
     ${s.photo ? `<div class="ph" style="background-image:url('${img(s.photo)}');background-position:${s.cadrage || 'center'}"></div>` : ''}<div class="veil"></div>
     <div class="body">${s.kicker ? `<span class="kicker"><i></i>${esc(s.kicker)}</span>` : ''}<h1>${fmt(s.titre)}</h1>${s.sous_titre ? `<p class="lead">${fmtp(s.sous_titre)}</p>` : ''}</div>` }),
   statement: (s) => ({ fond: 'ivoire', globe: true, html: `
@@ -89,6 +93,12 @@ const R = {
       ${s.photo ? `<div class="pic" style="background-image:url('${img(s.photo)}');background-position:${s.cadrage || 'center'}"><span class="num">${esc(s.num)}</span></div>` : `<div class="bignum">${esc(s.num)}</div>`}
       <h2>${fmt(s.titre)}</h2><p>${fmtp(s.texte)}</p>
       ${s.conseil ? `<div class="tip"><span class="ic">${I.bulb}</span><div><span class="k">${esc(s.conseil_label || 'À faire')}</span><p>${fmtp(s.conseil)}</p></div></div>` : ''}${chip(s)}</div>` }),
+  profil: (s) => ({ fond: (pointCount++ % 2) ? 'ivoire' : 'blanc', html: `
+    <div class="body profil">
+      <div class="ptop"><span class="pic-ico">${I[s.icone] || ''}</span><div><div class="label">${esc(s.label || '')}</div><h2>${fmt(s.titre)}</h2></div></div>
+      <div class="phrase"><span>«\u00a0${fmt(s.phrase)}\u00a0»</span></div>
+      <div class="k2">Comment le reconnaître</div><p>${fmtp(s.reconnaitre)}</p>
+      <div class="tip"><span class="ic">${I.bulb}</span><div><span class="k">Comment agir</span><p>${fmtp(s.agir)}</p></div></div></div>` }),
   stat: (s) => ({ fond: 'nuit', globe: true, html: `
     <div class="body stat">${label(s)}<div class="fig">${esc(s.chiffre)}${s.unite ? `<small>${esc(s.unite)}</small>` : ''}</div><h2>${fmt(s.titre)}</h2>${s.texte ? `<p class="lead">${fmtp(s.texte)}</p>` : ''}${s.source ? `<div class="src">Source · ${esc(s.source)}</div>` : ''}</div>` }),
   compare: (s) => ({ fond: 'ivoire', html: `
@@ -113,7 +123,7 @@ const slides = data.slides.map((s, i) => {
   const o = r(s, dark);
   const fond = s.fond || o.fond;
   const isDark = fond === 'nuit' || fond === 'photo';
-  return `<section class="slide ${fond} ${s.type}"><div class="grain"></div>${o.globe ? globe : ''}${o.html}${orbit(i)}${chrome(i, isDark)}</section>`;
+  return `<section class="slide ${fond} ${s.type} ${o.extra || ''}"><div class="grain"></div>${o.globe ? globe : ''}${o.html}${orbit(i)}${chrome(i, isDark)}</section>`;
 }).join('\n');
 
 const html = `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>${esc(data.titre || slug)}</title>
@@ -127,6 +137,12 @@ await page.goto('file://' + htmlPath);
 await page.evaluate(() => document.fonts.ready);
 const els = await page.$$('.slide');
 for (let i = 0; i < els.length; i++) await els[i].screenshot({ path: resolve(OUT, `slide-${String(i + 1).padStart(2, '0')}.png`) });
+mkdirSync(resolve(OUT, 'instagram'), { recursive: true });
+const p1 = await browser.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 });
+await p1.goto('file://' + htmlPath);
+await p1.evaluate(() => document.fonts.ready);
+const e1 = await p1.$$('.slide');
+for (let i = 0; i < e1.length; i++) await e1[i].screenshot({ path: resolve(OUT, 'instagram', `${String(i + 1).padStart(2, '0')}.jpg`), type: 'jpeg', quality: 95 });
 await page.pdf({ path: resolve(OUT, `${slug}.pdf`), width: '1080px', height: '1350px', printBackground: true, preferCSSPageSize: true });
 await browser.close();
 console.log(`✓ ${els.length} slides → ${relative(process.cwd(), OUT)}`);

@@ -20,6 +20,7 @@ node carrousels/gabarit/build.mjs carrousels/contenu/<slug>.json
 Les fichiers sont créés dans `carrousels/livraisons/<slug>/` :
 - `slide-01.png` … : pour Instagram et Facebook, rendu en 2160 × 2700 (2x) pour une netteté maximale ;
 - `<slug>.pdf` : document LinkedIn, à publier comme « document » ;
+- `instagram/01.jpg` … : les slides en JPG 1080 × 1350, prêtes pour Instagram ;
 - `<slug>.html` : aperçu.
 
 ## Les 8 types de slides
@@ -29,6 +30,7 @@ Les fichiers sont créés dans `carrousels/livraisons/<slug>/` :
 | `cover` | Accroche (photo + voile marine) | `kicker`, `titre`, `sous_titre`, `photo`, `cadrage` |
 | `statement` | Constat, problème, contexte | `label`, `titre`, `texte`, `norme` |
 | `point` | Idée numérotée (01, 02…) | `num`, `titre`, `texte`, `conseil`, `conseil_label`, `norme` |
+| `profil` | Persona (icône, phrase type, comment le reconnaître, comment agir) | `label`, `icone` (eyeoff, clipboard, dices, repeat), `titre`, `phrase`, `reconnaitre`, `agir` |
 | `stat` | Chiffre clé sourcé | `label`, `chiffre`, `unite`, `titre`, `texte`, `source` |
 | `compare` | Avant / après, erreur / bonne pratique | `titre`, `gauche{titre,items}`, `droite{titre,items}` |
 | `checklist` | Liste à cocher | `titre`, `items` (texte ou `[texte, détail]`) |
@@ -36,6 +38,7 @@ Les fichiers sont créés dans `carrousels/livraisons/<slug>/` :
 | `cta` | Appel à l'action final | `titre`, `texte`, `bouton`, `contact` |
 
 Options communes :
+- `bandeau: true` (sur `cover`) : la photo occupe le haut de la slide sur toute sa largeur, ce qui est idéal pour une photo de groupe en paysage.
 - `fond` : `"ivoire"`, `"blanc"` ou `"nuit"`. Ce champ est facultatif, car chaque type a déjà un fond par défaut. Les points numérotés alternent blanc et ivoire.
 - `photo` et `cadrage` : sur `cover` et `point`, par exemple `"../brochure/assets/photos/source/securite-briefing.jpg"` avec `"50% 35%"`.
 - `norme` : `["ISO 45001 · §5.4", "Intitulé"]` affiche une étiquette de référence normative.
