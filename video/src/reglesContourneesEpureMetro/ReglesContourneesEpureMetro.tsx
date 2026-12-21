@@ -12280,13 +12280,15 @@ const PqCover: React.FC = () => {
       <svg width={1080} height={700} viewBox="0 0 1080 700" style={{position: 'absolute', left: 0, top: 760}}>
         <MqDefs /><PvDefs />
         <defs><filter id="pqCovSh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16" /></filter></defs>
-        <ellipse cx={540} cy={600} rx={420} ry={34} fill="#0E2A5C" opacity={0.18} filter="url(#pqCovSh)" />
-        <g transform={`translate(230 330) scale(2.6) rotate(${-6 + Math.sin(t * 1.4) * 1.2})`}><PvClip t={t} k={1} /></g>
-        <g transform="translate(230 330)"><line x1={-150} y1={-170} x2={150} y2={170} stroke={AT_R} strokeWidth={22} strokeLinecap="round" opacity={0.9} /></g>
-        <g transform="translate(560 600) scale(7)"><AcWorker t={t} /></g>
-        <g transform="translate(850 420) scale(2.4)"><AcHelmetG /></g>
+        <ellipse cx={560} cy={660} rx={300} ry={28} fill="#0E2A5C" opacity={0.18} filter="url(#pqCovSh)" />
         <g transform={`translate(860 150) scale(${1 + 0.06 * Math.sin(t * 5)})`}><circle r={60} fill={AT_R} stroke="#fff" strokeWidth={8} /><text x={0} y={30} textAnchor="middle" fontFamily={sansFont} fontWeight={900} fontSize={88} fill="#fff">?</text></g>
       </svg>
+      <div style={{position: 'absolute', left: 50, top: 900, width: 370, height: 450, transform: `rotate(${-7 + Math.sin(t * 1.4) * 1.2}deg)`}}>
+        <Img src={staticFile('regles-reels/checklist.png')} style={{width: 370, height: 450, objectFit: 'contain', filter: 'drop-shadow(0 18px 22px rgba(14,42,92,0.28))'}} />
+        <svg width={370} height={450} style={{position: 'absolute', left: 0, top: 0}}><line x1={40} y1={60} x2={330} y2={400} stroke={AT_R} strokeWidth={22} strokeLinecap="round" opacity={0.92} /></svg>
+      </div>
+      <div style={{position: 'absolute', left: 470, top: 780, width: 330, height: 650, display: 'flex', justifyContent: 'center', transform: `translateY(${Math.sin(t * 1.5) * 6}px)`}}><Img src={staticFile('regles-reels/bonhomme.png')} style={{height: 650, objectFit: 'contain', filter: 'drop-shadow(0 20px 22px rgba(14,42,92,0.25))'}} /></div>
+      <div style={{position: 'absolute', left: 790, top: 1190, width: 250, height: 190, transform: `rotate(${6 + Math.sin(t * 1.3) * 2}deg)`}}><Img src={staticFile('regles-reels/casque-bleu.png')} style={{width: 250, height: 190, objectFit: 'contain', filter: 'drop-shadow(0 16px 18px rgba(14,42,92,0.28))'}} /></div>
       <div style={{position: 'absolute', left: 0, right: 0, top: 1460, display: 'flex', justifyContent: 'center', gap: 26}}>
         {[['CONSIGNES', AT_B, 'ClipboardList'], ['EPI', AT_O, 'HardHat'], ['FORMATIONS', AT_V, 'GraduationCap']].map(([l, c, ic]) => <div key={l} style={{display: 'flex', alignItems: 'center', gap: 10, background: '#fff', border: `4px solid ${c}`, borderRadius: 16, padding: '10px 16px', boxShadow: '0 8px 20px rgba(14,42,92,0.15)'}}><Ico n={ic} size={34} c={c} /><span style={{fontFamily: sansFont, fontWeight: 900, fontSize: 26, color: NAVY}}>{l}</span></div>)}
       </div>
@@ -12304,17 +12306,15 @@ const PqCrowd: React.FC<{y: number; at: number; obs: number; copy: number; acc: 
   const k = Math.min(1.03, sp(t, at, 9, 12));
   const arr = prog(t, at + 0.2, obs, easeOut);
   const turn = prog(t, copy, copy + 0.6, easeInOut);
-  const nx = lerp(1000, 820, arr);
-  const newC = turn > 0.5 ? '#D7263D' : '#1F5BD8';
   const lab: [number, string, string, string][] = [[obs, 'Observer', 'Eye', AT_B], [copy, 'Imiter', 'Copy', AT_O], [acc, 'Être accepté', 'UserCheck', AT_R]];
+  const nxx = lerp(1080, 840, arr);
   return <div style={{position: 'absolute', left: 0, top: y, width: 1080, height: 600, zIndex: 8, transform: `scale(${k})`, opacity: atOut(t, out)}}>
-    <svg width={1080} height={420} style={{position: 'absolute', left: 0, top: 0}}>
-      <rect x={90} y={360} width={900} height={8} rx={4} fill="#CBD5E1" />
-      {[0, 1, 2, 3, 4].map((i) => <g key={i} transform={`translate(${170 + i * 125} 360) scale(4.2)`}><AcWorker t={t} ph={i} c="#D7263D" /></g>)}
-      <g transform={`translate(${nx} 360) scale(4.2)`}><AcWorker t={t} ph={7} c={newC} /></g>
-      <g opacity={prog(t, obs - 0.2, obs + 0.3) * (1 - turn)}><path d={`M ${nx - 30} 90 Q ${nx - 200} 30 ${nx - 330} 110`} fill="none" stroke={AT_B} strokeWidth={6} strokeDasharray="14 10" /><circle cx={nx - 330} cy={110} r={10} fill={AT_B} /></g>
-      <g transform={`translate(${nx} 70)`} opacity={prog(t, at + 0.3, at + 0.7)}><rect x={-70} y={-30} width={140} height={44} rx={10} fill={turn > 0.5 ? AT_R : AT_B} /><text x={0} y={0} textAnchor="middle" fontFamily={sansFont} fontWeight={900} fontSize={24} fill="#fff">{turn > 0.5 ? 'INTÉGRÉ' : 'NOUVEAU'}</text></g>
-      <g transform="translate(420 70)" opacity={prog(t, at + 0.3, at + 0.7)}><rect x={-160} y={-30} width={320} height={44} rx={10} fill="#fff" stroke={AT_R} strokeWidth={4} /><text x={0} y={0} textAnchor="middle" fontFamily={sansFont} fontWeight={900} fontSize={22} fill={AT_R}>TOUT LE MONDE COUPE</text></g>
+    <div style={{position: 'absolute', left: 80, top: 30, width: 590, height: 400}}><Img src={staticFile('regles-reels/groupe.png')} style={{width: 590, height: 400, objectFit: 'contain', filter: 'drop-shadow(0 14px 16px rgba(14,42,92,0.22))'}} /></div>
+    <div style={{position: 'absolute', left: nxx - 70, top: 20, width: 140, height: 410, display: 'flex', justifyContent: 'center'}}><Img src={staticFile('regles-reels/nouveau.png')} style={{height: 410, objectFit: 'contain', filter: turn > 0.5 ? `drop-shadow(0 0 ${14 * turn}px rgba(215,38,61,0.85)) drop-shadow(0 14px 16px rgba(14,42,92,0.22))` : 'drop-shadow(0 14px 16px rgba(14,42,92,0.22))'}} /></div>
+    <svg width={1080} height={440} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
+      <g opacity={prog(t, obs - 0.2, obs + 0.3) * (1 - turn)}><path d={`M ${nxx - 60} 110 Q ${nxx - 170} 40 ${nxx - 290} 120`} fill="none" stroke={AT_B} strokeWidth={6} strokeDasharray="14 10" /><circle cx={nxx - 290} cy={120} r={10} fill={AT_B} /></g>
+      <g transform={`translate(${nxx} 0)`} opacity={prog(t, at + 0.3, at + 0.7)}><rect x={-75} y={-30} width={150} height={44} rx={10} fill={turn > 0.5 ? AT_R : AT_B} /><text x={0} y={0} textAnchor="middle" fontFamily={sansFont} fontWeight={900} fontSize={24} fill="#fff">{turn > 0.5 ? 'INTÉGRÉ' : 'NOUVEAU'}</text></g>
+      <g transform="translate(375 0)" opacity={prog(t, at + 0.3, at + 0.7)}><rect x={-160} y={-30} width={320} height={44} rx={10} fill="#fff" stroke={AT_R} strokeWidth={4} /><text x={0} y={0} textAnchor="middle" fontFamily={sansFont} fontWeight={900} fontSize={22} fill={AT_R}>TOUT LE MONDE COUPE</text></g>
     </svg>
     <div style={{position: 'absolute', left: 90, top: 440, width: 900, display: 'flex', justifyContent: 'space-between'}}>
       {lab.map(([a, l, ic, c], i) => { const kk = t >= a ? Math.min(1.06, sp(t, a, 9, 11)) : 0; return <div key={i} style={{width: 280, height: 90, ...nb('#fff', 5), borderColor: c, boxShadow: `5px 5px 0 ${c}`, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, transform: `scale(${kk})`, fontFamily: sansFont, fontWeight: 900, fontSize: 28, color: INK}}><Ico n={ic} size={36} c={c} />{l}</div>; })}
@@ -12531,7 +12531,7 @@ const Pq3: React.FC = () => <>
   </CamWin>
   <CamWin a={112.85} b={126.15} push={0} punch={[113.25, 114.65, 119.25, 123.45]}>
     <PopChip x={540} y={480} at={112.95} l="Un nouveau travailleur arrive" c={AT_B} ic="UserPlus" fs={30} />
-    <PqCrowd y={560} at={113.15} obs={114.65} copy={119.25} acc={123.45} />
+    <PqCrowd y={600} at={113.15} obs={114.65} copy={119.25} acc={123.45} />
   </CamWin>
   <CamWin a={126.25} b={142.95} push={0} punch={[130.25, 133.95, 138.45, 140.15, 140.85, 141.75]}>
     <IxStrike x={540} y={500} at={126.35} s={130.25} l="Portée seulement par la direction ou le management HSE" ic="Ban" fs={23} />
