@@ -12402,6 +12402,41 @@ const EpCaptions: React.FC<{captions: {text: string; start: number; end: number}
   </div>;
 };
 
+/* transition « chapitre » premium : voile clair puis panneau marine qui traversent l'écran, numéro en contour, titre en italique serif */
+const RC_CH: [number, string, string, string][] = [
+  [30.25, '01', 'Des règles inadaptées', '#1F5BD8'], [68.5, '02', "Le biais d'optimisme", '#F28C28'], [101.6, '03', 'La pression du groupe', '#7A3EB1'],
+  [143.05, '04', "L'habituation", '#D7263D'], [176.85, '05', "L'environnement et le management", '#0E2A5C'],
+];
+const EpChapters: React.FC = () => {
+  const t = useT();
+  const cur = RC_CH.find(([a]) => t >= a - 0.55 && t <= a + 1.0);
+  const cues = RC_CH.flatMap(([a]) => [{at: a - 0.55, s: 'soft-whoosh', v: 0.16, dur: 1}, {at: a + 0.55, s: 'soft-whoosh', v: 0.12, dur: 1}]);
+  return <>
+    <SoundDesign cues={cues} />
+    {cur && (() => {
+      const [a, n, title, c] = cur;
+      const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+      const inK = ease(cl((t - (a - 0.55)) / 0.5)), outK = ease(cl((t - (a + 0.5)) / 0.5));
+      const inV = ease(cl((t - (a - 0.62)) / 0.5)), outV = ease(cl((t - (a + 0.44)) / 0.5));
+      const x = 1080 * (1 - inK) - 1180 * outK, xv = 1080 * (1 - inV) - 1180 * outV;
+      const blur = Math.abs((t - (a - 0.3)) < 0.3 ? (1 - inK) : outK) * 10;
+      const tk = cl((t - (a - 0.2)) / 0.4), lk = cl((t - (a - 0.1)) / 0.45);
+      return <AbsoluteFill style={{pointerEvents: 'none'}}>
+        <div style={{position: 'absolute', left: xv - 40, top: 0, width: 1200, height: 1920, background: '#E9EDF3'}} />
+        <div style={{position: 'absolute', left: x, top: 0, width: 1180, height: 1920, background: `linear-gradient(160deg, #0B1F45 0%, ${NAVY} 55%, #12305f 100%)`, filter: `blur(${blur * 0.3}px)`, overflow: 'hidden'}}>
+          <div style={{position: 'absolute', left: 0, top: 0, width: 10, height: 1920, background: TO_GOLD}} />
+          <div style={{position: 'absolute', left: 120, top: 600, opacity: tk, transform: `translateX(${(1 - tk) * 60}px)`}}>
+            <div style={{fontFamily: MONO, fontWeight: 800, fontSize: 36, letterSpacing: 14, color: TO_GOLD, display: 'flex', alignItems: 'center', gap: 18}}><span style={{width: 26, height: 26, borderRadius: 13, background: c === NAVY ? '#fff' : c, display: 'inline-block'}} />RAISON</div>
+            <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: 340, lineHeight: 1, color: 'transparent', WebkitTextStroke: '5px #fff', marginTop: 6}}>{n}</div>
+            <div style={{fontFamily: EP_SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: title.length > 22 ? 80 : 100, lineHeight: 1.05, color: '#fff', maxWidth: 840, marginTop: 10}}>{title}</div>
+            <div style={{marginTop: 26, width: 420 * lk, height: 6, borderRadius: 3, background: TO_GOLD}} />
+          </div>
+          <div style={{position: 'absolute', right: 160, bottom: 220, opacity: 0.9 * tk}}><Img src={staticFile(LOGO)} style={{height: 64, background: '#fff', borderRadius: 14, padding: 8}} /></div>
+        </div>
+      </AbsoluteFill>;
+    })()}
+  </>;
+};
 const EP_DM: [string, string, string, string][] = [
   ['P', 'PLANIFIER', '#1F5BD8', '#123c99'], ['D', 'RÉALISER', '#14A35A', '#0b6b3a'],
   ['C', 'VÉRIFIER', '#F2B705', '#a87a00'], ['A', 'AGIR', '#D7263D', '#8a0f1f'],
@@ -12755,6 +12790,7 @@ export const ReglesContourneesEpureMetro: React.FC = () => (
     <AbsoluteFill style={{zIndex: 99}}><AtBands /><AtPdca /></AbsoluteFill>
     <AbsoluteFill style={{zIndex: 100}}><Gate from={0.05} to={OUTRO_AT - 0.1}><EpCaptions captions={captions} /></Gate></AbsoluteFill>
     <SwBlinds />
+    <AbsoluteFill style={{zIndex: 106}}><EpChapters /></AbsoluteFill>
     <PqCover />
     <SwNeon />
     <SwLaser />
