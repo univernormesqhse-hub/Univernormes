@@ -243,3 +243,8 @@ img.puce { width: 100%; height: 100%; object-fit: contain; display: block; }
 .tex-metal.ivoire .serie, .tex-metal.blanc .serie { background: rgba(255,255,255,.7); }
 .tex-metal.ivoire p, .tex-metal.blanc p { color: #3A4458; }
 .tex-metal .tip, .tex-metal .checks li, .tex-metal .col.bad { background: rgba(255,255,255,.94); }
+
+/* Portraits : cercle plus grand, cadrage resserré sur le visage */
+.pic-face { width: 230px; height: 230px; background-size: 165%; }
+.profil .ptop { gap: 40px; }
+.pic-face { background-size: 135%; }

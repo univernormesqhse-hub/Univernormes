@@ -26,7 +26,8 @@
       "titre": "Le **négateur**",
       "phrase": "Ça ne m'arrivera pas.",
       "reconnaitre": "Il minimise le danger, se croit à l'abri et trouve les EPI inutiles ou gênants. Pour lui, l'accident concerne surtout les autres.",
-      "agir": "Le confronter à des faits concrets : presque-accidents survenus sur le site, retours d'expérience, conséquences réelles pour les victimes."
+      "agir": "Le confronter à des faits concrets : presque-accidents survenus sur le site, retours d'expérience, conséquences réelles pour les victimes.",
+      "portrait": "portraits/negateur.jpg"
     },
     {
       "type": "profil",
@@ -35,7 +36,8 @@
       "titre": "Le **conformiste**",
       "phrase": "Je fais ce qu'on me dit.",
       "reconnaitre": "Il applique les consignes à la lettre, tant qu'elles existent. Devant une situation imprévue, il hésite, attend un ordre ou suit le groupe.",
-      "agir": "Expliquer la raison de chaque règle et l'entraîner à analyser les situations nouvelles, par exemple avec une minute d'arrêt avant la tâche."
+      "agir": "Expliquer la raison de chaque règle et l'entraîner à analyser les situations nouvelles, par exemple avec une minute d'arrêt avant la tâche.",
+      "portrait": "portraits/conformiste.jpg"
     },
     {
       "type": "profil",
@@ -44,7 +46,8 @@
       "titre": "Le **fataliste**",
       "phrase": "Si ça doit arriver, ça arrivera.",
       "reconnaitre": "Il attribue l'accident à la malchance ou au destin. À ses yeux, la prévention ne change pas grand-chose.",
-      "agir": "Montrer qu'un accident a des causes identifiables, avec l'arbre des causes, et valoriser les situations où la prévention a évité le pire."
+      "agir": "Montrer qu'un accident a des causes identifiables, avec l'arbre des causes, et valoriser les situations où la prévention a évité le pire.",
+      "portrait": "portraits/fataliste.jpg"
     },
     {
       "type": "profil",
@@ -53,14 +56,29 @@
       "titre": "L'expert **inconscient**",
       "phrase": "Je fais ça depuis vingt ans.",
       "reconnaitre": "Son expérience est réelle, mais l'habitude lui fait sous-estimer le danger. Il prend des raccourcis et les transmet aux nouveaux.",
-      "agir": "L'impliquer comme référent : accueillir les nouveaux ou mener une analyse de poste l'oblige à formuler les risques qu'il ne voit plus."
+      "agir": "L'impliquer comme référent : accueillir les nouveaux ou mener une analyse de poste l'oblige à formuler les risques qu'il ne voit plus.",
+      "portrait": "portraits/expert-inconscient.jpg"
     },
     {
       "type": "compare",
       "label": "Management",
       "titre": "Adapter son **discours**",
-      "gauche": { "titre": "À éviter", "items": ["Sanctionner sans expliquer", "Le même message pour tous", "Afficher les consignes et s'arrêter là"] },
-      "droite": { "titre": "À privilégier", "items": ["Adapter le message au profil", "S'appuyer sur des faits du site", "Faire participer à l'analyse"] }
+      "gauche": {
+        "titre": "À éviter",
+        "items": [
+          "Sanctionner sans expliquer",
+          "Le même message pour tous",
+          "Afficher les consignes et s'arrêter là"
+        ]
+      },
+      "droite": {
+        "titre": "À privilégier",
+        "items": [
+          "Adapter le message au profil",
+          "S'appuyer sur des faits du site",
+          "Faire participer à l'analyse"
+        ]
+      }
     },
     {
       "type": "checklist",
