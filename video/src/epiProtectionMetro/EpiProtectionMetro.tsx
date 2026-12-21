@@ -12311,7 +12311,7 @@ const EpCenterWheel: React.FC = () => {
   const o = 0.1 * prog(t, 2.6, 3.4) * (1 - prog(t, OUTRO_AT - 0.3, OUTRO_AT));
   if (o <= 0) return null;
   return <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, opacity: o, pointerEvents: 'none', filter: 'saturate(0.85)'}}>
-    <EpDeming id="ecC" cx={540} cy={900} r={430} rot={-t * 12} />
+    <EpDeming id="ecC" cx={540} cy={900} r={557} rot={-t * 12} />
   </div>;
 };
 
