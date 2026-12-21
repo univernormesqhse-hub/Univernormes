@@ -12305,6 +12305,16 @@ const EpCorners: React.FC = () => {
   </div>;
 };
 
+/* grande roue de Deming au centre de l'image, en filigrane très léger derrière le contenu */
+const EpCenterWheel: React.FC = () => {
+  const t = useT();
+  const o = 0.1 * prog(t, 2.6, 3.4) * (1 - prog(t, OUTRO_AT - 0.3, OUTRO_AT));
+  if (o <= 0) return null;
+  return <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, opacity: o, pointerEvents: 'none', filter: 'saturate(0.85)'}}>
+    <EpDeming id="ecC" cx={540} cy={900} r={430} rot={-t * 12} />
+  </div>;
+};
+
 /* bouclier personnel : les dangers arrivent de la gauche et s'arrêtent sur le bouclier, le travailleur est protégé */
 const EpShield: React.FC<{y: number; at: number; sh: number; dg: number; me: number; out?: number}> = ({y, at, sh, dg, me, out}) => {
   const t = useT();
@@ -12688,6 +12698,7 @@ export const EpiProtectionMetro: React.FC = () => (
     <style>{CAMBRIA_CSS}</style>
     <PaperGoldBg />
     <SwInk />
+    <AbsoluteFill style={{zIndex: 0}}><EpCenterWheel /></AbsoluteFill>
     <SwCam>{SCN.map(([C, a, b], k) => <Gate key={k} from={a} to={b}><C /></Gate>)}</SwCam>
     <SwVignette />
     <SwLeak />
