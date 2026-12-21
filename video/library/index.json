@@ -1,6 +1,6 @@
 {
  "generated": "build-library.mjs — ne pas éditer",
- "count": 246,
+ "count": 247,
  "items": [
   {
    "section": "templates",
@@ -6055,6 +6055,30 @@
    "hash": "c7e3c77468d8",
    "path": "assets/train-sigles/index.md",
    "preview": "assets/train-sigles/preview.mp4"
+  },
+  {
+   "section": "assets",
+   "slug": "transition-chapitre-premium",
+   "name": "Transition « chapitre » premium (voile clair + panneau marine, numéro en contour, titre italique serif)",
+   "description": "\"Entre deux parties, un voile gris clair puis un panneau bleu marine traversent l'écran de droite à gauche avec un léger décalage (effet de profondeur). Sur le panneau : liseré doré, pastille couleur + « RAISON » en capitales espacées, grand numéro en contour blanc (« 01 »…), titre en italique serif (Caladea), trait doré qui se trace, logo en bas à droite. Le panneau ressort vers la gauche en découvrant la scène suivante, avec un léger flou de mouvement et un souffle discret. Remplace gyrophare et rubalise pour un rendu sobre et haut de gamme.\"",
+   "quand": "Quand l'utilisateur veut des transitions plus professionnelles, sans gyrophare ni rubalise, ou une version « épurée » d'une capsule.",
+   "component": "src/reglesContourneesEpureMetro/ReglesContourneesEpureMetro.tsx",
+   "demo": "Demo-TransitionChapitrePremium",
+   "audio": null,
+   "tags": [
+    "transition",
+    "chapitre",
+    "premium",
+    "épuré",
+    "panneau",
+    "numéro",
+    "serif",
+    "sans rubalise",
+    "sans gyrophare"
+   ],
+   "hash": "0fde9eb27d20",
+   "path": "assets/transition-chapitre-premium/index.md",
+   "preview": null
   },
   {
    "section": "assets",
