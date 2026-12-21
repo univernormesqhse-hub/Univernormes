@@ -21,7 +21,7 @@ import {Bars3D, Hub, Tag} from '../respQhseRecordMetro/RqGL';
 import {Beacon, Conveyor, EStop, LightCurtain, Padlock, Balance} from '../securiteRecordMetro/SafeGL';
 import {CurlCard, GrowTube} from '../ishikawaRecordMetro/FishGL';
 import {DemingCorner, DemingFrame, PDCA} from '../demarchePreventionHse/WhiteDecor';
-const PaperGoldBg: React.FC = () => <AbsoluteFill style={{background: '#D9DCDF'}}><Img src={staticFile('epi-reels/fond-alu.jpg')} style={{width: 1080, height: 1920, objectFit: 'cover'}} /></AbsoluteFill>;
+const PaperGoldBg: React.FC = () => <AbsoluteFill style={{background: '#FFFFFF'}} />;
 const PAPER_CREME = '#FFFFFF';
 import * as THREE from 'three';
 import {gridPts} from '../swotRecordMetro/SwotGL';
@@ -12267,7 +12267,6 @@ const EpCover: React.FC = () => {
   const stripes = 'repeating-linear-gradient(-45deg, #D7263D 0 38px, #fff 38px 76px)';
   return <>
     <AbsoluteFill style={{zIndex: 110, WebkitMaskImage: mask, maskImage: mask, overflow: 'hidden', background: '#FFFFFF'}}>
-      <Img src={staticFile('epi-reels/fond-alu.jpg')} style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, objectFit: 'cover'}} />
       <EpDeming id="cvA" cx={1060} cy={20} r={250} rot={t * 22} />
       <EpDeming id="cvB" cx={20} cy={1900} r={250} rot={t * 22 + 45} />
       <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 8, background: `linear-gradient(90deg, ${NAVY}, #1F5BD8 60%, ${TO_GOLD})`}} />
