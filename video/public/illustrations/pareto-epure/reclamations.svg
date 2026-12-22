@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" width="1000" height="720">
+<defs>
+<linearGradient id="kTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8c48f"/><stop offset="1" stop-color="#cfa265"/></linearGradient>
+<linearGradient id="kLeft" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c99555"/><stop offset="1" stop-color="#a87439"/></linearGradient>
+<linearGradient id="kRight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a6a33"/><stop offset="1" stop-color="#704a1f"/></linearGradient>
+<linearGradient id="tapeG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9b77c" stop-opacity="0.9"/><stop offset="0.5" stop-color="#f2dcae" stop-opacity="0.95"/><stop offset="1" stop-color="#c9a160" stop-opacity="0.9"/></linearGradient>
+<linearGradient id="beton" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcd8cf"/><stop offset="1" stop-color="#b8b2a6"/></linearGradient>
+<linearGradient id="boisT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9a868"/><stop offset="1" stop-color="#b47e42"/></linearGradient>
+<linearGradient id="boisS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9b6a34"/><stop offset="1" stop-color="#6e4720"/></linearGradient>
+<linearGradient id="orSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a5310"/><stop offset="0.18" stop-color="#e8b93a"/><stop offset="0.32" stop-color="#fff0b0"/><stop offset="0.5" stop-color="#d9a21f"/><stop offset="0.8" stop-color="#a87412"/><stop offset="1" stop-color="#5c3d08"/></linearGradient>
+<radialGradient id="orTop" cx="0.38" cy="0.35" r="0.75"><stop offset="0" stop-color="#fff3bf"/><stop offset="0.45" stop-color="#f1c64a"/><stop offset="1" stop-color="#b8821a"/></radialGradient>
+<linearGradient id="papier" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfaf6"/><stop offset="1" stop-color="#dcd8ce"/></linearGradient>
+<linearGradient id="papierB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3f1ea"/><stop offset="1" stop-color="#c9c4b8"/></linearGradient>
+<linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.3" stop-color="#9aa3aa"/><stop offset="0.5" stop-color="#2f363b"/><stop offset="0.55" stop-color="#d9dfe3"/><stop offset="1" stop-color="#6c757c"/></linearGradient>
+<radialGradient id="caoutchouc" cx="0.4" cy="0.35" r="0.7"><stop offset="0.55" stop-color="#3a3d40"/><stop offset="0.85" stop-color="#1b1d1f"/><stop offset="1" stop-color="#0a0b0c"/></radialGradient>
+<linearGradient id="verre" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe6f5"/><stop offset="0.45" stop-color="#6f9bbb"/><stop offset="1" stop-color="#20384d"/></linearGradient>
+<linearGradient id="blanc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.2" stop-color="#f1f3f5"/><stop offset="0.7" stop-color="#d9dee3"/><stop offset="1" stop-color="#9ea6ad"/></linearGradient>
+<linearGradient id="bleu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d8fe0"/><stop offset="0.2" stop-color="#2f66c8"/><stop offset="0.6" stop-color="#1f4fa6"/><stop offset="1" stop-color="#0e2a5c"/></linearGradient>
+<linearGradient id="acierNoir" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a5f64"/><stop offset="0.35" stop-color="#2c3034"/><stop offset="1" stop-color="#111315"/></linearGradient>
+<linearGradient id="liquide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3f2"/><stop offset="0.3" stop-color="#7fb8d6"/><stop offset="1" stop-color="#3f7ea3"/></linearGradient>
+<radialGradient id="flaque" cx="0.45" cy="0.4" r="0.6"><stop offset="0" stop-color="#9fd0e8" stop-opacity="0.95"/><stop offset="0.7" stop-color="#5d9cc0" stop-opacity="0.9"/><stop offset="1" stop-color="#3a7096" stop-opacity="0.85"/></radialGradient>
+<linearGradient id="bordeau" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a4a1c"/><stop offset="0.5" stop-color="#9c6a35"/><stop offset="1" stop-color="#5e3812"/></linearGradient>
+<linearGradient id="masonite" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a5713d"/><stop offset="0.5" stop-color="#8a5a2c"/><stop offset="1" stop-color="#5e3a18"/></linearGradient>
+<linearGradient id="orange" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff8a4c"/><stop offset="0.5" stop-color="#f26a1b"/><stop offset="1" stop-color="#c24e0c"/></linearGradient>
+<linearGradient id="rouge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a6a"/><stop offset="0.5" stop-color="#d7263d"/><stop offset="1" stop-color="#8f1022"/></linearGradient>
+<linearGradient id="reflet" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<filter id="ombreSol" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="14"/></filter>
+<filter id="flou6" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="flou2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2"/></filter>
+<filter id="flou1"><feGaussianBlur stdDeviation="0.8"/></filter>
+<filter id="ombreDouce" x="-20%" y="-20%" width="150%" height="160%"><feDropShadow dx="4" dy="8" stdDeviation="7" flood-color="#000" flood-opacity="0.3"/></filter>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.3  0 0 0 0 0.15  0 0 0 0.10 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+</defs>
+<ellipse cx="520" cy="640" rx="430" ry="60" fill="#000" opacity="0.25" filter="url(#ombreSol)"/>
+<g transform="translate(330 470) rotate(-14)" filter="url(#ombreDouce)">
+<rect x="-190.0" y="-120.0" width="380" height="240" rx="4" fill="url(#papier)" stroke="#b7b0a2" stroke-width="1.2"/>
+<path d="M -190.0 -120.0 L 0 19.2 L 190.0 -120.0" fill="none" stroke="#c3bcae" stroke-width="2"/>
+<path d="M -190.0 120.0 L -30.400000000000002 -4.8 M 190.0 120.0 L 30.400000000000002 -4.8" stroke="#d1cbbd" stroke-width="1.5"/>
+<rect x="120.0" y="-106.0" width="52" height="60" fill="#e9eef5" stroke="#9aa9bd" stroke-dasharray="3 2"/>
+<rect x="126.0" y="-100.0" width="40" height="48" fill="#3b6fc0" opacity="0.65"/>
+<rect x="-76.0" y="28.799999999999997" width="159.6" height="5" rx="2" fill="#6d6a64" opacity="0.55"/>
+<rect x="-76.0" y="44.8" width="139.6" height="5" rx="2" fill="#6d6a64" opacity="0.55"/>
+<rect x="-76.0" y="60.8" width="119.6" height="5" rx="2" fill="#6d6a64" opacity="0.55"/>
+<g transform="translate(-45.6 -38.4) rotate(-12)" opacity="0.88"><rect x="-120" y="-24" width="240" height="48" rx="6" fill="none" stroke="#c21c30" stroke-width="5"/><text x="0" y="11" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="30" fill="#c21c30" text-anchor="middle" letter-spacing="2">RÉCLAMATION</text></g>
+</g>
+<g transform="translate(640 500) rotate(10)" filter="url(#ombreDouce)">
+<rect x="-190.0" y="-120.0" width="380" height="240" rx="4" fill="url(#papier)" stroke="#b7b0a2" stroke-width="1.2"/>
+<path d="M -190.0 -120.0 L 0 19.2 L 190.0 -120.0" fill="none" stroke="#c3bcae" stroke-width="2"/>
+<path d="M -190.0 120.0 L -30.400000000000002 -4.8 M 190.0 120.0 L 30.400000000000002 -4.8" stroke="#d1cbbd" stroke-width="1.5"/>
+<rect x="120.0" y="-106.0" width="52" height="60" fill="#e9eef5" stroke="#9aa9bd" stroke-dasharray="3 2"/>
+<rect x="126.0" y="-100.0" width="40" height="48" fill="#3b6fc0" opacity="0.65"/>
+<rect x="-76.0" y="28.799999999999997" width="159.6" height="5" rx="2" fill="#6d6a64" opacity="0.55"/>
+<rect x="-76.0" y="44.8" width="139.6" height="5" rx="2" fill="#6d6a64" opacity="0.55"/>
+<rect x="-76.0" y="60.8" width="119.6" height="5" rx="2" fill="#6d6a64" opacity="0.55"/>
+<g transform="translate(-45.6 -38.4) rotate(-12)" opacity="0.88"><rect x="-120" y="-24" width="240" height="48" rx="6" fill="none" stroke="#c21c30" stroke-width="5"/><text x="0" y="11" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="30" fill="#c21c30" text-anchor="middle" letter-spacing="2">RÉCLAMATION</text></g>
+</g>
+<g transform="translate(480 410) rotate(-4)" filter="url(#ombreDouce)">
+<rect x="-190.0" y="-120.0" width="380" height="240" rx="4" fill="url(#papier)" stroke="#b7b0a2" stroke-width="1.2"/>
+<path d="M -190.0 -120.0 L 0 19.2 L 190.0 -120.0" fill="none" stroke="#c3bcae" stroke-width="2"/>
+<path d="M -190.0 120.0 L -30.400000000000002 -4.8 M 190.0 120.0 L 30.400000000000002 -4.8" stroke="#d1cbbd" stroke-width="1.5"/>
+<rect x="120.0" y="-106.0" width="52" height="60" fill="#e9eef5" stroke="#9aa9bd" stroke-dasharray="3 2"/>
+<rect x="126.0" y="-100.0" width="40" height="48" fill="#3b6fc0" opacity="0.65"/>
+<rect x="-76.0" y="28.799999999999997" width="159.6" height="5" rx="2" fill="#6d6a64" opacity="0.55"/>
+<rect x="-76.0" y="44.8" width="139.6" height="5" rx="2" fill="#6d6a64" opacity="0.55"/>
+<rect x="-76.0" y="60.8" width="119.6" height="5" rx="2" fill="#6d6a64" opacity="0.55"/>
+<g transform="translate(-45.6 -38.4) rotate(-12)" opacity="0.88"><rect x="-120" y="-24" width="240" height="48" rx="6" fill="none" stroke="#c21c30" stroke-width="5"/><text x="0" y="11" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="30" fill="#c21c30" text-anchor="middle" letter-spacing="2">RÉCLAMATION</text></g>
+</g>
+<g transform="translate(300 300) rotate(8)" filter="url(#ombreDouce)">
+<rect x="-190.0" y="-120.0" width="380" height="240" rx="4" fill="url(#papier)" stroke="#b7b0a2" stroke-width="1.2"/>
+<path d="M -190.0 -120.0 L 0 19.2 L 190.0 -120.0" fill="none" stroke="#c3bcae" stroke-width="2"/>
+<path d="M -190.0 120.0 L -30.400000000000002 -4.8 M 190.0 120.0 L 30.400000000000002 -4.8" stroke="#d1cbbd" stroke-width="1.5"/>
+<rect x="120.0" y="-106.0" width="52" height="60" fill="#e9eef5" stroke="#9aa9bd" stroke-dasharray="3 2"/>
+<rect x="126.0" y="-100.0" width="40" height="48" fill="#3b6fc0" opacity="0.65"/>
+<rect x="-76.0" y="28.799999999999997" width="159.6" height="5" rx="2" fill="#6d6a64" opacity="0.55"/>
+<rect x="-76.0" y="44.8" width="139.6" height="5" rx="2" fill="#6d6a64" opacity="0.55"/>
+<rect x="-76.0" y="60.8" width="119.6" height="5" rx="2" fill="#6d6a64" opacity="0.55"/>
+<g transform="translate(-45.6 -38.4) rotate(-12)" opacity="0.88"><rect x="-120" y="-24" width="240" height="48" rx="6" fill="none" stroke="#c21c30" stroke-width="5"/><text x="0" y="11" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="30" fill="#c21c30" text-anchor="middle" letter-spacing="2">RÉCLAMATION</text></g>
+</g>
+<g transform="translate(680 330) rotate(-9)" filter="url(#ombreDouce)">
+<rect x="-190.0" y="-120.0" width="380" height="240" rx="4" fill="url(#papier)" stroke="#b7b0a2" stroke-width="1.2"/>
+<path d="M -190.0 -120.0 L 0 19.2 L 190.0 -120.0" fill="none" stroke="#c3bcae" stroke-width="2"/>
+<path d="M -190.0 120.0 L -30.400000000000002 -4.8 M 190.0 120.0 L 30.400000000000002 -4.8" stroke="#d1cbbd" stroke-width="1.5"/>
+<rect x="120.0" y="-106.0" width="52" height="60" fill="#e9eef5" stroke="#9aa9bd" stroke-dasharray="3 2"/>
+<rect x="126.0" y="-100.0" width="40" height="48" fill="#3b6fc0" opacity="0.65"/>
+<rect x="-76.0" y="28.799999999999997" width="159.6" height="5" rx="2" fill="#6d6a64" opacity="0.55"/>
+<rect x="-76.0" y="44.8" width="139.6" height="5" rx="2" fill="#6d6a64" opacity="0.55"/>
+<rect x="-76.0" y="60.8" width="119.6" height="5" rx="2" fill="#6d6a64" opacity="0.55"/>
+<g transform="translate(-45.6 -38.4) rotate(-12)" opacity="0.88"><rect x="-120" y="-24" width="240" height="48" rx="6" fill="none" stroke="#c21c30" stroke-width="5"/><text x="0" y="11" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="30" fill="#c21c30" text-anchor="middle" letter-spacing="2">RÉCLAMATION</text></g>
+</g>
+<g transform="translate(500 250) rotate(3)" filter="url(#ombreDouce)">
+<rect x="-190.0" y="-120.0" width="380" height="240" rx="4" fill="url(#papier)" stroke="#b7b0a2" stroke-width="1.2"/>
+<path d="M -190.0 -120.0 L 0 19.2 L 190.0 -120.0" fill="none" stroke="#c3bcae" stroke-width="2"/>
+<path d="M -190.0 120.0 L -30.400000000000002 -4.8 M 190.0 120.0 L 30.400000000000002 -4.8" stroke="#d1cbbd" stroke-width="1.5"/>
+<rect x="120.0" y="-106.0" width="52" height="60" fill="#e9eef5" stroke="#9aa9bd" stroke-dasharray="3 2"/>
+<rect x="126.0" y="-100.0" width="40" height="48" fill="#3b6fc0" opacity="0.65"/>
+<rect x="-76.0" y="28.799999999999997" width="159.6" height="5" rx="2" fill="#6d6a64" opacity="0.55"/>
+<rect x="-76.0" y="44.8" width="139.6" height="5" rx="2" fill="#6d6a64" opacity="0.55"/>
+<rect x="-76.0" y="60.8" width="119.6" height="5" rx="2" fill="#6d6a64" opacity="0.55"/>
+<g transform="translate(-45.6 -38.4) rotate(-12)" opacity="0.88"><rect x="-120" y="-24" width="240" height="48" rx="6" fill="none" stroke="#c21c30" stroke-width="5"/><text x="0" y="11" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="30" fill="#c21c30" text-anchor="middle" letter-spacing="2">RÉCLAMATION</text></g>
+</g>
+</svg>
