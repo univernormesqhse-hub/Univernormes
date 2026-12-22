@@ -53,6 +53,10 @@ Mise en forme du texte :
 - `==mot==` le surligne ;
 - `__mot__` le met en gras.
 
+### Type « duo »
+
+Deux points numérotés par slide (`label`, `items` : liste de 2 objets `{num, titre, texte}`). Utile pour les listes longues (12 points tiennent en 6 slides) afin de rester sous la limite de 10 images d'Instagram.
+
 ## Brief à fournir pour chaque carrousel
 
 ```

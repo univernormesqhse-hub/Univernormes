@@ -101,6 +101,8 @@ const R = {
       <div class="phrase"><span>«\u00a0${fmt(s.phrase)}\u00a0»</span></div>
       <div class="k2">Comment le reconnaître</div><p>${fmtp(s.reconnaitre)}</p>
       <div class="tip"><span class="ic">${puce('bulb')}</span><div><span class="k">Comment agir</span><p>${fmtp(s.agir)}</p></div></div></div>` }),
+  duo: (s) => ({ fond: (pointCount++ % 2) ? 'ivoire' : 'blanc', html: `
+    <div class="body duo">${label(s)}${s.items.map(v => `<div class="v"><div class="vh"><span class="vn">${esc(v.num)}</span><h3>${fmt(v.titre)}</h3></div><p>${fmtp(v.texte)}</p></div>`).join('<div class="vsep"></div>')}</div>` }),
   stat: (s) => ({ fond: 'nuit', globe: true, html: `
     <div class="body stat">${label(s)}<div class="fig">${esc(s.chiffre)}${s.unite ? `<small>${esc(s.unite)}</small>` : ''}</div><h2>${fmt(s.titre)}</h2>${s.texte ? `<p class="lead">${fmtp(s.texte)}</p>` : ''}${s.source ? `<div class="src">Source · ${esc(s.source)}</div>` : ''}</div>` }),
   compare: (s) => ({ fond: 'ivoire', html: `

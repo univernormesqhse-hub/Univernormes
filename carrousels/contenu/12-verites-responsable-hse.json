@@ -1,0 +1,85 @@
+{
+  "slug": "12-verites-responsable-hse",
+  "titre": "12 vérités sur le poste de responsable HSE",
+  "serie": "Métier HSE",
+  "texture": "metal",
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "Métier HSE",
+      "titre": "12 vérités sur le poste de **responsable HSE**",
+      "sous_titre": "Ce qu'on aimerait savoir avant de commencer. Et une treizième en bonus.",
+      "photo": "../brochure/assets/photos/source/securite-briefing.jpg",
+      "cadrage": "50% 30%",
+      "bandeau": true
+    },
+    {
+      "type": "statement",
+      "label": "Avant de signer",
+      "titre": "Un métier passionnant, mais **semé d'embûches**.",
+      "texte": "Gestion des risques, communication, résistance au changement : la fiche de poste ne dit pas tout. Voici ce que le terrain finit toujours par apprendre."
+    },
+    {
+      "type": "duo",
+      "label": "Vérités 1 et 2",
+      "items": [
+        { "num": "1", "titre": "La charge **administrative**", "texte": "On imagine un poste de terrain. En pratique, une heure de visite entraîne souvent trois heures de bureau : rapports, analyses de risques, procédures, comptes rendus." },
+        { "num": "2", "titre": "La **communication** avant tout", "texte": "La technique ne représente qu'une partie du travail. L'essentiel : convaincre, former, expliquer simplement et négocier, avec l'opérateur comme avec le directeur général." }
+      ]
+    },
+    {
+      "type": "duo",
+      "label": "Vérités 3 et 4",
+      "items": [
+        { "num": "3", "titre": "La **résistance** au changement", "texte": "« On a toujours fait comme ça » : vous l'entendrez souvent. Chaque nouvelle règle, chaque EPI sera discuté. La conduite du changement devient une compétence clé." },
+        { "num": "4", "titre": "La dimension **émotionnelle**", "texte": "Rien ne prépare vraiment à un accident grave, à l'échange avec une famille, ni au poids moral d'un événement survenu malgré la prévention." }
+      ]
+    },
+    {
+      "type": "duo",
+      "label": "Vérités 5 et 6",
+      "items": [
+        { "num": "5", "titre": "Une position **isolée**", "texte": "Ni tout à fait dans la direction, ni tout à fait dans les équipes. On vous voit parfois comme « le gendarme » plutôt que comme un allié." },
+        { "num": "6", "titre": "Une **mise à jour** permanente", "texte": "Textes, normes et connaissances sur les risques évoluent sans cesse. La veille réglementaire et la formation continue sont une nécessité, pas une option." }
+      ]
+    },
+    {
+      "type": "duo",
+      "label": "Vérités 7 et 8",
+      "items": [
+        { "num": "7", "titre": "Production **contre** sécurité ?", "texte": "La tension entre cadence et sécurité est structurelle. Votre rôle : montrer qu'une activité sûre est aussi une activité qui produit durablement." },
+        { "num": "8", "titre": "Le soutien de la **direction**", "texte": "Sans appui visible de la direction, les actions s'essoufflent. Ce soutien se construit, s'entretient et parfois se reconquiert : prévoyez un plan pour cela." }
+      ]
+    },
+    {
+      "type": "duo",
+      "label": "Vérités 9 et 10",
+      "items": [
+        { "num": "9", "titre": "Les résultats prennent **du temps**", "texte": "Une culture sécurité se construit en années, pas en mois. Célébrez les petites victoires pour garder votre motivation et celle des équipes." },
+        { "num": "10", "titre": "Une **polyvalence** vertigineuse", "texte": "Droit, technique, management, pédagogie, psychologie, analyse de données, gestion de projet : peu de formations préparent à un tel éventail." }
+      ]
+    },
+    {
+      "type": "duo",
+      "label": "Vérités 11 et 12",
+      "items": [
+        { "num": "11", "titre": "Le poids de la **responsabilité**", "texte": "Veiller sur la santé de dizaines ou de centaines de personnes pèse lourd. Le doute et l'anxiété sont fréquents : il faut pouvoir en parler." },
+        { "num": "12", "titre": "Un **réseau** indispensable", "texte": "Face à l'isolement, des pairs apportent conseils, retours d'expérience et solutions. Rejoignez une association professionnelle locale." }
+      ]
+    },
+    {
+      "type": "statement",
+      "fond": "nuit",
+      "label": "Bonus · vérité 13",
+      "titre": "Des attentes parfois **irréalistes**.",
+      "texte": "« Zéro accident », « conformité immédiate », « culture changée en six mois »… sans les moyens ni le temps nécessaires. Le métier en vaut pourtant la peine. Et vous, quelle vérité vous parle le plus ?"
+    },
+    {
+      "type": "cta",
+      "titre": "Vous débutez comme **responsable HSE** ?",
+      "texte": "UNIVERSNORMES vous accompagne : formation, coaching, audit et conseil QHSE.",
+      "bouton": "Écrivez-nous sur WhatsApp",
+      "contact": "+226 67 96 74 19"
+    }
+  ]
+}
