@@ -65,23 +65,23 @@ export const TitreEncadre: React.FC<{apparition: number; texte?: string}> = ({ap
 };
 
 /** Un tableau : titre encadré, colonne des sigles (déjà inscrits), définitions écrites à la main au fil de la voix. */
-export const TableauListe: React.FC<{tb: {debut: number; fin: number; sigles: Sigle[]}; titre?: string; sousTitre?: string; initiales?: boolean; efface?: boolean}> = ({tb, titre, sousTitre, initiales, efface = true}) => (
+export const TableauListe: React.FC<{tb: {debut: number; fin: number; sigles: Sigle[]}; titre?: string; sousTitre?: string; initiales?: boolean; efface?: boolean; xDef?: number; tailleDef?: number; sousTitreAt?: number}> = ({tb, titre, sousTitre, sousTitreAt = 1.2, initiales, efface = true, xDef = X_DEF, tailleDef = T_DEF}) => (
   <AbsoluteFill style={{background: TB.fond}}>
     <TitreEncadre apparition={0.05} texte={titre} />
-    {sousTitre && <Ecriture lignes={[sousTitre]} at={1.2} lps={16} taille={44} y={440} />}
+    {sousTitre && <Ecriture lignes={[sousTitre]} at={sousTitreAt} lps={16} taille={44} y={440} />}
     {tb.sigles.map((sg, k) => {
       const y = Y0 + k * PAS;
       const at = sg.at - tb.debut + 0.12;
       const n = sg.def.join('').replace(/\*/g, '').length;
       const lps = Math.max(12, n / Math.max(0.6, sg.fin - sg.at - 0.55));
-      const yDef = y + 8 - (sg.def.length - 1) * 21;
+      const yDef = y + 8 + (36 - tailleDef) / 2 - (sg.def.length - 1) * 21;
       return (
         <React.Fragment key={k}>
           <div style={{position: 'absolute', left: X_SIGLE, top: y, fontFamily: sansFont, fontWeight: 900, fontSize: 50, color: TB.encre, whiteSpace: 'pre'}}>
             <span style={{color: ROUGE}}>• </span>
             {sg.sigle}
           </div>
-          <Ecriture lignes={sg.def} at={at} lps={lps} taille={T_DEF} y={yDef} x={X_DEF} couleur={BLEU} initiales={initiales} />
+          <Ecriture lignes={sg.def} at={at} lps={lps} taille={tailleDef} y={yDef} x={xDef} couleur={BLEU} initiales={initiales} />
         </React.Fragment>
       );
     })}
