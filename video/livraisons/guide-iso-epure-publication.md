@@ -20,6 +20,16 @@ Modèle appliqué :
 - Transitions « Iris de Deming » à la place des plans qui se déroulent.
 - Couverture « Guide ISO » avec la maison des trois normes.
 
+Photos réelles ajoutées (version 2), chacune dans un moment où l'écran était en partie vide, sans rien retirer :
+- contrôle qualité sous la grue (ISO 9001) ;
+- responsable environnement sous les jauges (ISO 14001) ;
+- quart d'heure sécurité avant les punaises sur le plan (ISO 45001) ;
+- sous-traitants en pétrochimie avant l'aiguillage (MASE) ;
+- tableau de bord sous « Le système intégré » ;
+- réunion de décision sous « Faire le bon choix » ;
+- le chef d'atelier en personne, puis en médaillon sur son message vocal ;
+- la responsable QSE en médaillon au-dessus de sa citation.
+
 ## Titre
 Guide ISO 9001, 14001, 45001 : par où commencer ?
 
