@@ -1,6 +1,6 @@
 {
  "generated": "build-library.mjs — ne pas éditer",
- "count": 253,
+ "count": 254,
  "items": [
   {
    "section": "templates",
@@ -3788,6 +3788,31 @@
    "hash": "727c28c29c72",
    "path": "assets/modele-7s-metro/index.md",
    "preview": "assets/modele-7s-metro/preview.mp4"
+  },
+  {
+   "section": "assets",
+   "slug": "modele-epure-habillage",
+   "name": "Modèle épuré — habillage réutilisable (police Caladea, bordure barrière, logo + PDCA, roues de Deming, iris de Deming, couverture en biais)",
+   "description": "\"Module partagé `src/epModel/EpModel.tsx` qui pose le modèle UNIVERSNORMES récent sur n'importe quel montage : `CAMBRIA_CSS` + `className=\\\"cambria\\\"` imposent la police Cambria / Caladea à tout le texte (même aux composants qui fixent une autre police), `HazardFrame` la bordure barrière jaune et noire, `ModelHeader` le logo centré et le panneau PDCA (étapes à des temps donnés, pulsation au changement), `EpCorners` les deux roues de Deming qui tournent dans les coins, `DemingTransition` l'iris de Deming (numéro + titre de partie, numéro vide = logo, bruitages inclus), `CoverWipe` la couverture effacée en biais de 0,55 à 1,15 s. Exemple complet : un ancien montage (`src/guideiso`) repris tel quel dans un `<Sequence from={-décalage}>`, fond blanc à la place de son décor, titres décalés sous l'en-tête.\"",
+   "quand": "Quand on demande d'appliquer « mon modèle récent » (fond, police, habillage, transitions) à une capsule déjà montée, ou pour démarrer une nouvelle capsule dans ce style.",
+   "component": "src/epModel/EpModel.tsx",
+   "demo": "Demo-ModeleEpure",
+   "audio": null,
+   "tags": [
+    "modèle épuré",
+    "habillage",
+    "Caladea",
+    "Cambria",
+    "bordure barrière",
+    "PDCA",
+    "roues de Deming",
+    "iris de Deming",
+    "couverture",
+    "réutilisation de montage"
+   ],
+   "hash": "9dd0141b2e87",
+   "path": "assets/modele-epure-habillage/index.md",
+   "preview": null
   },
   {
    "section": "assets",
