@@ -94,6 +94,7 @@ import {MethodesRisquesEpureMetro} from '../methodesRisquesEpureMetro/MethodesRi
 import {QhseCompetentEpureMetro} from '../qhseCompetentEpureMetro/QhseCompetentEpureMetro';
 import {ParetoEpureMetro} from '../paretoEpureMetro/ParetoEpureMetro';
 import {ToolboxDynamiqueMetro} from '../toolboxDynamiqueMetro/ToolboxDynamiqueMetro';
+import {NormesIsoEpure} from '../normesIsoEpure/NormesIsoEpure';
 import {NeufPictogrammesSghMetro} from '../neufPictogrammesSghMetro/NeufPictogrammesSghMetro';
 import {ManagerQhseRolesMetro} from '../managerQhseRolesMetro/ManagerQhseRolesMetro';
 import {PreventeurSanteSecuriteMetro} from '../preventeurSanteSecuriteMetro/PreventeurSanteSecuriteMetro';
@@ -469,6 +470,7 @@ const DEMOS: {id: string; C: React.FC; at: number; dur: number}[] = [
   {id: 'Demo-ParcoursMoisPyramideDocs', C: QhseCompetentEpureMetro, at: 412.4, dur: 14.0},
   {id: 'Demo-IllustrationsPareto', C: ParetoEpureMetro, at: 32.6, dur: 26.0},
   {id: 'Demo-KitMotionDynamique', C: ToolboxDynamiqueMetro, at: 82.0, dur: 40.0},
+  {id: 'Demo-NormesIsoEpure', C: NormesIsoEpure, at: 17.0, dur: 24.0},
 ];
 
 export const LibraryDemos: React.FC = () => (
