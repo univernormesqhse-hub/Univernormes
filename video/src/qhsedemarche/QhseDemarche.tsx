@@ -5,7 +5,7 @@ import {DUREE_COUVERTURE} from '../tableaublanc/Couverture';
 import {CHEMINS} from './chemins';
 
 /** « C'est quoi exactement le QHSE ? » (4 min 12) au format tableau blanc, sur la voix d'origine. */
-const D: DonneesCapsule = {
+export const D: DonneesCapsule = {
   dossier: 'qhsedemarche',
   rubrique: 'Le QHSE expliqué',
   chemins: CHEMINS,

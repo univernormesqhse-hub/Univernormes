@@ -95,7 +95,7 @@ const traits = (c: Chemin) => {
  * Dessin au trait tracé par la main, puis colorisé en diagonale.
  * trait / couleur : images de même taille (public/…), chemin : sortie de tools/trace-path.py.
  */
-export const Dessin: React.FC<{id: string; trait: string; couleur: string; chemin: Chemin; at: number; duree: number; couleurA?: number; x: number; y: number; largeur: number; main?: MainImg}> = ({id, trait, couleur, chemin, at, duree, couleurA, x, y, largeur, main}) => {
+export const Dessin: React.FC<{id: string; trait: string; couleur: string; chemin: Chemin; at: number; duree: number; couleurA?: number; x: number; y: number; largeur: number; main?: MainImg; /** la main est gérée ailleurs (moteur premium) */ sansMain?: boolean}> = ({id, trait, couleur, chemin, at, duree, couleurA, x, y, largeur, main, sansMain}) => {
   const t = useT();
   const segs = React.useMemo(() => traits(chemin), [chemin]);
   if (t < at) return null;
@@ -131,7 +131,7 @@ export const Dessin: React.FC<{id: string; trait: string; couleur: string; chemi
           />
         )}
       </div>
-      {mainXY && <Main x={mainXY[0]} y={mainXY[1]} main={main} />}
+      {mainXY && !sansMain && <Main x={mainXY[0]} y={mainXY[1]} main={main} />}
     </>
   );
 };

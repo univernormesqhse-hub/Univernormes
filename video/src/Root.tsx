@@ -20,6 +20,7 @@ import {SiglesListeTB, SIGLESLISTE_FRAMES} from './siglesliste/SiglesListe';
 import {DicoListeTB, DICOLISTE_FRAMES} from './dicoliste/DicoListe';
 import {FamillesListeTB, FAMILLESLISTE_FRAMES} from './famillesliste/FamillesListe';
 import {IdentWb, IDENTWB_FRAMES} from './identwb/IdentWb';
+import {QhseWb, QHSEWB_FRAMES} from './qhsewb/QhseWb';
 import {NormesClimat, NORMESCLIMAT_FRAMES} from './normesclimat/NormesClimat';
 import {InductionCourte, INDUCTION2_FRAMES} from './induction2/InductionCourte';
 import {NeufPrincipes, PRINCIPES_FRAMES} from './principes/NeufPrincipes';
@@ -273,6 +274,7 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="DicoListeTB" component={DicoListeTB} durationInFrames={DICOLISTE_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="FamillesListeTB" component={FamillesListeTB} durationInFrames={FAMILLESLISTE_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="IdentWhiteboard" component={IdentWb} durationInFrames={IDENTWB_FRAMES} fps={FPS} width={1080} height={1920} />
+  <Composition id="QhseWhiteboard" component={QhseWb} durationInFrames={QHSEWB_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="ResponsableHseTB" component={ResponsableHse} durationInFrames={RESPONSABLEHSE_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="QhseDemarcheTB" component={QhseDemarche} durationInFrames={QHSEDEMARCHE_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="Iso45001TB" component={Iso45001TB} durationInFrames={ISO45001TB_FRAMES} fps={FPS} width={1080} height={1920} />

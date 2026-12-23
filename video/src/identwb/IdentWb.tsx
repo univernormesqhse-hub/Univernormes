@@ -1,11 +1,11 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile} from 'remotion';
-import {getLength, getPointAtLength} from '@remotion/paths';
 import {easeInOut, prog, useT} from '../anim';
 import {SoundDesign, Sfx} from '../prevention2/Cine';
 import {sansFont, s} from '../theme';
 import {MAIN} from '../dicotb/DicoTableauBlanc';
-import {Dessin, Main} from '../tableaublanc/TableauBlanc';
+import {Dessin} from '../tableaublanc/TableauBlanc';
+import {FileMain, MainUnique, Trace, Ecrit, Gomme, Effaceur, ellipse, rect, cercle, fleche, loupe, triangle, balance, Pop, Zoom, Texture, Signature, MARKER} from '../wbpremium/Premium';
 import {CHEMINS as CH_RHSE} from '../responsablehse/chemins';
 
 /**
@@ -17,7 +17,8 @@ import {CHEMINS as CH_RHSE} from '../responsablehse/chemins';
  * passe de l'un à l'autre en glissant (jamais de téléportation), sort du cadre quand elle n'a rien à faire,
  * et écrit chaque lettre en un temps proportionnel à sa largeur (pointe qui monte et descend dans la lettre).
  */
-export const C = {navy: '#142B45', vert: '#168653', orange: '#F39A32', rouge: '#D94141', graphite: '#252525', blanc: '#FFFFFF'};
+import {C} from '../wbpremium/Premium';
+export {C};
 
 /** Voix ralentie à 90 % (ffmpeg atempo, timbre conservé) : tous les instants de la voix d'origine sont multipliés par R. */
 const R = 1 / 0.9;
@@ -27,319 +28,6 @@ const VOIX_FIN = v(55.6); // fin de la dernière phrase (+ marge)
 const END = VOIX_FIN + 4.8; // fin de la conclusion
 export const IDENTWB_FRAMES = s(END);
 
-/* ---------- main unique ---------- */
-
-type P = [number, number];
-type Seg = {a: number; f: number; pos: ((t: number) => P) | null};
-const REPOS: P = [1190, 1780]; // hors cadre, en bas à droite
-const ALLER = 0.32; // temps pour rejoindre / quitter le tableau
-
-/**
- * Écriture au feutre : polices manuscrites (Permanent Marker pour les titres et les mots-clés en couleur,
- * Kalam pour le texte courant), lettres posées une à une avec de petites irrégularités (hauteur, inclinaison).
- */
-const MARKER = 'Permanent Marker';
-const MAIN_LEVEE = 'Kalam';
-type Police = 'marker' | 'main';
-// fonte(pol, taille, motCle) : un mot-clé au feutre dans du texte courant est un peu plus grand pour rester lisible
-const fonte = (pol: Police, taille: number, motCle = false) => (pol === 'marker' ? {famille: MARKER, poids: 400, px: taille * (motCle ? 1.14 : 0.98)} : {famille: MAIN_LEVEE, poids: 700, px: taille * 1.16});
-const canvasMesure = new Map<string, (txt: string) => number>();
-const mesure = (pol: Police, taille: number, motCle = false) => {
-  const cle = pol + taille + (motCle ? 'k' : '');
-  let m = canvasMesure.get(cle);
-  if (!m) {
-    const f = fonte(pol, taille, motCle);
-    const ctx = document.createElement('canvas').getContext('2d')!;
-    ctx.font = `${f.poids} ${f.px}px "${f.famille}"`;
-    m = (txt: string) => ctx.measureText(txt).width;
-    canvasMesure.set(cle, m);
-  }
-  return m;
-};
-const hasard = (n: number) => {
-  const x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
-  return x - Math.floor(x);
-};
-
-/** Plan d'écriture : instant de début/fin de chaque lettre, position de la pointe à chaque instant. */
-type Lettre = {ligne: number; k: number; c: string; pol: Police; acc: boolean; mc: boolean; x: number; w: number; t0: number; t1: number; amp: number; traits: number; dy: number; rot: number};
-type Plan = {lettres: Lettre[]; nbLignes: number; y: number; taille: number; lh: number; duree: number};
-const planifier = (lignesBrutes: string[], taille0: number, y: number, pos: {cx?: number; x?: number}, vitesse: number, police: Police): Plan => {
-  // découpe : caractère + accent (*mot*) ; les mots-clés du texte courant passent au feutre épais
-  const lignes = lignesBrutes.map((b) => {
-    const out: {c: string; acc: boolean}[] = [];
-    let dedans = false;
-    for (const c of b) {
-      if (c === '*') dedans = !dedans;
-      else out.push({c, acc: dedans});
-    }
-    return out;
-  });
-  const polDe = (acc: boolean): Police => (police === 'marker' || acc ? 'marker' : 'main');
-  const motCle = (acc: boolean) => acc && police === 'main';
-  const largeur = (li: {c: string; acc: boolean}[], taille: number) => li.reduce((s, ch) => s + mesure(polDe(ch.acc), taille, motCle(ch.acc))(ch.c), 0);
-  let taille = taille0;
-  const xMax = pos.x !== undefined ? 1040 - pos.x : 980;
-  const wMax0 = Math.max(...lignes.map((li) => largeur(li, taille0)));
-  if (wMax0 > xMax) taille = (taille0 * xMax) / wMax0; // jamais de texte coupé
-  const wMax = Math.max(...lignes.map((li) => largeur(li, taille)));
-  const x0 = pos.x ?? (pos.cx ?? 540) - wMax / 2;
-  const lh = taille * 1.22;
-  const pxs = taille * vitesse;
-  const lettres: Lettre[] = [];
-  let t = 0;
-  let n = 0;
-  lignes.forEach((li, i) => {
-    if (i > 0) t += 0.16;
-    let x = x0 + (lignes.length > 1 ? (hasard(i + y) - 0.5) * taille * 0.25 : 0);
-    li.forEach((ch, k) => {
-      const pol = polDe(ch.acc);
-      const w = mesure(pol, taille, motCle(ch.acc))(ch.c);
-      const espace = ch.c === ' ';
-      const d = espace ? (w / pxs) * 0.7 + 0.05 : (w / pxs) * (0.85 + 0.3 * hasard(n));
-      lettres.push({
-        ligne: i, k, c: ch.c, pol, acc: ch.acc, mc: motCle(ch.acc), x, w, t0: t, t1: t + d,
-        amp: espace ? 0 : 0.45 + 0.2 * hasard(n + 7),
-        traits: Math.max(1, Math.round(w / (taille * 0.3))),
-        dy: (hasard(n + 3) - 0.5) * taille * 0.06 - (x - x0) * 0.012, // ligne qui remonte légèrement, lettres inégales
-        rot: (hasard(n + 5) - 0.5) * 5,
-      });
-      x += w;
-      t += d;
-      n++;
-    });
-  });
-  return {lettres, nbLignes: lignes.length, y, taille, lh, duree: t};
-};
-const pointeEcriture = (p: Plan, u: number): P => {
-  const L = p.lettres;
-  if (u <= 0) return [L[0].x, p.y + L[0].dy + p.lh * 0.6];
-  for (let j = 0; j < L.length; j++) {
-    const le = L[j];
-    if (u < le.t0) {
-      // entre deux lignes : glissement de la fin de la précédente au début de la suivante
-      const pr = L[j - 1];
-      const q = (u - pr.t1) / (le.t0 - pr.t1);
-      const a: P = [pr.x + pr.w, p.y + pr.ligne * p.lh + pr.dy + p.lh * 0.6];
-      const b: P = [le.x, p.y + le.ligne * p.lh + le.dy + p.lh * 0.6];
-      const e = easeInOut(q);
-      return [a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e - Math.sin(q * Math.PI) * 30];
-    }
-    if (u < le.t1) {
-      const f = (u - le.t0) / (le.t1 - le.t0);
-      const zig = Math.abs(Math.sin(f * Math.PI * (le.traits + 0.5)));
-      const base = p.y + le.ligne * p.lh + le.dy;
-      return [le.x + le.w * f, base + p.lh * (0.3 + le.amp * zig)];
-    }
-  }
-  const der = L[L.length - 1];
-  return [der.x + der.w, p.y + der.ligne * p.lh + der.dy + p.lh * 0.6];
-};
-
-/**
- * File d'attente de la main pour une séquence. t() : tracé SVG ; e() : texte ; cache() : la main laisse la place
- * (dessin d'illustration qui a sa propre main). Instant effectif = max(voulu, fin du précédent + pause).
- */
-class FileMain {
-  segs: Seg[] = [];
-  fin = -1;
-  constructor(private d: number, private nom: string) {}
-  private placer(at: number, duree: number) {
-    const a = Math.max(v(at), this.fin + 0.06); // at : instant voulu en temps de la voix d'origine
-    this.fin = a + duree;
-    if (this.fin > this.d - 0.36) throw new Error(`${this.nom} : la main déborde (${this.fin.toFixed(2)} s > ${(this.d - 0.36).toFixed(2)} s)`);
-    return a;
-  }
-  t(at: number, duree: number, d: string) {
-    const a = this.placer(at, duree);
-    const L = getLength(d);
-    this.segs.push({a, f: a + duree, pos: (t) => {
-      const p = getPointAtLength(d, prog(t, a, a + duree, easeInOut) * L);
-      return p ? [p.x, p.y] : REPOS;
-    }});
-    return a;
-  }
-  e(at: number, l: string[], taille: number, y: number, pos: {cx?: number; x?: number}, vitesse = 14, police: Police = taille >= 60 ? 'marker' : 'main') {
-    const plan = planifier(l, taille, y, pos, vitesse, police);
-    const a = this.placer(at, plan.duree);
-    this.segs.push({a, f: a + plan.duree, pos: (t) => pointeEcriture(plan, t - a)});
-    return {a, plan};
-  }
-  cache(at: number, duree: number) {
-    const a = this.placer(at, duree);
-    this.segs.push({a, f: a + duree, pos: null});
-    return a;
-  }
-}
-
-/** La main unique : suit le segment en cours, glisse entre deux segments, se retire hors cadre dans les longues pauses. */
-const MainUnique: React.FC<{q: FileMain}> = ({q}) => {
-  const t = useT();
-  const S = q.segs;
-  if (!S.length) return null;
-  const lerp = (a: P, b: P, x: number): P => {
-    const e = easeInOut(Math.max(0, Math.min(1, x)));
-    return [a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e - Math.sin(Math.PI * Math.max(0, Math.min(1, x))) * 40];
-  };
-  const debut = (g: Seg): P => (g.pos ? g.pos(g.a) : REPOS);
-  const finS = (g: Seg): P => (g.pos ? g.pos(g.f) : REPOS);
-  let p: P | null = null;
-  const i = S.findIndex((g) => t < g.f);
-  if (i === -1) {
-    const der = S[S.length - 1];
-    p = lerp(finS(der), REPOS, (t - der.f) / ALLER);
-  } else {
-    const g = S[i];
-    if (t >= g.a) p = g.pos ? g.pos(t) : REPOS;
-    else {
-      const prev: P = i === 0 ? REPOS : finS(S[i - 1]);
-      const tPrev = i === 0 ? -10 : S[i - 1].f;
-      const gap = g.a - tPrev;
-      if (gap <= 0.9) p = lerp(prev, debut(g), (t - tPrev) / gap);
-      else if (t < tPrev + ALLER) p = lerp(prev, REPOS, (t - tPrev) / ALLER);
-      else if (t > g.a - ALLER) p = lerp(REPOS, debut(g), (t - (g.a - ALLER)) / ALLER);
-      else p = REPOS;
-    }
-  }
-  if (p[0] > 1150) return null;
-  return <Main x={p[0]} y={p[1]} main={MAIN} />;
-};
-
-/* ---------- primitives ---------- */
-
-/** Tracé SVG qui se dessine progressivement (la main est gérée par FileMain). */
-const Trace: React.FC<{d: string; at: number; duree: number; c?: string; ep?: number; remplir?: string; remplirA?: number}> = ({d, at, duree, c = C.graphite, ep = 7, remplir, remplirA}) => {
-  const t = useT();
-  const L = React.useMemo(() => getLength(d), [d]);
-  if (t < at) return null;
-  const p = prog(t, at, at + duree, easeInOut);
-  const fA = remplirA ?? at + duree;
-  const fo = remplir ? interpolate(t, [fA, fA + 0.3], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}) : 0;
-  return (
-    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
-      {remplir && <path d={d} fill={remplir} opacity={fo} stroke="none" />}
-      <path d={d} fill="none" stroke={c} strokeWidth={ep} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={L} strokeDashoffset={L * (1 - p)} />
-    </svg>
-  );
-};
-
-/** Texte écrit selon son plan : chaque lettre se dévoile de gauche à droite sous la pointe. */
-const Ecrit: React.FC<{w: {a: number; plan: Plan}; c?: string; accent?: string}> = ({w, c = C.graphite, accent = C.orange}) => {
-  const t = useT();
-  const {a, plan} = w;
-  if (t < a) return null;
-  const u = t - a;
-  return (
-    <>
-      {plan.lettres.map((le, j) => {
-        if (u <= le.t0 || le.c === ' ') return null;
-        const f = Math.min(1, (u - le.t0) / (le.t1 - le.t0));
-        const fo = fonte(le.pol, plan.taille, le.mc);
-        return (
-          <div
-            key={j}
-            style={{
-              position: 'absolute', left: le.x, top: plan.y + le.ligne * plan.lh + le.dy, height: plan.lh, lineHeight: `${plan.lh}px`,
-              fontFamily: fo.famille, fontWeight: fo.poids, fontSize: fo.px, color: le.acc ? accent : c, whiteSpace: 'pre',
-              transform: `rotate(${le.rot}deg)`, transformOrigin: '50% 70%',
-              clipPath: f < 1 ? `inset(-30% ${(1 - f) * 100}% -30% -10%)` : undefined,
-            }}
-          >
-            {le.c}
-          </div>
-        );
-      })}
-    </>
-  );
-};
-
-/** Effaceur : gomme qui balaie l'écran ; tout ce qui est à gauche de la gomme disparaît. */
-const Gomme: React.FC<{x: number}> = ({x}) => (
-  <div style={{position: 'absolute', left: x, top: 520, width: 240, height: 900, transform: 'rotate(6deg)', zIndex: 26}}>
-    <div style={{position: 'absolute', inset: 0, borderRadius: 26, background: 'linear-gradient(90deg, #2E2E2E, #4A4A4A)', boxShadow: '0 20px 40px rgba(0,0,0,0.25)'}} />
-    <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 70, borderRadius: '0 0 26px 26px', background: '#9A9A96'}} />
-  </div>
-);
-const Effaceur: React.FC<{at: number; duree?: number}> = ({at, duree = 0.32}) => {
-  const t = useT();
-  if (t < at) return null;
-  const x = -260 + prog(t, at, at + duree, easeInOut) * 1600;
-  return (
-    <>
-      <div style={{position: 'absolute', left: 0, top: 0, bottom: 0, width: Math.max(0, x + 120), background: C.blanc, zIndex: 25}} />
-      <Gomme x={x} />
-    </>
-  );
-};
-
-const ellipse = (cx: number, cy: number, rx: number, ry: number) => {
-  const N = 60;
-  const pts = Array.from({length: N + 1}, (_, i) => {
-    const k = i / N;
-    const a = -Math.PI * 0.75 + k * Math.PI * 2 * 1.12;
-    const w = 1 + 0.04 * Math.sin(k * 9) + 0.05 * k;
-    return `${(cx + Math.cos(a) * rx * w).toFixed(1)},${(cy + Math.sin(a) * ry * w).toFixed(1)}`;
-  });
-  return `M${pts.join(' L')}`;
-};
-
-const rect = (x: number, y: number, w: number, h: number, r = 26) => `M${x + r},${y} H${x + w - r} Q${x + w},${y} ${x + w},${y + r} V${y + h - r} Q${x + w},${y + h} ${x + w - r},${y + h} H${x + r} Q${x},${y + h} ${x},${y + h - r} V${y + r} Q${x},${y} ${x + r},${y} Z`;
-const cercle = (cx: number, cy: number, r: number) => `M${cx},${cy - r} A${r},${r} 0 1,1 ${cx - 0.01},${cy - r} Z`;
-const fleche = (x1: number, y1: number, x2: number, y2: number, k = 30) => {
-  const a = Math.atan2(y2 - y1, x2 - x1);
-  const p1 = [x2 - k * Math.cos(a - 0.5), y2 - k * Math.sin(a - 0.5)];
-  const p2 = [x2 - k * Math.cos(a + 0.5), y2 - k * Math.sin(a + 0.5)];
-  return `M${x1},${y1} L${x2},${y2} M${p1[0]},${p1[1]} L${x2},${y2} L${p2[0]},${p2[1]}`;
-};
-const loupe = (cx: number, cy: number, r: number) => `${cercle(cx, cy, r)} M${cx + r * 0.72},${cy + r * 0.72} L${cx + r * 1.55},${cy + r * 1.55}`;
-const triangle = (cx: number, cy: number, r: number) => `M${cx},${cy - r} L${cx + r * 0.95},${cy + r * 0.65} L${cx - r * 0.95},${cy + r * 0.65} Z M${cx},${cy - r * 0.42} V${cy + r * 0.12} M${cx},${cy + r * 0.36} V${cy + r * 0.4}`;
-const balance = (cx: number, cy: number, k: number) =>
-  `M${cx},${cy - 90 * k} V${cy + 90 * k} M${cx - 60 * k},${cy + 90 * k} H${cx + 60 * k} M${cx - 110 * k},${cy - 60 * k} H${cx + 110 * k}` +
-  ` M${cx - 110 * k},${cy - 60 * k} L${cx - 150 * k},${cy + 10 * k} M${cx - 110 * k},${cy - 60 * k} L${cx - 70 * k},${cy + 10 * k} M${cx - 155 * k},${cy + 10 * k} Q${cx - 110 * k},${cy + 55 * k} ${cx - 65 * k},${cy + 10 * k} Z` +
-  ` M${cx + 110 * k},${cy - 60 * k} L${cx + 70 * k},${cy + 10 * k} M${cx + 110 * k},${cy - 60 * k} L${cx + 150 * k},${cy + 10 * k} M${cx + 65 * k},${cy + 10 * k} Q${cx + 110 * k},${cy + 55 * k} ${cx + 155 * k},${cy + 10 * k} Z`;
-
-/** Apparition douce (pastille, chiffre). */
-const Pop: React.FC<{at: number; children: React.ReactNode; style?: React.CSSProperties}> = ({at, children, style}) => {
-  const t = useT();
-  const p = prog(t, at, at + 0.3, easeInOut);
-  if (t < at) return null;
-  return <div style={{position: 'absolute', opacity: p, transform: `scale(${0.7 + 0.3 * p})`, ...style}}>{children}</div>;
-};
-
-/** Léger zoom continu sur la scène (respiration de caméra). */
-const Zoom: React.FC<{duree: number; children: React.ReactNode; cy?: number}> = ({duree, children, cy = 960}) => {
-  const t = useT();
-  const z = 1 + 0.025 * Math.min(1, t / duree);
-  return <AbsoluteFill style={{transform: `scale(${z})`, transformOrigin: `540px ${cy}px`}}>{children}</AbsoluteFill>;
-};
-
-/* ---------- habillage ---------- */
-
-const Texture: React.FC = () => (
-  <svg width={1080} height={1920} style={{position: 'absolute', inset: 0, zIndex: 30, pointerEvents: 'none', mixBlendMode: 'multiply', opacity: 0.05}}>
-    <filter id="grain">
-      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} stitchTiles="stitch" />
-      <feColorMatrix type="saturate" values="0" />
-    </filter>
-    <rect width="100%" height="100%" filter="url(#grain)" />
-  </svg>
-);
-
-const Signature: React.FC = () => (
-  <>
-    <div style={{position: 'absolute', left: 48, top: 44, display: 'flex', alignItems: 'center', gap: 16, zIndex: 28}}>
-      <Img src={staticFile('promo/logo.png')} style={{height: 92}} />
-    </div>
-    <div style={{position: 'absolute', right: 52, top: 74, zIndex: 28, fontFamily: sansFont, fontWeight: 800, fontSize: 26, letterSpacing: 3, color: C.navy}}>
-      UNIVERSNORMES <span style={{color: C.vert}}>QHSE</span>
-    </div>
-    <div style={{position: 'absolute', left: 48, right: 48, top: 170, height: 3, background: `linear-gradient(90deg, ${C.vert}, ${C.vert}00)`, zIndex: 28}} />
-    <div style={{position: 'absolute', left: 0, right: 0, bottom: 56, textAlign: 'center', zIndex: 28, fontFamily: sansFont, fontWeight: 600, fontStyle: 'italic', fontSize: 28, color: C.navy, opacity: 0.75}}>
-      Des normes aujourd’hui, <span style={{color: C.vert}}>un avenir durable demain</span>
-    </div>
-  </>
-);
-
 /* ---------- séquences ---------- */
 // Dans chaque séquence, les instants « voulus » passés à la file sont en temps de la voix d'origine, relatifs au début
 // de la séquence (0 = dès que possible). La file les convertit (× R) et les décale si la main est encore occupée.
@@ -347,7 +35,7 @@ const Signature: React.FC = () => (
 const T = (q: FileMain, l: string, y = 330, taille = 72, at = 0.1) => q.e(at, [l], taille, y, {cx: 540}, 16);
 
 const SceneA: React.FC<{d: number}> = ({d}) => {
-  const q = new FileMain(d, 'A');
+  const q = new FileMain(d, 'A', R);
   const ti = q.e(0.75, ['*Identifier* ou', '*évaluer* les risques ?'], 74, 300, {cx: 540}, 16);
   const aLo = q.t(0, 0.4, loupe(270, 850, 88));
   const id = q.e(0, ['Identification'], 46, 1060, {cx: 290}, 16);
@@ -375,7 +63,7 @@ const SceneA: React.FC<{d: number}> = ({d}) => {
 };
 
 const SceneB: React.FC<{d: number}> = ({d}) => {
-  const q = new FileMain(d, 'B');
+  const q = new FileMain(d, 'B', R);
   const ti = T(q, '*Identifier*, c’est *repérer*');
   const aLo = q.t(0, 0.5, loupe(540, 860, 165));
   const aTr = q.t(0, 0.35, triangle(540, 860, 92));
@@ -413,9 +101,9 @@ const DANGERS: {txt: string; at: number; e?: [number, number, number, number]}[]
   {txt: 'Absence d’EPI', at: 24.1},
 ];
 const SceneC: React.FC<{d: number; t0: number}> = ({d, t0}) => {
-  const q = new FileMain(d, 'C');
+  const q = new FileMain(d, 'C', R);
   const ti = T(q, 'Par *exemple*', 300);
-  const aDe = q.cache(0.6, 2.6);
+  const de = q.dessin(0.6, 2.6, CH_RHSE['07'], 210, 400, 660);
   const cinq = q.e(0, ['*5 dangers* identifiés'], 50, 1090, {cx: 540});
   const items = DANGERS.map((g, k) => {
     const col = k % 2;
@@ -429,7 +117,7 @@ const SceneC: React.FC<{d: number; t0: number}> = ({d, t0}) => {
   return (
     <AbsoluteFill>
       <Ecrit w={ti} c={C.navy} />
-      <Dessin id="identwb-ex" trait="responsablehse/07-trait.png" couleur="responsablehse/07-couleur.png" chemin={CH_RHSE['07']} at={aDe} duree={2.6} couleurA={aDe + 2.65} x={210} y={400} largeur={660} main={MAIN} />
+      <Dessin id="identwb-ex" trait="responsablehse/07-trait.png" couleur="responsablehse/07-couleur.png" chemin={CH_RHSE['07']} at={de.a} duree={2.6} couleurA={de.couleurA} x={210} y={400} largeur={660} sansMain />
       <Ecrit w={cinq} c={C.navy} accent={C.rouge} />
       {DANGERS.map((g, k) => {
         const {x, y, aE, w, aN} = items[k];
@@ -456,7 +144,7 @@ const NIVEAUX: [string, number, string][] = [
   ['Absence d’EPI', 6, C.vert],
 ];
 const SceneD: React.FC<{d: number}> = ({d}) => {
-  const q = new FileMain(d, 'D');
+  const q = new FileMain(d, 'D', R);
   const ti = T(q, '*Évaluer*, c’est *hiérarchiser*', 330, 68);
   const so = q.e(1.4, ['analyser le *niveau* de chaque risque'], 44, 440, {cx: 540}, 17);
   const lignes = NIVEAUX.map(([nom, val], k) => {
@@ -500,7 +188,7 @@ const SceneE: React.FC<{d: number}> = ({d}) => {
   const gx = 330;
   const gy = 1190;
   const k = 100;
-  const q = new FileMain(d, 'E');
+  const q = new FileMain(d, 'E', R);
   const ti = T(q, 'Pour chaque *risque*');
   const ex = q.e(0.8, ['Exemple : la *machine*'], 46, 440, {cx: 540});
   const aCP = q.t(1.8, 0.45, cercle(290, 720, 125));
@@ -540,7 +228,7 @@ const SceneE: React.FC<{d: number}> = ({d}) => {
 };
 
 const SceneF: React.FC<{d: number}> = ({d}) => {
-  const q = new FileMain(d, 'F');
+  const q = new FileMain(d, 'F', R);
   const ti = T(q, 'En *résumé*', 300, 72, 0.15);
   const aR1 = q.t(1.2, 0.4, rect(70, 460, 940, 400));
   const i1 = q.e(0, ['*Identifier*'], 66, 505, {x: 220}, 16);
@@ -576,7 +264,7 @@ const SceneF: React.FC<{d: number}> = ({d}) => {
 };
 
 const SceneG: React.FC<{d: number}> = ({d}) => {
-  const q = new FileMain(d, 'G');
+  const q = new FileMain(d, 'G', R);
   const ti = T(q, 'La *règle d’or*', 340, 72, 0.05);
   const u = q.e(0, ['1. On *identifie* d’abord'], 62, 640, {cx: 540}, 17);
   const aF = q.t(0, 0.25, fleche(540, 760, 540, 960, 40));
@@ -626,7 +314,7 @@ const Couverture: React.FC = () => {
 const Conclusion: React.FC = () => {
   const t = useT();
   const p = prog(t, 0.1, 0.8, easeInOut);
-  const q = new FileMain(10, 'fin');
+  const q = new FileMain(10, 'fin', R);
   const sl = q.e(0.8, ['Des normes aujourd’hui,', '*un avenir durable demain*'], 56, 1050, {cx: 540}, 16);
   return (
     <AbsoluteFill style={{background: C.blanc}}>
