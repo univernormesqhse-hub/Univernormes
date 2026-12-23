@@ -17,6 +17,8 @@ export const colors = {
 
 // Polices embarquées dans public/fonts (pas de dépendance réseau au rendu).
 loadFont({family: 'Patrick Hand', url: staticFile('fonts/PatrickHand.woff2')});
+loadFont({family: 'Permanent Marker', url: staticFile('fonts/PermanentMarker.woff2')});
+loadFont({family: 'Kalam', url: staticFile('fonts/Kalam-Bold.woff2'), weight: '700'});
 loadFont({family: 'Montserrat', url: staticFile('fonts/Montserrat.woff2'), weight: '100 900'});
 loadFont({family: 'Montserrat', url: staticFile('fonts/Montserrat-Italic.woff2'), weight: '100 900', style: 'italic'});
 
