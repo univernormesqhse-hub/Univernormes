@@ -50,12 +50,28 @@ const Label: React.FC<{children: React.ReactNode; size?: number; color?: string;
   <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: size, color, textTransform: 'uppercase', letterSpacing: -0.5, textAlign: 'center', lineHeight: 1.05, ...style}}>{children}</div>
 );
 const pop = (t: number, at: number, d = 0.35) => prog(t, at, at + d, easeOut);
+const lerpN = (a: number, b: number, p: number) => a + (b - a) * p;
 const Card: React.FC<{children: React.ReactNode; style?: React.CSSProperties}> = ({children, style}) => (
   <div style={{borderRadius: 30, background: '#fff', boxShadow: shadow, ...style}}>{children}</div>
 );
 const Big: React.FC<{children: React.ReactNode; color?: string; size?: number}> = ({children, color = colors.navy, size = 200}) => (
   <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: size, color, lineHeight: 1, letterSpacing: -4, whiteSpace: 'nowrap'}}>{children}</div>
 );
+
+/* ─────────── Photos réelles (version 2) : carte qui sort du flou, léger zoom lent ─────────── */
+const PH = (f: string) => staticFile(`guide-iso-epure/${f}`);
+const Shot: React.FC<{src: string; at: number; out: number; y: number; h: number; w?: number; x?: number; pos?: string}> = ({src, at, out, y, h, w = 900, x = 540, pos = '50% 50%'}) => {
+  const t = useT();
+  if (t < at || t > out + 0.4) return null;
+  const k = prog(t, at, at + 0.6, easeOut);
+  const q = 1 - prog(t, out, out + 0.35, easeIn);
+  const kb = 1.08 - 0.07 * prog(t, at, out, (v) => v);
+  return <div style={{position: 'absolute', left: x - w / 2, top: y, width: w, height: h, borderRadius: 30, overflow: 'hidden', boxShadow: shadow, background: '#fff', opacity: k * q, transform: `translateY(${(1 - k) * 50}px) scale(${0.96 + 0.04 * k})`, filter: k < 1 ? `blur(${(1 - k) * 12}px)` : undefined, zIndex: 6}}>
+    <Img src={PH(src)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos, transform: `scale(${kb})`}} />
+  </div>;
+};
+/** Visage détouré dans un médaillon rond (portraits sur fond transparent). */
+const Medal: React.FC<{src: string; d: number; ring: string; zoom?: number}> = ({src, d, ring, zoom = 2.2}) => <div style={{width: d, height: d, borderRadius: d / 2, border: `${Math.max(4, d * 0.035)}px solid ${ring}`, boxSizing: 'border-box', boxShadow: shadow, backgroundColor: '#EEF2F8', backgroundImage: `url(${PH(src)})`, backgroundSize: `${zoom * 100}%`, backgroundPosition: '50% 7%', backgroundRepeat: 'no-repeat'}} />;
 
 /* ─────────── Fil rouge : la maison ─────────── */
 const House: React.FC<{found: number; walls: number; roof: number; scale?: number; tint?: boolean}> = ({found, walls, roof, scale = 1}) => (
@@ -220,6 +236,7 @@ const Foundation: React.FC = () => {
     <AbsoluteFill>
       <Kinetic text="ISO *9001* · la qualité" at={P2 + 0.2} until={92.4} y={372} size={84} accent={BLUE} />
       <At x={540} y={800} style={{opacity: pop(t, P2 + 0.4) * (1 - prog(t, 92.2, 92.6))}}><F n="grue" size={360} /></At>
+      <Shot src="qualite-inspection.jpg" at={87.3} out={92.1} y={1020} h={480} pos="50% 35%" />
       {block1 > 0 && t > 92.4 && (
         <AbsoluteFill style={{opacity: block1}}>
           <div style={{position: 'absolute', left: 140, top: 480, width: 800, height: 600, display: 'grid', gridTemplateColumns: 'repeat(40, 1fr)', gap: 4}}>
@@ -313,6 +330,7 @@ const Walls: React.FC = () => {
       {meters && (
         <AbsoluteFill style={{opacity: pop(t, 154.5)}}>
           <Kinetic text="Un cadre *rigoureux*, sur le terrain" at={154.6} y={372} size={68} accent={ECO} />
+          <Shot src="environnement-terrain.jpg" at={156.8} out={164.2} y={1196} h={360} pos="50% 42%" />
           {[['Énergie', 'eclair', 160.1], ['Déchets', 'poubelle', 160.86], ['Émissions', 'vapeur', 161.62]].map(([l, n, at], k) => {
             const p = prog(t, (at as number) - 0.2, (at as number) + 1.2, easeInOut);
             return (
@@ -372,6 +390,7 @@ const Roof: React.FC = () => {
         <AbsoluteFill style={{opacity: pop(t, 188.7)}}>
           <Kinetic text="Avec les *travailleurs* eux-mêmes" at={188.8} until={194.0} y={372} size={72} accent={SAFE} />
           <Kinetic text="Pas *dans un bureau* : sur le terrain" at={194.1} y={372} size={66} />
+          <Shot src="securite-participation.jpg" at={188.9} out={194.2} y={580} h={640} w={880} pos="50% 40%" />
           {/* plan de l'atelier, les opérateurs y épinglent les dangers */}
           <At x={540} y={900}>
             <div style={{position: 'relative', width: 880, height: 640, borderRadius: 24, background: BP, backgroundImage: 'linear-gradient(rgba(255,255,255,0.1) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,0.1) 2px, transparent 2px)', backgroundSize: '44px 44px', boxShadow: shadow}}>
@@ -401,6 +420,7 @@ const Switch: React.FC = () => {
     <AbsoluteFill>
       <Kinetic text="*MASE* ou ISO 45001 ?" at={MASE + 0.2} until={209.2} y={372} size={84} accent={SAFE} />
       <Kinetic text="C'est assez *simple*" at={209.3} y={372} size={84} />
+      <Shot src="mase-petrochimie.jpg" at={200.6} out={209.1} y={470} h={450} w={820} pos="50% 45%" />
       <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
         <path d="M540 1500 V1100" stroke={colors.navy} strokeWidth={26} fill="none" strokeLinecap="round" />
         <path d="M540 1100 C 540 900, 280 900, 260 680" stroke={sw < 0 ? SAFE : '#C9D3E2'} strokeWidth={26} fill="none" strokeLinecap="round" />
@@ -427,13 +447,13 @@ const Switch: React.FC = () => {
 };
 
 /* ─────────── Témoignage : message vocal ─────────── */
-const VoiceNote: React.FC<{at: number; end: number; who: string; icon: string; text: string; color: string}> = ({at, end, who, icon, text, color}) => {
+const VoiceNote: React.FC<{at: number; end: number; who: string; icon: string; text: string; color: string; photo?: string}> = ({at, end, who, icon, text, color, photo}) => {
   const t = useT();
   const p = prog(t, at, end, (v) => v);
   const n = Math.floor(p * text.length);
   return (
     <div style={{width: 900}}>
-      <div style={{display: 'flex', alignItems: 'center', gap: 16, marginBottom: 14}}><F n={icon} size={100} /><Label size={34} style={{textAlign: 'left'}}>{who}</Label></div>
+      <div style={{display: 'flex', alignItems: 'center', gap: 16, marginBottom: 14}}>{photo ? <Medal src={photo} d={104} ring={color} zoom={2.4} /> : <F n={icon} size={100} />}<Label size={34} style={{textAlign: 'left'}}>{who}</Label></div>
       <div style={{background: color, borderRadius: '10px 40px 40px 40px', padding: '26px 30px', boxShadow: shadow}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 18}}>
           <div style={{width: 70, height: 70, borderRadius: 35, background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 30, color}}>{p < 1 ? '❚❚' : '▶'}</div>
@@ -457,7 +477,15 @@ const Testimony: React.FC = () => {
     <AbsoluteFill>
       <Kinetic text="Retour du *terrain*" at={TEMOIN + 0.2} until={228.0} y={372} size={84} accent={SAFE} />
       <Kinetic text="Une norme qui *protège des vies*" at={235.6} y={372} size={74} accent={colors.green} />
-      <At x={540} y={760} style={{opacity: pop(t, 225.4)}}><VoiceNote at={228.06} end={235.14} who="Chef d'atelier · métallurgie" icon="ouvrier-dark" text="Après notre certification, on a revu tout notre système avec les opérateurs. Résultat : zéro accident avec arrêt depuis 14 mois." color={SAFE} /></At>
+      {t < 225.8 && (() => {
+        const k = prog(t, 222.7, 223.4, easeOut);
+        const go = prog(t, 225.0, 225.7, easeInOut);
+        return <div style={{position: 'absolute', left: lerpN(540, 142, go) - 330, top: lerpN(520, 470, go), width: 660, height: 990, opacity: k * (1 - go), transform: `translateY(${(1 - k) * 80}px) scale(${1 - 0.82 * go})`, transformOrigin: '50% 12%'}}>
+          <div style={{position: 'absolute', left: 90, right: 90, bottom: -10, height: 60, borderRadius: '50%', background: 'radial-gradient(closest-side, rgba(14,30,60,0.22), transparent)'}} />
+          <Img src={PH('chef-atelier-portrait.png')} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain', objectPosition: '50% 100%'}} />
+        </div>;
+      })()}
+      <At x={540} y={760} style={{opacity: pop(t, 225.4)}}><VoiceNote at={228.06} end={235.14} who="Chef d'atelier · métallurgie" icon="ouvrier-dark" photo="chef-atelier-portrait.png" text="Après notre certification, on a revu tout notre système avec les opérateurs. Résultat : zéro accident avec arrêt depuis 14 mois." color={SAFE} /></At>
       <div style={{position: 'absolute', left: 70, top: 1180, width: 940, display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 14, opacity: pop(t, 232.8)}}>
         {Array.from({length: months}, (_, k) => {
           const on = prog(t, 233.2 + k * 0.12, 233.4 + k * 0.12) > 0;
@@ -479,6 +507,7 @@ const Integrated: React.FC = () => {
     <AbsoluteFill>
       <Kinetic text="Le *système intégré*" at={P5 + 0.2} until={248.7} y={372} size={84} accent="#6B4FA0" />
       <Kinetic text="Peur de l'*usine à gaz* ?" at={248.9} until={254.0} y={372} size={80} accent={RED} />
+      <Shot src="systeme-integre-audit.jpg" at={241.7} out={248.6} y={520} h={620} pos="50% 50%" />
       {t < 254.0 + 2.6 && t < 257 && (
         <At x={540} y={880} style={{opacity: pop(t, 249.0) * (1 - prog(t, 256.4, 256.8))}}>
           <svg width={900} height={700}>
@@ -492,6 +521,7 @@ const Integrated: React.FC = () => {
           </svg>
         </At>
       )}
+      {q && <At x={540} y={455} style={{opacity: pop(t, 256.7), transform: `translate(-50%, -50%) scale(${0.7 + 0.3 * pop(t, 256.7, 0.5)})`}}><Medal src="responsable-qse-portrait.png" d={250} ring="#6B4FA0" zoom={2.0} /></At>}
       {q && (
         <At x={540} y={880} style={{opacity: pop(t, 256.5)}}>
           <div style={{position: 'relative', width: 880, padding: '50px 50px 40px', background: '#FFF6C9', boxShadow: shadow, transform: 'rotate(-1.5deg)', boxSizing: 'border-box'}}>
@@ -543,6 +573,7 @@ const Choice: React.FC = () => {
     <AbsoluteFill>
       <Kinetic text="Faire le *bon choix*" at={P6 + 0.2} until={300.2} y={372} size={84} accent={RED} />
       <Kinetic text="*5 questions* à se poser" at={300.3} until={316.7} y={372} size={84} />
+      <Shot src="decision-direction.jpg" at={294.5} out={300.1} y={520} h={620} pos="50% 45%" />
       {!end && (
         <>
           <At x={540} y={880} style={{opacity: pop(t, 300.5), transform: `translate(-50%, -50%) scale(${0.8 + 0.2 * pop(t, 300.5, 0.5)})`}}>
@@ -665,6 +696,7 @@ const CUES: Sfx[] = [
   {at: 321.4, s: 'bass-hit', v: 0.4},
   {at: 334.6, s: 'soft-whoosh', v: 0.55, dur: 3},
   {at: 336.6, s: 'deep-hit', v: 0.5},
+  ...[87.3, 156.8, 188.9, 200.6, 222.7, 241.7, 256.7, 294.5].map((at) => ({at, s: 'sfx/swish', v: 0.35})),
   {at: OUTRO_AT + 0.2, s: 'signature-marque', v: 0.6, dur: 3.2},
 ];
 
