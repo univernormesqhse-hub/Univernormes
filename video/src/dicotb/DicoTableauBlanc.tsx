@@ -86,7 +86,7 @@ export const useMesure = (taille: number) =>
  * progressivement de gauche à droite sous la pointe, qui monte et descend dans la lettre comme si elle la traçait.
  * Les majuscules (initiales du sigle) peuvent ressortir en orange.
  */
-export const Ecriture: React.FC<{lignes: string[]; at: number; lps: number; taille: number; y: number; initiales?: boolean; couleur?: string; x?: number}> = ({lignes, at, lps, taille, y, initiales, couleur = TB.encre, x}) => {
+export const Ecriture: React.FC<{lignes: string[]; at: number; lps: number; taille: number; y: number; initiales?: boolean; couleur?: string; x?: number; accent?: string}> = ({lignes, at, lps, taille, y, initiales, couleur = TB.encre, x, accent = ORANGE}) => {
   const t = useT();
   const mesure = useMesure(taille);
   if (t < at) return null;
@@ -119,7 +119,7 @@ export const Ecriture: React.FC<{lignes: string[]; at: number; lps: number; tail
           const zig = Math.abs(Math.sin(frac * Math.PI * 1.5));
           pointe = [xLettre + wLettre * frac, y + i * lh + taille * (0.22 + 0.62 * zig)];
         } else if (enCours) pointe = [xLettre + wLettre * frac, y + i * lh + taille * 0.75];
-        const style = (c: string, k: number) => ((initiales && /[A-ZÀ-Ý]/.test(c)) || orange[k] ? {color: ORANGE} : {});
+        const style = (c: string, k: number) => ((initiales && /[A-ZÀ-Ý]/.test(c)) || orange[k] ? {color: accent} : {});
         return (
           <div key={i} style={{position: 'absolute', left: x0, top: y + i * lh, fontFamily: sansFont, fontWeight: 900, fontSize: taille, color: couleur, whiteSpace: 'pre'}}>
             {[...l.slice(0, pleines)].map((c, k) => (
