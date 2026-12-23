@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Audio, Img, random, Sequence, staticFile} from 'remotion';
 import {easeIn, easeInOut, easeOut, Gate, Kinetic, prog, useT} from '../anim';
 import {Check, shadow} from '../identui/IdentUi';
-import {F} from '../iso/ui';
+import {F as FluentF} from '../iso/ui';
 import {Sfx, SoundDesign} from '../prevention2/Cine';
 import {Outro} from '../scenes/Outro';
 import {colors, handFont, s, sansFont} from '../theme';
@@ -57,6 +57,12 @@ const Card: React.FC<{children: React.ReactNode; style?: React.CSSProperties}> =
 const Big: React.FC<{children: React.ReactNode; color?: string; size?: number}> = ({children, color = colors.navy, size = 200}) => (
   <div style={{fontFamily: sansFont, fontWeight: 900, fontSize: size, color, lineHeight: 1, letterSpacing: -4, whiteSpace: 'nowrap'}}>{children}</div>
 );
+
+/* ─────────── Objets réels (version 2) : remplacent les pictogrammes émoji du même nom ─────────── */
+const OBJ = new Set(['agent-hse', 'argent', 'avion', 'balance', 'camion', 'casque', 'chaussure', 'clipboard', 'danger', 'diplome', 'eclair', 'engrenage', 'eprouvette', 'equipe', 'gants', 'globe', 'graphique', 'grue', 'intervenant', 'lunettes', 'medaille', 'ouvrier-dark', 'ouvrier', 'pas', 'poubelle', 'pouce', 'punaise', 'trophee', 'usine', 'vapeur']);
+const F: React.FC<{n: string; size: number; float?: number; style?: React.CSSProperties}> = ({n, size, float, style}) => OBJ.has(n)
+  ? <div style={{width: size, height: size, ...style}}><Img src={staticFile(`guide-iso-epure/objets/${n}.png`)} style={{width: size * 1.16, height: size * 1.16, margin: -size * 0.08, display: 'block', filter: 'drop-shadow(0 12px 14px rgba(20,25,40,0.18))'}} /></div>
+  : <FluentF n={n} size={size} float={float} style={style} />;
 
 /* ─────────── Photos réelles (version 2) : carte qui sort du flou, léger zoom lent ─────────── */
 const PH = (f: string) => staticFile(`guide-iso-epure/${f}`);
@@ -403,7 +409,7 @@ const Roof: React.FC = () => {
             </div>
           </At>
           <div style={{position: 'absolute', left: 0, right: 0, top: 1280, display: 'flex', justifyContent: 'center', gap: 30}}>
-            {['ouvrier', 'ouvrier-dark', 'agent-hse', 'intervenant'].map((n, k) => <div key={n} style={{transform: `translateY(${(1 - pop(t, 190.9 + k * 0.3, 0.4)) * 200}px)`, opacity: pop(t, 190.9 + k * 0.3)}}><F n={n} size={140} /></div>)}
+            {['ouvrier', 'ouvrier-dark', 'agent-hse', 'intervenant'].map((n, k) => <div key={n} style={{transform: `translateY(${(1 - pop(t, 190.9 + k * 0.3, 0.4)) * 200}px)`, opacity: pop(t, 190.9 + k * 0.3)}}><F n={n} size={200} /></div>)}
           </div>
         </AbsoluteFill>
       )}
