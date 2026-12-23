@@ -1,6 +1,6 @@
 {
  "generated": "build-library.mjs — ne pas éditer",
- "count": 251,
+ "count": 252,
  "items": [
   {
    "section": "templates",
@@ -3270,6 +3270,34 @@
    ],
    "hash": "040d37aa7e4c",
    "path": "assets/kit-infographies-cinematiques/index.md",
+   "preview": null
+  },
+  {
+   "section": "assets",
+   "slug": "kit-motion-dynamique",
+   "name": "Kit motion dynamique épuré — 18 techniques (mots qui claquent, décodage, lamelles, mise au point, carrousel 3D, odomètre, recherche, conversation, mot-photo, parcours caméra…)",
+   "description": "\"Kit de techniques de montage très dynamiques, toutes pilotées par le temps de la voix, en style épuré (fond blanc, cartes à ombres douces). `TbSlam` fait claquer des mots depuis la profondeur (flou, secousse, surligneur), `TbDecode` décode un texte lettre par lettre, `TbSlices` fait coulisser une photo en lamelles, `TbFocus` fait la mise au point avec réticule et étiquette, `TbCarousel` est un carrousel 3D de photos qui tourne au mot (reflet au sol, légende de face), `TbOdo` un compteur à rouleaux, `TbSearch` une barre de recherche qui tape, trouve et s'ouvre en carte, `TbFlipGrid` des cartes face cachée, `TbChat` une conversation (bulles, « … » sans réponse), `TbWordPhoto` un mot géant rempli d'une photo qui s'échappe en carte, `TbPath` un parcours suivi par la caméra, `TbTimer` un chronomètre, `TbTicker` des bandeaux défilants, `TbSwipe` une pile de cartes balayées, `TbVersus` un comparatif qui s'affronte, `TbZoomThrough` un zoom à travers la scène, `TbMarker` un feutre, `TbBurst` un éclat de particules.\"",
+   "quand": "Dès qu'une capsule doit être très rythmée — liste d'erreurs, comparaison avant / après, méthode en étapes, dialogue, chiffre clé, citation, conclusion émotionnelle.",
+   "component": "src/toolboxDynamiqueMetro/ToolboxDynamiqueMetro.tsx",
+   "demo": "Demo-KitMotionDynamique",
+   "audio": null,
+   "tags": [
+    "dynamique",
+    "kinetic",
+    "décodage",
+    "lamelles",
+    "mise au point",
+    "carrousel 3D",
+    "odomètre",
+    "recherche",
+    "chat",
+    "parcours",
+    "chronomètre",
+    "swipe",
+    "épuré"
+   ],
+   "hash": "93c3360067ba",
+   "path": "assets/kit-motion-dynamique/index.md",
    "preview": null
   },
   {
