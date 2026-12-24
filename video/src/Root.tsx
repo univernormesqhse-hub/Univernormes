@@ -388,6 +388,7 @@ import {NormesIsoEpure, NORMES_ISO_EPURE_FRAMES} from './normesIsoEpure/NormesIs
 import {GuideIsoEpure, GUIDE_ISO_EPURE_FRAMES} from './guideIsoEpure/GuideIsoEpure';
 import {SiglesQhseEpure, SIGLES_QHSE_EPURE_FRAMES} from './siglesQhseEpure/SiglesQhseEpure';
 import {FonctionsQhseEpure, FONCTIONS_QHSE_EPURE_FRAMES} from './fonctionsQhseEpure/FonctionsQhseEpure';
+import {Pareto8020Epure, PARETO_8020_EPURE_FRAMES} from './pareto8020Epure/Pareto8020Epure';
 import {NeufPictogrammesSghMetro, NEUF_PICTOGRAMMES_SGH_METRO_FRAMES} from './neufPictogrammesSghMetro/NeufPictogrammesSghMetro';
 import {ManagerQhseRolesMetro, MANAGER_QHSE_ROLES_METRO_FRAMES} from './managerQhseRolesMetro/ManagerQhseRolesMetro';
 import {PreventeurSanteSecuriteMetro, PREVENTEUR_SANTE_SECURITE_METRO_FRAMES} from './preventeurSanteSecuriteMetro/PreventeurSanteSecuriteMetro';
@@ -813,6 +814,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="GuideIsoEpure" component={GuideIsoEpure} durationInFrames={GUIDE_ISO_EPURE_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="SiglesQhseEpure" component={SiglesQhseEpure} durationInFrames={SIGLES_QHSE_EPURE_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="FonctionsQhseEpure" component={FonctionsQhseEpure} durationInFrames={FONCTIONS_QHSE_EPURE_FRAMES} fps={FPS} width={1080} height={1920} />
+    <Composition id="Pareto8020Epure" component={Pareto8020Epure} durationInFrames={PARETO_8020_EPURE_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="NeufPictogrammesSghMetro" component={NeufPictogrammesSghMetro} durationInFrames={NEUF_PICTOGRAMMES_SGH_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="ManagerQhseRolesMetro" component={ManagerQhseRolesMetro} durationInFrames={MANAGER_QHSE_ROLES_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="PreventeurSanteSecuriteMetro" component={PreventeurSanteSecuriteMetro} durationInFrames={PREVENTEUR_SANTE_SECURITE_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
