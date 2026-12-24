@@ -386,6 +386,7 @@ import {ParetoEpureMetro, PARETO_EPURE_METRO_FRAMES} from './paretoEpureMetro/Pa
 import {ToolboxDynamiqueMetro, TOOLBOX_DYNAMIQUE_METRO_FRAMES} from './toolboxDynamiqueMetro/ToolboxDynamiqueMetro';
 import {NormesIsoEpure, NORMES_ISO_EPURE_FRAMES} from './normesIsoEpure/NormesIsoEpure';
 import {GuideIsoEpure, GUIDE_ISO_EPURE_FRAMES} from './guideIsoEpure/GuideIsoEpure';
+import {SiglesQhseEpure, SIGLES_QHSE_EPURE_FRAMES} from './siglesQhseEpure/SiglesQhseEpure';
 import {NeufPictogrammesSghMetro, NEUF_PICTOGRAMMES_SGH_METRO_FRAMES} from './neufPictogrammesSghMetro/NeufPictogrammesSghMetro';
 import {ManagerQhseRolesMetro, MANAGER_QHSE_ROLES_METRO_FRAMES} from './managerQhseRolesMetro/ManagerQhseRolesMetro';
 import {PreventeurSanteSecuriteMetro, PREVENTEUR_SANTE_SECURITE_METRO_FRAMES} from './preventeurSanteSecuriteMetro/PreventeurSanteSecuriteMetro';
@@ -809,6 +810,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ToolboxDynamiqueMetro" component={ToolboxDynamiqueMetro} durationInFrames={TOOLBOX_DYNAMIQUE_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="NormesIsoEpure" component={NormesIsoEpure} durationInFrames={NORMES_ISO_EPURE_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="GuideIsoEpure" component={GuideIsoEpure} durationInFrames={GUIDE_ISO_EPURE_FRAMES} fps={FPS} width={1080} height={1920} />
+    <Composition id="SiglesQhseEpure" component={SiglesQhseEpure} durationInFrames={SIGLES_QHSE_EPURE_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="NeufPictogrammesSghMetro" component={NeufPictogrammesSghMetro} durationInFrames={NEUF_PICTOGRAMMES_SGH_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="ManagerQhseRolesMetro" component={ManagerQhseRolesMetro} durationInFrames={MANAGER_QHSE_ROLES_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="PreventeurSanteSecuriteMetro" component={PreventeurSanteSecuriteMetro} durationInFrames={PREVENTEUR_SANTE_SECURITE_METRO_FRAMES} fps={FPS} width={1080} height={1920} />

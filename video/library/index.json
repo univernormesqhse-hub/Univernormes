@@ -1,6 +1,6 @@
 {
  "generated": "build-library.mjs — ne pas éditer",
- "count": 254,
+ "count": 255,
  "items": [
   {
    "section": "templates",
@@ -5681,6 +5681,34 @@
    "hash": "f5c60d6df877",
    "path": "assets/sept-principes-flux/index.md",
    "preview": "assets/sept-principes-flux/preview.mp4"
+  },
+  {
+   "section": "assets",
+   "slug": "sigles-qhse-epure",
+   "name": "Capsule étrangère reprise en français dans le modèle épuré — blocs 3D de sigles, cubes de lettres qui se réordonnent, tableau comparatif qui se remplit, objets réels détourés",
+   "description": "\"Reprise scène par scène d'une vidéo indonésienne (K3 / HSE / SHE / EHS) sur une voix française fournie, dans le modèle UNIVERSNORMES épuré (fond blanc, Cambria / Caladea, bordure barrière, logo + PDCA, roues de Deming, iris de Deming). Briques réutilisables : `Block` (bloc 3D en SVG — face, dessus, côté, texte italique gras, halo coloré), `HookBlocks` (4 blocs qui tombent un par un avec rebond et écrasement, mise en avant d'un bloc), `LetterCube` (lettre S / H / E en cube avec son objet au-dessus ; permutation en arc pour montrer un changement de priorité), `Obj` (objet réel détouré, repli automatique sur un pictogramme Fluent tant que l'image manque), `Disc`, `WideCard`, `Tile`, `Pill` / `PillAt`, `Ring` (anneau qui se trace), `Check`, `Ribbon` (bandeau rouge qui se déroule), `Tower` (immeuble SVG dont les fenêtres s'allument), `Skyline` (silhouette industrielle pâle), `Drips` (gouttes qui tombent d'une fissure), tableau comparatif 4 colonnes × 3 lignes qui se remplit cellule par cellule au mot puis rétrécit pour laisser converger les colonnes vers un écusson.\"",
+   "quand": "Quand on demande de « reprendre exactement le même montage » d'une vidéo dans une autre langue avec une voix fournie ; pour toute capsule « plusieurs sigles / appellations comparées » avec tableau de synthèse.",
+   "component": "src/siglesQhseEpure/SiglesQhseEpure.tsx",
+   "demo": "Demo-SiglesQhseEpure",
+   "audio": null,
+   "tags": [
+    "modèle épuré",
+    "sigles",
+    "SST",
+    "HSE",
+    "SHE",
+    "EHS",
+    "blocs 3D",
+    "tableau comparatif",
+    "cubes de lettres",
+    "objets réels",
+    "iris de Deming",
+    "voix fournie",
+    "ElevenLabs"
+   ],
+   "hash": "f6836de1d285",
+   "path": "assets/sigles-qhse-epure/index.md",
+   "preview": null
   },
   {
    "section": "assets",
