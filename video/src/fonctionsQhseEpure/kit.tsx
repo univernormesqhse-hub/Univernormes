@@ -28,7 +28,11 @@ export const FN: Record<Fn, {c: string; d: string; l: string; t: string; ico: st
 /* ═════════════ images : fournies (dossier de la capsule) ou provisoires ═════════════ */
 export const DIR = 'fonctions-qhse-epure';
 /** Noms des images reçues et détourées (à compléter à chaque envoi). */
-export const HAVE = new Set<string>([]);
+export const HAVE = new Set<string>([
+  'assistant', 'animateur', 'charge', 'responsable', 'insigne-assistant', 'insigne-animateur', 'insigne-charge', 'insigne-responsable', 'carrefour', 'classeurs', 'tableau-bord', 'affiche-securite', 'rapports', 'tampon-nc', 'archives', 'scene-audit', 'scene-assistant-terrain', 'megaphone', 'scene-causerie', 'jumelles', 'cone', 'scene-sans-lunettes', 'scene-rappel-lunettes', 'chrono', 'tour', 'diable', 'chariot', 'loupe', 'procedures', 'jauge', 'courbe-hausse', 'scene-analyse', 'scene-enquete', 'certificat', 'boussole', 'gouvernail', 'puzzle', 'organigramme', 'cible', 'scene-direction', 'scene-services', 'petite-entreprise', 'grande-entreprise', 'cle', 'mallette', 'compas', 'signature', 'parcours', 'avion-papier',
+]);
+/** personnages photographiés à mi-cuisse : fondu en bas, pas de disque au sol */
+export const HALF = new Set<string>(['assistant', 'responsable']);
 const PERSO = new Set(['assistant', 'animateur', 'charge', 'responsable']);
 const G = (n: string) => `guide-iso-epure/objets/${n}.png`, Q = (n: string) => `sigles-qhse-epure/objets/${n}.png`, F = (n: string) => `fluent/${n}.png`;
 const FB: Record<string, string> = {
@@ -77,9 +81,9 @@ export const Persona: React.FC<{n: string; at: number; x: number; y: number; h: 
   const br = 1 + 0.006 * Math.sin(ts * 1.8 + x);
   const [s] = src(n);
   return <div style={{position: 'absolute', left: x, top: y, width: 0, height: 0, opacity: cl(prog(ts, at, at + 0.25)) * q * (1 - 0.55 * dim), ...style}}>
-    {floor && <div style={{position: 'absolute', left: -h * 0.24, top: -h * 0.035, width: h * 0.48, height: h * 0.07, borderRadius: '50%', background: `radial-gradient(closest-side, ${c}55, ${c}00)`, transform: `scale(${0.4 + 0.6 * k})`}} />}
+    {floor && !(HALF.has(n) && HAVE.has(n)) && <div style={{position: 'absolute', left: -h * 0.24, top: -h * 0.035, width: h * 0.48, height: h * 0.07, borderRadius: '50%', background: `radial-gradient(closest-side, ${c}55, ${c}00)`, transform: `scale(${0.4 + 0.6 * k})`}} />}
     {glow > 0 && <div style={{position: 'absolute', left: -h * 0.32, top: -h * 0.85, width: h * 0.64, height: h * 0.64, borderRadius: '50%', background: `radial-gradient(closest-side, ${c}${Math.round(glow * 60).toString(16).padStart(2, '0')}, ${c}00)`}} />}
-    <Img src={staticFile(s)} style={{position: 'absolute', left: 0, bottom: 0, height: h, transform: `translateX(-50%) translateY(${(1 - k) * 80}px) scale(${flip ? -1 : 1}, ${br})`, transformOrigin: '50% 100%', filter: `drop-shadow(0 14px 18px rgba(20,25,40,0.20))${dim ? ` grayscale(${dim * 0.8})` : ''}`}} />
+    <Img src={staticFile(s)} style={{position: 'absolute', left: 0, bottom: 0, height: h, transform: `translateX(-50%) translateY(${(1 - k) * 80}px) scale(${flip ? -1 : 1}, ${br})`, transformOrigin: '50% 100%', filter: `drop-shadow(0 14px 18px rgba(20,25,40,0.20))${dim ? ` grayscale(${dim * 0.8})` : ''}`, ...(HALF.has(n) && HAVE.has(n) ? {WebkitMaskImage: 'linear-gradient(to bottom, #000 78%, transparent 100%)', maskImage: 'linear-gradient(to bottom, #000 78%, transparent 100%)'} : {})}} />
   </div>;
 };
 
@@ -87,7 +91,7 @@ export const Persona: React.FC<{n: string; at: number; x: number; y: number; h: 
 export const Head: React.FC<{n: string; d: number; ring: string; bg?: string; bw?: number}> = ({n, d, ring, bg = '#fff', bw = 6}) => {
   const [s] = src(n);
   return <div style={{width: d, height: d, borderRadius: d / 2, overflow: 'hidden', background: `radial-gradient(circle at 50% 35%, #fff, ${bg})`, border: `${bw}px solid ${ring}`, boxSizing: 'border-box', boxShadow: SHADOW, position: 'relative', flexShrink: 0}}>
-    <Img src={staticFile(s)} style={{position: 'absolute', left: '50%', top: d * 0.06, height: d * 3.1, transform: 'translateX(-50%)'}} />
+    <Img src={staticFile(s)} style={{position: 'absolute', left: '50%', top: d * (HALF.has(n) && HAVE.has(n) ? 0.04 : 0.06), height: d * (HALF.has(n) && HAVE.has(n) ? 2.15 : n === 'charge' && HAVE.has(n) ? 3.4 : 3.1), transform: 'translateX(-50%)'}} />
   </div>;
 };
 
@@ -171,7 +175,7 @@ export const Title: React.FC<{at: number; y: number; kicker?: string; text: stri
   return <div style={{position: 'absolute', left: x, top: y, width: w, textAlign: align}}>
     {kicker && <div style={{fontWeight: 700, fontSize: 26, letterSpacing: 6, color: kc, opacity: kk, marginBottom: 10}}>{kicker}</div>}
     <div style={{fontWeight: 700, fontSize: fs, lineHeight: 1.1, color: c}}>
-      {words.map((wd, i) => { const k = prog(ts, at + i * stagger, at + i * stagger + 0.4); const key = wd.replace(/[,.;:!?«»]/g, ''); return <span key={i} style={{display: 'inline-block', overflow: 'hidden', verticalAlign: 'top', marginRight: fs * 0.24, paddingBottom: fs * 0.12}}><span style={{display: 'inline-block', transform: `translateY(${(1 - k) * 105}%)`, color: hl[key] ?? c, fontStyle: hl[key] ? 'italic' : undefined}}>{wd}</span></span>; })}
+      {words.map((wd, i) => { const k = prog(ts, at + i * stagger, at + i * stagger + 0.4); const key = wd.replace(/[,.;:!?«»]/g, ''); const hk = hl[key] ? prog(ts, at + i * stagger + 0.3, at + i * stagger + 0.75) : 0; return <span key={i} style={{display: 'inline-block', overflow: 'hidden', verticalAlign: 'top', marginRight: fs * 0.24, paddingBottom: fs * 0.12}}><span style={{display: 'inline-block', transform: `translateY(${(1 - k) * 105}%)`, color: hl[key] ?? c, fontStyle: hl[key] ? 'italic' : undefined, backgroundImage: hl[key] ? 'linear-gradient(#F5C400, #F5C400)' : undefined, backgroundRepeat: 'no-repeat', backgroundSize: `${hk * 100}% 38%`, backgroundPosition: '0 92%'}}>{wd}</span></span>; })}
     </div>
     {kicker && <div style={{margin: align === 'center' ? '10px auto 0' : '10px 0 0', width: 120 * prog(ts, at + 0.2, at + 0.7), height: 7, borderRadius: 4, background: kc}} />}
   </div>;

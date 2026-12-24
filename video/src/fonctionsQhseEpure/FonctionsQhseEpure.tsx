@@ -5,6 +5,7 @@ import {SoundDesign} from '../prevention2/Cine';
 import {AT_PDCA_L, CAMBRIA_CSS, CoverWipe, DemingTransition, EpCorners, EpDeming, HazardFrame, LOGO, SERIF} from '../epModel/EpModel';
 import {captions} from './captions';
 import {CUES} from './cues';
+import {AuditorAsk, AuditStamp, Bands, Cam, CrtOff, Fiche, Glitch, KeyCaptions, Leak, Metro, Neon, PhotoNum, Progress, Quiz, Ref, Shock, Slam, Speed, Station, Vignette} from './old';
 import {
   Check, cl, Cross, FN, Fn, FnLabel, FNS, GOLD, GR, HAVE, Head, INK, Insigne, lerp, MUTE, Node, NV, o, Obj, Persona, PhotoCard, Pill, PillAt, Pop,
   RED, Ribbon, Sc, SHADOW, Slide, sp, Tile, Title, useS, WideCard,
@@ -18,17 +19,19 @@ import {
  * objets réels et photos ; les images manquantes sont remplacées par des images déjà en stock (voir `kit.tsx`).
  */
 const I1 = 52.6, I2 = 133.5, I3 = 214.2, I4 = 306.8, I5 = 398.3, I6 = 442.9, I7 = 492.6, END = 540.6;
-const OUTRO_AT = o(END);
+/* après la voix : sur le terrain, fiche réflexe, mini-quiz */
+const X0 = 540.9, X1 = 547.4, X2 = 554.4, X3 = 563.1;
+const OUTRO_AT = o(X3);
 export const FONCTIONS_QHSE_EPURE_FRAMES = Math.round((OUTRO_AT + 5.0) * 30);
 const IRIS: [number, string, string, string, number][] = [
   [o(I1), '01', "L'assistant QHSE", '', 0], [o(I2), '02', "L'animateur QHSE", '', 1], [o(I3), '03', 'Le chargé QHSE', '', 2],
   [o(I4), '04', 'Le responsable QHSE', '', 3], [o(I5), '05', 'La différence fondamentale', '', 0], [o(I6), '06', 'Une précision importante', '', 1],
-  [o(I7), '07', 'Conclusion', '', 2], [OUTRO_AT, '', '', '', -1],
+  [o(I7), '07', 'Conclusion', '', 2],
 ];
 const CHAP: [number, string, string][] = [[0, '', '4 FONCTIONS QHSE'], [o(I1), '01', 'ASSISTANT QHSE'], [o(I2), '02', 'ANIMATEUR QHSE'], [o(I3), '03', 'CHARGÉ QHSE'],
-  [o(I4), '04', 'RESPONSABLE QHSE'], [o(I5), '05', 'LA DIFFÉRENCE FONDAMENTALE'], [o(I6), '06', 'UNE PRÉCISION IMPORTANTE'], [o(I7), '07', 'CONCLUSION']];
+  [o(I4), '04', 'RESPONSABLE QHSE'], [o(I5), '05', 'LA DIFFÉRENCE FONDAMENTALE'], [o(I6), '06', 'UNE PRÉCISION IMPORTANTE'], [o(I7), '07', 'CONCLUSION'], [o(X0), '', 'SUR LE TERRAIN'], [o(X1), '', 'FICHE RÉFLEXE'], [o(X2), '', 'MINI-QUIZ']];
 /** couleur de la partie en cours (halo de fond) */
-const PART_C: [number, string][] = [[0, GR], [I1, FN.as.c], [I2, FN.an.c], [I3, FN.ch.c], [I4, GOLD], [I5, GR], [I6, FN.ch.c], [I7, GR]];
+const PART_C: [number, string][] = [[0, GR], [I1, FN.as.c], [I2, FN.an.c], [I3, FN.ch.c], [I4, GOLD], [I5, GR], [I6, FN.ch.c], [I7, GR], [X0, NV]];
 const ROW_X = [180, 420, 660, 900];
 const dk = (f: Fn) => (f === 're' ? NV : FN[f].d);
 
@@ -84,14 +87,16 @@ const IsoTile: React.FC<{num: string; l: string; c: string; w?: number; h?: numb
   <div style={{fontStyle: 'italic', fontSize: 24, color: MUTE, textAlign: 'center', padding: '0 12px', lineHeight: 1.1}}>{l}</div>
 </div>;
 /** Personnage + insigne + titre + cartes clés : ouverture de chaque fonction */
-const Hero: React.FC<{f: Fn; a: number; b: number; insAt: number; keys: [string, number, string?, number?][]; children?: React.ReactNode}> = ({f, a, b, insAt, keys, children}) => {
+const Hero: React.FC<{f: Fn; a: number; b: number; insAt: number; num: string; photo: string; keys: [string, number, string?, number?][]; children?: React.ReactNode}> = ({f, a, b, insAt, num, photo, keys, children}) => {
   const ts = useS();
   const c = FN[f];
   return <Sc a={a} b={b}>
     <Persona n={c.per} at={a + 0.1} x={265} y={1430} h={960} c={c.c} glow={0.7} />
-    <Pop at={insAt} x={600} y={300}><Insigne f={f} d={210} shine={prog(ts, insAt + 0.4, insAt + 1.4)} /></Pop>
-    <Title at={insAt + 0.15} x={500} w={550} y={535} text={`${c.t} QHSE`} fs={66} c={dk(f)} align="left" />
-    {keys.map(([l, at, n, y], i) => <Slide key={i} at={at} x={500} y={y ?? 750 + i * 150} dx={120}><KeyCard l={l} n={n} c={c.c} /></Slide>)}
+    <Slide at={a + 0.2} x={500} y={285} dx={-120}><PhotoNum ch={num} photo={photo} size={220} c={dk(f)} seed={+num} /></Slide>
+    <Pop at={insAt} x={800} y={318}><Insigne f={f} d={170} shine={prog(ts, insAt + 0.4, insAt + 1.4)} /></Pop>
+    <Slide at={insAt} x={505} y={528} dx={80}><div style={{display: 'inline-block', background: c.c, color: '#fff', fontWeight: 700, fontSize: 24, letterSpacing: 4, padding: '5px 14px', borderRadius: 8}}>FONCTION {+num}</div></Slide>
+    <Title at={insAt + 0.15} x={500} w={550} y={580} text={`${c.t} QHSE`} fs={62} c={dk(f)} align="left" />
+    {keys.map(([l, at, n, y], i) => <Slide key={i} at={at} x={500} y={y ?? 780 + i * 150} dx={120}><KeyCard l={l} n={n} c={c.c} /></Slide>)}
     {children}
   </Sc>;
 };
@@ -182,7 +187,7 @@ const SRoadmap: React.FC = () => {
 };
 
 /* ═════════════ 01 — l'assistant QHSE ═════════════ */
-const SAsHero: React.FC = () => <Hero f="as" a={I1 + 1.15} b={61.55} insAt={55.46} keys={[['En appui', 58.47, 'pouce'], ['au fonctionnement du système de management QHSE', 59.02, 'engrenage']]} />;
+const SAsHero: React.FC = () => <Hero f="as" a={I1 + 1.15} b={61.55} insAt={55.46} num="01" photo="scene-audit" keys={[['En appui', 58.47, 'pouce'], ['au fonctionnement du système de management QHSE', 59.02, 'engrenage']]} />;
 const SAsMissions: React.FC = () => <Sc a={61.55} b={69.75}>
   <Title at={62.35} y={280} kicker="ASSISTANT QHSE" kc={FN.as.c} text="Ses missions" fs={70} />
   <Slide at={63.88} x={90} y={520}><WideCard n="dossier" l="Le suivi administratif" c={FN.as.c} h={170} /></Slide>
@@ -241,7 +246,7 @@ const SAsToAn: React.FC = () => {
 };
 
 /* ═════════════ 02 — l'animateur QHSE ═════════════ */
-const SAnHero: React.FC = () => <Hero f="an" a={I2 + 1.15} b={145.55} insAt={136.23} keys={[['Animation de la prévention', 139.31, 'megaphone'], ['Sensibilisation du personnel', 140.85, 'equipe'], ['Suivi des pratiques sur le terrain', 142.85, 'clipboard']]} />;
+const SAnHero: React.FC = () => <Hero f="an" a={I2 + 1.15} b={145.55} insAt={136.23} num="02" photo="scene-causerie" keys={[['Animation de la prévention', 139.31, 'megaphone'], ['Sensibilisation du personnel', 140.85, 'equipe'], ['Suivi des pratiques sur le terrain', 142.85, 'clipboard']]} />;
 const SAnBridge: React.FC = () => {
   const ts = useS();
   const m = prog(ts, 149.95, 150.55, easeInOut);
@@ -309,8 +314,8 @@ const SAnLive: React.FC = () => {
     </svg>
     <Title at={187.8} y={560} text="Faire vivre les exigences QHSE" hl={{vivre: GR}} fs={64} />
     <PillAt at={190.05} y={790} bg={GR} fs={40}>au quotidien</PillAt>
-    <Persona n="equipe4" at={190.86} x={540} y={1420} h={520} c={FN.an.c} />
-    <PillAt at={191.11} y={1440} bg="#fff" fg={FN.an.d} line={FN.an.c} fs={34}>au plus près des travailleurs</PillAt>
+    <Persona n="equipe4" at={190.86} x={540} y={1395} h={500} c={FN.an.c} />
+    <PillAt at={191.11} y={1410} bg="#fff" fg={FN.an.d} line={FN.an.c} fs={34}>au plus près des travailleurs</PillAt>
   </Sc>;
 };
 const DONUT: [string, string, number][] = [['Animation de la prévention', 'megaphone', 196.53], ['Analyser les risques', 'danger', 201.44], ['Suivre les indicateurs', 'tableau-bord', 202.69], ['Traiter les non-conformités', 'tampon-nc', 204.19], ["Coordonner les actions d'amélioration", 'engrenage', 205.69]];
@@ -328,12 +333,11 @@ const SAnPart: React.FC = () => {
     <div style={{position: 'absolute', left: cx - 200, top: cy - 70, width: 400, textAlign: 'center', fontWeight: 700, fontSize: 40, color: NV, lineHeight: 1.1, opacity: prog(ts, 198.55, 199.0) * (1 - chg)}}>Système de<br />management</div>
     {chg > 0 && <div style={{position: 'absolute', left: cx - 95, top: cy - 95, transform: `scale(${Math.min(1.05, sp(ts, 209.76))})`}}><Insigne f="ch" d={190} /></div>}
     {DONUT.map(([l, n, at], i) => { const a = (-54 + i * 72) * Math.PI / 180; const x = Math.max(150, Math.min(900, cx + 450 * Math.cos(a))); const y = cy + 445 * Math.sin(a) - 52; return <Pop key={i} at={at + 0.2} x={x - 120} y={y}><Node n={n} r={52} c={i === 0 ? FN.an.c : FN.ch.c} l={l} fs={24} w={240} /></Pop>; })}
-    <Pop at={210.18} x={540 - 170} y={1440}><FnLabel f="ch" fs={34} /></Pop>
   </Sc>;
 };
 
 /* ═════════════ 03 — le chargé QHSE ═════════════ */
-const SChHero: React.FC = () => <Hero f="ch" a={I3 + 1.15} b={224.2} insAt={216.55} keys={[["Niveau d'autonomie plus important", 219.37, 'cle'], ['Gestion et suivi des activités confiées', 221.23, 'clipboard']]} />;
+const SChHero: React.FC = () => <Hero f="ch" a={I3 + 1.15} b={224.2} insAt={216.55} num="03" photo="scene-analyse" keys={[["Niveau d'autonomie plus important", 219.37, 'cle'], ['Gestion et suivi des activités confiées', 221.23, 'clipboard']]} />;
 const RADAR: [string, string, number][] = [['Risques professionnels', 'danger', 227.02], ['Suivi réglementaire', 'balance', 228.93], ['Impacts environnementaux', 'feuille', 230.5], ['Non-conformités', 'tampon-nc', 232.46], ['Amélioration du système', 'graphique', 233.95]];
 const SChScope: React.FC = () => {
   const ts = useS();
@@ -414,8 +418,8 @@ const SChToRe: React.FC = () => <Sc a={293.3} b={I4 - 0.75}>
 
 /* ═════════════ 04 — le responsable QHSE ═════════════ */
 const QHSE_L: [string, string, string, number][] = [['Q', 'Qualité', '#1F5BD8', 313.55], ['H', 'Hygiène', RED, 314.29], ['S', 'Sécurité', '#F28C28', 314.92], ['E', 'Environnement', '#14A35A', 315.75]];
-const SReHero: React.FC = () => <Hero f="re" a={I4 + 1.15} b={319.4} insAt={309.51} keys={[['Pilotage global de la démarche', 311.74, 'gouvernail', 750], ['dans le périmètre de responsabilité confié', 316.57, undefined, 1130]]}>
-  {QHSE_L.map(([l, w, c, at], i) => <Pop key={l} at={at} x={500 + i * 135} y={910}><div style={{width: 122, height: 180, borderRadius: 22, background: '#fff', boxShadow: SHADOW, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', borderBottom: `7px solid ${c}`}}>
+const SReHero: React.FC = () => <Hero f="re" a={I4 + 1.15} b={319.4} insAt={309.51} num="04" photo="scene-direction" keys={[['Pilotage global de la démarche', 311.74, 'gouvernail', 780], ['dans le périmètre de responsabilité confié', 316.57, undefined, 1150]]}>
+  {QHSE_L.map(([l, w, c, at], i) => <Pop key={l} at={at} x={500 + i * 135} y={935}><div style={{width: 122, height: 180, borderRadius: 22, background: '#fff', boxShadow: SHADOW, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', borderBottom: `7px solid ${c}`}}>
     <div style={{width: 70, height: 70, borderRadius: 35, background: c, color: '#fff', fontWeight: 700, fontSize: 44, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{l}</div>
     <div style={{fontWeight: 700, fontSize: w.length > 10 ? 15 : 19, color: INK, marginTop: 10}}>{w}</div>
   </div></Pop>)}
@@ -632,11 +636,11 @@ const SContribute: React.FC = () => {
   const at = [506.11, 506.92, 507.82, 508.56];
   return <Sc a={505.0} b={517.6}>
     <Pop at={510.29} x={540 - 120} y={270}><Obj n="puzzle" size={240} float={4} /></Pop>
-    {FNS.map((f, i) => <Persona key={f} n={FN[f].per} at={at[i]} x={ROW_X[i]} y={1090} h={540} c={FN[f].c} />)}
-    {FNS.map((f, i) => <Pop key={f} at={at[i] + 0.15} x={ROW_X[i] - 110} y={1105}><NameTag f={f} /></Pop>)}
-    <PillAt at={510.66} y={1230} bg={NV} fs={34}>chaque fonction contribue, à son niveau</PillAt>
-    <PillAt at={512.78} y={1335} bg={GR} fs={32}>à la maîtrise des risques</PillAt>
-    <PillAt at={513.82} y={1430} bg="#fff" fg={NV} line={NV} fs={32}>à l'amélioration des performances</PillAt>
+    {FNS.map((f, i) => <Persona key={f} n={FN[f].per} at={at[i]} x={ROW_X[i]} y={1050} h={520} c={FN[f].c} />)}
+    {FNS.map((f, i) => <Pop key={f} at={at[i] + 0.15} x={ROW_X[i] - 110} y={1065}><NameTag f={f} /></Pop>)}
+    <PillAt at={510.66} y={1190} bg={NV} fs={34}>chaque fonction contribue, à son niveau</PillAt>
+    <PillAt at={512.78} y={1290} bg={GR} fs={32}>à la maîtrise des risques</PillAt>
+    <PillAt at={513.82} y={1380} bg="#fff" fg={NV} line={NV} fs={32}>à l'amélioration des performances</PillAt>
   </Sc>;
 };
 const SPoll: React.FC = () => {
@@ -675,6 +679,52 @@ const SShare: React.FC = () => {
   </Sc>;
 };
 
+/* ═════════════ après la voix : sur le terrain, fiche réflexe, mini-quiz (éléments des anciennes capsules) ═════════════ */
+const STerrain: React.FC = () => <Sc a={X0} b={X1}>
+  <Title at={X0 + 0.1} y={280} kicker="SUR LE TERRAIN" text="Ce que vérifie l'auditeur" hl={{"l'auditeur": GR}} fs={58} />
+  <AuditStamp x={540} y={620} at={o(X0 + 0.4)} out={o(X1 - 0.4)} cls="RÔLES ET RESPONSABILITÉS NON DÉFINIS" clause="ISO 9001:2015 · § 5.3" />
+  <AuditorAsk y={930} at={o(X0 + 2.3)} out={o(X1 - 0.4)} q="Montrez-moi les fiches de fonction et les responsabilités QHSE de chacun." clause="ISO 45001:2018 · § 5.3" />
+</Sc>;
+const SFiche: React.FC = () => <Sc a={X1} b={X2}>
+  <Title at={X1 + 0.1} y={260} text="Fiche réflexe" hl={{réflexe: GR}} fs={64} />
+  <Fiche at={o(X1 + 0.3)} y={400} />
+</Sc>;
+const SQuiz: React.FC = () => <Sc a={X2} b={X3 + 0.3}>
+  <Title at={X2 + 0.1} y={260} text="Mini quiz" hl={{quiz: GR}} fs={64} />
+  <Quiz at={o(X2 + 0.2)} go={o(X2 + 2.2)} ans={o(X2 + 5.2)} out={o(X3 - 0.2)} y={400} q="Qui fait vivre les exigences QHSE au quotidien, au plus près des travailleurs ?" opts={[['A', "L'assistant QHSE", 'as'], ['B', "L'animateur QHSE", 'an'], ['C', 'Le responsable QHSE', 're']]} ok="B" refl="l'animateur rapproche les exigences des réalités du terrain" />
+</Sc>;
+
+/* ═════════════ éléments des anciennes capsules : métro, bandeaux, caméra, effets ═════════════ */
+const STATIONS: Station[] = [
+  {n: '•', s: 'Intro', at: 2.8}, {n: '1', s: 'Assistant', at: o(I1)}, {n: '2', s: 'Animateur', at: o(I2)}, {n: '3', s: 'Chargé', at: o(I3)},
+  {n: '4', s: 'Responsable', at: o(I4)}, {n: '5', s: 'Différence', at: o(I5)}, {n: '6', s: 'Précision', at: o(I6)}, {n: '7', s: 'Conclusion', at: o(I7)},
+];
+const R53: Ref = ['ISO 45001', 'ISO 45001:2018, § 5.3', "Rôles, responsabilités et autorités au sein de l'organisme"];
+const BANDS: [number, number, Ref[], string][] = [
+  [2.9, o(I1) - 0.8, [R53, ['ISO 9001', 'ISO 9001:2015, § 5.3', "Rôles, responsabilités et autorités au sein de l'organisme"]], 'Organigramme et fiches de fonction'],
+  [o(I1) + 1.2, o(I2) - 0.8, [['ISO 9001', 'ISO 9001:2015, § 7.5', 'Informations documentées'], ['ISO 45001', 'ISO 45001:2018, § 9.2', 'Audit interne']], 'Documents à jour et registres'],
+  [o(I2) + 1.2, o(I3) - 0.8, [['ISO 45001', 'ISO 45001:2018, § 7.3', 'Sensibilisation'], ['ISO 45001', 'ISO 45001:2018, § 7.4', 'Communication']], 'Fiches de causerie et émargements'],
+  [o(I3) + 1.2, o(I4) - 0.8, [['ISO 45001', 'ISO 45001:2018, § 10.2', 'Incident, non-conformité et action corrective'], ['ISO 45001', 'ISO 45001:2018, § 9.1', 'Surveillance, mesure, analyse et évaluation des performances']], "Dossiers d'analyse et plans d'actions"],
+  [o(I4) + 1.2, o(I5) - 0.8, [R53, ['ISO 45001', 'ISO 45001:2018, § 6.2', 'Objectifs de SST et planification des actions']], 'Politique, objectifs et comptes rendus'],
+  [o(I5) + 1.2, o(I6) - 0.8, [R53, ['ISO 9001', 'ISO 9001:2015, § 7.2', 'Compétences']], 'Délégations et fiches de poste'],
+  [o(I6) + 1.2, o(I7) - 0.8, [['ISO 45001', 'ISO 45001:2018, § 4.1', "Compréhension de l'organisme et de son contexte"], R53], "Analyse du contexte de l'organisme"],
+  [o(I7) + 1.2, OUTRO_AT - 0.2, [R53, ['ISO 9001', 'ISO 9001:2015, § 7.2', 'Compétences']], 'Fiches de poste et plans de compétences'],
+];
+/* débuts de scène (temps de la voix) : travelling de caméra et bascule */
+const SCENE_A = [0, 11.1, 24.6, 36.3, 48.1, 53.75, 61.55, 69.75, 84.1, 97.8, 104.7, 118.3, 134.65, 145.55, 151.1, 162.25, 169.35, 179.35, 186.6, 194.9, 215.35, 224.2, 236.2, 246.6, 252.6, 262.4, 273.4, 293.3, 307.95, 319.4, 330.8, 342.0, 355.2, 368.4, 376.0, 379.7, 390.6, 399.4, 406.9, 444.0, 450.4, 460.4, 466.9, 475.0, 479.7, 493.7, 505.0, 517.6, 526.9, X0, X1, X2];
+const IMPACT = [168.05, 250.24, 446.87, X0 + 0.4];
+const LEAK = [53.75, 84.42, 134.65, 162.48, 215.35, 246.83, 307.95, 342.19, 399.4, 444.0, 493.7, X0, X1, X2];
+const NEON: [number, string][] = [[53.75, FN.as.c], [134.65, FN.an.c], [215.35, FN.ch.c], [307.95, GOLD], [399.4, GR], [444.0, FN.ch.c], [493.7, GR]];
+const SLAM: [number, string, string][] = [[58.47, 'EN APPUI', FN.as.c], [144.73, 'SUR LE TERRAIN', FN.an.c], [219.59, 'AUTONOMIE', FN.ch.c], [311.74, 'PILOTAGE', GOLD]];
+/* bruitages des éléments repris (temps vidéo) */
+const OLD_CUES = [
+  ...BANDS.map(([a]) => ({at: a, s: 'sfx/swish', v: 0.2})), ...STATIONS.slice(1).map((x) => ({at: x.at + 1.2, s: 'sfx/click', v: 0.2})),
+  ...LEAK.map((a) => ({at: o(a), s: 'soft-whoosh', v: 0.2, dur: 1})), ...SLAM.map(([a]) => ({at: o(a), s: 'deep-hit', v: 0.3})), ...IMPACT.map((a) => ({at: o(a), s: 'bass-hit', v: 0.28})),
+  {at: o(X0 + 0.4), s: 'tampon', v: 0.45}, {at: o(X0 + 2.3), s: 'notification', v: 0.3}, {at: o(X1 + 0.3), s: 'page', v: 0.4},
+  {at: o(X2 + 0.2), s: 'notification', v: 0.3}, ...[0, 1, 2].map((k) => ({at: o(X2 + 2.2 + k), s: 'tick', v: 0.35})), {at: o(X2 + 5.2), s: 'validation', v: 0.45},
+  {at: OUTRO_AT - 0.62, s: 'sfx/thud', v: 0.3},
+];
+
 /* ═════════════ halo de fond : couleur de la partie ═════════════ */
 const PartGlow: React.FC = () => {
   const ts = useS();
@@ -702,7 +752,7 @@ const Cover: React.FC = () => <CoverWipe>
   <div style={{position: 'absolute', left: 540 - 65, top: 836, width: 130, height: 9, borderRadius: 5, background: GR}} />
   {FNS.map((f, i) => <React.Fragment key={f}>
     <div style={{position: 'absolute', left: ROW_X[i] - 105, top: 1430, width: 210, height: 40, borderRadius: '50%', background: `radial-gradient(closest-side, ${FN[f].c}66, ${FN[f].c}00)`}} />
-    <Img src={staticFile(`${FBP[f]}`)} style={{position: 'absolute', left: ROW_X[i], top: 1450 - 560, height: 560, transform: 'translateX(-50%)', filter: 'drop-shadow(0 14px 18px rgba(20,25,40,0.2))'}} />
+    <Img src={staticFile(`${FBP[f]}`)} style={{position: 'absolute', left: ROW_X[i], top: 1450 - 560, height: 560, transform: 'translateX(-50%)', filter: 'drop-shadow(0 14px 18px rgba(20,25,40,0.2))', ...(f === 'as' || f === 're' ? {WebkitMaskImage: 'linear-gradient(to bottom, #000 78%, transparent 100%)', maskImage: 'linear-gradient(to bottom, #000 78%, transparent 100%)'} : {})}} />
     <div style={{position: 'absolute', left: ROW_X[i] - 110, top: 1460}}><NameTag f={f} /></div>
   </React.Fragment>)}
   <div style={{position: 'absolute', left: 0, right: 0, top: 1600, textAlign: 'center', fontWeight: 700, fontSize: 38, color: '#7E8796'}}>missions · <span style={{color: GR}}>autonomie</span> · périmètre</div>
@@ -735,27 +785,12 @@ const EndCard: React.FC = () => {
   </AbsoluteFill>;
 };
 
-/* ═════════════ sous-titres : pastille marine, mot prononcé en vert ═════════════ */
-const PillCaptions: React.FC = () => {
-  const t = useT() + 0.15;
-  const c = captions.find((x, i) => t >= x.start && t < (captions[i + 1]?.start ?? x.end + 0.3) && t < x.end + 0.45);
-  if (!c || t < 1.15 || t > OUTRO_AT) return null;
-  const k = prog(t, c.start, c.start + 0.2);
-  const ws = c.text.split(' ');
-  const cur = c.w.reduce((a, s, i) => (t >= s ? i : a), -1);
-  return <div style={{position: 'absolute', left: 0, right: 0, bottom: 1920 - 1700, display: 'flex', justifyContent: 'center', opacity: k}}>
-    <div style={{maxWidth: 640, background: 'rgba(13,43,94,0.96)', borderRadius: 20, padding: '14px 30px 16px', boxShadow: '0 12px 30px rgba(13,43,94,0.28)', textAlign: 'center', transform: `translateY(${(1 - k) * 16}px) scale(${0.96 + 0.04 * k})`, fontWeight: 700, fontSize: 40, lineHeight: 1.22}}>
-      {ws.map((w, i) => <span key={i} style={{color: i === cur ? '#7BE08F' : i < cur ? '#fff' : 'rgba(255,255,255,0.55)'}}>{w}{i < ws.length - 1 ? ' ' : ''}</span>)}
-    </div>
-  </div>;
-};
-
-/* ═════════════ en-tête : logo, chapitre, PDCA, barre d'avancement ═════════════ */
+/* ═════════════ en-tête : logo, chapitre, PDCA ═════════════ */
 const AT_PDCA: [number, number][] = [[0, 0], [o(I1), 1], [o(I2), 2], [o(I3), 3], [o(I4), 0], [o(I5), 1], [o(I6), 2], [o(I7), 3]];
 const NBK = '#111';
 const Header: React.FC = () => {
   const t = useT();
-  if (t > OUTRO_AT) return null;
+  if (t > OUTRO_AT - 0.45) return null;
   const lo = prog(t, 1.2, 1.4);
   const po = prog(t, 1.4, 1.9);
   let cur = 0, since = 0;
@@ -764,9 +799,7 @@ const Header: React.FC = () => {
   const [, lab, col] = AT_PDCA_L[cur];
   const ch = CHAP.reduce((a, c) => (t >= c[0] ? c : a), CHAP[0]);
   const to = prog(t, 1.9, 2.3);
-  const pr = cl((t - 1.9) / (OUTRO_AT - 1.9));
   return <AbsoluteFill style={{zIndex: 90, pointerEvents: 'none'}}>
-    {to > 0 && <div style={{position: 'absolute', left: 29, top: 29, width: 1022 * pr, height: 7, background: GR, opacity: to}} />}
     <div style={{position: 'absolute', left: '50%', top: 56, transform: 'translateX(-50%)', background: '#fff', borderRadius: 26, padding: '10px 28px', boxShadow: '0 8px 24px rgba(20,33,61,0.12)', opacity: lo}}><Img src={staticFile(LOGO)} style={{height: 76, display: 'block'}} /></div>
     <div style={{position: 'absolute', left: 0, right: 0, top: 182, display: 'flex', justifyContent: 'center', opacity: to}}>
       <div style={{fontWeight: 700, fontSize: 24, letterSpacing: 5, color: NV, background: '#fff', borderRadius: 14, padding: '6px 16px', boxShadow: '0 4px 14px rgba(20,33,61,0.08)'}}>{ch[1] && <span style={{color: GR, marginRight: 12}}>{ch[1]}</span>}{ch[2]}</div>
@@ -794,6 +827,7 @@ export const FonctionsQhseEpure: React.FC = () => (
   <AbsoluteFill className="cambria" style={{background: '#FFFFFF', fontFamily: SERIF}}>
     <style>{CAMBRIA_CSS}</style>
     <PartGlow />
+    <Cam scenes={SCENE_A.map(o)} impacts={IMPACT.map(o)} end={OUTRO_AT} base={0.9}>
     <SHook /><SBadges /><SCriteria /><SImportant /><SRoadmap />
     <SAsHero /><SAsMissions /><SAsTasks /><SAsAudit /><SAsTrace /><SAsTerrain /><SAsToAn />
     <SAnHero /><SAnBridge /><SAnTasks /><SAnNoGlasses /><SAnRemind /><SAnQuarter /><SAnLive /><SAnPart />
@@ -802,14 +836,23 @@ export const FonctionsQhseEpure: React.FC = () => (
     <SSumIntro /><SSummary />
     <SNotHier /><SFactors /><SWide /><SSmall /><STitleOnly /><SCriteres />
     <SBenefits /><SContribute /><SPoll /><SShare />
+    <STerrain /><SFiche /><SQuiz />
+    </Cam>
+    <Leak at={LEAK.map(o)} /><Neon at={NEON.map(([a, c]) => [o(a), c] as [number, string])} /><Shock at={IMPACT.map(o)} />
+    <Vignette danger={[[o(168.0), o(169.3)], [o(250.2), o(252.4)]]} /><Glitch at={[o(168.05), o(250.24)]} />
+    <Speed w={[[o(168.0), o(168.7), 540, 1080]]} /><Slam w={SLAM.map(([a, l, c]) => [o(a), l, c] as [number, string, string])} />
+    <Metro st={STATIONS} from={2.8} to={OUTRO_AT} />
+    <AbsoluteFill style={{zIndex: 99}}><Bands bands={BANDS} /></AbsoluteFill>
+    <CrtOff at={OUTRO_AT - 0.62} />
     <EndCard />
     <AbsoluteFill style={{zIndex: 35}}><EpCorners outroAt={OUTRO_AT} /></AbsoluteFill>
     <Header />
-    <AbsoluteFill style={{zIndex: 100}}><PillCaptions /></AbsoluteFill>
+    <AbsoluteFill style={{zIndex: 100}}><KeyCaptions caps={captions} from={1.15} to={OUTRO_AT} /></AbsoluteFill>
+    <Progress end={OUTRO_AT} />
     <AbsoluteFill style={{zIndex: 106}}><DemingTransition items={IRIS} /></AbsoluteFill>
     <Cover />
     <HazardFrame />
     <Sequence from={0} layout="none"><Audio src={staticFile('voix-fonctions-qhse-epure.m4a')} /></Sequence>
-    <SoundDesign cues={[...CUES.map((c) => ({...c, at: o(c.at), v: (c.v ?? 0.3) * SFX_GAIN})), {at: 0.55, s: 'soft-whoosh', v: 0.5 * SFX_GAIN, dur: 1.5}, {at: OUTRO_AT + 0.4, s: 'signature-marque', v: 0.6, dur: 3.2}]} />
+    <SoundDesign cues={[...CUES.map((c) => ({...c, at: o(c.at), v: (c.v ?? 0.3) * SFX_GAIN})), {at: 0.55, s: 'soft-whoosh', v: 0.5 * SFX_GAIN, dur: 1.5}, ...OLD_CUES.map((c) => ({...c, v: c.v * SFX_GAIN})), {at: OUTRO_AT + 0.4, s: 'signature-marque', v: 0.6, dur: 3.2}]} />
   </AbsoluteFill>
 );
