@@ -97,6 +97,7 @@ import {ToolboxDynamiqueMetro} from '../toolboxDynamiqueMetro/ToolboxDynamiqueMe
 import {NormesIsoEpure} from '../normesIsoEpure/NormesIsoEpure';
 import {GuideIsoEpure} from '../guideIsoEpure/GuideIsoEpure';
 import {SiglesQhseEpure} from '../siglesQhseEpure/SiglesQhseEpure';
+import {FonctionsQhseEpure} from '../fonctionsQhseEpure/FonctionsQhseEpure';
 import {NeufPictogrammesSghMetro} from '../neufPictogrammesSghMetro/NeufPictogrammesSghMetro';
 import {ManagerQhseRolesMetro} from '../managerQhseRolesMetro/ManagerQhseRolesMetro';
 import {PreventeurSanteSecuriteMetro} from '../preventeurSanteSecuriteMetro/PreventeurSanteSecuriteMetro';
@@ -475,6 +476,7 @@ const DEMOS: {id: string; C: React.FC; at: number; dur: number}[] = [
   {id: 'Demo-NormesIsoEpure', C: NormesIsoEpure, at: 17.0, dur: 24.0},
   {id: 'Demo-ModeleEpure', C: GuideIsoEpure, at: 47.5, dur: 10.0},
   {id: 'Demo-SiglesQhseEpure', C: SiglesQhseEpure, at: 148.0, dur: 14.0},
+  {id: 'Demo-FonctionsQhseEpure', C: FonctionsQhseEpure, at: 274.0, dur: 18.0},
 ];
 
 export const LibraryDemos: React.FC = () => (
