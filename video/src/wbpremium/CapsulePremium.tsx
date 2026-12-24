@@ -26,10 +26,12 @@ const vague = (x0: number, x1: number, y: number) =>
   'M' + Array.from({length: 41}, (_, i) => `${(x0 + ((x1 - x0) * i) / 40).toFixed(1)},${(y + Math.sin((i / 40) * 7.5) * 5 + (i / 40) * 6).toFixed(1)}`).join(' L');
 
 const TempsPremium: React.FC<{t: TempsCapsule; i: number; n: number; d: DonneesCapsule; o: OptionsPremium; dur: number; dernier: boolean}> = ({t, i, n, d, o, dur, dernier}) => {
+  const tNow = useT();
   const A = dur - 0.36;
   const debut = i === 0 ? Math.max(0.1, o.couv + 0.05 - t.at * o.r) : 0.1; // ne pas écrire sous la couverture
   const nn = t.image ?? String(i + 1).padStart(2, '0');
   const ch = d.chemins[nn];
+  const chemin = nn.includes('/') ? nn : `${d.dossier}/${nn}`; // image d'un autre dossier : « dossier/NN »
   // essai à vitesse normale pour connaître les durées de base
   const pT0 = planifier([t.titre], 80, 300, {cx: 540}, 16, 'marker');
   const tl = Math.min(54, 54);
@@ -40,8 +42,10 @@ const TempsPremium: React.FC<{t: TempsCapsule; i: number; n: number; d: DonneesC
   let avecImage = !!ch;
   const reste0 = A - fixe - texte0;
   if (avecImage && reste0 < 0.8 + COLOR) f = texte0 / Math.max(0.01, A - fixe - 0.8 - COLOR);
+  let fondu = false; // temps trop court pour tracer : l'illustration apparaît en fondu pendant l'écriture
   if (f > 2.6) {
     avecImage = false;
+    fondu = !!ch;
     f = Math.max(1, texte0 / Math.max(0.01, A - fixe));
   }
   const q = new FileMain(dur, `temps ${i + 1}`, 1);
@@ -68,6 +72,14 @@ const TempsPremium: React.FC<{t: TempsCapsule; i: number; n: number; d: DonneesC
     }
   }
   const dureeD = (geo as {duree?: number}).duree ?? 0;
+  let geoF: {x: number; y: number; w: number; h: number} | null = null;
+  if (fondu && ch) {
+    const maxH = 1700 - yImg;
+    const w = Math.min(820, (maxH * ch.w) / ch.h);
+    const h = (w * ch.h) / ch.w;
+    geoF = {x: 540 - w / 2, y: yImg + Math.max(0, (maxH - h) / 2) * 0.4, w, h};
+  }
+  const aF = li ? li.a : ti.a + 0.3;
   return (
     <AbsoluteFill>
       <Zoom duree={dur}>
@@ -78,7 +90,10 @@ const TempsPremium: React.FC<{t: TempsCapsule; i: number; n: number; d: DonneesC
         <Ecrit w={ti} c={C.navy} accent={C.orange} />
         <Trace d={so} at={aSo} duree={0.3} c={C.orange} ep={8} />
         {li && <Ecrit w={li} c={C.graphite} accent={C.orange} />}
-        {dess && ch && <Dessin id={`${d.dossier}-p${nn}`} trait={`${d.dossier}/${nn}-trait.png`} couleur={`${d.dossier}/${nn}-couleur.png`} chemin={ch} at={dess.a} duree={dureeD} couleurA={dess.couleurA} x={geo.x} y={geo.y} largeur={geo.w} sansMain />}
+        {dess && ch && <Dessin id={`${d.dossier}-p${i}`} trait={`${chemin}-trait.png`} couleur={`${chemin}-couleur.png`} chemin={ch} at={dess.a} duree={dureeD} couleurA={dess.couleurA} x={geo.x} y={geo.y} largeur={geo.w} sansMain />}
+        {geoF && (
+          <Img src={staticFile(`${chemin}-couleur.png`)} style={{position: 'absolute', left: geoF.x, top: geoF.y, width: geoF.w, height: geoF.h, opacity: interpolate(tNow, [aF, aF + 0.5], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}), transform: `scale(${interpolate(tNow, [aF, aF + 0.5], [0.94, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})})`}} />
+        )}
         <MainUnique q={q} />
       </Zoom>
       {!dernier && <Effaceur at={dur - 0.34} />}
