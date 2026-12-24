@@ -1,12 +1,12 @@
 # Assistant, animateur, chargé, responsable QHSE (modèle épuré) — textes de publication
 
-Fichier livré : `fonctions-qhse-epure-hd.mp4`, vertical HD, version unique. La vidéo est montée sur la voix fournie (9 min 01), sans musique.
+Fichier livré : `fonctions-qhse-epure-hd.mp4`, vertical HD, version unique (9 min 29). La vidéo est montée sur la voix fournie (9 min 01), sans musique. Après la voix viennent l'écart d'audit, la question de l'auditeur, la fiche réflexe et le mini-quiz.
 
 **Modèle appliqué**
 - fond blanc, police Cambria / Caladea, bordure barrière ;
 - logo et panneau PDCA, roues de Deming dans les coins ;
 - transitions « Iris de Deming » à chaque partie ;
-- sous-titres en pastille marine.
+- techniques des anciennes capsules (« méthodes risques épuré ») : ligne de métro, bandeaux de références ISO avec la preuve à garder, grands numéros de partie remplis d'une photo, titres surlignés, sous-titres à mot-clé, barre de progression, effets de caméra et de lumière.
 
 **Une couleur et un insigne par fonction**
 - assistant : bleu ciel (classeur) ;
@@ -34,7 +34,11 @@ Ce n'est pas une hiérarchie universelle : tout dépend de la taille de l'entrep
 - le périmètre d'intervention ;
 - le pouvoir de décision réellement accordé.
 
+Mini-quiz en fin de vidéo : qui fait vivre les exigences QHSE au quotidien, au plus près des travailleurs ? Répondez en commentaire.
+
 Et vous, quelle est votre fonction actuelle dans le domaine du QHSE ? Partagez votre expérience en commentaire !
+
+Références affichées à l'écran : ISO 45001:2018 (§ 4.1, 5.3, 6.2, 7.3, 7.4, 9.1, 9.2, 10.2) ; ISO 9001:2015 (§ 5.3, 7.2, 7.5).
 
 ## Chapitres
 0:00 Assistant, animateur, chargé, responsable QHSE : quelles différences ?
@@ -45,7 +49,8 @@ Et vous, quelle est votre fonction actuelle dans le domaine du QHSE ? Partagez v
 6:39 La différence fondamentale
 7:23 Une précision importante : les vrais critères
 8:13 Conclusion
-9:01 Formez vos équipes avec UNIVERSNORMES
+9:02 Sur le terrain, fiche réflexe et mini-quiz
+9:24 Formez vos équipes avec UNIVERSNORMES
 
 ## Mots-clés
 assistant QHSE, animateur QHSE, chargé QHSE, responsable QHSE, métiers QHSE, fonctions QHSE, carrière QHSE, management QHSE, HSE, prévention, causerie sécurité, quart d'heure sécurité, ISO 9001, ISO 14001, ISO 45001, système de management intégré, UNIVERSNORMES
