@@ -18,14 +18,19 @@ export type OptionsPremium = {
   r: number; // 1 / vitesse de la voix (ex. 1 / 0,88)
   couv: number; // durée de la couverture (s)
   couverture: {lignes: React.ReactNode; sous?: string};
+  /** schémas dessinés à la main (à la place d'une illustration) : temps.schema = clé */
+  schemas?: Record<string, Schema>;
 };
+/** Un schéma met ses tracés et textes dans la file de la main (temps disponible : budget, à partir de y) et renvoie son rendu. */
+export type Schema = (q: FileMain, y: number, budget: number) => React.ReactNode;
+export type TempsPremiumData = TempsCapsule & {schema?: string};
 
 const PAUSES = 0.3;
 const COLOR = 0.75;
 const vague = (x0: number, x1: number, y: number) =>
   'M' + Array.from({length: 41}, (_, i) => `${(x0 + ((x1 - x0) * i) / 40).toFixed(1)},${(y + Math.sin((i / 40) * 7.5) * 5 + (i / 40) * 6).toFixed(1)}`).join(' L');
 
-const TempsPremium: React.FC<{t: TempsCapsule; i: number; n: number; d: DonneesCapsule; o: OptionsPremium; dur: number; dernier: boolean}> = ({t, i, n, d, o, dur, dernier}) => {
+const TempsPremium: React.FC<{t: TempsPremiumData; i: number; n: number; d: DonneesCapsule; o: OptionsPremium; dur: number; dernier: boolean}> = ({t, i, n, d, o, dur, dernier}) => {
   const tNow = useT();
   const A = dur - 0.36;
   const debut = i === 0 ? Math.max(0.1, o.couv + 0.05 - t.at * o.r) : 0.1; // ne pas écrire sous la couverture
@@ -39,13 +44,14 @@ const TempsPremium: React.FC<{t: TempsCapsule; i: number; n: number; d: DonneesC
   const texte0 = pT0.duree + (pL0?.duree ?? 0);
   const fixe = debut + 0.3 + PAUSES;
   let f = 1;
-  let avecImage = !!ch;
+  const sch = t.schema ? o.schemas?.[t.schema] : undefined;
+  let avecImage = !!ch || !!sch;
   const reste0 = A - fixe - texte0;
   if (avecImage && reste0 < 0.8 + COLOR) f = texte0 / Math.max(0.01, A - fixe - 0.8 - COLOR);
   let fondu = false; // temps trop court pour tracer : l'illustration apparaît en fondu pendant l'écriture
   if (f > 2.6) {
     avecImage = false;
-    fondu = !!ch;
+    fondu = !!ch && !sch;
     f = Math.max(1, texte0 / Math.max(0.01, A - fixe));
   }
   const q = new FileMain(dur, `temps ${i + 1}`, 1);
@@ -60,7 +66,8 @@ const TempsPremium: React.FC<{t: TempsCapsule; i: number; n: number; d: DonneesC
   const yImg = yL + (li ? li.plan.nbLignes * li.plan.lh : 0) + 50;
   let dess: {a: number; couleurA: number} | null = null;
   let geo = {x: 0, y: 0, w: 0};
-  if (avecImage && ch) {
+  const rendSchema = sch ? sch(q, yImg, Math.max(0.3, A - (q.fin + 0.06))) : null;
+  if (avecImage && ch && !sch) {
     const maxH = 1700 - yImg;
     const w = Math.min(880, (maxH * ch.w) / ch.h);
     if (w > 300) {
@@ -91,6 +98,7 @@ const TempsPremium: React.FC<{t: TempsCapsule; i: number; n: number; d: DonneesC
         <Trace d={so} at={aSo} duree={0.3} c={C.orange} ep={8} />
         {li && <Ecrit w={li} c={C.graphite} accent={C.orange} />}
         {dess && ch && <Dessin id={`${d.dossier}-p${i}`} trait={`${chemin}-trait.png`} couleur={`${chemin}-couleur.png`} chemin={ch} at={dess.a} duree={dureeD} couleurA={dess.couleurA} x={geo.x} y={geo.y} largeur={geo.w} sansMain />}
+        {rendSchema}
         {geoF && (
           <Img src={staticFile(`${chemin}-couleur.png`)} style={{position: 'absolute', left: geoF.x, top: geoF.y, width: geoF.w, height: geoF.h, opacity: interpolate(tNow, [aF, aF + 0.5], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}), transform: `scale(${interpolate(tNow, [aF, aF + 0.5], [0.94, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})})`}} />
         )}
