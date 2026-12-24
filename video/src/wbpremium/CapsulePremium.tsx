@@ -32,7 +32,7 @@ const vague = (x0: number, x1: number, y: number) =>
 
 const TempsPremium: React.FC<{t: TempsPremiumData; i: number; n: number; d: DonneesCapsule; o: OptionsPremium; dur: number; dernier: boolean}> = ({t, i, n, d, o, dur, dernier}) => {
   const tNow = useT();
-  const A = dur - 0.36;
+  const A = dur - 0.8; // le texte et le dessin finissent ~0,45 s avant la gomme (lisibles un instant)
   const debut = i === 0 ? Math.max(0.1, o.couv + 0.05 - t.at * o.r) : 0.1; // ne pas écrire sous la couverture
   const nn = t.image ?? String(i + 1).padStart(2, '0');
   const ch = d.chemins[nn];
