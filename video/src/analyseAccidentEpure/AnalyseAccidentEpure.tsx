@@ -153,7 +153,7 @@ const SHook: React.FC = () => {
     <div style={{position: 'absolute', left: 40, right: 40, top: FLOOR, height: 70, borderRadius: 20, background: 'linear-gradient(#D9DEE6, #EEF1F5)', opacity: prog(ts, 0.2, 0.6)}} />
     <Puddle x={600} y={FLOOR + 22} rx={170} ts={ts} op={prog(ts, 0.3, 0.7)} />
     <Pop at={0.6} x={860} y={FLOOR - 190}><Obj n="fuite-huile" size={170} /></Pop>
-    <Walker x0={170} x1={520} y={FLOOR + 20} h={460} t0={0.4} slip={2.0} />
+    <Walker x0={170} x1={520} y={FLOOR + 20} h={460} t0={0.4} slip={2.0} flip />
     <Burst at={2.42} x={400} y={FLOOR - 10} />
     {ts >= 2.4 && <div style={{position: 'absolute', inset: 0, background: `radial-gradient(circle at 540px ${FLOOR}px, rgba(215,38,61,${0.18 * alarm}), rgba(215,38,61,0) 60%)`, pointerEvents: 'none'}} />}
     <Pop at={2.6} x={640} y={760}><div style={{background: RED, color: '#fff', fontWeight: 700, fontSize: 34, letterSpacing: 4, padding: '8px 22px', borderRadius: 14, boxShadow: `0 10px 26px ${RED}66`}}>ACCIDENT</div></Pop>
@@ -217,7 +217,7 @@ const INFOS: [string, string, number][] = [['Témoignages', 'bulle-commentaire',
 const SCollect: React.FC = () => <Sc a={39.3} b={I2 - 0.75}>
   <Stepper7 cur={2} at={39.4} />
   <StepTitle at={39.8} n={2} l="Recueillir les informations" />
-  <PhotoCard n="photo-enquete-accident" at={42.6} x={70} y={470} w={940} h={300} c={FC}><Tag at={42.9} c={FC}>L'ÉQUIPE D'INVESTIGATION</Tag></PhotoCard>
+  <PhotoCard n="photo-enquete-accident" at={42.6} x={70} y={470} w={940} h={300} c={FC} pos="50% 30%"><Tag at={42.9} c={FC}>L'ÉQUIPE D'INVESTIGATION</Tag></PhotoCard>
   {INFOS.map(([l, n, at], i) => <NodeC key={l} at={at} x={45 + i * 200} y={800} n={n} l={l} c={FC} />)}
   <Slide at={53.0} x={0} y={1020} center dx={0} dy={20}><div style={{fontWeight: 700, fontStyle: 'italic', fontSize: 30, color: NV}}>les faits doivent être recueillis…</div></Slide>
   <Row y={1074} gap={18}>
@@ -255,8 +255,8 @@ const SExample: React.FC = () => <Sc a={66.4} b={82.0}>
   <Ribbon at={66.6} y={262}>EXEMPLE</Ribbon>
   <PhotoCard n="photo-glissade-huile" at={67.6} x={70} y={380} w={940} h={460} c={RED}>
     <Tag at={67.9} c={RED}>ATELIER DE MAINTENANCE</Tag>
-    <Hotspot at={69.1} x={330} y={360} l="flaque d'huile" />
-    <Hotspot at={71.2} x={640} y={180} l="blessure au bras" side="left" />
+    <Hotspot at={69.1} x={153} y={410} l="flaque d'huile" />
+    <Hotspot at={71.2} x={394} y={281} l="blessure au bras" side="left" />
   </PhotoCard>
   <Slide at={72.5} x={0} y={866} center dx={0} dy={20}><div style={{fontWeight: 700, fontStyle: 'italic', fontSize: 30, color: NV}}>reconstituer les circonstances</div></Slide>
   {CIRC.map(([l, n, at], i) => <Chip key={l} at={at} x={i < 3 ? 60 + i * 330 : 225 + (i - 3) * 330} y={i < 3 ? 924 : 1046} n={n} l={l} c={GOLD} badge={QB} />)}
@@ -330,7 +330,7 @@ const SFactors: React.FC = () => <Sc a={122.0} b={I4 - 0.75}>
   <Stepper7 cur={5} at={122.1} />
   <SubHead at={122.3} l="Les facteurs pertinents" c={CC} />
   {([['Techniques', 'engrenages-imbriques', 124.0], ['Humains', 'ouvrier', 124.9], ['Organisationnels', 'organigramme', 125.4]] as [string, string, number][]).map(([l, n, at], i) => <Pop key={l} at={at} x={60 + i * 330} y={520}><Tile n={n} l={l} w={300} h={320} fs={32} c={CC} ok={at + 0.4} /></Pop>)}
-  <Pop at={123.0} x={540 - 70} y={900}><Obj n="loupe" size={140} float={3} /></Pop>
+  <PhotoCard n="photo-reunion-analyse" at={122.6} x={70} y={880} w={940} h={330} c={CC} pos="50% 35%"><Tag at={122.9} c={CC}>ANALYSE EN ÉQUIPE</Tag></PhotoCard>
 </Sc>;
 
 /* ═════════════ 04 — prévenir et suivre (étapes 6 et 7) ═════════════ */
@@ -353,7 +353,7 @@ const SHierarchy: React.FC = () => {
 const ACTIONS: [string, string, number][] = [['Réparer la fuite', 'cle', 138.0], ['Améliorer la rétention', 'bac-retention', 139.4], ["Réorganiser la zone", 'cones-balisage', 142.3], ['Contrôle périodique', 'calendrier', 144.5]];
 const SActions: React.FC = () => <Sc a={135.6} b={146.8}>
   <Title at={135.8} y={262} kicker="DANS NOTRE EXEMPLE" text="Des mesures à la source" hl={{source: GR}} fs={58} />
-  <PhotoCard n="photo-reparation-fuite" at={136.4} x={70} y={410} w={940} h={330} c={GR}><Tag at={136.7} c={GR}>ATELIER DE MAINTENANCE</Tag></PhotoCard>
+  <PhotoCard n="photo-reparation-fuite" at={136.4} x={70} y={410} w={940} h={330} c={GR} pos="50% 28%"><Tag at={136.7} c={GR}>ATELIER DE MAINTENANCE</Tag></PhotoCard>
   {ACTIONS.map(([l, n, at], i) => <Pop key={l} at={at} x={70 + (i % 2) * 485} y={780 + Math.floor(i / 2) * 170}><div style={{position: 'relative', width: 455, height: 150, borderRadius: 24, background: '#fff', boxShadow: SHADOW, borderLeft: `9px solid ${GR}`, display: 'flex', alignItems: 'center', gap: 12, padding: '0 16px', boxSizing: 'border-box'}}>
     <Obj n={n} size={104} /><div style={{flex: 1, fontWeight: 700, fontSize: 29, color: INK, lineHeight: 1.1}}>{l}</div>
     <div style={{position: 'relative', width: 56, height: 56, flexShrink: 0}}><Check at={at + 0.5} x={28} y={28} r={26} /></div>
@@ -436,8 +436,8 @@ const SCase1: React.FC = () => {
     <Ribbon at={I6 + 1.25} y={262} c={NV}>CAS PRATIQUE</Ribbon>
     <PhotoCard n="photo-sol-humide" at={201.8} x={70} y={380} w={940} h={440} c={RED}>
       <Tag at={202.1} c={RED}>SOL RÉGULIÈREMENT HUMIDE</Tag>
-      <Hotspot at={203.9} x={470} y={330} l="sol humide" side="left" />
-      {ts >= 210.9 && <Hotspot at={210.9} x={470} y={330} l="même endroit" c={GOLD} />}
+      <Hotspot at={203.9} x={579} y={288} l="sol humide" side="left" />
+      {ts >= 210.9 && <Hotspot at={210.9} x={579} y={288} l="même endroit" c={GOLD} />}
     </PhotoCard>
     <FlowCard at={202.2} x={50} n="panneau-sol-glissant" l="Une chute" c={RED} />
     <FlowCard at={206.6} x={400} n="megaphone" l="Sensibilisation du personnel" c={NV} />

@@ -32,6 +32,8 @@ export const SHORT: Record<Dm, string> = {f: 'Fait', c: 'Cause', q: 'Conséquenc
 export const DIR = 'analyse-accident-epure';
 /** Noms des images reçues et détourées (à compléter à chaque envoi). */
 export const HAVE = new Set<string>([
+  'operateur-marche', 'insigne-fait', 'insigne-cause', 'insigne-consequence', 'trousse-secours', 'appel-secours', 'cones-balisage', 'appareil-photo', 'panneau-sol-glissant', 'rapport-accident',
+  'photo-glissade-huile', 'photo-enquete-accident', 'photo-sol-humide', 'photo-reparation-fuite', 'photo-reunion-analyse',
 ]);
 /** personnages photographiés à mi-cuisse : fondu en bas, pas de disque au sol */
 export const HALF = new Set<string>(['assistant', 'responsable']);
@@ -57,15 +59,8 @@ const STOCK: Record<string, string> = {
   ...Object.fromEntries(['argent', 'balance', 'casque', 'clipboard', 'danger', 'diplome', 'engrenage', 'equipe', 'globe', 'graphique', 'medaille', 'pouce', 'trophee', 'usine', 'eclair'].map((n) => [n, G(n)])),
   ...Object.fromEntries(['bulle-commentaire', 'chaine-production', 'population', 'feuille', 'code-travail'].map((n) => [n, Q(n)])),
 };
-/** images provisoires en attendant les images demandées (voir `livraisons/analyse-accident-epure-prompts.md`) */
-const FB: Record<string, string> = {
-  'insigne-fait': F('yeux'), 'insigne-cause': F('arbre'), 'insigne-consequence': F('pansement'),
-  'operateur-marche': `${CJ}/personnages/operateur-maintenance.png`,
-  'trousse-secours': F('pansement'), 'appel-secours': F('telephone'), 'cones-balisage': `${FQ}/objets/cone.png`, 'appareil-photo': F('yeux'),
-  'panneau-sol-glissant': F('danger'), 'rapport-accident': `${AI}/objets/rapport-audit.png`,
-  'photo-glissade-huile': 'ident/glissade.jpg', 'photo-enquete-accident': `${AI}/photos/photo-inspection-terrain.jpg`, 'photo-sol-humide': 'epiepc/cone-panneau.jpg',
-  'photo-reparation-fuite': 'promo/hse-machine.jpg', 'photo-reunion-analyse': 'amelioration-gen/qrqc-reunion.jpg',
-};
+/** images provisoires : toutes les images demandées ont été reçues (voir `livraisons/analyse-accident-epure-prompts.md`) */
+const FB: Record<string, string> = {};
 /** Chemin de l'image et indique s'il s'agit d'une image réelle (sinon pictogramme Fluent). */
 export const src = (n: string): [string, boolean] => {
   if (HAVE.has(n)) {
