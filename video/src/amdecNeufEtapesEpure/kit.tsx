@@ -32,6 +32,8 @@ export const SHORT: Record<Dm, string> = {g: 'Gravité', o: 'Occurrence', d: 'D�
 export const DIR = 'amdec-neuf-etapes-epure';
 /** Noms des images reçues et détourées (à compléter à chaque envoi). */
 export const HAVE = new Set<string>([
+  'insigne-gravite', 'insigne-occurrence', 'insigne-detectabilite', 'pompe-industrielle', 'moteur-electrique', 'roulement', 'garniture-mecanique', 'tuyauterie-vanne',
+  'pistolet-graisse', 'capteur-vibration', 'manometre', 'tableau-amdec', 'photo-pompe-usine', 'photo-equipe-amdec', 'photo-maintenance-pompe', 'photo-fuite-garniture',
 ]);
 /** personnages photographiés à mi-cuisse : fondu en bas, pas de disque au sol */
 export const HALF = new Set<string>(['assistant', 'responsable']);
@@ -59,14 +61,8 @@ const STOCK: Record<string, string> = {
   ...Object.fromEntries(['argent', 'balance', 'casque', 'clipboard', 'danger', 'diplome', 'engrenage', 'equipe', 'globe', 'graphique', 'medaille', 'pouce', 'trophee', 'usine', 'eclair'].map((n) => [n, G(n)])),
   ...Object.fromEntries(['bulle-commentaire', 'chaine-production', 'population', 'feuille', 'code-travail'].map((n) => [n, Q(n)])),
 };
-/** images provisoires en attendant les images demandées (voir `livraisons/amdec-neuf-etapes-epure-prompts.md`) */
-const FB: Record<string, string> = {
-  'insigne-gravite': F('danger'), 'insigne-occurrence': F('sablier'), 'insigne-detectabilite': F('loupe2'),
-  'pompe-industrielle': `${CJ}/objets/machine-industrielle.png`, 'moteur-electrique': `${SM}/objets/moteur.png`, roulement: F('boulon'), 'garniture-mecanique': G('engrenage'),
-  'tuyauterie-vanne': F('poignee'), 'pistolet-graisse': F('goutte'), 'capteur-vibration': F('vibration'), manometre: F('chrono'), 'tableau-amdec': `${FQ}/objets/tableau-bord.png`,
-  'photo-pompe-usine': 'amdec-gen/pompe-maintenance.jpg', 'photo-equipe-amdec': 'analyse-accident-epure/photos/photo-reunion-analyse.jpg',
-  'photo-maintenance-pompe': 'amdec-gen/pompe-maintenance.jpg', 'photo-fuite-garniture': 'analyse-accident-epure/photos/photo-reparation-fuite.jpg',
-};
+/** images provisoires : toutes les images demandées ont été reçues (voir `livraisons/amdec-neuf-etapes-epure-prompts.md`) */
+const FB: Record<string, string> = {};
 /** Chemin de l'image et indique s'il s'agit d'une image réelle (sinon pictogramme Fluent). */
 export const src = (n: string): [string, boolean] => {
   if (HAVE.has(n)) {

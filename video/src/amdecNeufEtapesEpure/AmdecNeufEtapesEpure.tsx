@@ -142,7 +142,7 @@ const SHook: React.FC = () => {
       <rect x={40} y={PY - 18} width={1000} height={36} rx={18} fill="#C9D4E3" />
       {Array.from({length: 14}, (_, k) => { const ph = ((ts * 0.5 + k / 14) % 1); const x = 50 + ph * 980; const stop = fail > 0; return <circle key={k} cx={stop ? 50 + ((k / 14 + 0.5 * 5.8) % 1) * 980 : x} cy={PY} r={9} fill={stop ? '#9FB3CC' : '#3D8BD0'} opacity={stop ? 0.5 : 1} />; })}
     </svg>
-    <Pop at={0.4} x={540 - 270} y={PY - 520} from={0.8}><div style={{transform: `translate(${shake}px, ${Math.abs(shake) * 0.3}px) rotate(${shake * 0.15}deg)`}}><Obj n="pompe-industrielle" size={540} /></div></Pop>
+    <Pop at={0.4} x={540 - 370} y={PY - 690} from={0.8}><div style={{transform: `translate(${shake}px, ${Math.abs(shake) * 0.3}px) rotate(${shake * 0.15}deg)`}}><Obj n="pompe-industrielle" size={740} /></div></Pop>
     <Sparks at={5.9} x={560} y={PY - 330} r={110} until={7.4} />
     <Drips at={6.0} x={600} y={PY - 70} fall={60} />
     {ts >= 6.2 && <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, pointerEvents: 'none'}}><ellipse cx={600} cy={PY + 40} rx={40 + 120 * prog(ts, 6.2, 7.8)} ry={10 + 22 * prog(ts, 6.2, 7.8)} fill="#2A241E" opacity={0.75} /></svg>}
@@ -353,7 +353,7 @@ const SActions: React.FC = () => {
   return <Sc a={I4 + 1.15} b={143.3}>
     <Stepper9 cur={8} at={I4 + 1.25} />
     <StepTitle at={128.0} n={8} l="Définir les actions" />
-    <PhotoCard n="photo-maintenance-pompe" at={128.6} x={70} y={470} w={940} h={290} c={GR}><Tag at={128.9} c={GR}>MAINTENANCE DE LA POMPE</Tag></PhotoCard>
+    <PhotoCard n="photo-maintenance-pompe" at={128.6} x={70} y={470} w={940} h={290} c={GR} pos="50% 25%"><Tag at={128.9} c={GR}>MAINTENANCE DE LA POMPE</Tag></PhotoCard>
     {ACTIONS.map(([l, n, at], i) => <Pop key={l} at={at} x={70 + (i % 2) * 485} y={790 + Math.floor(i / 2) * 150}><div style={{position: 'relative', width: 455, height: 132, borderRadius: 24, background: '#fff', boxShadow: SHADOW, borderLeft: `9px solid ${GR}`, display: 'flex', alignItems: 'center', gap: 12, padding: '0 16px', boxSizing: 'border-box'}}>
       <Obj n={n} size={96} /><div style={{flex: 1, fontWeight: 700, fontSize: 28, color: INK, lineHeight: 1.1}}>{l}</div>
       <div style={{position: 'relative', width: 56, height: 56, flexShrink: 0}}><Check at={at + 0.5} x={28} y={28} r={26} /></div>
@@ -423,7 +423,7 @@ const SCase1: React.FC = () => <Sc a={I6 + 1.15} b={199.2}>
   <Ribbon at={I6 + 1.25} y={262} c={NV}>CAS PRATIQUE</Ribbon>
   <PhotoCard n="photo-fuite-garniture" at={188.0} x={70} y={380} w={940} h={440} c={RED}>
     <Tag at={188.3} c={RED}>FUITES RÉPÉTÉES</Tag>
-    <Hotspot at={190.3} x={470} y={230} l="garniture mécanique" side="right" />
+    <Hotspot at={190.3} x={418} y={239} l="garniture mécanique" side="right" />
   </PhotoCard>
   <Slide at={192.0} x={0} y={858} center dx={0} dy={20}><div style={{fontWeight: 700, fontStyle: 'italic', fontSize: 30, color: NV}}>l'AMDEC permet d'identifier</div></Slide>
   {([['Les effets possibles', 'dominos', 193.5, VIO], ['Les causes potentielles', 'loupe', 194.9, GOLD], ['Les mesures', 'bouclier', 196.1, GR]] as [string, string, number, string][]).map(([l, n, at, c], i) => <Chip key={l} at={at} x={50 + i * 335} y={920} n={n} l={l} c={c} w={315} h={120} fs={26} />)}
