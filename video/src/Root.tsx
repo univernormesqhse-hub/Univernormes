@@ -390,6 +390,7 @@ import {SiglesQhseEpure, SIGLES_QHSE_EPURE_FRAMES} from './siglesQhseEpure/Sigle
 import {FonctionsQhseEpure, FONCTIONS_QHSE_EPURE_FRAMES} from './fonctionsQhseEpure/FonctionsQhseEpure';
 import {Pareto8020Epure, PARETO_8020_EPURE_FRAMES} from './pareto8020Epure/Pareto8020Epure';
 import {SmiCompletEpure, SMI_COMPLET_EPURE_FRAMES} from './smiCompletEpure/SmiCompletEpure';
+import {AuditInspectionEnvEpure, AUDIT_INSPECTION_ENV_EPURE_FRAMES} from './auditInspectionEnvEpure/AuditInspectionEnvEpure';
 import {NeufPictogrammesSghMetro, NEUF_PICTOGRAMMES_SGH_METRO_FRAMES} from './neufPictogrammesSghMetro/NeufPictogrammesSghMetro';
 import {ManagerQhseRolesMetro, MANAGER_QHSE_ROLES_METRO_FRAMES} from './managerQhseRolesMetro/ManagerQhseRolesMetro';
 import {PreventeurSanteSecuriteMetro, PREVENTEUR_SANTE_SECURITE_METRO_FRAMES} from './preventeurSanteSecuriteMetro/PreventeurSanteSecuriteMetro';
@@ -817,6 +818,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="FonctionsQhseEpure" component={FonctionsQhseEpure} durationInFrames={FONCTIONS_QHSE_EPURE_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="Pareto8020Epure" component={Pareto8020Epure} durationInFrames={PARETO_8020_EPURE_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="SmiCompletEpure" component={SmiCompletEpure} durationInFrames={SMI_COMPLET_EPURE_FRAMES} fps={FPS} width={1080} height={1920} />
+    <Composition id="AuditInspectionEnvEpure" component={AuditInspectionEnvEpure} durationInFrames={AUDIT_INSPECTION_ENV_EPURE_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="NeufPictogrammesSghMetro" component={NeufPictogrammesSghMetro} durationInFrames={NEUF_PICTOGRAMMES_SGH_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="ManagerQhseRolesMetro" component={ManagerQhseRolesMetro} durationInFrames={MANAGER_QHSE_ROLES_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="PreventeurSanteSecuriteMetro" component={PreventeurSanteSecuriteMetro} durationInFrames={PREVENTEUR_SANTE_SECURITE_METRO_FRAMES} fps={FPS} width={1080} height={1920} />

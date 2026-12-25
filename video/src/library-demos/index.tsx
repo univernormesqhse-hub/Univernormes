@@ -100,6 +100,7 @@ import {SiglesQhseEpure} from '../siglesQhseEpure/SiglesQhseEpure';
 import {FonctionsQhseEpure} from '../fonctionsQhseEpure/FonctionsQhseEpure';
 import {Pareto8020Epure} from '../pareto8020Epure/Pareto8020Epure';
 import {SmiCompletEpure} from '../smiCompletEpure/SmiCompletEpure';
+import {AuditInspectionEnvEpure} from '../auditInspectionEnvEpure/AuditInspectionEnvEpure';
 import {NeufPictogrammesSghMetro} from '../neufPictogrammesSghMetro/NeufPictogrammesSghMetro';
 import {ManagerQhseRolesMetro} from '../managerQhseRolesMetro/ManagerQhseRolesMetro';
 import {PreventeurSanteSecuriteMetro} from '../preventeurSanteSecuriteMetro/PreventeurSanteSecuriteMetro';
@@ -481,6 +482,7 @@ const DEMOS: {id: string; C: React.FC; at: number; dur: number}[] = [
   {id: 'Demo-FonctionsQhseEpure', C: FonctionsQhseEpure, at: 274.0, dur: 18.0},
   {id: 'Demo-Pareto8020Epure', C: Pareto8020Epure, at: 39.0, dur: 14.0},
   {id: 'Demo-SmiCompletEpure', C: SmiCompletEpure, at: 390.0, dur: 16.0},
+  {id: 'Demo-AuditInspectionEnvEpure', C: AuditInspectionEnvEpure, at: 248.0, dur: 16.0},
 ];
 
 export const LibraryDemos: React.FC = () => (
