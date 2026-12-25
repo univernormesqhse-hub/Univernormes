@@ -104,6 +104,7 @@ import {AuditInspectionEnvEpure} from '../auditInspectionEnvEpure/AuditInspectio
 import {ConformiteJureFactoEpure} from '../conformiteJureFactoEpure/ConformiteJureFactoEpure';
 import {CoutNonQualiteEpure} from '../coutNonQualiteEpure/CoutNonQualiteEpure';
 import {AnalyseAccidentEpure} from '../analyseAccidentEpure/AnalyseAccidentEpure';
+import {AmdecNeufEtapesEpure} from '../amdecNeufEtapesEpure/AmdecNeufEtapesEpure';
 import {NeufPictogrammesSghMetro} from '../neufPictogrammesSghMetro/NeufPictogrammesSghMetro';
 import {ManagerQhseRolesMetro} from '../managerQhseRolesMetro/ManagerQhseRolesMetro';
 import {PreventeurSanteSecuriteMetro} from '../preventeurSanteSecuriteMetro/PreventeurSanteSecuriteMetro';
@@ -489,6 +490,7 @@ const DEMOS: {id: string; C: React.FC; at: number; dur: number}[] = [
   {id: 'Demo-ConformiteJureFactoEpure', C: ConformiteJureFactoEpure, at: 132.0, dur: 16.0},
   {id: 'Demo-CoutNonQualiteEpure', C: CoutNonQualiteEpure, at: 54.0, dur: 16.0},
   {id: 'Demo-AnalyseAccidentEpure', C: AnalyseAccidentEpure, at: 106.5, dur: 16.0},
+  {id: 'Demo-AmdecNeufEtapesEpure', C: AmdecNeufEtapesEpure, at: 48.0, dur: 16.0},
 ];
 
 export const LibraryDemos: React.FC = () => (

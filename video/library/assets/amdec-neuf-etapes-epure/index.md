@@ -1,0 +1,18 @@
+---
+name: Capsule longue « AMDEC en neuf étapes » dans le modèle épuré, en six séquences pédagogiques — pompe qui tombe en panne, sigle qui se déplie, clip vidéo fourni intégré (moteur éclaté), chaîne cause → mode → effets, jauges de criticité, grille des preuves d'audit
+section: assets
+slug: amdec-neuf-etapes-epure
+description: "Capsule de 4 min 08 montée sur une voix fournie (3 min 39), avec les techniques de « méthodes risques épuré » (copies adaptées de `analyseAccidentEpure/kit.tsx` et `old.tsx`) et la mise en scène pédagogique en six séquences (règle 7 de CLAUDE.md). Un critère = une couleur et un insigne (`DOM.g` gravité rouge, `DOM.o` occurrence orange, `DOM.d` détectabilité bleu). Briques : pompe en marche sur une conduite où le liquide circule en points, qui tombe en panne (secousse, `Sparks`, `Drips`, flaque qui s'étale, badge « PANNE »), sigle AMDEC en cinq lettres qui se colorent au rythme de la voix, `ClipCard` (clip vidéo fourni par l'utilisateur joué sans son dans une carte, `OffthreadVideo` dans une `Sequence`, recadré pour couper un filigrane, image de début et de fin autour), `Stepper9` (les 9 étapes en haut d'écran), tuiles de modes de défaillance animées (gouttes, aiguille de manomètre qui chute, halo de surchauffe, étincelles), flèches mode → effets, schéma à trois colonnes causes → mode → effets avec lignes convergentes, anneaux de maîtrise autour de la pompe, `Gauge` (jauge en demi-cercle sans chiffres), formule G × O × D = indice de priorité, carte « autres approches » avec grille colorée, tampon « le produit des notes n'est pas une mesure statistique », barre de suivi d'action, jauges avant / après, grille d'audit des huit preuves, cinq erreurs barrées, cartes « réactive → anticipation ». Éléments repris : métro 7 stations, bandeaux IEC 60812 / ISO 9001 / ISO 45001 + preuve à garder, sous-titres à mot-clé, barre de progression, caméra, fuites de lumière, néon, mots-chocs, vignette et glitch, sur le terrain, fiche réflexe « L'AMDEC en neuf étapes », mini-quiz, extinction cathodique. Images : 16 illustrations réelles demandées (`livraisons/amdec-neuf-etapes-epure-prompts.md`), repli automatique sur le stock (`HAVE`, `STOCK`, `FB`)."
+quand: Capsule sur l'AMDEC, la fiabilité, la maintenance, une analyse de risques par critères, une méthode en plusieurs étapes, ou dès qu'il faut intégrer un clip vidéo fourni par l'utilisateur dans une scène, une machine qui tombe en panne, une chaîne cause / mode / effet, des jauges sans chiffres ou une grille de preuves d'audit.
+component: src/amdecNeufEtapesEpure/AmdecNeufEtapesEpure.tsx
+demo: Demo-AmdecNeufEtapesEpure
+tags: [modèle épuré, AMDEC, FMEA, maintenance, fiabilité, criticité, IEC 60812, ISO 9001, pompe, clip vidéo intégré, audit, méthode en 9 étapes, six séquences pédagogiques, voix fournie]
+---
+
+## Utilisation
+Les scènes sont écrites en temps de la voix (`useS() = useT() - P`, P = 1,0 s après la couverture).
+Clip fourni : le copier sans son dans `public/<slug>/videos/` (`ffmpeg -an`), extraire une image de début et de fin, puis `<ClipCard x y w h />` avec `CLIP_AT` (temps de la voix) et `CLIP_DUR` ; la vidéo est agrandie de 8 % et calée en haut, ce qui coupe un filigrane placé en bas.
+`<Stepper9 cur={5} at={82.7} />` puis `<StepTitle at={83.1} n={5} l="…" />` : en-tête d'étape (libellés dans `STEP_L`).
+`<Gauge v={0.6} c={DOM.g.c} s={170} />` : jauge sans chiffres (0 → 1).
+Images fournies : les déposer dans `public/amdec-neuf-etapes-epure/{insignes,objets,photos}/` puis ajouter leur nom à `HAVE` (`kit.tsx`) et recaler les repères (`Hotspot`) sur les vraies photos.
+Bruitages : relancer le script de génération de `cues.ts` après avoir modifié des temps d'apparition.
