@@ -31,6 +31,7 @@ export const SHORT: Record<Dm, string> = {j: 'De jure', f: 'De facto', s: 'SST'}
 export const DIR = 'conformite-jure-facto-epure';
 /** Noms des images reçues et détourées (à compléter à chaque envoi). */
 export const HAVE = new Set<string>([
+  'operateur-maintenance', 'insigne-de-jure', 'insigne-de-facto', 'dossier-conforme', 'fiche-verification-epi', 'photo-maintenance-sans-consignation', 'armoire-electrique', 'sectionneur', 'cadenas-consignation', 'verificateur-absence-tension', 'machine-industrielle', 'photo-consignation', 'photo-nettoyage-agro', 'chariot-nettoyage', 'photo-btp-sans-harnais', 'photo-evacuation', 'issue-secours', 'alarme-incendie', 'photo-audit-terrain',
 ]);
 /** personnages photographiés à mi-cuisse : fondu en bas, pas de disque au sol */
 export const HALF = new Set<string>(['assistant', 'responsable']);

@@ -101,7 +101,7 @@ const CheckRow: React.FC<{at: number; y: number; n: string; l: string; c: string
   </div>
 </Slide>;
 /** repère qui pulse sur une photo (coordonnées dans la carte photo) + étiquette */
-const Hotspot: React.FC<{at: number; x: number; y: number; l: string; side?: 'left' | 'right'; c?: string}> = ({at, x, y, l, side = 'right', c = RED}) => {
+const Hotspot: React.FC<{at: number; x: number; y: number; l: string; side?: 'left' | 'right' | 'below'; c?: string}> = ({at, x, y, l, side = 'right', c = RED}) => {
   const ts = useS();
   if (ts < at) return null;
   const k = Math.min(1.06, sp(ts, at, 8, 14));
@@ -112,7 +112,7 @@ const Hotspot: React.FC<{at: number; x: number; y: number; l: string; side?: 'le
       <div style={{position: 'absolute', left: 44 - 44 * (1 + q), top: 44 - 44 * (1 + q), width: 88 * (1 + q), height: 88 * (1 + q), borderRadius: '50%', border: `4px solid ${c}`, opacity: 1 - q}} />
       <div style={{position: 'absolute', left: 34, top: 34, width: 20, height: 20, borderRadius: 10, background: c}} />
     </div>
-    <div style={{position: 'absolute', top: y - 26, ...(side === 'right' ? {left: x + 54} : {right: `calc(100% - ${x - 54}px)`}), opacity: cl(prog(ts, at + 0.15, at + 0.4)), background: c, color: '#fff', fontWeight: 700, fontSize: 26, padding: '6px 14px', borderRadius: 12, whiteSpace: 'nowrap', boxShadow: '0 6px 16px rgba(0,0,0,0.25)'}}>{l}</div>
+    <div style={{position: 'absolute', top: side === 'below' ? y + 52 : y - 26, ...(side === 'below' ? {left: x, transform: 'translateX(-50%)'} : side === 'right' ? {left: x + 54} : {right: `calc(100% - ${x - 54}px)`}), opacity: cl(prog(ts, at + 0.15, at + 0.4)), background: c, color: '#fff', fontWeight: 700, fontSize: 26, padding: '6px 14px', borderRadius: 12, whiteSpace: 'nowrap', boxShadow: '0 6px 16px rgba(0,0,0,0.25)'}}>{l}</div>
   </>;
 };
 /** gyrophare rouge qui balaie la photo (situation d'alarme) */
@@ -183,7 +183,7 @@ const SHook: React.FC = () => {
     <Pop at={5.8} x={560} y={470} from={0.7}><div style={{position: 'relative', width: 460, height: 640, borderRadius: 30, background: '#fff', boxShadow: SHADOW, borderTop: `10px solid ${FC}`, overflow: 'hidden'}}>
       <div style={{position: 'absolute', left: 0, right: 0, top: 22, textAlign: 'center', fontWeight: 700, fontSize: 34, color: DOM.f.d}}>Sur le terrain ?</div>
       <Img src={staticFile(src('photo-maintenance-sans-consignation')[0])} style={{position: 'absolute', left: 16, top: 84, width: 428, height: 400, objectFit: 'cover', borderRadius: 20, transform: `scale(${1 + 0.04 * Math.sin(ts * 2)})`}} />
-      <Hotspot at={6.6} x={230} y={300} l="danger" />
+      <Hotspot at={6.6} x={310} y={276} l="danger" side="left" />
       <div style={{position: 'absolute', left: 0, right: 0, top: 510, display: 'flex', justifyContent: 'center'}}><CheckPill l="énergie présente" bad fs={28} /></div>
     </div></Pop>
     <Sparks at={6.4} x={790} y={760} r={90} />
@@ -199,8 +199,8 @@ const SReality: React.FC = () => <Sc a={17.8} b={22.9}>
   <Title at={17.9} y={268} kicker="ET POURTANT" text="Sur le terrain…" hl={{terrain: FC}} fs={64} />
   <PhotoCard n="photo-maintenance-sans-consignation" at={18.0} x={70} y={410} w={940} h={600} c={RED}>
     <Tag at={18.3} c={RED}>PRATIQUES RÉELLES</Tag>
-    <Hotspot at={18.8} x={420} y={300} l="intervention sans consignation" />
-    <Hotspot at={19.8} x={760} y={430} l="machine sous énergie" side="left" />
+    <Hotspot at={18.8} x={602} y={287} l="intervention sans consignation" side="left" />
+    <Hotspot at={19.8} x={837} y={323} l="machine sous énergie" side="below" />
   </PhotoCard>
   <Sparks at={18.6} x={500} y={720} r={80} />
   <PillAt at={20.9} y={1060} bg={RED} fs={38}>des insuffisances importantes</PillAt>
@@ -316,8 +316,8 @@ const SLoto: React.FC = () => <Sc a={125.3} b={146.2}>
 const SProblem: React.FC = () => <Sc a={146.2} b={155.4}>
   <PhotoCard n="photo-maintenance-sans-consignation" at={146.4} x={70} y={290} w={940} h={540} c={RED}>
     <Tag at={146.6} c={RED}>LE VÉRITABLE PROBLÈME</Tag>
-    <Hotspot at={147.6} x={420} y={280} l="sans consignation" />
-    <Hotspot at={148.3} x={760} y={400} l="sans cadenas" side="left" />
+    <Hotspot at={147.6} x={602} y={257} l="sans consignation" side="left" />
+    <Hotspot at={148.3} x={873} y={293} l="sans cadenas" side="below" />
   </PhotoCard>
   <Slide at={148.7} x={70} y={880} dx={-100}><div style={{width: 455, height: 300, borderRadius: 28, background: '#fff', boxShadow: SHADOW, borderTop: `9px solid ${JC}`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 12, padding: 16, boxSizing: 'border-box'}}>
     <DmHead d="j" s={52} fs={30} l="Les documents" />
@@ -387,7 +387,7 @@ const SResults: React.FC = () => {
 type Planned = [string, string, number];
 type Real = [string, number][];
 /** reconstitution terrain : photo avec repères, puis « prévu » face à « réalité » */
-const Situation: React.FC<{a: number; b: number; num: number; title: string; photo: string; tag: string; spots: [number, number, number, string, ('left' | 'right')?][]; plan: Planned; real: Real; extra?: React.ReactNode; beacon?: [number, number, number]}> = ({a, b, num, title, photo, tag, spots, plan, real, extra, beacon}) => <Sc a={a} b={b}>
+const Situation: React.FC<{a: number; b: number; num: number; title: string; photo: string; tag: string; spots: [number, number, number, string, ('left' | 'right' | 'below')?][]; plan: Planned; real: Real; extra?: React.ReactNode; beacon?: [number, number, number]}> = ({a, b, num, title, photo, tag, spots, plan, real, extra, beacon}) => <Sc a={a} b={b}>
   <Title at={a + 0.2} y={262} kicker={`SITUATION ${num}`} kc={GOLD} text={title} hl={{[title.split(' ').pop() as string]: GOLD}} fs={54} />
   <PhotoCard n={photo} at={a + 1.0} x={70} y={400} w={940} h={480} c={FC}>
     <Tag at={a + 1.3} c={FC}>{tag}</Tag>
@@ -420,9 +420,9 @@ const ShortTimer: React.FC<{at: number; cut: number}> = ({at, cut}) => {
     {flash > 0 && <circle r={R + 6} fill="none" stroke={RED} strokeWidth={4} opacity={flash} />}
   </svg>;
 };
-const SAgro: React.FC = () => <Situation a={191.4} b={209.5} num={1} title="Une entreprise agroalimentaire" photo="photo-nettoyage-agro" tag="NETTOYAGE ET DÉSINFECTION" spots={[[202.3, 470, 240, 'opérations écourtées'], [204.1, 300, 380, 'efficacité non contrôlée']]} plan={['Nettoyage et désinfection réguliers', 'chariot-nettoyage', 194.8]} real={[['Opérations écourtées', 202.1], ["Contrôles d'efficacité non réalisés", 203.7]]} extra={<ShortTimer at={200.2} cut={202.9} />} />;
-const SBtp: React.FC = () => <Situation a={209.5} b={222.5} num={2} title="Une entreprise de BTP" photo="photo-btp-sans-harnais" tag="TRAVAIL EN HAUTEUR" spots={[[219.0, 470, 220, 'sans protection anti-chute']]} plan={['Protection contre les chutes de hauteur', 'harnais', 213.0]} real={[['Travail sans protection anti-chute adaptée', 219.3]]} extra={<div style={{position: 'relative', width: 150, height: 150}}><Obj n="harnais" size={150} gray={1} /><Cross at={220.2} x={110} y={40} r={34} /></div>} />;
-const SEvac: React.FC = () => <Situation a={222.5} b={237.3} num={3} title="Une entreprise industrielle" photo="photo-evacuation" tag="ALERTE ET ÉVACUATION" beacon={[230.0, 180, 110]} spots={[[232.7, 700, 200, 'issues de secours inconnues', 'left'], [235.2, 330, 330, "alerte mal déclenchée"]]} plan={["Exercices périodiques d'évacuation", 'calendrier', 226.2]} real={[['Issues de secours inconnues', 232.7], ["Déclenchement de l'alerte non maîtrisé", 235.2]]} extra={<div style={{display: 'flex', gap: 14}}><Obj n="issue-secours" size={110} /><Obj n="alarme-incendie" size={110} /></div>} />;
+const SAgro: React.FC = () => <Situation a={191.4} b={209.5} num={1} title="Une entreprise agroalimentaire" photo="photo-nettoyage-agro" tag="NETTOYAGE ET DÉSINFECTION" spots={[[202.3, 459, 219, 'opérations écourtées'], [204.1, 236, 267, 'efficacité non contrôlée', 'below']]} plan={['Nettoyage et désinfection réguliers', 'chariot-nettoyage', 194.8]} real={[['Opérations écourtées', 202.1], ["Contrôles d'efficacité non réalisés", 203.7]]} extra={<ShortTimer at={200.2} cut={202.9} />} />;
+const SBtp: React.FC = () => <Situation a={209.5} b={222.5} num={2} title="Une entreprise de BTP" photo="photo-btp-sans-harnais" tag="TRAVAIL EN HAUTEUR" spots={[[219.0, 443, 259, 'sans protection anti-chute']]} plan={['Protection contre les chutes de hauteur', 'harnais', 213.0]} real={[['Travail sans protection anti-chute adaptée', 219.3]]} extra={<div style={{position: 'relative', width: 150, height: 150}}><Obj n="harnais" size={150} gray={1} /><Cross at={220.2} x={110} y={40} r={34} /></div>} />;
+const SEvac: React.FC = () => <Situation a={222.5} b={237.3} num={3} title="Une entreprise industrielle" photo="photo-evacuation" tag="ALERTE ET ÉVACUATION" beacon={[230.0, 384, 40]} spots={[[232.7, 630, 119, 'issues de secours inconnues', 'left'], [235.2, 474, 300, "alerte mal déclenchée"]]} plan={["Exercices périodiques d'évacuation", 'calendrier', 226.2]} real={[['Issues de secours inconnues', 232.7], ["Déclenchement de l'alerte non maîtrisé", 235.2]]} extra={<div style={{display: 'flex', gap: 14}}><Obj n="issue-secours" size={110} /><Obj n="alarme-incendie" size={110} /></div>} />;
 const SThree: React.FC = () => <Sc a={237.3} b={I4 - 0.75}>
   <Title at={237.5} y={262} text="Dans les trois situations" hl={{trois: GOLD}} fs={58} />
   {([['photo-nettoyage-agro', 'Agroalimentaire'], ['photo-btp-sans-harnais', 'BTP'], ['photo-evacuation', 'Industrie']] as [string, string][]).map(([ph, l], i) => <Pop key={l} at={237.8 + i * 0.2} x={60 + i * 330} y={400}><div style={{width: 300, borderRadius: 26, background: '#fff', boxShadow: SHADOW, overflow: 'hidden', paddingBottom: 14}}>

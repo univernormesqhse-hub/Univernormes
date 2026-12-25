@@ -102,6 +102,7 @@ export const CUES: Sfx[] = [
   {at: 202.1, s: "sfx/pop", v: 0.28},
   {at: 213.0, s: "sfx/pop", v: 0.28},
   {at: 219.3, s: "sfx/pop", v: 0.28},
+  {at: 220.2, s: "tampon", v: 0.3},
   {at: 232.7, s: "sfx/pop", v: 0.28},
   {at: 237.3, s: "sfx/swish", v: 0.35},
   {at: 237.5, s: "sfx/click", v: 0.18},
