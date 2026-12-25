@@ -31,7 +31,9 @@ export const SHORT: Record<Dm, string> = {q: 'Qualité', s: 'Santé-sécurité',
 /* ═════════════ images : fournies (dossier de la capsule), en stock, ou provisoires ═════════════ */
 export const DIR = 'smi-complet-epure';
 /** Noms des images reçues et détourées (à compléter à chaque envoi). */
-export const HAVE = new Set<string>([]);
+export const HAVE = new Set<string>([
+  'directeur', 'insigne-qualite', 'insigne-sst', 'insigne-environnement', 'insigne-smi', 'maison-integree', 'pieces-separees', 'labyrinthe', 'documents-doublons', 'panneaux-contradictoires', 'engrenages-bloques', 'engrenages-imbriques', 'temple-trois-piliers', 'photo-panne-production', 'pieces-defectueuses', 'photo-travailleur-expose', 'dechets-industriels', 'dominos', 'photo-formation', 'classeur-fourre-tout', 'caisse-outils', 'photo-analyse-contexte', 'balance-risques-opportunites', 'calendrier', 'photo-planification', 'photo-revue-direction', 'normes-iso', 'photo-tableau-bord-voiture', 'moteur', 'frein-disque', 'batterie-voiture', 'ceinture-securite', 'photo-conducteur', 'photo-salle-pilotage', 'bouclier',
+]);
 /** personnages photographiés à mi-cuisse : fondu en bas, pas de disque au sol */
 export const HALF = new Set<string>(['assistant', 'responsable']);
 const FQ = 'fonctions-qhse-epure', G = (n: string) => `guide-iso-epure/objets/${n}.png`, Q = (n: string) => `sigles-qhse-epure/objets/${n}.png`, F = (n: string) => `fluent/${n}.png`;

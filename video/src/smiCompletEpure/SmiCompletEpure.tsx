@@ -164,7 +164,7 @@ const SHouse: React.FC = () => <Sc a={33.9} b={51.6}>
 </Sc>;
 const SSilos: React.FC = () => <Sc a={51.6} b={59.6}>
   <Title at={53.4} y={268} text="Des pièces indépendantes" hl={{indépendantes: RED}} fs={60} />
-  <Pop at={52.0} x={540 - 270} y={400} from={0.7}><Obj n="pieces-separees" size={540} /></Pop>
+  <Pop at={52.0} x={540 - 360} y={300} from={0.7}><Obj n="pieces-separees" size={720} /></Pop>
   {([['Ses propres méthodes', 'procedures', 56.1], ['Ses propres documents', 'classeurs', 57.0], ['Ses propres responsables', 'equipe3', 58.1]] as [string, string, number][]).map(([l, n, at], i) => <Pop key={l} at={at} x={60 + i * 330} y={980}><Tile n={n} l={l} w={300} h={300} fs={28} c={[QC, SC, EC][i]} /></Pop>)}
 </Sc>;
 const SCloison: React.FC = () => <Sc a={59.6} b={66.7}>
@@ -220,7 +220,7 @@ const SFailure: React.FC = () => <Sc a={125.4} b={137.0}>
   </React.Fragment>)}
 </Sc>;
 const SDomino: React.FC = () => <Sc a={137.0} b={149.4}>
-  <Pop at={137.4} x={540 - 220} y={280} from={0.7}><Obj n="dominos" size={440} /></Pop>
+  <Pop at={137.4} x={540 - 310} y={190} from={0.7}><Obj n="dominos" size={620} /></Pop>
   <PillAt at={137.7} y={760} bg={RED} fs={36}>un seul dysfonctionnement</PillAt>
   {DMS.map((d, i) => <Arrow key={d} at={140.0 + i * 0.1} x1={540} y1={840} x2={200 + i * 340} y2={930} c={DOM[d].c} w={6} />)}
   <Row y={940} gap={12}>{DMS.map((d, i) => <PopI key={d} at={140.3 + i * 0.25}><DmLabel d={d} short fs={26} s={46} /></PopI>)}</Row>
