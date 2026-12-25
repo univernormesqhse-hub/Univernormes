@@ -1,6 +1,6 @@
 {
  "generated": "build-library.mjs — ne pas éditer",
- "count": 257,
+ "count": 258,
  "items": [
   {
    "section": "templates",
@@ -5819,6 +5819,34 @@
    "hash": "4b396a264fb4",
    "path": "assets/six-etapes-progression/index.md",
    "preview": "assets/six-etapes-progression/preview.mp4"
+  },
+  {
+   "section": "assets",
+   "slug": "smi-complet-epure",
+   "name": "Capsule longue « système de management intégré » dans le modèle épuré — trois domaines colorés + SMI, maison aux trois pièces, cabanes cloisonnées, engrenages, temple à trois piliers, 5 étapes numérotées, roue PDCA, structure commune ISO, tableau de bord de voiture",
+   "description": "\"Capsule de 10 min 41 montée sur une voix fournie (10 min 13), avec les techniques de « méthodes risques épuré » et de « fonctions QHSE » (copies adaptées de `kit.tsx` et `old.tsx`). Un domaine = une couleur et un insigne (`DOM`, `Insigne`, `DmLabel` : qualité bleu, santé-sécurité orange, environnement vert, SMI bleu marine et or ; insigne dessiné en SVG tant que l'image manque). Briques de la capsule : `PartHero` (grand numéro rempli de photo + « PARTIE n » + titre + cartes clés), `StepHead` (numéro d'étape rempli de photo + « ÉTAPE n / 5 » + titre), `PopI` / `Row` (éléments qui poppent dans une rangée flex sans décaler la mise en page), `RevealLine`, `CheckPill`, `IsoCard` (tuile ISO 9001 / 14001 / 45001 avec insigne), convergence de trois insignes vers l'insigne SMI, liens tracés entre trois tuiles vers un nœud central, flèches d'une photo vers trois conséquences, roadmap de 5 pastilles, nœud « ACTION » à 4 rayons (responsabilités, ressources, délais, indicateurs), grille de 7 processus harmonisables cochés, roue PDCA dont chaque quart s'allume au mot prononcé, tableau de la structure commune (chapitres 4 à 10 cochés dans trois colonnes, lignes intégrables en or), exigences propres à chaque norme, sondage « Et vous ? » à deux choix. Éléments repris : métro 7 stations, bandeaux ISO + preuve à garder, sous-titres à mot-clé, barre de progression, caméra, fuites de lumière, néon, mots-chocs, sur le terrain, fiche réflexe « Mettre en place un SMI », mini-quiz, extinction cathodique. Images : 35 illustrations réelles fournies (`public/smi-complet-epure/`), repli automatique sur le stock (`HAVE`, `STOCK`, `FB`).\"",
+   "quand": "Capsule longue sur un système de management, une démarche en étapes, l'intégration QSE / QHSE, la comparaison de normes ISO ; dès qu'il faut une couleur et un insigne par domaine et des en-têtes de partie et d'étape numérotés.",
+   "component": "src/smiCompletEpure/SmiCompletEpure.tsx",
+   "demo": "Demo-SmiCompletEpure",
+   "audio": null,
+   "tags": [
+    "modèle épuré",
+    "SMI",
+    "système de management intégré",
+    "QSE",
+    "ISO 9001",
+    "ISO 14001",
+    "ISO 45001",
+    "structure commune",
+    "PDCA",
+    "étapes",
+    "insignes",
+    "iris de Deming",
+    "voix fournie"
+   ],
+   "hash": "9af85449ef5d",
+   "path": "assets/smi-complet-epure/index.md",
+   "preview": null
   },
   {
    "section": "assets",
