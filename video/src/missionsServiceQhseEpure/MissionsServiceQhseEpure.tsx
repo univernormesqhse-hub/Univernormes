@@ -376,7 +376,7 @@ const SBurden: React.FC = () => {
   const wob = Math.sin(ts * 3.2) * (2 + 4 * prog(ts, 140.0, 142.5));
   return <Sc a={I4 + 1.15} b={146.5}>
     <Title at={135.6} y={262} kicker="UNE QUESTION IMPORTANTE" text="Tout repose sur le responsable QHSE ?" hl={{responsable: GOLD}} fs={52} />
-    <Persona n="responsable-deborde" at={137.0} x={330} y={1370} h={800} c={GOLD} />
+    <Persona n="responsable-deborde" at={137.0} x={320} y={1380} h={930} c={GOLD} />
     <div style={{position: 'absolute', left: 620, top: 0, width: 360, height: 1920, transform: `rotate(${wob * (1 - sc)}deg)`, transformOrigin: '180px 1330px'}}>
       {LOAD.map((l, k) => { const at = 139.2 + k * 0.28; if (ts < at) return null; const f = prog(ts, at, at + 0.3, easeOut); const y = 1250 - k * 92; const dx = (k % 2 ? 1 : -1) * 500 * sc, dy = -300 * sc + k * 40 * sc; return <div key={l} style={{position: 'absolute', left: 20 + (k % 3) * 8 + dx, top: lerp(y - 500, y, f) + dy, width: 320, height: 80, borderRadius: 18, background: '#fff', boxShadow: SHADOW, borderLeft: `8px solid ${[NV, BL, GR, OR, VIO, GOLD][k]}`, display: 'flex', alignItems: 'center', padding: '0 18px', boxSizing: 'border-box', fontWeight: 700, fontSize: 32, color: INK, opacity: f * (1 - sc), transform: `rotate(${(k % 2 ? 1 : -1) * 2 + sc * 30 * (k % 2 ? 1 : -1)}deg)`}}>{l}</div>; })}
     </div>
@@ -489,9 +489,9 @@ const SFinal: React.FC = () => {
   const ts = useS();
   return <Sc a={262.1} b={END - 0.05}>
     <Title at={262.2} y={262} kicker="UN SYSTÈME QHSE PERFORMANT" text="L'affaire de chaque acteur" hl={{chaque: GR}} fs={54} />
-    <Col at={263.8} x={70} y={420} h={560} c={RED} n="responsable-deborde" k="CE N'EST PAS" l="Le responsable QHSE fait tout" s={300} dim={prog(ts, 269.9, 270.5)} />
+    <Col at={263.8} x={70} y={420} h={600} c={RED} n="responsable-deborde" k="CE N'EST PAS" l="Le responsable QHSE fait tout" s={370} dim={prog(ts, 269.9, 270.5)} />
     {ts >= 268.4 && <Cross at={268.4} x={455} y={470} r={36} />}
-    <Col at={269.9} x={580} y={420} h={560} c={GR} n="equipe" k="C'EST" l="Chaque acteur connaît ses responsabilités" s={280} glow />
+    <Col at={269.9} x={580} y={420} h={600} c={GR} n="equipe" k="C'EST" l="Chaque acteur connaît ses responsabilités" s={280} glow />
     {ts >= 272.1 && <Check at={272.1} x={975} y={470} r={36} />}
     {FINAL.map(([l, n, at], i) => <Chip key={l} at={at} x={50 + i * 335} y={1040} n={n} l={l} c={GR} w={315} h={160} fs={28} />)}
   </Sc>;

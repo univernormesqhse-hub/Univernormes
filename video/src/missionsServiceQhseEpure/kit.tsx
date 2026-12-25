@@ -32,7 +32,10 @@ export const SHORT: Record<Dm, string> = {q: 'Qualité', h: 'Hygiène', s: 'Sant
 /* ═════════════ images : fournies (dossier de la capsule), en stock, ou provisoires ═════════════ */
 export const DIR = 'missions-service-qhse-epure';
 /** Noms des images reçues et détourées (à compléter à chaque envoi). */
-export const HAVE = new Set<string>([]);
+export const HAVE = new Set<string>([
+  'insigne-hygiene', 'responsable-deborde', 'chef-equipe', 'travailleuse', 'carton-epi', 'veille-reglementaire', 'politique-qhse', 'instruction-travail', 'registre-incidents', 'fiche-fonction',
+  'photo-service-qhse', 'photo-causerie-qhse', 'photo-inspection-qhse', 'photo-produits-mal-stockes', 'photo-travailleur-sans-epi', 'photo-dechets-abandonnes', 'photo-stockage-corrige',
+]);
 /** personnages photographiés à mi-cuisse : fondu en bas, pas de disque au sol */
 export const HALF = new Set<string>(['assistant', 'responsable']);
 const FQ = 'fonctions-qhse-epure', SM = 'smi-complet-epure', AI = 'audit-inspection-env-epure', CJ = 'conformite-jure-facto-epure', AA = 'analyse-accident-epure', G = (n: string) => `guide-iso-epure/objets/${n}.png`, Q = (n: string) => `sigles-qhse-epure/objets/${n}.png`, F = (n: string) => `fluent/${n}.png`;
@@ -53,14 +56,8 @@ const STOCK: Record<string, string> = {
   ...Object.fromEntries(['argent', 'balance', 'casque', 'clipboard', 'danger', 'diplome', 'engrenage', 'equipe', 'globe', 'graphique', 'medaille', 'pouce', 'trophee', 'usine', 'eclair'].map((n) => [n, G(n)])),
   ...Object.fromEntries(['bulle-commentaire', 'chaine-production', 'population', 'feuille', 'code-travail', 'hygiene', 'agent-hse', 'produits-conso', 'sol', 'recyclage'].map((n) => [n, Q(n)])),
 };
-/** images provisoires (nom en stock) tant que l'image demandée n'est pas reçue (voir `livraisons/missions-service-qhse-epure-prompts.md`) */
-const FB: Record<string, string> = {
-  'responsable-deborde': 'responsable', 'chef-equipe': 'inspecteur', travailleuse: 'operateur-maintenance',
-  'carton-epi': 'casque-epi', 'veille-reglementaire': 'livre-reglementation', 'politique-qhse': 'certificat', 'instruction-travail': 'fiche-verification-epi',
-  'registre-incidents': 'rapport-accident', 'fiche-fonction': 'organigramme',
-  'photo-service-qhse': 'scene-services', 'photo-causerie-qhse': 'scene-causerie', 'photo-inspection-qhse': 'photo-inspection-terrain',
-  'photo-produits-mal-stockes': 'photo-bidon-abandonne', 'photo-travailleur-sans-epi': 'photo-travailleur-expose', 'photo-dechets-abandonnes': 'photo-melange-dechets', 'photo-stockage-corrige': 'photo-reparation-fuite',
-};
+/** images provisoires : toutes les images demandées ont été reçues (voir `livraisons/missions-service-qhse-epure-prompts.md`) */
+const FB: Record<string, string> = {};
 /** personnage à mi-cuisse, y compris l'image provisoire d'un personnage pas encore reçu */
 export const isHalf = (n: string) => HALF.has(n) || (!HAVE.has(n) && !!FB[n] && HALF.has(FB[n]));
 /** Chemin de l'image et indique s'il s'agit d'une image réelle (sinon pictogramme Fluent). */
