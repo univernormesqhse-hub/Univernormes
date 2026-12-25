@@ -31,6 +31,7 @@ export const SHORT: Record<Dm, string> = {i: 'Inspection', a: 'Audit', e: 'Envir
 export const DIR = 'audit-inspection-env-epure';
 /** Noms des images reçues et détourées (à compléter à chaque envoi). */
 export const HAVE = new Set<string>([
+  'inspecteur', 'auditrice', 'insigne-inspection', 'insigne-audit', 'terre-mains', 'photo-inspection-terrain', 'photo-pollution', 'photo-usine-agro', 'bacs-tri', 'armoire-produits-chimiques', 'bac-retention', 'caniveau-eaux-usees', 'fuite-huile', 'balai-industriel', 'photo-bidon-abandonne', 'kit-antipollution', 'norme-iso14001', 'livre-reglementation', 'camion-dechets', 'photo-visite-audit', 'photo-melange-dechets', 'photo-entretien-audit', 'fiche-inspection', 'rapport-audit',
 ]);
 /** personnages photographiés à mi-cuisse : fondu en bas, pas de disque au sol */
 export const HALF = new Set<string>(['assistant', 'responsable']);
