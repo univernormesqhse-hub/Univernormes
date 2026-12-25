@@ -1,6 +1,6 @@
 {
  "generated": "build-library.mjs — ne pas éditer",
- "count": 259,
+ "count": 260,
  "items": [
   {
    "section": "templates",
@@ -1292,6 +1292,34 @@
    ],
    "hash": "64a54e0874fe",
    "path": "assets/conformite-icpe/index.md",
+   "preview": null
+  },
+  {
+   "section": "assets",
+   "slug": "conformite-jure-facto-epure",
+   "name": "Capsule longue « conformité de jure / de facto » dans le modèle épuré, en six séquences pédagogiques — accroche en mouvement, schémas animés, exigences structurées, reconstitutions terrain à repères, grille de contrôle, méthode étape par étape",
+   "description": "\"Capsule de 6 min 54 montée sur une voix fournie (6 min 25), avec les techniques de « méthodes risques épuré » (copies adaptées de `auditInspectionEnvEpure/kit.tsx` et `old.tsx`) et la mise en scène pédagogique imposée : accroche (situation dangereuse en mouvement), explication (schéma technique animé), exigences (références structurées), terrain (reconstitution industrielle), audit (grille de contrôle et preuves), méthode (démonstration étape par étape). Une notion = une couleur et un insigne (`DOM.j` de jure bleu, `DOM.f` de facto orange). Briques : `LotoChain` (chaîne de consignation source → sectionneur → cadenas → VAT → machine, énergie qui circule en points lumineux, croix rouges sur les étapes sautées, engrenage qui tourne, étincelles ; mode `ok` où l'énergie s'arrête au sectionneur), `Hotspot` (repère qui pulse sur une photo + étiquette), `Beacon` (gyrophare qui balaie une photo), `Sparks`, `Gear`, `Situation` (photo à repères + cartes « PRÉVU · DE JURE » / « RÉALITÉ · DE FACTO »), `ShortTimer` (durée prévue en pointillés, durée réelle écourtée), barres « conformité formelle / réelle » avec accolade « ÉCART » (sans chiffres), balance documentation / résultats qui penche, diagramme de Venn « vérification croisée », `Stepper` (3 étapes en haut d'écran), loupe qui parcourt une grille de documents, cycle de 4 nœuds (NC → causes → actions → efficacité), grille d'audit « exigence / preuve documentaire / constat terrain / écart » avec vignettes et tampons, tampon « CONFORME » sur le plan documentaire, formule en deux bandes (écrit / fait). Éléments repris : `PartHero`, métro 6 stations, bandeaux ISO 45001 / ISO 22000 / NF C 18-510 + preuve à garder, sous-titres à mot-clé, barre de progression, caméra, fuites de lumière, néon, mots-chocs, vignette et glitch, sur le terrain, fiche réflexe « De jure ou de facto ? », mini-quiz, extinction cathodique. Images : 19 illustrations réelles demandées (`livraisons/conformite-jure-facto-epure-prompts.md`), repli automatique sur le stock (`HAVE`, `STOCK`, `FB`).\"",
+   "quand": "Capsule qui oppose l'écrit et la pratique (conformité documentaire / réelle, procédure / application), ou qui exige la mise en scène pédagogique en six séquences ; dès qu'il faut un schéma technique animé de consignation, des reconstitutions terrain à repères, une grille d'audit qui se remplit ou une méthode étape par étape.",
+   "component": "src/conformiteJureFactoEpure/ConformiteJureFactoEpure.tsx",
+   "demo": "Demo-ConformiteJureFactoEpure",
+   "audio": null,
+   "tags": [
+    "modèle épuré",
+    "conformité",
+    "de jure",
+    "de facto",
+    "consignation",
+    "LOTO",
+    "ISO 45001",
+    "audit terrain",
+    "grille de contrôle",
+    "reconstitution",
+    "méthode",
+    "six séquences pédagogiques",
+    "voix fournie"
+   ],
+   "hash": "8e2171048487",
+   "path": "assets/conformite-jure-facto-epure/index.md",
    "preview": null
   },
   {
