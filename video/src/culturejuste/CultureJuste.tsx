@@ -25,7 +25,7 @@ const Bloc: React.FC<{at: number; c: string; titre: string; txt?: string; icone:
     <Icone nom={icone} taille={84} />
     <div style={{flex: 1}}>
       <div style={{fontFamily: SERIF, fontWeight: 700, fontSize: 38, color: c, lineHeight: 1.1}}>{titre}</div>
-      {txt && <div style={{fontFamily: sansFont, fontWeight: 600, fontSize: 26, color: K.texte, marginTop: 6, lineHeight: 1.25}}>{txt}</div>}
+      {txt && <div style={{fontFamily: SERIF, fontWeight: 600, fontSize: 26, color: K.texte, marginTop: 6, lineHeight: 1.25}}>{txt}</div>}
     </div>
     {barre !== undefined && <div style={{position: 'absolute', left: 20, right: 20, top: '50%', height: 7, background: K.rouge, borderRadius: 4, transformOrigin: 'left', transform: `rotate(-3deg) scaleX(${app(t, barre, 0.35)})`}} />}
   </Pop>
@@ -262,7 +262,7 @@ const Sortie: React.FC = () => {
         <div style={{fontFamily: SERIF, fontWeight: 700, fontSize: 44, color: K.navy, marginTop: 30}}>
           Des normes aujourd’hui, <span style={{color: K.vert, fontStyle: 'italic'}}>un avenir durable demain</span>
         </div>
-        <div style={{fontFamily: sansFont, fontWeight: 800, fontSize: 22, letterSpacing: 4, color: K.gris, marginTop: 24}}>FORMATIONS · AUDITS · ACCOMPAGNEMENT · CONSEIL</div>
+        <div style={{fontFamily: SERIF, fontWeight: 800, fontSize: 22, letterSpacing: 4, color: K.gris, marginTop: 24}}>FORMATIONS · AUDITS · ACCOMPAGNEMENT · CONSEIL</div>
       </div>
     </AbsoluteFill>
   );

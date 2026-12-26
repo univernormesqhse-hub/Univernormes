@@ -105,7 +105,7 @@ export const Roue: React.FC<{r: number; rot: number; actif?: Pdca; anneau?: bool
                   <text y={r * 0.06} textAnchor="middle" fontFamily={SERIF} fontWeight={700} fontSize={r * 0.3} fill="#fff">
                     {k}
                   </text>
-                  <text y={r * 0.15} textAnchor="middle" fontFamily={sansFont} fontWeight={800} fontSize={r * 0.065} letterSpacing={2} fill="#ffffffcc">
+                  <text y={r * 0.15} textAnchor="middle" fontFamily={SERIF} fontWeight={800} fontSize={r * 0.065} letterSpacing={2} fill="#ffffffcc">
                     {NOMS_ROUE[k]}
                   </text>
                 </g>
@@ -145,7 +145,7 @@ const EnTete: React.FC<{s: Scene; t: number}> = ({s, t}) => {
     <>
       <div style={{position: 'absolute', left: 50, top: 46, height: 92, padding: '0 22px 0 12px', background: '#fff', borderRadius: 18, boxShadow: '0 6px 18px #0E2A5C1f', display: 'flex', alignItems: 'center', gap: 14, zIndex: 20}}>
         <Roue r={30} rot={0} />
-        <div style={{fontFamily: sansFont, lineHeight: 1.1}}>
+        <div style={{fontFamily: SERIF, lineHeight: 1.1}}>
           <div style={{fontSize: 15, fontWeight: 800, color: K.gris, letterSpacing: 3}}>PDCA · ÉTAPE</div>
           <div style={{fontSize: 27, fontWeight: 900, color: p.c === K.jaune ? '#D49A00' : p.c}}>{p.nom}</div>
           <div style={{fontSize: 13, fontWeight: 800, color: K.navy, letterSpacing: 1.5}}>ISO 45001</div>
@@ -154,7 +154,7 @@ const EnTete: React.FC<{s: Scene; t: number}> = ({s, t}) => {
       <div style={{position: 'absolute', left: 420, top: 40, width: 240, height: 104, background: '#fff', borderRadius: 18, boxShadow: '0 6px 18px #0E2A5C1f', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 20}}>
         <Img src={staticFile('promo/logo.png')} style={{width: 190}} />
       </div>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 182, textAlign: 'center', fontFamily: sansFont, fontWeight: 800, fontSize: 23, letterSpacing: 5, color: K.navy, opacity: app(t, s.at, 0.3), zIndex: 5}}>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 182, textAlign: 'center', fontFamily: SERIF, fontWeight: 800, fontSize: 23, letterSpacing: 5, color: K.navy, opacity: app(t, s.at, 0.3), zIndex: 5}}>
         {s.rubrique}
       </div>
     </>
@@ -173,10 +173,10 @@ const Etapes: React.FC<{n: number; t: number; at: number}> = ({n, t, at}) => {
         const pulse = cur ? 1 + 0.06 * Math.sin(t * 5) : 1;
         return (
           <div key={i} style={{position: 'absolute', left: 40 + i * 140 - 30, top: 0, width: 60, textAlign: 'center'}}>
-            <div style={{width: 56, height: 56, borderRadius: 28, margin: '0 auto', transform: `scale(${pulse})`, background: fait || cur ? K.vert : '#fff', border: `3px solid ${fait || cur ? K.vert : '#C7CED6'}`, color: fait || cur ? '#fff' : K.gris, fontFamily: sansFont, fontWeight: 800, fontSize: 24, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: cur ? `0 0 0 8px ${K.vert}2a` : 'none'}}>
+            <div style={{width: 56, height: 56, borderRadius: 28, margin: '0 auto', transform: `scale(${pulse})`, background: fait || cur ? K.vert : '#fff', border: `3px solid ${fait || cur ? K.vert : '#C7CED6'}`, color: fait || cur ? '#fff' : K.gris, fontFamily: SERIF, fontWeight: 800, fontSize: 24, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: cur ? `0 0 0 8px ${K.vert}2a` : 'none'}}>
               {fait ? '✓' : i + 1}
             </div>
-            <div style={{fontFamily: sansFont, fontSize: 15, fontWeight: 700, color: cur ? K.vert : K.gris, marginTop: 6, marginLeft: -30, width: 120}}>{l}</div>
+            <div style={{fontFamily: SERIF, fontSize: 15, fontWeight: 700, color: cur ? K.vert : K.gris, marginTop: 6, marginLeft: -30, width: 120}}>{l}</div>
           </div>
         );
       })}
@@ -188,10 +188,10 @@ const Titre: React.FC<{s: Scene; t: number}> = ({s, t}) => {
   const y = s.etape ? 352 : 250;
   return (
     <div style={{position: 'absolute', left: 60, right: 60, top: y, textAlign: 'center', zIndex: 5}}>
-      {s.sur && <div style={{fontFamily: sansFont, fontWeight: 800, fontSize: 22, letterSpacing: 5, color: K.vert, marginBottom: 14, opacity: app(t, s.at, 0.3)}}>{s.sur}</div>}
+      {s.sur && <div style={{fontFamily: SERIF, fontWeight: 800, fontSize: 22, letterSpacing: 5, color: K.vert, marginBottom: 14, opacity: app(t, s.at, 0.3)}}>{s.sur}</div>}
       <div style={{fontFamily: SERIF, fontWeight: 700, fontSize: s.etape ? 50 : 62, color: K.navy, lineHeight: 1.12, opacity: app(t, s.at + 0.05, 0.35), transform: `translateY(${(1 - app(t, s.at + 0.05, 0.35)) * 18}px)`}}>
         {s.tag && (
-          <span style={{fontFamily: sansFont, fontSize: 20, fontWeight: 800, letterSpacing: 2, color: '#fff', background: K.vert, borderRadius: 6, padding: '4px 10px', marginRight: 14, verticalAlign: 'middle'}}>{s.tag}</span>
+          <span style={{fontFamily: SERIF, fontSize: 20, fontWeight: 800, letterSpacing: 2, color: '#fff', background: K.vert, borderRadius: 6, padding: '4px 10px', marginRight: 14, verticalAlign: 'middle'}}>{s.tag}</span>
         )}
         <Riche txt={s.titre} t={t} at={s.at} />
       </div>
@@ -216,12 +216,12 @@ const Metro: React.FC<{s: Scene; t: number}> = ({s, t}) => {
         return (
           <React.Fragment key={i}>
             <div style={{position: 'absolute', left: xs[i] - (cur ? 22 : 12), top: cur ? 14 : 24, width: cur ? 44 : 24, height: cur ? 44 : 24, borderRadius: 30, background: cur ? K.navy : '#fff', border: `4px solid ${i <= s.station ? COUL[i] : '#C9CFD6'}`, boxShadow: cur ? `0 0 0 ${6 + 3 * Math.sin(t * 4)}px ${K.navy}22` : 'none'}} />
-            <div style={{position: 'absolute', left: xs[i] - 60, width: 120, top: 64, textAlign: 'center', fontFamily: sansFont, fontSize: 13, fontWeight: cur ? 800 : 600, color: cur ? K.navy : K.gris}}>{l}</div>
+            <div style={{position: 'absolute', left: xs[i] - 60, width: 120, top: 64, textAlign: 'center', fontFamily: SERIF, fontSize: 13, fontWeight: cur ? 800 : 600, color: cur ? K.navy : K.gris}}>{l}</div>
           </React.Fragment>
         );
       })}
       {s.preuve && (
-        <div style={{position: 'absolute', right: 14, top: -22, background: '#fff', border: `2px solid ${K.vert}`, borderRadius: 8, padding: '4px 12px', fontFamily: sansFont, fontSize: 14, fontWeight: 700, color: K.texte, opacity: app(t, s.at + 0.6, 0.4)}}>
+        <div style={{position: 'absolute', right: 14, top: -22, background: '#fff', border: `2px solid ${K.vert}`, borderRadius: 8, padding: '4px 12px', fontFamily: SERIF, fontSize: 14, fontWeight: 700, color: K.texte, opacity: app(t, s.at + 0.6, 0.4)}}>
           <span style={{color: K.vert, fontWeight: 900, letterSpacing: 1}}>PREUVE À GARDER</span> · {s.preuve}
         </div>
       )}
@@ -233,8 +233,8 @@ const Iso: React.FC<{s: Scene; t: number}> = ({s, t}) => (
   <div style={{position: 'absolute', left: 30, right: 30, top: 1490, zIndex: 10}}>
     {s.iso.map((txt, i) => (
       <div key={i} style={{height: 44, marginBottom: 8, background: K.navy, borderRadius: 6, display: 'flex', alignItems: 'center', gap: 14, paddingLeft: 10, overflow: 'hidden', transform: `translateX(${(1 - app(t, s.at + 0.1 + i * 0.12, 0.45)) * -1100}px)`}}>
-        <span style={{background: K.rouge, color: '#fff', fontFamily: sansFont, fontWeight: 900, fontSize: 16, padding: '4px 10px', borderRadius: 4, letterSpacing: 1}}>ISO 45001</span>
-        <span style={{color: '#fff', fontFamily: sansFont, fontWeight: 600, fontSize: 19, whiteSpace: 'nowrap'}}>{txt}</span>
+        <span style={{background: K.rouge, color: '#fff', fontFamily: SERIF, fontWeight: 900, fontSize: 16, padding: '4px 10px', borderRadius: 4, letterSpacing: 1}}>ISO 45001</span>
+        <span style={{color: '#fff', fontFamily: SERIF, fontWeight: 600, fontSize: 19, whiteSpace: 'nowrap'}}>{txt}</span>
       </div>
     ))}
   </div>
@@ -291,7 +291,7 @@ const Intercalaire: React.FC<{p: Partie; t: number}> = ({p, t}) => {
         <Roue r={330} rot={0} anneau />
       </div>
       <div style={{position: 'absolute', left: 540 - 268, top: 960 - 268, width: 536, height: 536, borderRadius: 268, background: '#fff', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', boxShadow: '0 20px 60px #0008'}}>
-        <div style={{fontFamily: sansFont, fontWeight: 800, letterSpacing: 8, fontSize: 24, color: K.gris}}>PARTIE</div>
+        <div style={{fontFamily: SERIF, fontWeight: 800, letterSpacing: 8, fontSize: 24, color: K.gris}}>PARTIE</div>
         <div style={{fontFamily: SERIF, fontWeight: 700, fontSize: 150, color: K.navy, lineHeight: 1}}>{String(p.n).padStart(2, '0')}</div>
         <div style={{fontFamily: SERIF, fontStyle: 'italic', fontWeight: 700, fontSize: 44, color: K.navy, textAlign: 'center', width: 420, lineHeight: 1.15, marginTop: 10}}>{p.titre}</div>
       </div>
@@ -358,7 +358,7 @@ export const Photo: React.FC<{src: string; at: number; tag?: string; tagAt?: num
     <Pop at={at} style={{position: 'relative', height: h, borderRadius: 22, overflow: 'hidden', boxShadow: ombre, border: '8px solid #fff', outline: `3px dashed ${couleur}`, outlineOffset: 4}}>
       <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${z})`}} />
       {tag && (
-        <div style={{position: 'absolute', left: 18, top: 18, background: couleur, color: '#fff', fontFamily: sansFont, fontWeight: 900, fontSize: 22, letterSpacing: 2, padding: '8px 16px', borderRadius: 6, opacity: app(t, tagAt ?? at + 0.4, 0.3), transform: `scale(${0.8 + 0.2 * app(t, tagAt ?? at + 0.4, 0.3)})`, transformOrigin: 'left center'}}>
+        <div style={{position: 'absolute', left: 18, top: 18, background: couleur, color: '#fff', fontFamily: SERIF, fontWeight: 900, fontSize: 22, letterSpacing: 2, padding: '8px 16px', borderRadius: 6, opacity: app(t, tagAt ?? at + 0.4, 0.3), transform: `scale(${0.8 + 0.2 * app(t, tagAt ?? at + 0.4, 0.3)})`, transformOrigin: 'left center'}}>
           {tag}
         </div>
       )}
@@ -370,30 +370,30 @@ export const Icone: React.FC<{nom: string; taille?: number}> = ({nom, taille = 9
 
 export const Carte: React.FC<{at: number; icone: string; label: string; n?: number; couleur?: string; t: number; coche?: number; croix?: boolean; w?: number}> = ({at, icone, label, n, couleur = K.rouge, t, coche, croix, w = 300}) => (
   <Pop at={at} style={{position: 'relative', width: w, background: '#fff', borderRadius: 20, boxShadow: ombre, borderBottom: `6px solid ${couleur}`, padding: '26px 14px 20px', textAlign: 'center'}}>
-    {n !== undefined && <div style={{position: 'absolute', left: -12, top: -12, width: 40, height: 40, borderRadius: 20, background: couleur, color: '#fff', fontFamily: sansFont, fontWeight: 900, fontSize: 20, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{n}</div>}
+    {n !== undefined && <div style={{position: 'absolute', left: -12, top: -12, width: 40, height: 40, borderRadius: 20, background: couleur, color: '#fff', fontFamily: SERIF, fontWeight: 900, fontSize: 20, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{n}</div>}
     {coche !== undefined && (
       <div style={{position: 'absolute', right: -12, top: -12, width: 44, height: 44, borderRadius: 22, background: croix ? K.rouge : K.vert, color: '#fff', fontSize: 26, fontWeight: 900, display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `scale(${app(t, coche, 0.25)})`}}>{croix ? '✕' : '✓'}</div>
     )}
     <Icone nom={icone} />
-    <div style={{fontFamily: sansFont, fontWeight: 700, fontSize: 26, color: K.texte, marginTop: 10, lineHeight: 1.2}}>{label}</div>
+    <div style={{fontFamily: SERIF, fontWeight: 700, fontSize: 26, color: K.texte, marginTop: 10, lineHeight: 1.2}}>{label}</div>
   </Pop>
 );
 
 export const Pilule: React.FC<{at: number; txt: string; couleur?: string; icone?: string; barre?: number; t: number; taille?: number}> = ({at, txt, couleur = K.rouge, icone, barre, t, taille = 30}) => (
   <Pop at={at} style={{display: 'inline-flex', alignItems: 'center', gap: 14, background: '#fff', border: `3px solid ${couleur}`, borderRadius: 50, padding: '12px 28px', boxShadow: ombre, position: 'relative'}}>
     {icone && <Icone nom={icone} taille={48} />}
-    <span style={{fontFamily: sansFont, fontWeight: 800, fontSize: taille, color: couleur}}>{txt}</span>
+    <span style={{fontFamily: SERIF, fontWeight: 800, fontSize: taille, color: couleur}}>{txt}</span>
     {barre !== undefined && <div style={{position: 'absolute', left: 16, top: '50%', height: 6, background: K.rouge, borderRadius: 3, width: `calc(${app(t, barre, 0.35) * 100}% - 32px)`, transform: 'rotate(-4deg)'}} />}
   </Pop>
 );
 
 export const Ligne: React.FC<{at: number; n: number; icone: string; txt: string; t: number; badge?: string; badgeAt?: number; couleur?: string}> = ({at, n, icone, txt, t, badge, badgeAt, couleur = K.vert}) => (
   <Pop at={at} dy={0} style={{display: 'flex', alignItems: 'center', gap: 20, background: '#fff', borderRadius: 16, boxShadow: '0 6px 16px #0E2A5C18', padding: '20px 22px', marginBottom: 22, transform: undefined}}>
-    <div style={{width: 42, height: 42, borderRadius: 21, background: couleur, color: '#fff', fontFamily: sansFont, fontWeight: 900, fontSize: 21, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0}}>{n}</div>
+    <div style={{width: 42, height: 42, borderRadius: 21, background: couleur, color: '#fff', fontFamily: SERIF, fontWeight: 900, fontSize: 21, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0}}>{n}</div>
     <Icone nom={icone} taille={62} />
-    <div style={{flex: 1, fontFamily: sansFont, fontWeight: 700, fontSize: 29, color: K.texte, lineHeight: 1.2}}>{txt}</div>
+    <div style={{flex: 1, fontFamily: SERIF, fontWeight: 700, fontSize: 29, color: K.texte, lineHeight: 1.2}}>{txt}</div>
     {badge && (
-      <div style={{border: `3px solid ${couleur}`, color: couleur, fontFamily: sansFont, fontWeight: 900, fontSize: 22, borderRadius: 8, padding: '4px 10px', transform: `rotate(-6deg) scale(${app(t, badgeAt ?? at + 0.5, 0.2)})`}}>{badge}</div>
+      <div style={{border: `3px solid ${couleur}`, color: couleur, fontFamily: SERIF, fontWeight: 900, fontSize: 22, borderRadius: 8, padding: '4px 10px', transform: `rotate(-6deg) scale(${app(t, badgeAt ?? at + 0.5, 0.2)})`}}>{badge}</div>
     )}
   </Pop>
 );
