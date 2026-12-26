@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Img, random, Sequence, staticFile} from 'remotion';
+import {AbsoluteFill, Audio, Img, OffthreadVideo, random, Sequence, staticFile} from 'remotion';
 import {easeIn, easeInOut, easeOut, prog, useT} from '../anim';
 import {SoundDesign} from '../prevention2/Cine';
 import {AT_PDCA_L, CAMBRIA_CSS, CoverWipe, DemingTransition, EpCorners, HazardFrame, LOGO, SERIF} from '../epModel/EpModel';
@@ -219,14 +219,34 @@ const SIncEx: React.FC = () => <Sc a={72.9} b={I3 - 0.75}>
 </Sc>;
 
 /* ═════════════ 03 — le presque accident, en 3D (hors du cadre caméra pour remplir l'écran) ═════════════ */
+/** le clip fourni (la charge tombe à côté de l'opérateur), sans son, sur toute la largeur et remonté
+ *  au-dessus des bandeaux : le bas du clip (filigrane) est coupé, l'écran reste blanc dessous ;
+ *  image de début et de fin pour les fondus */
+const CLIP_AT = 87.45, CLIP_DUR = 5.04, CLIP_H = 1560, CLIP_TOP = -240;
+const clipK = (ts: number) => prog(ts, CLIP_AT - 0.3, CLIP_AT, easeOut) * (1 - prog(ts, CLIP_AT + CLIP_DUR, CLIP_AT + CLIP_DUR + 0.36, easeIn));
+const ClipFull: React.FC = () => {
+  const ts = useS();
+  const k = clipK(ts);
+  if (k <= 0) return null;
+  const vs: React.CSSProperties = {position: 'absolute', left: 0, top: CLIP_TOP, width: 1080, height: 1920};
+  const img = ts < CLIP_AT ? 'debut' : ts >= CLIP_AT + CLIP_DUR - 0.04 ? 'fin' : '';
+  return <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, background: '#FFFFFF', opacity: k}}>
+    <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: CLIP_H, overflow: 'hidden', background: '#1B2230'}}>
+      {img && <Img src={staticFile(`accident-incident-presque-epure/videos/charge-chute-${img}.jpg`)} style={vs} />}
+      <Sequence from={Math.round(o(CLIP_AT) * 30)} durationInFrames={Math.round(CLIP_DUR * 30)} layout="none"><OffthreadVideo src={staticFile('accident-incident-presque-epure/videos/charge-chute.mp4')} muted style={vs} /></Sequence>
+      <div style={{position: 'absolute', left: 0, top: CLIP_H - 70, width: 1080, height: 70, background: 'linear-gradient(180deg, rgba(255,255,255,0) 0%, #FFFFFF 100%)'}} />
+    </div>
+  </div>;
+};
 const SPresque3D: React.FC = () => {
   const ts = useS();
   const g = prog(ts, 97.84, 99.3, easeInOut);
   return <Sc a={I3 + 1.15} b={I4 - 0.75}>
     <Chariot3D ts={ts} />
-    {ts < 101.4 && <div style={{opacity: 1 - prog(ts, 101.0, 101.4)}}><NotionBanner at={I3 + 1.25} d="p" n={3} /></div>}
-    {ts < 87.6 && <div style={{opacity: 1 - prog(ts, 87.2, 87.6)}}><DefCard at={81.66} y={440} c={PC} k="LE PRESQUE ACCIDENT, C'EST">un événement qui <Hl at={83.6} c={PC}>aurait pu provoquer un dommage</Hl>, mais qui n'en a finalement <Hl at={86.31} c={PC}>pas entraîné</Hl></DefCard></div>}
-    {ts >= 87.4 && ts < 92.9 && <div style={{opacity: 1 - prog(ts, 92.5, 92.9)}}><Italic at={87.58} y={440} fs={34}>imaginons : une charge tombe d'un chariot élévateur</Italic></div>}
+    <ClipFull />
+    {ts < 101.4 && <div style={{opacity: (1 - prog(ts, 101.0, 101.4)) * (1 - clipK(ts))}}><NotionBanner at={I3 + 1.25} d="p" n={3} /></div>}
+    {ts < 87.3 && <div style={{opacity: 1 - prog(ts, 86.95, 87.25)}}><DefCard at={81.66} y={440} c={PC} k="LE PRESQUE ACCIDENT, C'EST">un événement qui <Hl at={83.6} c={PC}>aurait pu provoquer un dommage</Hl>, mais qui n'en a finalement <Hl at={86.31} c={PC}>pas entraîné</Hl></DefCard></div>}
+    {ts >= 87.4 && ts < 92.9 && <div style={{opacity: 1 - prog(ts, 92.5, 92.9)}}><Italic at={87.58} y={262} fs={34}>imaginons : une charge tombe d'un chariot élévateur</Italic></div>}
     {ts >= 92.8 && ts < 101.3 && <div style={{opacity: 1 - prog(ts, 100.9, 101.3)}}>
       <CheckRow at={93.14} y={430} n="operateur-marche" l="Aucun travailleur blessé" c={GR} h={120} fs={34} />
       <CheckRow at={95.01} y={570} n="chariot-elevateur" l="Aucun dommage matériel" c={GR} h={120} fs={34} />

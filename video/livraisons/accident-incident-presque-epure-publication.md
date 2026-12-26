@@ -1,6 +1,6 @@
 # Accident du travail, incident et presque accident — modèle épuré — textes de publication
 
-Fichier livré : `accident-incident-presque-epure-hd.mp4`, vertical HD, version unique (3 min 12). La vidéo est montée sur la voix fournie (2 min 43), sans musique, avec une séquence 3D de 31 secondes (le chariot élévateur du presque accident). Après la voix viennent l'écart d'audit, la question de l'auditeur, la fiche réflexe et le mini-quiz. Aucune image n'a été générée : toutes les illustrations viennent d'images déjà envoyées.
+Fichier livré : `accident-incident-presque-epure-hd.mp4`, vertical HD, version unique (3 min 12). La vidéo est montée sur la voix fournie (2 min 43), sans musique, avec une séquence 3D de 31 secondes (le chariot élévateur du presque accident) au milieu de laquelle passe le clip réel fourni (5 secondes, sans son) : la charge qui tombe du chariot à côté de l'ouvrier. Après la voix viennent l'écart d'audit, la question de l'auditeur, la fiche réflexe et le mini-quiz. Aucune image n'a été générée : toutes les illustrations viennent d'images déjà envoyées.
 
 **Modèle appliqué**
 - fond blanc, police Cambria / Caladea, bordure barrière ;
@@ -16,7 +16,7 @@ Fichier livré : `accident-incident-presque-epure-hd.mp4`, vertical HD, version 
 | Explication | l'accident du travail, l'incident et le presque accident définis un par un, mots-clés surlignés au moment où la voix les dit |
 | Schéma | les conséquences de l'incident, l'iceberg des événements, et en 3D le chariot élévateur monté pièce par pièce puis éclaté à la verticale |
 | Exigences | la définition réglementaire de l'accident du travail, le rôle du service QHSE |
-| Terrain | la glissade sur sol mouillé (reconstitution animée), la fuite d'huile, la charge qui tombe d'un chariot élévateur à côté d'un opérateur (en 3D) |
+| Terrain | la glissade sur sol mouillé (reconstitution animée), la fuite d'huile, la charge qui tombe d'un chariot élévateur à côté d'un ouvrier (clip réel) |
 | Audit | le constat du presque accident : aucun blessé, aucun dommage, mais un potentiel de gravité important |
 | Méthode | signaler, enregistrer, analyser, identifier les causes, définir des mesures adaptées |
 
@@ -33,7 +33,7 @@ Dans une entreprise, trois événements peuvent se produire au cours des activit
 
 - L'accident du travail est un événement survenu dans le cadre du travail et ayant entraîné une atteinte à la santé d'un travailleur, selon les critères définis par la réglementation applicable : blessure, fracture, brûlure ou toute autre lésion. Exemple : un opérateur glisse sur un sol mouillé et se fracture le bras.
 - L'incident est un événement lié au travail qui a provoqué ou aurait pu provoquer des conséquences indésirables : dommages matériels, perturbations de production, atteintes à l'environnement, sans nécessairement causer de blessures. Exemple : une fuite d'huile sur une machine entraîne l'arrêt de la production et une intervention de maintenance.
-- Le presque accident est un événement qui aurait pu provoquer un dommage, mais qui n'en a finalement pas entraîné. Exemple, en 3D : une charge tombe d'un chariot élévateur à proximité d'un opérateur sans le toucher. Aucun blessé, aucun dommage, mais le potentiel de gravité était important.
+- Le presque accident est un événement qui aurait pu provoquer un dommage, mais qui n'en a finalement pas entraîné. Exemple, en vidéo puis en 3D : une charge tombe d'un chariot élévateur à proximité d'un opérateur sans le toucher. Aucun blessé, aucun dommage, mais le potentiel de gravité était important.
 
 Une entreprise qui analyse uniquement les accidents ayant provoqué des blessures passe à côté de nombreuses occasions d'améliorer sa prévention. Tout événement significatif doit donc être signalé, enregistré et analysé, afin d'identifier ses causes et de définir des mesures adaptées. Le service QHSE y contribue par la sensibilisation du personnel, le suivi des déclarations et l'analyse des événements.
 

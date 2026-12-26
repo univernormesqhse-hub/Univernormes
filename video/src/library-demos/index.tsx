@@ -109,6 +109,7 @@ import {MissionsServiceQhseEpure} from '../missionsServiceQhseEpure/MissionsServ
 import {DangerRisqueDommageEpure} from '../dangerRisqueDommageEpure/DangerRisqueDommageEpure';
 import {TestPompe3D} from '../testPompe3D/TestPompe3D';
 import {AccidentIncidentPresqueEpure} from '../accidentIncidentPresqueEpure/AccidentIncidentPresqueEpure';
+import {IdentifierDangersEpure} from '../identifierDangersEpure/IdentifierDangersEpure';
 import {NeufPictogrammesSghMetro} from '../neufPictogrammesSghMetro/NeufPictogrammesSghMetro';
 import {ManagerQhseRolesMetro} from '../managerQhseRolesMetro/ManagerQhseRolesMetro';
 import {PreventeurSanteSecuriteMetro} from '../preventeurSanteSecuriteMetro/PreventeurSanteSecuriteMetro';
@@ -499,6 +500,7 @@ const DEMOS: {id: string; C: React.FC; at: number; dur: number}[] = [
   {id: 'Demo-DangerRisqueDommageEpure', C: DangerRisqueDommageEpure, at: 94.5, dur: 16.0},
   {id: 'Demo-TestPompe3D', C: TestPompe3D, at: 0, dur: 15.0},
   {id: 'Demo-AccidentIncidentPresqueEpure', C: AccidentIncidentPresqueEpure, at: 86.5, dur: 16.0},
+  {id: 'Demo-IdentifierDangersEpure', C: IdentifierDangersEpure, at: 54.5, dur: 24.0},
 ];
 
 export const LibraryDemos: React.FC = () => (

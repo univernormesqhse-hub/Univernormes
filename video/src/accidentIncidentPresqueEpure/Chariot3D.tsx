@@ -10,7 +10,6 @@ import {useThree} from '@react-three/fiber';
 import {ThreeCanvas} from '@remotion/three';
 import * as THREE from 'three';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
-import {Figure} from '../dangerRecordMetro/DangerGL';
 
 type V3 = [number, number, number];
 const cl = (v: number) => Math.min(1, Math.max(0, v));
@@ -174,19 +173,7 @@ const Dust: React.FC<{t: number; m: Mats}> = ({t, m}) => {
 /** opérateur (casque blanc, gilet orange) qui arrive par l'allée piétonne puis recule d'un pas */
 const OP_A: V3 = [2.8, 0, -3.4], OP_B: V3 = [0.95, 0, -2.65];
 const opPos = (t: number): V3 => { const k = pg(t, C3.walk0, C3.walk1); const st = eo(pg(t, C3.fall1, C3.fall1 + 0.4)) * 0.25; return [lp(OP_A[0], OP_B[0], k) - st * 0.2, 0, lp(OP_A[2], OP_B[2], k) - st]; };
-const Operator: React.FC<{t: number; m: Mats}> = ({t, m}) => {
-  const g = gone(t);
-  if (t < C3.walk0 - 0.2 || g <= 0) return null;
-  const p = opPos(t);
-  const walking = t < C3.walk1 ? (t - C3.walk0) * 1.6 : 0;
-  const yaw = lp(-1.16, -0.26, eio(pg(t, C3.walk1 - 0.2, C3.walk1 + 0.5)));
-  const lean = 0.12 * eo(pg(t, C3.fall1, C3.fall1 + 0.3)) * (1 - pg(t, C3.fall1 + 1.2, C3.fall1 + 2));
-  return <group scale={g} position={[p[0] * (1 - g), 0, p[2] * (1 - g)]}>
-    <Figure pos={p} rot={[-lean, yaw, 0]} walk={walking} u={t} c="#FF7A1A" s={1.05} />
-    <group position={p} rotation={[-lean, yaw, 0]} scale={1.05}><mesh position={[0, 1.45, 0]} material={m.white} castShadow><sphereGeometry args={[0.19, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} /></mesh></group>
-  </group>;
-};
-/** cercles au sol : zone de chute (rouge) et opérateur indemne (vert) */
+/** cercles au sol : zone de chute (rouge) et position de l'opérateur (vert) ; l'opérateur lui-même est montré par le clip vidéo */
 const Rings: React.FC<{t: number; m: Mats}> = ({t, m}) => {
   const k = eo(pg(t, 91.5, 92.0)) * (1 - pg(t, C3.up0, C3.up0 + 0.4));
   if (k <= 0) return null;
@@ -256,7 +243,7 @@ const Lights: React.FC = () => {
 
 const Scene: React.FC<{t: number}> = ({t}) => {
   const m = useMats();
-  return <><Setup /><CameraRig t={t} /><Lights /><Decor m={m} /><Forklift t={t} m={m} /><Falling t={t} m={m} /><Dust t={t} m={m} /><Operator t={t} m={m} /><Rings t={t} m={m} /></>;
+  return <><Setup /><CameraRig t={t} /><Lights /><Decor m={m} /><Forklift t={t} m={m} /><Falling t={t} m={m} /><Dust t={t} m={m} /><Rings t={t} m={m} /></>;
 };
 
 /* ═════════════ étiquettes 2D reliées aux pièces ═════════════ */
@@ -292,7 +279,7 @@ export const Chariot3D: React.FC<{ts: number}> = ({ts: t}) => {
     </ThreeCanvas>
     {PARTS.map((p) => { const o = pg(t, p.at + 0.45, p.at + 0.7) * (1 - pg(t, p.at + 1.35, p.at + 1.6)); const [x, y] = proj(toWorld(t, p.anchor, p.ex)); return <Label3 key={p.id} x={x} y={y} side={p.side} o={o}>{p.l}</Label3>; })}
     {(() => { const o = pg(t, 88.35, 88.6) * (1 - pg(t, 89.2, 89.5)); const [x, y] = proj([1.6, topY(t), 0]); return <Label3 x={x} y={y} side={1} o={o} c="#B05E0E">CHARGE</Label3>; })()}
-    {(() => { const o = pg(t, 91.07, 91.3) * (1 - pg(t, C3.up0 - 0.3, C3.up0)); const [x, y] = proj([opP[0], 1.85, opP[2]]); return <Label3 x={x} y={y} side={1} o={o} c="#2E9E46" len={90}>OPÉRATEUR INDEMNE</Label3>; })()}
+    {(() => { const o = pg(t, 91.07, 91.3) * (1 - pg(t, C3.up0 - 0.3, C3.up0)); const [x, y] = proj([opP[0], 0.05, opP[2]]); return <Label3 x={x} y={y} side={1} o={o} c="#2E9E46" len={90}>POSITION DE L'OPÉRATEUR</Label3>; })()}
     {(() => { const o = pg(t, 91.5, 91.8) * (1 - pg(t, C3.up0 - 0.3, C3.up0)); const [x, y] = proj([1.7, 0.05, -1.5]); return <Label3 x={x} y={y} side={-1} o={o} c="#D7263D" len={110}>ZONE DE CHUTE</Label3>; })()}
     {PARTS.filter((p) => p.id !== 'charge').map((p, i) => { const [x, y] = proj(toWorld(t, p.anchor, p.ex)); const side: 1 | -1 = i % 2 ? 1 : -1; return <Label3 key={`e${p.id}`} x={x} y={y} side={side} o={pg(t, C3.exp0 + 0.9 + i * 0.12, C3.exp0 + 1.2 + i * 0.12) * (exo > 0 ? 1 : 0) * (1 - pg(t, C3.back0 - 0.3, C3.back0))} len={150}>{p.l}</Label3>; })}
   </>;
