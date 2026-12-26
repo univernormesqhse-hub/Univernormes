@@ -287,7 +287,7 @@ const SDamageDef: React.FC = () => {
     </React.Fragment>; })}
   </Sc>;
 };
-const MEX: [string, string, number][] = [['Une blessure', 'main-pansee', 86.28], ['Une intoxication', 'bidon-toxique', 87.65], ['Une brûlure', 'gant-brule', 89.29], ['Une détérioration matérielle', 'pieces-defectueuses', 90.57], ['Une pollution', 'fuite-huile', 92.0]];
+const MEX: [string, string, number][] = [['Une blessure', 'main-pansee', 86.28], ['Une intoxication', 'intoxication', 87.65], ['Une brûlure', 'brulure', 89.29], ['Une détérioration matérielle', 'pieces-defectueuses', 90.57], ['Une pollution', 'fuite-huile', 92.0]];
 const SDamageEx: React.FC = () => <Sc a={85.2} b={I4 - 0.75}>
   <Title at={85.3} y={262} kicker="IL PEUT S'AGIR" kc={MC} text="Des dommages concrets" hl={{dommages: MC}} fs={58} />
   {MEX.map(([l, n, at], i) => <ExTile key={l} at={at} x={i === 4 ? 312 : 70 + (i % 2) * 485} y={440 + Math.floor(i / 2) * 300} n={n} l={l} d="m" />)}
@@ -295,7 +295,7 @@ const SDamageEx: React.FC = () => <Sc a={85.2} b={I4 - 0.75}>
 
 /* ═════════════ 04 — un exemple concret ═════════════ */
 /** repères sur la photo de l'opérateur (coordonnées dans la carte photo de 940 × 470) */
-const HS_BLADE: [number, number] = [520, 250], HS_HAND: [number, number] = [330, 200];
+const HS_BLADE: [number, number] = [490, 390], HS_HAND: [number, number] = [347, 339];
 const ROWS: [Dm, number, string, string, [string, number][]][] = [
   ['d', 101.94, 'La lame', 'peut provoquer une blessure grave', []],
   ['r', 106.23, 'Le contact avec la lame', 'possible selon', [['les conditions de travail', 111.45], ['les protections disponibles', 112.97]]],
@@ -303,7 +303,7 @@ const ROWS: [Dm, number, string, string, [string, number][]][] = [
 ];
 const SExample: React.FC = () => <Sc a={I4 + 1.15} b={120.0}>
   <Ribbon at={I4 + 1.25} y={262} c={NV}>EXEMPLE CONCRET</Ribbon>
-  <PhotoCard n="photo-operateur-lame" at={96.5} x={70} y={370} w={940} h={470} c={NV}>
+  <PhotoCard n="photo-operateur-lame" at={96.5} x={70} y={370} w={940} h={470} c={NV} pos="50% 70%">
     <Tag at={100.05} c={NV}>LAME EN ROTATION</Tag>
     <Hotspot at={102.45} x={HS_BLADE[0]} y={HS_BLADE[1]} l="DANGER" c={DC} side="right" />
     <Hotspot at={109.47} x={HS_HAND[0]} y={HS_HAND[1]} l="RISQUE" c={RC} side="left" />
@@ -340,7 +340,7 @@ const SMethod: React.FC = () => <Sc a={I5 + 1.15} b={156.2}>
   <Italic at={141.15} y={660}>en pratique, le professionnel QHSE doit</Italic>
   {STEPS.map(([l, n, at], i) => <CheckRow key={l} at={at} y={720 + i * 160} n={n} l={l} c={GR} num={`${i + 1}`} h={145} fs={33} />)}
 </Sc>;
-const MEASURES: [string, string, number, string?][] = [['Suppression du danger', 'scie-circulaire', 158.88], ['Protections collectives', 'garde-corps', 161.49], ['Sécurisation des équipements', 'cadenas-consignation', 163.17], ['Organisation du travail', 'calendrier', 165.02], ['Port des EPI', 'casque-epi', 168.41, 'EN COMPLÉMENT']];
+const MEASURES: [string, string, number, string?][] = [['Suppression du danger', 'insigne-danger', 158.88], ['Protections collectives', 'garde-corps', 161.49], ['Sécurisation des équipements', 'cadenas-consignation', 163.17], ['Organisation du travail', 'calendrier', 165.02], ['Port des EPI', 'casque-epi', 168.41, 'EN COMPLÉMENT']];
 const SMeasures: React.FC = () => {
   const ts = useS();
   return <Sc a={156.2} b={I6 - 0.75}>
@@ -477,7 +477,7 @@ const Cover: React.FC = () => <CoverWipe>
   <div style={{position: 'absolute', left: 0, right: 0, top: 370, textAlign: 'center', fontWeight: 700, fontSize: 30, letterSpacing: 8, color: GR}}>SANTÉ ET SÉCURITÉ AU TRAVAIL</div>
   <div style={{position: 'absolute', left: 40, right: 40, top: 415, textAlign: 'center', fontWeight: 900, fontSize: 100, lineHeight: 1.02, color: NV}}>Danger, risque<br />et dommage</div>
   <div style={{position: 'absolute', left: 0, right: 0, top: 640, display: 'flex', justifyContent: 'center'}}><div style={{background: RED, color: '#fff', fontWeight: 700, fontSize: 40, padding: '12px 36px', borderRadius: 40, boxShadow: `0 12px 28px ${RED}55`}}>Trois notions à ne jamais confondre</div></div>
-  <div style={{position: 'absolute', left: 540 - 300, top: 740, width: 600, height: 560}}><Img src={staticFile(src('scie-circulaire')[0])} style={{width: '100%', height: '100%', objectFit: 'contain', filter: 'drop-shadow(0 20px 26px rgba(20,25,40,0.25))'}} /></div>
+  <Blade x={540} y={1010} r={250} speed={0} />
   <div style={{position: 'absolute', left: 0, right: 0, top: 1330, display: 'flex', justifyContent: 'center', gap: 50}}>
     {DMS.map((d) => <div key={d} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6}}><Insigne d={d} s={130} /><div style={{fontWeight: 700, fontSize: 32, color: DOM[d].d}}>{SHORT[d]}</div></div>)}
   </div>

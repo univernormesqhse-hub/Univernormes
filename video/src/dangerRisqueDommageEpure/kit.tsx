@@ -32,6 +32,7 @@ export const SHORT: Record<Dm, string> = {d: 'Danger', r: 'Risque', m: 'Dommage'
 export const DIR = 'danger-risque-dommage-epure';
 /** Noms des images reçues et détourées (à compléter à chaque envoi). */
 export const HAVE = new Set<string>([
+  'insigne-dommage',
 ]);
 /** personnages photographiés à mi-cuisse : fondu en bas, pas de disque au sol */
 export const HALF = new Set<string>(['assistant', 'responsable']);
@@ -51,16 +52,16 @@ const STOCK: Record<string, string> = {
   'rapport-accident': `${AA}/objets/rapport-accident.png`, 'panneau-sol-glissant': `${AA}/objets/panneau-sol-glissant.png`, 'trousse-secours': `${AA}/objets/trousse-secours.png`, 'photo-reparation-fuite': `${AA}/photos/photo-reparation-fuite.jpg`,
   'armoire-electrique': `${CJ}/objets/armoire-electrique.png`, 'cadenas-consignation': `${CJ}/objets/cadenas-consignation.png`, 'cones-balisage': `${AA}/objets/cones-balisage.png`, 'tableau-amdec': `${AM}/objets/tableau-amdec.png`,
   'photo-consignation': `${CJ}/photos/photo-consignation.jpg`, 'photo-reglage-machine': `${CN}/photos/photo-reglage-machine.jpg`, 'photo-sol-humide': `${AA}/photos/photo-sol-humide.jpg`, 'photo-maintenance-sans-consignation': `${CJ}/photos/photo-maintenance-sans-consignation.jpg`,
+  /* images reprises des envois précédents, sous le nom demandé pour cette capsule */
+  'insigne-danger': `${AM}/insignes/insigne-gravite.png`, 'insigne-risque': `${AM}/insignes/insigne-occurrence.png`,
+  'bidon-toxique': 'sgh9/sgh06-d.png', intoxication: 'sgh9/sgh08-d.png', brulure: 'sgh9/sgh02-d.png', echafaudage: 'epiepc/echafaudage.jpg', 'main-pansee': 'ishikawa-gen/blessure.jpg', 'garde-corps': 'epi/garde-corps.jpg',
+  'photo-evaluation-terrain': 'induction/technicien-hse.jpg', 'photo-operateur-lame': 'missions-service-qhse-epure/photos/photo-travailleur-sans-epi.jpg', 'photo-poste-securise': 'amelioration-gen/atelier-5s.jpg', 'photo-situation-dangereuse': 'diag-gen/poste.jpg',
   'masque-epi': 'epi-reels/masque.png', harnais: 'epi-reels/harnais.png', 'casque-epi': 'epi-reels/casque.png', 'gants-epi': 'epi-reels/gants.png', 'lunettes-epi': 'epi-reels/lunettes.png',
   ...Object.fromEntries(['argent', 'balance', 'casque', 'clipboard', 'danger', 'diplome', 'engrenage', 'equipe', 'globe', 'graphique', 'medaille', 'pouce', 'trophee', 'usine', 'eclair'].map((n) => [n, G(n)])),
   ...Object.fromEntries(['bulle-commentaire', 'chaine-production', 'population', 'feuille', 'code-travail', 'hygiene', 'agent-hse', 'produits-conso', 'sol', 'recyclage'].map((n) => [n, Q(n)])),
 };
-/** images provisoires (nom en stock) tant que l'image demandée n'est pas reçue (voir `livraisons/danger-risque-dommage-epure-prompts.md`) */
-const FB: Record<string, string> = {
-  'insigne-danger': 'danger', 'insigne-risque': 'jauge', 'insigne-dommage': 'trousse-secours',
-  'scie-circulaire': 'machine-industrielle', 'bidon-toxique': 'armoire-produits-chimiques', echafaudage: 'harnais', des: 'de', 'main-pansee': 'trousse-secours', 'gant-brule': 'gants-epi', 'garde-corps': 'cones-balisage',
-  'photo-evaluation-terrain': 'photo-audit-terrain', 'photo-operateur-lame': 'photo-reglage-machine', 'photo-poste-securise': 'photo-consignation', 'photo-situation-dangereuse': 'photo-sol-humide',
-};
+/** repli : aucune image réelle de dés dans le stock, pictogramme à la place */
+const FB: Record<string, string> = {des: 'de'};
 /** personnage à mi-cuisse, y compris l'image provisoire d'un personnage pas encore reçu */
 export const isHalf = (n: string) => HALF.has(n) || (!HAVE.has(n) && !!FB[n] && HALF.has(FB[n]));
 /** Chemin de l'image et indique s'il s'agit d'une image réelle (sinon pictogramme Fluent). */
@@ -78,6 +79,7 @@ export const src = (n: string): [string, boolean] => {
 export const Obj: React.FC<{n: string; size: number; float?: number; style?: React.CSSProperties; glow?: string; gray?: number}> = ({n, size, float = 0, style, glow, gray = 0}) => {
   const ts = useS();
   const [s, real] = src(n);
+  if (s.endsWith('.jpg')) return <div style={{width: size, height: size, position: 'relative', flexShrink: 0, borderRadius: size * 0.14, overflow: 'hidden', boxShadow: '0 10px 18px rgba(20,25,40,0.22)', border: '4px solid #fff', boxSizing: 'border-box', transform: `translateY(${Math.sin(ts * 2.2 + size) * float}px)`, ...style}}><Img src={staticFile(s)} style={{width: '100%', height: '100%', objectFit: 'cover', filter: gray ? `grayscale(${gray})` : undefined}} /></div>;
   const k = real ? 1.12 : 0.88;
   return <div style={{width: size, height: size, position: 'relative', flexShrink: 0, ...style}}>
     <Img src={staticFile(s)} style={{position: 'absolute', left: size * (1 - k) / 2, top: size * (1 - k) / 2, width: size * k, height: size * k, objectFit: 'contain', transform: `translateY(${Math.sin(ts * 2.2 + size) * float}px)`, filter: `drop-shadow(0 12px 14px rgba(20,25,40,0.18))${glow ? ` drop-shadow(0 0 26px ${glow})` : ''}${gray ? ` grayscale(${gray})` : ''}`}} />
