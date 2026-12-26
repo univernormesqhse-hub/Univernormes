@@ -199,6 +199,7 @@ const Machine: React.FC<{t: number; m: Mats}> = ({t, m}) => {
 /* ═════════════ fonctionnement : étincelles à la découpe ═════════════ */
 const rnd = (i: number, k: number) => { const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); };
 const Sparks: React.FC<{t: number; m: Mats}> = ({t, m}) => {
+  const geo = useMemo(() => new THREE.BoxGeometry(1, 1, 3.2), []);
   if (!cutting(t)) return null;
   const fade = pg(t, M3.cut0 + 0.55, M3.cut0 + 0.9) * (1 - pg(t, M3.up0 - 0.8, M3.up0 - 0.4));
   const [bx] = bladeW(t);
@@ -211,7 +212,7 @@ const Sparks: React.FC<{t: number; m: Mats}> = ({t, m}) => {
     const p: V3 = [o[0] + v[0] * age, o[1] + v[1] * age - 4.9 * age * age, o[2] + v[2] * age];
     if (p[1] < 0.02) return null;
     const s = (0.012 + 0.014 * rnd(i, 5)) * (1 - u * 0.6) * fade;
-    return <mesh key={i} position={p} rotation={[rnd(i, 6) * 3, rnd(i, 7) * 3, 0]} material={m.spark}><boxGeometry args={[s, s, s * 3.2]} /></mesh>;
+    return <mesh key={i} position={p} rotation={[rnd(i, 6) * 3, rnd(i, 7) * 3, 0]} scale={s} geometry={geo} material={m.spark} />;
   })}<pointLight position={[o[0], o[1] + 0.05, o[2] + 0.15]} color="#FF9A3C" intensity={fade * (1.6 + 0.8 * Math.sin(t * 37))} distance={2.2} decay={2} /></>;
 };
 
