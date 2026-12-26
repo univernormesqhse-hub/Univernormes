@@ -1,6 +1,6 @@
 {
  "generated": "build-library.mjs — ne pas éditer",
- "count": 263,
+ "count": 264,
  "items": [
   {
    "section": "templates",
@@ -3930,6 +3930,35 @@
    "hash": "fba9c3dac057",
    "path": "assets/metro-stations/index.md",
    "preview": "assets/metro-stations/preview.mp4"
+  },
+  {
+   "section": "assets",
+   "slug": "missions-service-qhse-epure",
+   "name": "Capsule longue « Le service QHSE : rôle, missions et responsabilités » dans le modèle épuré, en six séquences pédagogiques — fondations cachées sous les résultats, quatre domaines autour de l'entreprise, cycle d'intervention, radar de veille, pyramide documentaire, organigramme « qui fait quoi », usine aux trois anomalies, intervention étape par étape",
+   "description": "\"Capsule de 5 min 09 montée sur une voix fournie (4 min 40), avec les techniques de « méthodes risques épuré » (copies adaptées de `amdecNeufEtapesEpure/kit.tsx` et `old.tsx`) et la mise en scène pédagogique en six séquences (règle 7 de CLAUDE.md). Un domaine = une couleur et un insigne (`DOM.q` qualité bleu, `DOM.h` hygiène turquoise, `DOM.s` santé-sécurité orange, `DOM.e` environnement vert). Briques : chaîne de production en mouvement (machine, tapis à rouleaux qui tournent, cartons qui défilent) et tuiles de résultats avec `UpArrow` (flèche montante qui se trace), plateau des résultats qui vacille puis piliers qui poussent du bas (« maîtriser les risques », « garantir la conformité ») sur un socle « LE SERVICE QHSE » avec les quatre insignes, cartes barrées « il ne se limite pas à » qui convergent vers un gouvernail « rôle stratégique », moyeu « l'entreprise » entouré d'un anneau en pointillés qui tourne et de quatre domaines reliés par des lignes où circule un point, cycle d'intervention en quatre arcs fléchés avec un point qui fait le tour, `Stepper6` (les six missions en haut d'écran) et `MissionTitle`, radar de veille avec balayage et alertes, pyramide documentaire en trois niveaux qui tombent, cartes « documents + terrain » puis quatre photos de terrain, entonnoir accidents / incidents / non-conformités → analyse → actions correctives, écran d'indicateurs (barres, courbe, anneau, sans chiffres), pile de missions qui s'empile à côté du responsable QHSE et s'éparpille au « non », quatre bandeaux d'acteurs avec médaillon et verbes qui apparaissent au mot près, trois photos d'anomalies barrées, cinq étapes d'intervention dont la dernière avec photo, cartes « constater → prévenir », grille d'audit des six preuves, trois erreurs barrées, trois piliers de l'efficacité, contraste « le responsable fait tout / chaque acteur ». Éléments repris : métro 7 stations, bandeaux ISO 9001 / ISO 14001 / ISO 45001 + preuve à garder, sous-titres à mot-clé, barre de progression, caméra, fuites de lumière, néon, mots-chocs, vignette et glitch, sur le terrain, fiche réflexe « Le rôle du service QHSE », mini-quiz, extinction cathodique. Images : 17 illustrations réelles demandées (`livraisons/missions-service-qhse-epure-prompts.md`), repli automatique sur le stock (`HAVE`, `STOCK`, `FB` par nom d'image en stock).\"",
+   "quand": "Capsule sur le rôle d'une fonction, d'un service ou d'un métier QHSE, sur des missions numérotées, sur la répartition des responsabilités (qui fait quoi), ou dès qu'il faut montrer des résultats portés par des fondations cachées, un cycle en quatre temps, une veille réglementaire, une pyramide documentaire ou un cas d'usine aux anomalies multiples.",
+   "component": "src/missionsServiceQhseEpure/MissionsServiceQhseEpure.tsx",
+   "demo": "Demo-MissionsServiceQhseEpure",
+   "audio": null,
+   "tags": [
+    "modèle épuré",
+    "service QHSE",
+    "rôle",
+    "missions",
+    "responsabilités",
+    "qui fait quoi",
+    "veille réglementaire",
+    "pyramide documentaire",
+    "ISO 45001",
+    "ISO 9001",
+    "ISO 14001",
+    "audit",
+    "six séquences pédagogiques",
+    "voix fournie"
+   ],
+   "hash": "fe2bd381e440",
+   "path": "assets/missions-service-qhse-epure/index.md",
+   "preview": null
   },
   {
    "section": "assets",
