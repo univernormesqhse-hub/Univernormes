@@ -112,8 +112,8 @@ const dtSeg = (r0: number, r1: number, a0: number, a1: number) => `M ${dtPt(r1, 
 const dtHole = (r: number) => `M -10 -10 H 1090 V 1930 H -10 Z M ${540 + r} 960 A ${r} ${r} 0 1 0 ${540 - r} 960 A ${r} ${r} 0 1 0 ${540 + r} 960 Z`;
 const dtRnd = (i: number, k: number) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
 /** Iris de Deming : items = [ancre, numéro, titre, '', quart mis en avant] ; numéro vide → logo. Bruitages inclus. */
-/** `samples` : images du flou de mouvement (14 par défaut ; moins = rendu plus léger pour le navigateur) */
-export const DemingTransition: React.FC<{items: [number, string, string, string, number][]; label?: string; sfx?: boolean; samples?: number}> = ({items, label = 'PARTIE', sfx = true, samples = 14}) => {
+/** `samples` : images du flou de mouvement (14 par défaut) ; `lite` : sans halos ni ombres SVG (rendu beaucoup plus léger pour le navigateur) */
+export const DemingTransition: React.FC<{items: [number, string, string, string, number][]; label?: string; sfx?: boolean; samples?: number; lite?: boolean}> = ({items, label = 'PARTIE', sfx = true, samples = 14, lite = false}) => {
   const t = useT();
   const cues = sfx ? items.flatMap(([a]) => [
     {at: a - 0.7, s: 'soft-whoosh', v: 0.2, dur: 1},
@@ -123,9 +123,9 @@ export const DemingTransition: React.FC<{items: [number, string, string, string,
   ]) : [];
   const cur = items.find(([a]) => t >= a - 0.7 && t <= a + 1.1);
   const moving = cur ? (t < cur[0] - 0.08 || t > cur[0] + 0.46) : false;
-  return <>{sfx && <SoundDesign cues={cues} />}{cur && (moving ? <CameraMotionBlur samples={samples} shutterAngle={180}><DtVisual cur={cur} label={label} /></CameraMotionBlur> : <AbsoluteFill><DtVisual cur={cur} label={label} /></AbsoluteFill>)}</>;
+  return <>{sfx && <SoundDesign cues={cues} />}{cur && (moving ? <CameraMotionBlur samples={samples} shutterAngle={180}><DtVisual cur={cur} label={label} lite={lite} /></CameraMotionBlur> : <AbsoluteFill><DtVisual cur={cur} label={label} lite={lite} /></AbsoluteFill>)}</>;
 };
-const DtVisual: React.FC<{cur: [number, string, string, string, number]; label: string}> = ({cur, label}) => {
+const DtVisual: React.FC<{cur: [number, string, string, string, number]; label: string; lite?: boolean}> = ({cur, label, lite}) => {
   const t = useT();
   const [a, n, title, , q] = cur;
   const close = dtExpoOut(cl((t - (a - 0.7)) / 0.62));
@@ -138,7 +138,7 @@ const DtVisual: React.FC<{cur: [number, string, string, string, number]; label: 
   const sweep = ((t - a) * 300) % 360;
   const txt = (d: number, len = 0.35) => dtExpoOut(cl((t - (a + d)) / len)) * (1 - cl((t - (a + 0.48)) / 0.14));
   const tk = dtExpoOut(cl((t - (a - 0.35)) / 0.5));
-  const tilt = 30 * (1 - close) - 24 * open;
+  const tilt = lite ? 0 : 30 * (1 - close) - 24 * open;
   const flare = Math.exp(-Math.pow((t - (a - 0.1)) / 0.13, 2));
   const breathe = 1 + 0.015 * hold * Math.sin((t - a) * 3);
   const yTop = 960 - (R + W / 2) * Math.cos(tilt * Math.PI / 180);
@@ -149,8 +149,8 @@ const DtVisual: React.FC<{cur: [number, string, string, string, number]; label: 
       {Array.from({length: 46}).map((_, i) => { const ang = (dtRnd(i, 1) * 360 + (t - a) * (10 + dtRnd(i, 2) * 16)) * Math.PI / 180; const rr = R + W + 40 + dtRnd(i, 3) * 190;
         return <circle key={i} cx={540 + rr * Math.cos(ang)} cy={960 + rr * Math.sin(ang)} r={1.2 + dtRnd(i, 4) * 2.8} fill={TO_GOLD} opacity={hold * (0.25 + 0.6 * (0.5 + 0.5 * Math.sin(t * 5 + dtRnd(i, 5) * 20)))} />; })}
     </svg>
-    <div style={{position: 'absolute', inset: 0, perspective: 1700, perspectiveOrigin: '50% 50%'}}>
-    <div style={{position: 'absolute', inset: 0, transform: `rotateX(${tilt}deg) scale(${breathe})`, transformOrigin: '540px 960px'}}>
+    <div style={{position: 'absolute', inset: 0, perspective: lite ? undefined : 1700, perspectiveOrigin: '50% 50%'}}>
+    <div style={{position: 'absolute', inset: 0, transform: lite ? `scale(${breathe})` : `rotateX(${tilt}deg) scale(${breathe})`, transformOrigin: '540px 960px'}}>
     <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
       <defs>
         {DT_Q.map(([l, , c, d]) => <linearGradient key={l} id={`dtG${l}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor={c} /><stop offset="1" stopColor={d} /></linearGradient>)}
@@ -159,9 +159,9 @@ const DtVisual: React.FC<{cur: [number, string, string, string, number]; label: 
         <filter id="dtRingSh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="22" floodColor="#000" floodOpacity="0.55" /></filter>
         <radialGradient id="dtDisc" cx="540" cy="930" r={R} gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#FFFFFF" /><stop offset="0.85" stopColor="#F6F8FC" /><stop offset="1" stopColor="#E3E8F2" /></radialGradient>
       </defs>
-      <g opacity={0.3 * hold} filter="url(#dtGlow)">
+      {!lite && <g opacity={0.3 * hold} filter="url(#dtGlow)">
         {DT_Q.map(([l, , c], i) => { const am = -45 + i * 90 + spin; return <circle key={l} cx={540 + (R + W) * 1.15 * Math.cos(am * Math.PI / 180)} cy={960 + (R + W) * 1.15 * Math.sin(am * Math.PI / 180)} r={170} fill={c} />; })}
-      </g>
+      </g>}
       <g opacity={tk * (1 - open)}>
         {Array.from({length: 120}).map((_, i) => { const ang = i * 3 - t * 9; const big = i % 10 === 0, mid = i % 5 === 0;
           const r0 = R + W + 22, r1 = r0 + (big ? 30 : mid ? 18 : 10);
@@ -169,7 +169,7 @@ const DtVisual: React.FC<{cur: [number, string, string, string, number]; label: 
         <circle cx={540} cy={960} r={R + W + 82} fill="none" stroke={TO_GOLD} strokeWidth={1.2} opacity={0.35} strokeDasharray={`${2 * Math.PI * (R + W + 82) * tk} 9999`} />
       </g>
       <circle cx={540} cy={960} r={R + 1} fill="url(#dtDisc)" opacity={disc} />
-      <g filter="url(#dtRingSh)">
+      <g filter={lite ? undefined : 'url(#dtRingSh)'}>
         {DT_Q.map(([l, w, c], i) => {
           const land = dtExpoOut(cl((t - (a - 0.62 + i * 0.07)) / 0.45));
           const off = (1 - land) * (110 + i * 25);
@@ -191,7 +191,7 @@ const DtVisual: React.FC<{cur: [number, string, string, string, number]; label: 
           </g>;
         })}
       </g>
-      <g opacity={0.55 * hold} filter="url(#dtSoft)">
+      <g opacity={0.55 * hold} filter={lite ? undefined : 'url(#dtSoft)'}>
         <path d={dtSeg(R + 4, R + W - 4, sweep - 18, sweep + 18)} fill="#fff" opacity={0.6} />
       </g>
       <circle cx={540} cy={960} r={Math.max(1, R - 12)} fill="none" stroke={TO_GOLD} strokeWidth={3} opacity={disc} strokeDasharray={`${2 * Math.PI * (R - 12) * txt(-0.05, 0.5)} 9999`} transform="rotate(-90 540 960)" />
@@ -204,7 +204,7 @@ const DtVisual: React.FC<{cur: [number, string, string, string, number]; label: 
         </div>
         <div style={{width: 200 * txt(0.12, 0.4), height: 3, background: TO_GOLD, margin: '8px 0 12px'}} />
         <div style={{fontStyle: 'italic', fontWeight: 700, fontSize: title.length > 18 ? 48 : 58, lineHeight: 1.08, color: '#0E2A5C', maxWidth: 470}}>
-          {title.split(' ').map((wd, i) => { const k = txt(0.14 + i * 0.05, 0.35); return <span key={i} style={{display: 'inline-block', marginRight: 12, opacity: k, filter: `blur(${(1 - k) * 10}px)`, transform: `translateY(${(1 - k) * 18}px)`}}>{wd}</span>; })}
+          {title.split(' ').map((wd, i) => { const k = txt(0.14 + i * 0.05, 0.35); return <span key={i} style={{display: 'inline-block', marginRight: 12, opacity: k, filter: lite ? undefined : `blur(${(1 - k) * 10}px)`, transform: `translateY(${(1 - k) * 18}px)`}}>{wd}</span>; })}
         </div>
       </>}
     </div>
@@ -216,7 +216,7 @@ const DtVisual: React.FC<{cur: [number, string, string, string, number]; label: 
         <filter id="dtFlB" x="-10%" y="-400%" width="120%" height="900%"><feGaussianBlur stdDeviation="10" /></filter>
         <radialGradient id="dtStar"><stop offset="0" stopColor="#fff" /><stop offset="0.3" stopColor="#FFF4D6" stopOpacity="0.8" /><stop offset="1" stopColor="#FFD873" stopOpacity="0" /></radialGradient>
       </defs>
-      <rect x={-60} y={yTop - 22} width={1200} height={44} fill="url(#dtFl)" opacity={0.35} filter="url(#dtFlB)" />
+      {!lite && <rect x={-60} y={yTop - 22} width={1200} height={44} fill="url(#dtFl)" opacity={0.35} filter="url(#dtFlB)" />}
       <rect x={40} y={yTop - 2} width={1000} height={4} fill="url(#dtFl)" />
       <circle cx={540} cy={yTop} r={70} fill="url(#dtStar)" />
     </svg>
