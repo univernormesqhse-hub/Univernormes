@@ -112,7 +112,8 @@ const dtSeg = (r0: number, r1: number, a0: number, a1: number) => `M ${dtPt(r1, 
 const dtHole = (r: number) => `M -10 -10 H 1090 V 1930 H -10 Z M ${540 + r} 960 A ${r} ${r} 0 1 0 ${540 - r} 960 A ${r} ${r} 0 1 0 ${540 + r} 960 Z`;
 const dtRnd = (i: number, k: number) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
 /** Iris de Deming : items = [ancre, numéro, titre, '', quart mis en avant] ; numéro vide → logo. Bruitages inclus. */
-export const DemingTransition: React.FC<{items: [number, string, string, string, number][]; label?: string; sfx?: boolean}> = ({items, label = 'PARTIE', sfx = true}) => {
+/** `samples` : images du flou de mouvement (14 par défaut ; moins = rendu plus léger pour le navigateur) */
+export const DemingTransition: React.FC<{items: [number, string, string, string, number][]; label?: string; sfx?: boolean; samples?: number}> = ({items, label = 'PARTIE', sfx = true, samples = 14}) => {
   const t = useT();
   const cues = sfx ? items.flatMap(([a]) => [
     {at: a - 0.7, s: 'soft-whoosh', v: 0.2, dur: 1},
@@ -122,7 +123,7 @@ export const DemingTransition: React.FC<{items: [number, string, string, string,
   ]) : [];
   const cur = items.find(([a]) => t >= a - 0.7 && t <= a + 1.1);
   const moving = cur ? (t < cur[0] - 0.08 || t > cur[0] + 0.46) : false;
-  return <>{sfx && <SoundDesign cues={cues} />}{cur && (moving ? <CameraMotionBlur samples={14} shutterAngle={180}><DtVisual cur={cur} label={label} /></CameraMotionBlur> : <AbsoluteFill><DtVisual cur={cur} label={label} /></AbsoluteFill>)}</>;
+  return <>{sfx && <SoundDesign cues={cues} />}{cur && (moving ? <CameraMotionBlur samples={samples} shutterAngle={180}><DtVisual cur={cur} label={label} /></CameraMotionBlur> : <AbsoluteFill><DtVisual cur={cur} label={label} /></AbsoluteFill>)}</>;
 };
 const DtVisual: React.FC<{cur: [number, string, string, string, number]; label: string}> = ({cur, label}) => {
   const t = useT();

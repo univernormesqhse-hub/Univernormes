@@ -429,7 +429,7 @@ export const PreventionRisquesProEpure: React.FC = () => (
     <Header />
     <AbsoluteFill style={{zIndex: 100}}><KeyCaptions caps={captions} from={1.15} to={OUTRO_AT} /></AbsoluteFill>
     <Progress end={OUTRO_AT} />
-    <AbsoluteFill style={{zIndex: 106}}><DemingTransition items={IRIS} /></AbsoluteFill>
+    <AbsoluteFill style={{zIndex: 106}}><DemingTransition items={IRIS} samples={6} /></AbsoluteFill>
     <Cover />
     <HazardFrame />
     <Sequence from={0} layout="none"><Audio src={staticFile('voix-prevention-risques-pro-epure.m4a')} /></Sequence>
