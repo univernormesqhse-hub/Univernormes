@@ -400,6 +400,7 @@ import {DangerRisqueDommageEpure, DANGER_RISQUE_DOMMAGE_EPURE_FRAMES} from './da
 import {TestPompe3D, TEST_POMPE_3D_FRAMES} from './testPompe3D/TestPompe3D';
 import {AccidentIncidentPresqueEpure, ACCIDENT_INCIDENT_PRESQUE_EPURE_FRAMES} from './accidentIncidentPresqueEpure/AccidentIncidentPresqueEpure';
 import {IdentifierDangersEpure, IDENTIFIER_DANGERS_EPURE_FRAMES} from './identifierDangersEpure/IdentifierDangersEpure';
+import {PreventionRisquesProEpure, PREVENTION_RISQUES_PRO_EPURE_FRAMES} from './preventionRisquesProEpure/PreventionRisquesProEpure';
 import {NeufPictogrammesSghMetro, NEUF_PICTOGRAMMES_SGH_METRO_FRAMES} from './neufPictogrammesSghMetro/NeufPictogrammesSghMetro';
 import {ManagerQhseRolesMetro, MANAGER_QHSE_ROLES_METRO_FRAMES} from './managerQhseRolesMetro/ManagerQhseRolesMetro';
 import {PreventeurSanteSecuriteMetro, PREVENTEUR_SANTE_SECURITE_METRO_FRAMES} from './preventeurSanteSecuriteMetro/PreventeurSanteSecuriteMetro';
@@ -837,6 +838,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="TestPompe3D" component={TestPompe3D} durationInFrames={TEST_POMPE_3D_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="AccidentIncidentPresqueEpure" component={AccidentIncidentPresqueEpure} durationInFrames={ACCIDENT_INCIDENT_PRESQUE_EPURE_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="IdentifierDangersEpure" component={IdentifierDangersEpure} durationInFrames={IDENTIFIER_DANGERS_EPURE_FRAMES} fps={FPS} width={1080} height={1920} />
+    <Composition id="PreventionRisquesProEpure" component={PreventionRisquesProEpure} durationInFrames={PREVENTION_RISQUES_PRO_EPURE_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="NeufPictogrammesSghMetro" component={NeufPictogrammesSghMetro} durationInFrames={NEUF_PICTOGRAMMES_SGH_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="ManagerQhseRolesMetro" component={ManagerQhseRolesMetro} durationInFrames={MANAGER_QHSE_ROLES_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="PreventeurSanteSecuriteMetro" component={PreventeurSanteSecuriteMetro} durationInFrames={PREVENTEUR_SANTE_SECURITE_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
