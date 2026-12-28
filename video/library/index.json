@@ -6229,8 +6229,8 @@
   {
    "section": "assets",
    "slug": "snc-tiktok",
-   "name": "Publicité TikTok « SncTikTok » (15 s, 450 images) réalisée à la lettre depuis un prompt — icônes qui tombent avec spring() et rebond, phrase mot par mot, cartes qui glissent à 8 images d'écart, badge « EN RETARD » qui pulse, glitch, téléphone avec identifiant tapé, étapes, badge orange → vert « EFFICACE », tableau de bord animé, logo et « Lien en bio »",
-   "description": "\"Composition autonome (sans le kit des capsules) en 1080 × 1920, 30 fps, 450 images, fond",
+   "name": "Publicité TikTok « SncTikTok » (45 s) calée sur une voix off, dans le style d'un prompt (fond sombre, Inter Bold) — icônes qui tombent avec spring() et rebond, phrase mot par mot, cartes qui glissent à 8 images d'écart, badge « EN RETARD » qui pulse, glitch, téléphone avec identifiant tapé, étapes, badge orange → vert « EFFICACE », tableau de bord animé, logo et « Lien en bio »",
+   "description": "\"Composition autonome (sans le kit des capsules) en 1080 × 1920, 30 fps, calée sur la voix off (voix décalée de 0,2 s, `F(v)` donne l'image d'un temps de la voix, mots alignés phrase par phrase sur les silences), grands titres avec le composant fourni `TitrePrincipal` (mot par mot, Excel et WhatsApp en rouge), fiches NC qui tombent puis se rangent et passent au vert, icônes qui convergent dans le téléphone (« tout est centralisé »), cases responsable / échéance qui se remplissent, notification de rappel, étapes calées sur la voix, fond",
    "quand": "Publicité courte (10–20 s) d'un outil ou d'une offre QHSE au format TikTok sur fond sombre, ou dès qu'il faut une maquette d'application qui se remplit (identifiant tapé, étapes, validation, tableau de bord) ou une accroche « tout est en vrac » avec icônes qui tombent.",
    "component": "src/sncTikTok/SncTikTok.tsx",
    "demo": "Demo-SncTikTok",
@@ -6256,7 +6256,7 @@
     "non-conformités",
     "zones de sécurité"
    ],
-   "hash": "e996162e1b60",
+   "hash": "6ae31cf5bd54",
    "path": "assets/snc-tiktok/index.md",
    "preview": null
   },
