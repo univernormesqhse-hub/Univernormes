@@ -1,6 +1,6 @@
 {
  "generated": "build-library.mjs — ne pas éditer",
- "count": 270,
+ "count": 271,
  "items": [
   {
    "section": "templates",
@@ -3005,6 +3005,39 @@
    ],
    "hash": "dadf0f12556f",
    "path": "assets/gravite-formule-matrice/index.md",
+   "preview": null
+  },
+  {
+   "section": "assets",
+   "slug": "haccp-maitrise-sanitaire",
+   "name": "Capsule TikTok « Maîtrise sanitaire et méthode HACCP » (47 s, 9:16) dans le modèle épuré, enrichie des techniques d'un prompt promo — chute avec spring() et rebond, phrases mot par mot sur la voix, temple de la sécurité sanitaire, ligne de conditionnement 3D avec détecteur de métaux, téléphone avec machine à écrire et 7 principes HACCP, zones de sécurité TikTok",
+   "description": "\"Capsule courte (voix de 40 s) au format TikTok 1080 × 1920 qui garde le modèle épuré UNIVERSNORMES et y ajoute les techniques du prompt « SncTikTok ». Zones de sécurité : en-tête descendu de 100 px, métro, bandeaux et sous-titres remontés de 250 px (haut 150 px et bas 350 px libres). Nouvelles briques : `WWords` / `WTitle` (phrase dont chaque mot apparaît à son temps dans la voix, mot-clé surligné), `Fall` (chute avec `spring()` de Remotion, rebond et écrasement), `Belt2D` (convoyeur dessiné, bande qui défile, rouleaux qui tournent), `PulseBadge` (badge rouge qui pulse), `Petri` (colonies qui poussent), `DrawCheck` (coche tracée), `Typed` (texte tapé à la machine avec curseur), `SlideIn` (carte qui glisse depuis la droite sans quitter sa rangée), `PhoneFrame` (maquette de téléphone). Scènes : accroche (aliments qui tombent sur le convoyeur, badge « ERREUR », contamination qui gagne les voisins à 8 images d'écart, tremblement de caméra, tampon), temple (toit « sécurité sanitaire des aliments » qui penche sur un seul pilier, fondation PRP qui glisse, piliers identifier / analyser / mesures, toit qui se redresse et passe au vert), séquence 3D de 15 s (`Ligne3D.tsx`, modèle `src/testPompe3D/` : bâti inox, rouleaux, bande à texture qui défile, motoréducteur, tunnel détecteur de métaux, éjecteur, bac de rejet, pupitre ; barquettes qui tombent sur la bande ; fragment métallique détecté, tunnel et pupitre au rouge, éjection dans le bac ; vue éclatée verticale avec coche sur chaque pièce ; remontée), téléphone (« Formation HACCP » tapé, 7 principes cochés à 8 images d'écart, badge orange « EN COURS » → vert « MAÎTRISÉ », compteur 7/7, jauge), écran des commentaires (« HACCP » tapé puis publié, flèche vers l'icône des commentaires), fin « Identifier. Analyser. Maîtriser. » mot par mot. Emplacements audio `public/audio/haccp-maitrise-sanitaire/` (musique au volume 0, whoosh, ding). Aucune image générée.\"",
+   "quand": "Capsule TikTok courte (30–60 s) qui doit garder le modèle épuré tout en respectant les zones de sécurité, ou dès qu'il faut une chute avec rebond, un texte mot par mot calé sur la voix, une maquette de téléphone animée (saisie, étapes, badge qui valide), un temple qui se stabilise pilier après pilier, ou une ligne agroalimentaire 3D avec point critique (détecteur de métaux, éjecteur).",
+   "component": "src/haccpMaitriseSanitaire/HaccpMaitriseSanitaire.tsx",
+   "demo": "Demo-HaccpMaitriseSanitaire",
+   "audio": null,
+   "tags": [
+    "modèle épuré",
+    "TikTok",
+    "zones de sécurité",
+    "HACCP",
+    "sécurité des aliments",
+    "PRP",
+    "CCP",
+    "détecteur de métaux",
+    "agroalimentaire",
+    "spring",
+    "mot par mot",
+    "machine à écrire",
+    "téléphone",
+    "stepper",
+    "3D",
+    "three.js",
+    "vue éclatée",
+    "voix fournie"
+   ],
+   "hash": "30515a08f136",
+   "path": "assets/haccp-maitrise-sanitaire/index.md",
    "preview": null
   },
   {

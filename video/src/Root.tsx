@@ -402,6 +402,7 @@ import {AccidentIncidentPresqueEpure, ACCIDENT_INCIDENT_PRESQUE_EPURE_FRAMES} fr
 import {IdentifierDangersEpure, IDENTIFIER_DANGERS_EPURE_FRAMES} from './identifierDangersEpure/IdentifierDangersEpure';
 import {PreventionRisquesProEpure, PREVENTION_RISQUES_PRO_EPURE_FRAMES} from './preventionRisquesProEpure/PreventionRisquesProEpure';
 import {DangerRisqueMaterialise, DANGER_RISQUE_MATERIALISE_FRAMES} from './dangerRisqueMaterialise/DangerRisqueMaterialise';
+import {HaccpMaitriseSanitaire, HACCP_MAITRISE_SANITAIRE_FRAMES} from './haccpMaitriseSanitaire/HaccpMaitriseSanitaire';
 import {NeufPictogrammesSghMetro, NEUF_PICTOGRAMMES_SGH_METRO_FRAMES} from './neufPictogrammesSghMetro/NeufPictogrammesSghMetro';
 import {ManagerQhseRolesMetro, MANAGER_QHSE_ROLES_METRO_FRAMES} from './managerQhseRolesMetro/ManagerQhseRolesMetro';
 import {PreventeurSanteSecuriteMetro, PREVENTEUR_SANTE_SECURITE_METRO_FRAMES} from './preventeurSanteSecuriteMetro/PreventeurSanteSecuriteMetro';
@@ -841,6 +842,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="IdentifierDangersEpure" component={IdentifierDangersEpure} durationInFrames={IDENTIFIER_DANGERS_EPURE_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="PreventionRisquesProEpure" component={PreventionRisquesProEpure} durationInFrames={PREVENTION_RISQUES_PRO_EPURE_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="DangerRisqueMaterialise" component={DangerRisqueMaterialise} durationInFrames={DANGER_RISQUE_MATERIALISE_FRAMES} fps={FPS} width={1080} height={1920} />
+    <Composition id="HaccpMaitriseSanitaire" component={HaccpMaitriseSanitaire} durationInFrames={HACCP_MAITRISE_SANITAIRE_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="NeufPictogrammesSghMetro" component={NeufPictogrammesSghMetro} durationInFrames={NEUF_PICTOGRAMMES_SGH_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="ManagerQhseRolesMetro" component={ManagerQhseRolesMetro} durationInFrames={MANAGER_QHSE_ROLES_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="PreventeurSanteSecuriteMetro" component={PreventeurSanteSecuriteMetro} durationInFrames={PREVENTEUR_SANTE_SECURITE_METRO_FRAMES} fps={FPS} width={1080} height={1920} />

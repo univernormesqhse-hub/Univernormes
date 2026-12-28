@@ -112,6 +112,7 @@ import {AccidentIncidentPresqueEpure} from '../accidentIncidentPresqueEpure/Acci
 import {IdentifierDangersEpure} from '../identifierDangersEpure/IdentifierDangersEpure';
 import {PreventionRisquesProEpure} from '../preventionRisquesProEpure/PreventionRisquesProEpure';
 import {DangerRisqueMaterialise} from '../dangerRisqueMaterialise/DangerRisqueMaterialise';
+import {HaccpMaitriseSanitaire} from '../haccpMaitriseSanitaire/HaccpMaitriseSanitaire';
 import {NeufPictogrammesSghMetro} from '../neufPictogrammesSghMetro/NeufPictogrammesSghMetro';
 import {ManagerQhseRolesMetro} from '../managerQhseRolesMetro/ManagerQhseRolesMetro';
 import {PreventeurSanteSecuriteMetro} from '../preventeurSanteSecuriteMetro/PreventeurSanteSecuriteMetro';
@@ -505,6 +506,7 @@ const DEMOS: {id: string; C: React.FC; at: number; dur: number}[] = [
   {id: 'Demo-IdentifierDangersEpure', C: IdentifierDangersEpure, at: 54.5, dur: 24.0},
   {id: 'Demo-PreventionRisquesProEpure', C: PreventionRisquesProEpure, at: 72.5, dur: 22.0},
   {id: 'Demo-DangerRisqueMaterialise', C: DangerRisqueMaterialise, at: 105.5, dur: 22.0},
+  {id: 'Demo-HaccpMaitriseSanitaire', C: HaccpMaitriseSanitaire, at: 22.0, dur: 16.0},
 ];
 
 export const LibraryDemos: React.FC = () => (
