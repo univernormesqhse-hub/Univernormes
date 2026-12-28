@@ -403,6 +403,7 @@ import {IdentifierDangersEpure, IDENTIFIER_DANGERS_EPURE_FRAMES} from './identif
 import {PreventionRisquesProEpure, PREVENTION_RISQUES_PRO_EPURE_FRAMES} from './preventionRisquesProEpure/PreventionRisquesProEpure';
 import {DangerRisqueMaterialise, DANGER_RISQUE_MATERIALISE_FRAMES} from './dangerRisqueMaterialise/DangerRisqueMaterialise';
 import {HaccpMaitriseSanitaire, HACCP_MAITRISE_SANITAIRE_FRAMES} from './haccpMaitriseSanitaire/HaccpMaitriseSanitaire';
+import {SncTikTok, SNC_TIKTOK_FRAMES} from './sncTikTok/SncTikTok';
 import {NeufPictogrammesSghMetro, NEUF_PICTOGRAMMES_SGH_METRO_FRAMES} from './neufPictogrammesSghMetro/NeufPictogrammesSghMetro';
 import {ManagerQhseRolesMetro, MANAGER_QHSE_ROLES_METRO_FRAMES} from './managerQhseRolesMetro/ManagerQhseRolesMetro';
 import {PreventeurSanteSecuriteMetro, PREVENTEUR_SANTE_SECURITE_METRO_FRAMES} from './preventeurSanteSecuriteMetro/PreventeurSanteSecuriteMetro';
@@ -843,6 +844,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="PreventionRisquesProEpure" component={PreventionRisquesProEpure} durationInFrames={PREVENTION_RISQUES_PRO_EPURE_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="DangerRisqueMaterialise" component={DangerRisqueMaterialise} durationInFrames={DANGER_RISQUE_MATERIALISE_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="HaccpMaitriseSanitaire" component={HaccpMaitriseSanitaire} durationInFrames={HACCP_MAITRISE_SANITAIRE_FRAMES} fps={FPS} width={1080} height={1920} />
+    <Composition id="SncTikTok" component={SncTikTok} durationInFrames={SNC_TIKTOK_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="NeufPictogrammesSghMetro" component={NeufPictogrammesSghMetro} durationInFrames={NEUF_PICTOGRAMMES_SGH_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="ManagerQhseRolesMetro" component={ManagerQhseRolesMetro} durationInFrames={MANAGER_QHSE_ROLES_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="PreventeurSanteSecuriteMetro" component={PreventeurSanteSecuriteMetro} durationInFrames={PREVENTEUR_SANTE_SECURITE_METRO_FRAMES} fps={FPS} width={1080} height={1920} />

@@ -1,6 +1,6 @@
 {
  "generated": "build-library.mjs — ne pas éditer",
- "count": 271,
+ "count": 272,
  "items": [
   {
    "section": "templates",
@@ -6224,6 +6224,40 @@
    ],
    "hash": "9af85449ef5d",
    "path": "assets/smi-complet-epure/index.md",
+   "preview": null
+  },
+  {
+   "section": "assets",
+   "slug": "snc-tiktok",
+   "name": "Publicité TikTok « SncTikTok » (15 s, 450 images) réalisée à la lettre depuis un prompt — icônes qui tombent avec spring() et rebond, phrase mot par mot, cartes qui glissent à 8 images d'écart, badge « EN RETARD » qui pulse, glitch, téléphone avec identifiant tapé, étapes, badge orange → vert « EFFICACE », tableau de bord animé, logo et « Lien en bio »",
+   "description": "\"Composition autonome (sans le kit des capsules) en 1080 × 1920, 30 fps, 450 images, fond",
+   "quand": "Publicité courte (10–20 s) d'un outil ou d'une offre QHSE au format TikTok sur fond sombre, ou dès qu'il faut une maquette d'application qui se remplit (identifiant tapé, étapes, validation, tableau de bord) ou une accroche « tout est en vrac » avec icônes qui tombent.",
+   "component": "src/sncTikTok/SncTikTok.tsx",
+   "demo": "Demo-SncTikTok",
+   "audio": null,
+   "tags": [
+    "TikTok",
+    "publicité",
+    "fond sombre",
+    "Inter",
+    "spring",
+    "rebond",
+    "mot par mot",
+    "cartes décalées",
+    "badge pulsé",
+    "glitch",
+    "téléphone",
+    "machine à écrire",
+    "stepper",
+    "tableau de bord",
+    "jauge",
+    "camembert",
+    "histogramme",
+    "non-conformités",
+    "zones de sécurité"
+   ],
+   "hash": "e996162e1b60",
+   "path": "assets/snc-tiktok/index.md",
    "preview": null
   },
   {
