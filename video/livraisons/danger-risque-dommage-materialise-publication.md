@@ -17,7 +17,7 @@ Fichier livré : `danger-risque-dommage-materialise-hd.mp4`, vertical HD, versio
 | Conséquence réelle ou potentielle sur une personne, un équipement, une installation, l'environnement | un événement d'où partent des traits pleins ou pointillés ; une onde frappe chaque cible, qui tremble |
 | Blessure, intoxication, brûlure, détérioration, pollution | vapeurs qui montent, lueur de brûlure, fissure qui se trace, flaque qui s'étale |
 | L'exemple de la lame (3D) | machine à lame montée pièce par pièce, lame qui tourne et projette des étincelles, anneau rouge « le danger : la lame », zone orange « le risque : le contact » qui rétrécit quand le protecteur jaune se pose, « le dommage : coupure ou amputation », vue éclatée verticale, remontée, puis la chaîne danger → risque → dommage |
-| Identifier, analyser, évaluer, définir les mesures | un dossier qui descend d'étape en étape, chaque étape se coche |
+| Une distinction fondamentale pour l'évaluation ; le professionnel QHSE identifie, analyse, évalue, définit les mesures | un socle « danger ≠ risque ≠ dommage » sous les quatre étapes de l'évaluation ; le professionnel QHSE tend un dossier qui descend d'étape en étape, chaque étape s'allume et se coche |
 | Suppression, protections collectives, équipements, organisation, EPI | la flèche du danger traverse cinq barrières ; chaque barrière posée l'affaiblit, la suppression barre le danger, les EPI en pointillés « en complément » |
 | Lors d'un audit, vérifier… | une loupe passe sur la grille d'audit, chaque ligne se coche avec sa preuve |
 | L'absence d'accident ≠ l'absence de risque | « = » qui devient « ≠ », calendrier dont les mois défilent sur une situation dangereuse, tampon « pas maîtrisée pour autant » |

@@ -410,18 +410,26 @@ const S3D: React.FC = () => {
 const STATIONS5: [string, string, number, string][] = [['Identifier les dangers', 'loupe', 145.28, DC], ["Analyser les situations d'exposition", 'equipe', 147.73, RC], ['Évaluer les risques', 'tableau-amdec', 150.91, '#C9581D'], ['Définir les mesures adaptées', 'bouclier', 152.73, GR]];
 const SMethod: React.FC = () => {
   const ts = useS();
-  const y0 = 470, dy = 205;
+  const y0 = 515, dy = 188;
   const pos = (() => { let p = -1; STATIONS5.forEach(([, , at], i) => { if (ts >= at - 0.4) p = i - 1 + prog(ts, at - 0.4, at + 0.2, easeInOut); }); return p; })();
+  /* le professionnel QHSE tend le dossier, qui descend ensuite d'étape en étape */
+  const AX = 120, AY = 455, DX = 146 - 55, DY = y0 + 85 - 55;
+  const [dx, dy2] = pos <= -1 ? [AX, AY] : pos < 0 ? [lerp(AX, DX, pos + 1), lerp(AY, DY, pos + 1)] : [DX, DY + pos * dy];
   return <Sc a={I5 + 1.15} b={156.2}>
     <Title at={I5 + 1.25} y={262} kicker="UNE DISTINCTION FONDAMENTALE POUR" kc={GR} text="L'évaluation des risques" hl={{évaluation: GR}} fs={54} />
-    <div style={{position: 'absolute', left: 140, top: y0 + 40, width: 12, height: dy * 3, borderRadius: 6, background: '#D6DDE8', opacity: prog(ts, 141.2, 141.6)}}><div style={{width: '100%', height: `${cl((pos + 0.0) / 3) * 100}%`, borderRadius: 6, background: GR}} /></div>
-    {STATIONS5.map(([l, n, at, c], i) => { const on = ts >= at; return <Slide key={l} at={at - 0.6} x={200} y={y0 + i * dy} dx={100}><div style={{width: 820, height: 170, borderRadius: 24, background: '#fff', boxShadow: on ? `0 0 22px ${c}44, ${SHADOW}` : SHADOW, borderLeft: `10px solid ${on ? c : '#C3CAD6'}`, display: 'flex', alignItems: 'center', gap: 16, padding: '0 20px', boxSizing: 'border-box'}}>
+    <Pop at={142.41} x={14} y={300} from={0.7}><div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', width: 170}}><Obj n="agent-hse" size={150} /><div style={{marginTop: -6, background: NV, color: '#fff', fontWeight: 700, fontSize: 20, padding: '3px 10px', borderRadius: 10, whiteSpace: 'nowrap'}}>professionnel QHSE</div></div></Pop>
+    <div style={{position: 'absolute', left: 140, top: y0 + 40, width: 12, height: dy * 3, borderRadius: 6, background: '#D6DDE8', opacity: prog(ts, 138.6, 139.0)}}><div style={{width: '100%', height: `${cl(pos / 3) * 100}%`, borderRadius: 6, background: GR}} /></div>
+    {STATIONS5.map(([l, n, at, c], i) => { const on = ts >= at; const lit = prog(ts, at - 0.5, at); return <Slide key={l} at={138.6 + i * 0.16} x={200} y={y0 + i * dy} dx={100}><div style={{width: 820, height: 162, borderRadius: 24, background: '#fff', boxShadow: on ? `0 0 22px ${c}44, ${SHADOW}` : SHADOW, borderLeft: `10px solid ${on ? c : '#C3CAD6'}`, display: 'flex', alignItems: 'center', gap: 16, padding: '0 20px', boxSizing: 'border-box', opacity: 0.45 + 0.55 * lit}}>
       <div style={{width: 52, height: 52, borderRadius: 26, background: on ? c : '#C3CAD6', color: '#fff', fontWeight: 900, fontSize: 28, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0}}>{i + 1}</div>
-      <Obj n={n} size={120} gray={on ? 0 : 0.8} /><div style={{flex: 1, fontWeight: 700, fontSize: 32, color: on ? INK : MUTE, lineHeight: 1.1}}>{l}</div>
+      <Obj n={n} size={116} gray={on ? 0 : 0.8} /><div style={{flex: 1, fontWeight: 700, fontSize: 32, color: on ? INK : MUTE, lineHeight: 1.1}}>{l}</div>
       <div style={{position: 'relative', width: 60, height: 60}}>{on && <Check at={at + 0.3} x={30} y={30} r={28} c={c} />}</div>
     </div></Slide>; })}
-    {pos > -1 && <div style={{position: 'absolute', left: 146 - 55, top: y0 + 85 - 55 + Math.max(0, pos) * dy, transform: `rotate(${Math.sin(ts * 5) * 6}deg)`}}><Obj n="dossier-conforme" size={110} /></div>}
-    <Pop at={138.21} x={40} y={1300}><div style={{fontWeight: 700, fontStyle: 'italic', fontSize: 28, color: GR}}>le dossier avance d'étape en étape</div></Pop>
+    {ts >= 143.3 && <div style={{position: 'absolute', left: dx, top: dy2, transform: `rotate(${Math.sin(ts * 5) * 6}deg) scale(${Math.min(1.06, sp(ts, 143.3, 8, 13))})`}}><Obj n="dossier-conforme" size={110} /></div>}
+    {/* le socle : la distinction danger / risque / dommage, fondement de l'évaluation */}
+    <Slide at={135.84} x={70} y={1270} dx={0} dy={40}><div style={{width: 940, height: 112, borderRadius: 22, background: 'linear-gradient(180deg, #F4F6FA, #DDE3EC)', boxShadow: SHADOW, border: '4px solid #C3CAD6', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 18, boxSizing: 'border-box'}}>
+      {DMS.map((d, i) => <React.Fragment key={d}>{i > 0 && <div style={{fontWeight: 900, fontSize: 40, color: RED, opacity: prog(ts, 136.3 + i * 0.15, 136.5 + i * 0.15)}}>≠</div>}<PopI at={135.95 + i * 0.15}><div style={{display: 'flex', alignItems: 'center', gap: 8}}><Insigne d={d} s={70} /><div style={{fontWeight: 900, fontSize: 28, color: DOM[d].d}}>{SHORT[d]}</div></div></PopI></React.Fragment>)}
+    </div></Slide>
+    <Pop at={136.02} x={330} y={1252}><div style={{background: GR, color: '#fff', fontWeight: 700, fontSize: 22, letterSpacing: 2, padding: '4px 14px', borderRadius: 10}}>LA DISTINCTION FONDAMENTALE</div></Pop>
   </Sc>;
 };
 const LAYERS: [string, string, number, string, boolean][] = [['Supprimer le danger', 'insigne-danger', 158.88, GR, false], ['Protections collectives', 'garde-corps', 161.49, '#4E9F3D', false], ['Sécuriser les équipements', 'cadenas-consignation', 163.17, '#2D7DB3', false], ["Organiser le travail", 'organigramme', 165.02, NV, false], ['EPI, en complément', 'casque-epi', 167.42, RC, true]];
