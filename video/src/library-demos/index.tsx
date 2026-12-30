@@ -115,6 +115,7 @@ import {DangerRisqueMaterialise} from '../dangerRisqueMaterialise/DangerRisqueMa
 import {HaccpMaitriseSanitaire} from '../haccpMaitriseSanitaire/HaccpMaitriseSanitaire';
 import {SncTikTok} from '../sncTikTok/SncTikTok';
 import {IshikawaChantier} from '../ishikawaChantier/IshikawaChantier';
+import {HierarchieMesuresPrevention} from '../hierarchieMesuresPrevention/HierarchieMesuresPrevention';
 import {NeufPictogrammesSghMetro} from '../neufPictogrammesSghMetro/NeufPictogrammesSghMetro';
 import {ManagerQhseRolesMetro} from '../managerQhseRolesMetro/ManagerQhseRolesMetro';
 import {PreventeurSanteSecuriteMetro} from '../preventeurSanteSecuriteMetro/PreventeurSanteSecuriteMetro';
@@ -511,6 +512,7 @@ const DEMOS: {id: string; C: React.FC; at: number; dur: number}[] = [
   {id: 'Demo-HaccpMaitriseSanitaire', C: HaccpMaitriseSanitaire, at: 22.0, dur: 16.0},
   {id: 'Demo-SncTikTok', C: SncTikTok, at: 19.0, dur: 12.0},
   {id: 'Demo-IshikawaChantier', C: IshikawaChantier, at: 66.0, dur: 16.0},
+  {id: 'Demo-HierarchieMesuresPrevention', C: HierarchieMesuresPrevention, at: 24.0, dur: 20.0},
 ];
 
 export const LibraryDemos: React.FC = () => (
