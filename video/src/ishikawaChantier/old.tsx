@@ -18,7 +18,7 @@ const eo3 = (x: number) => 1 - Math.pow(1 - cl(x), 3);
 const atOut = (t: number, out?: number) => (out === undefined ? 1 : 1 - prog(t, out, out + 0.3, easeIn));
 const nb = (bg = '#fff', sh = 8): React.CSSProperties => ({background: bg, border: `4px solid ${NBK}`, borderRadius: 18, boxShadow: `${sh}px ${sh}px 0 ${NBK}`, boxSizing: 'border-box'});
 const STRIPES = (w: number) => `repeating-linear-gradient(45deg, ${RED} 0 ${w}px, #FFFFFF ${w}px ${w * 2}px)`;
-export const LINE_C = [NV, '#1F5BD8', '#F28C28', GOLD, '#14A35A', VIO, RED, GR];
+export const LINE_C = [NV, '#1F5BD8', '#F28C28', GOLD, '#14A35A', VIO, RED, GR, '#0D8A9E', '#2E9E46'];
 
 /* ═════════════ ligne de métro (bas de l'écran) ═════════════ */
 export type Station = {n: string; s: string; at: number};

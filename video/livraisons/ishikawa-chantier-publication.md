@@ -1,6 +1,6 @@
 # Diagramme d'Ishikawa de A à Z (chutes de hauteur sur chantier) — textes de publication
 
-Fichier livré : `ishikawa-chantier-hd.mp4`, vertical HD 1080 × 1920, 4 min 46. Il est monté sur la voix off fournie (4 min 41), sans musique.
+Fichier livré : `ishikawa-chantier-hd.mp4`, vertical HD 1080 × 1920, 4 min 46. Il est monté sur la voix off fournie (4 min 41), sans musique. La voix démarre à 1 s, après la couverture.
 
 Comme demandé, la vidéo se résume au remplissage du diagramme d'Ishikawa :
 - le diagramme est tracé en grand, au fil de la voix ;
@@ -24,12 +24,29 @@ Aucune image n'a été générée : tout est tracé en code.
 | Les actions correctives | une carte verte par action, reliée à sa cause, puis un drapeau « ACTION » sur chacune |
 | À retenir, et vous ? | « Désigner un coupable » barré, « Rechercher méthodiquement les causes », un « ? » en pointillés sur chaque famille, « Vos causes en commentaire » |
 
-**Modèle conservé, au minimum :**
-- fond blanc quadrillé, comme un tableau blanc ;
-- police Cambria / Caladea, bordure barrière ;
-- logo, étape en cours, avancement des 6M (six pastilles) ;
-- sous-titres phrase en gras et dernier mot en grand italique ;
-- barre de progression, carte de fin UNIVERSNORMES.
+**Décor du modèle UNIVERSNORMES, ajouté autour du diagramme :**
+- une couverture : logo, « Méthode des 6M · exemple pratique », titre, pastille rouge « Les chutes de hauteur sur chantier », petit poisson à six branches colorées, et la ligne « problème · 6 familles · 24 causes · vérification · actions » ;
+- l'en-tête complet : logo, chapitre numéroté (01 à 08), panneau PDCA (Planifier pendant l'analyse, Vérifier sur le terrain, Faire pour les actions, Agir pour « à retenir ») avec le drapeau « droit français » ;
+- les six pastilles d'avancement des 6M sous l'en-tête, et les roues de Deming dans les coins ;
+- un halo de fond qui prend la couleur de la partie ou de la branche en cours ;
+- la ligne de métro des étapes, en dix stations : accroche, problème, les six M, terrain, actions ;
+- les bandeaux de références, avec la preuve à garder ;
+- les transitions « Iris de Deming », à plat, aux six grandes parties ;
+- les fuites de lumière, le néon et les mots-chocs : « LE PROBLÈME », « 6M », « REMPLI », « ATTENTION », « CONFIRMÉES » ;
+- fond blanc quadrillé, police Cambria / Caladea, bordure barrière ;
+- sous-titres avec la phrase en gras et le dernier mot en grand italique, barre de progression, carte de fin.
+
+Le diagramme reste au centre, entre l'en-tête et la ligne de métro.
+
+**Références affichées dans les bandeaux**
+
+| Partie | Références | Preuve à garder |
+|---|---|---|
+| Accroche, problème | ISO 45001:2018 § 10.2 ; ISO 9001:2015 § 10.2.1 b) | formulation écrite du problème |
+| Main d'œuvre, méthodes | Code du travail, articles R4141-13 et L4121-2 | analyse des risques des travaux en hauteur |
+| Matériel, milieu, matières | Code du travail, articles R4323-58 à R4323-90 et R4323-59 | registre des vérifications des équipements |
+| Mesure, vérification | arrêté du 21 décembre 2004 ; ISO 45001:2018 § 9.1 | rapports de vérification des échafaudages |
+| Actions correctives | ISO 45001:2018 § 10.2 ; ISO 9001:2015 § 10.2.1 c) | plan d'actions correctives suivi |
 
 ## Titre
 Comment remplir un diagramme d'Ishikawa de A à Z : exemple des chutes de hauteur sur chantier
@@ -57,20 +74,20 @@ Et vous, quelles autres causes auriez-vous ajoutées ? Partagez vos propositions
 
 ## Chapitres
 0:00 Exemple pratique : les chutes de hauteur sur chantier
-0:27 Étape 1 : identifier le problème
-0:45 La flèche principale et les 6M
-0:54 Étape 2 : la main d'œuvre
-1:21 Étape 3 : les méthodes
-1:46 Étape 4 : le matériel
-2:10 Étape 5 : le milieu
-2:30 Étape 6 : les matières
-2:55 Étape 7 : la mesure
+0:28 Étape 1 : identifier le problème
+0:46 La flèche principale et les 6M
+0:55 Étape 2 : la main d'œuvre
+1:22 Étape 3 : les méthodes
+1:47 Étape 4 : le matériel
+2:11 Étape 5 : le milieu
+2:31 Étape 6 : les matières
+2:56 Étape 7 : la mesure
 3:21 Le diagramme est rempli
 3:35 Étape 8 : vérifier les causes sur le terrain
-3:47 Trois causes confirmées
-4:03 Les actions correctives
+3:48 Trois causes confirmées
+4:04 Les actions correctives
 4:18 À retenir
-4:31 Et vous ?
+4:32 Et vous ?
 
 ## Mots-clés
 diagramme d'Ishikawa, diagramme causes-effet, arête de poisson, méthode des 6M, analyse des causes, main d'œuvre, méthodes, matériel, milieu, matières, mesure, chutes de hauteur, travail en hauteur, échafaudage, BTP, chantier, actions correctives, QHSE, HSE, sécurité au travail, UNIVERSNORMES
