@@ -295,7 +295,7 @@ const S3D: React.FC = () => {
     {vis(22.3, P3.lv[0] - 0.3) && <div style={{opacity: fo(22.3, P3.lv[0] - 0.3)}}>
       <Title at={22.39} y={262} kicker="LA HIÉRARCHIE REPOSE SUR" kc={GR} text="Cinq niveaux" hl={{Cinq: GR}} fs={60} />
       {ts > 23.5 && <div style={{position: 'absolute', left: sx + 46, top: sy - 22, opacity: prog(ts, 23.5, 23.8)}}><Tag c={RED} fs={24}>LA SOURCE DU DANGER</Tag></div>}
-      {ts > 23.9 && <div style={{position: 'absolute', left: wx + 30, top: wy - 80, opacity: prog(ts, 23.9, 24.2)}}><Tag c={NV} fs={22}>LE TRAVAILLEUR EXPOSÉ</Tag></div>}
+      {ts > 23.9 && <div style={{position: 'absolute', left: wx, top: wy - 70, transform: 'translateX(-50%)', whiteSpace: 'nowrap', opacity: prog(ts, 23.9, 24.2)}}><Tag c={NV} fs={22}>LE TRAVAILLEUR EXPOSÉ</Tag></div>}
     </div>}
     {LV.map((_, i) => <LvPanel key={i} i={i} />)}
     {/* retenez : vue éclatée, flèche d'efficacité, la source */}
@@ -380,7 +380,7 @@ const STerrain: React.FC = () => {
 /* ═════════════ en-tête du modèle : logo, chapitre, panneau PDCA ═════════════ */
 const IR = {a1: 7.9, a2: 14.75, a3: 22.0, a4: 69.55, a5: 80.1};
 const CHAP: [number, string, string][] = [[0, '', 'ACCROCHE · LES EPI, LA MEILLEURE SOLUTION ?'], [o(IR.a1), '01', 'EXPLICATION · PAS LA MÊME EFFICACITÉ'], [o(IR.a2), '02', 'EXIGENCES · UN MODÈLE RECONNU'],
-  [o(IR.a3), '03', 'SCHÉMA 3D · LES CINQ NIVEAUX'], ...LV.map((l, i) => [o(P3.lv[i] - 0.3), '03', `SCHÉMA 3D · ${i + 1} · ${l.name}`] as [number, string, string]), [o(61.7), '03', 'SCHÉMA 3D · RETENEZ CECI'],
+  [o(IR.a3), '03', 'SCHÉMA · LES CINQ NIVEAUX'], ...LV.map((l, i) => [o(P3.lv[i] - 0.3), '03', `SCHÉMA · ${i + 1} · ${l.name}`] as [number, string, string]), [o(61.7), '03', 'SCHÉMA · RETENEZ CECI'],
   [o(IR.a4), '04', "AUDIT · L'ERREUR À ÉVITER"], [o(75.8), '04', "MÉTHODE · D'ABORD SUPPRIMER OU RÉDUIRE"], [o(IR.a5), '05', 'TERRAIN · À LA SOURCE DU DANGER']];
 /** PDCA : planifier (le constat, le modèle), faire (les cinq niveaux), vérifier (l'audit), agir (la méthode) */
 const AT_PDCA: [number, number][] = [[0, 0], [o(IR.a3), 1], [o(IR.a4), 2], [o(75.8), 3]];

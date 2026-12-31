@@ -7,9 +7,9 @@ Chaque idée de la voix devient un élément visuel qui apparaît au moment où 
 - le schéma au centre ;
 - le panneau d'exemples en bas.
 
-La séquence 3D dure 47 s. La pyramide inversée des cinq niveaux s'y monte bloc par bloc dans un atelier, puis s'éclate verticalement et se remonte.
+La séquence « schéma » dure 47 s. La pyramide inversée en volume des cinq niveaux s'y monte bloc par bloc dans un atelier, puis s'éclate verticalement et se remonte.
 
-Aucune image n'a été générée : les photos et objets viennent du stock du projet, le reste est dessiné en code.
+Le travailleur exposé, debout à droite de la pyramide, est l'homme réel de la vidéo fournie, détouré de son fond vert. Aucune autre image n'a été générée : les photos et objets viennent du stock du projet, le reste est dessiné en code.
 
 **Le déroulé**
 
@@ -18,7 +18,7 @@ Aucune image n'a été générée : les photos et objets viennent du stock du pr
 | Accroche | Un travailleur équipé. Ses EPI sont pointés un à un (casque, lunettes, gants, masque, chaussures) et le sigle EPI se déplie. Un tampon rouge « PAS LA MEILLEURE SOLUTION » tombe, suivi de « pour prévenir un risque professionnel » et de points d'interrogation. |
 | Explication | Le badge « Santé et sécurité au travail ». Cinq mesures numérotées, chacune sous forme de barre avec son pictogramme. Les barres montent à des hauteurs différentes, sans aucun chiffre, avec des signes ≠ : « pas le même niveau d'efficacité ». |
 | Exigences | Le bouclier « Maîtriser les risques professionnels », puis le globe et trois références cochées : ISO 45001 § 8.1.2, Code du travail L4121-2, OIT ILO-OSH 2001 § 3.10.1. Le gabarit vide de la pyramide inversée se trace ensuite, avec cinq emplacements numérotés. |
-| Schéma 3D : les cinq niveaux | Dans un atelier apparaissent les cinq emplacements en pointillés, la source du danger et le travailleur exposé. Un flux de particules rouges descend de la source vers le travailleur. Chaque bloc se pose au moment où la voix nomme son niveau, et la caméra descend sur lui. Sous la 3D, le panneau du niveau donne le nom, une jauge d'efficacité à cinq segments sans chiffre, la définition et les exemples (détail ci-dessous). Chaque bloc posé arrête une part du flux, d'autant plus forte qu'il est haut. |
+| Schéma : les cinq niveaux | Dans un atelier apparaissent les cinq emplacements en pointillés, la source du danger et le travailleur exposé : un homme réel, debout à droite de la pyramide, qui la regarde. Un flux de particules rouges descend de la source et contourne la base pour l'atteindre ; une lueur rouge l'entoure tant que le danger l'atteint. Chaque bloc se pose au moment où la voix nomme son niveau, et la caméra descend sur lui. Sous la pyramide, le panneau du niveau donne le nom, une jauge d'efficacité à cinq segments sans chiffre, la définition et les exemples (détail ci-dessous). Chaque bloc posé arrête une part du flux, d'autant plus forte qu'il est haut, et la lueur autour du travailleur faiblit d'autant. |
 | Retenez ceci | La pyramide s'éclate verticalement et remplit l'écran. Une flèche monte, avec « plus efficace » en haut et « moins efficace » en bas. La pyramide se remonte, le niveau du haut s'illumine en vert, avec l'étiquette « à la source ». |
 | Audit | Le responsable HSE. Le bandeau « ne répond pas systématiquement par des EPI ». La grille d'audit « Réponse au danger » se remplit : danger identifié ✓, distribution d'EPI, niveaux 1 à 4 étudiés ✗. Le tampon « ÉCART » tombe. |
 | Méthode | Une loupe cherche autour du danger. Trois étapes : 1 Supprimer le danger ✓, 2 Réduire le danger ✓, 3 EPI en complément. |
@@ -38,7 +38,7 @@ Les exemples du panneau, niveau par niveau :
 - Couverture : logo, « Santé et sécurité au travail », titre, pastille rouge « Les EPI, pas la meilleure solution », pyramide inversée à cinq niveaux et la ligne « 5 niveaux · des exemples concrets ».
 - En-tête complet :
   - logo ;
-  - chapitre de la séquence (« ACCROCHE », « EXPLICATION », « EXIGENCES », « SCHÉMA 3D · 1 · ÉLIMINATION »…, « AUDIT », « MÉTHODE », « TERRAIN ») ;
+  - chapitre de la séquence (« ACCROCHE », « EXPLICATION », « EXIGENCES », « SCHÉMA · 1 · ÉLIMINATION »…, « AUDIT », « MÉTHODE », « TERRAIN ») ;
   - panneau PDCA (Planifier, puis Faire pendant les cinq niveaux, Vérifier pendant l'audit, Agir pendant la méthode) ;
   - drapeau « droit français ».
 - Roues de Deming dans les coins, et un halo de fond qui prend la couleur de la partie ou du niveau en cours.

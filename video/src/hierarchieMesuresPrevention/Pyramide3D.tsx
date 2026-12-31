@@ -7,11 +7,14 @@
  * Fonctionnement : un flux de particules rouges (le danger) descend depuis la source au-dessus de la pyramide ; chaque bloc
  * posé arrête une part du flux, d'autant plus forte que le bloc est haut. Puis vue éclatée verticale (« plus une mesure se
  * situe en haut… »), flèche d'efficacité, et remontée avec le bloc du haut qui s'illumine (« réduire le risque à la source »).
+ * Le travailleur exposé est un homme réel filmé sur fond vert (121 images détourées, `public/hierarchie-mesures-prevention/travailleur-reel/`),
+ * posé en 2D à la position projetée de son emplacement au sol, à l'échelle de la scène ; un volume invisible lui donne son ombre.
  * Tous les temps sont en temps de la voix (`ts`).
  */
 import React, {useLayoutEffect, useMemo} from 'react';
 import {useThree} from '@react-three/fiber';
 import {ThreeCanvas} from '@remotion/three';
+import {Img, staticFile} from 'remotion';
 import * as THREE from 'three';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 
@@ -219,13 +222,19 @@ const DangerSource: React.FC<{t: number; m: Mats}> = ({t, m}) => {
   </group>;
 };
 /** chemin d'une particule : de la source, le long de la face avant de la pyramide, jusqu'au travailleur */
-const WK0: V3 = [1.75, 0, 1.55];
-const WK: V3 = [WK0[0], 0.95, WK0[2]];
+/** à droite de la pyramide, hors de l'axe de la caméra : il la regarde sans jamais la masquer */
+const WK0: V3 = [2.15, 0, -1.0];
+/** taille de l'homme dans la scène (unités) et proportions de ses images détourées (271 × 760) */
+const MAN_H = 1.8, MAN_AR = 271 / 760;
+const WK: V3 = [WK0[0], 1.2, WK0[2]];
 const FACE = 0.17;
 const path = (u: number): V3 => {
   if (u < 0.15) { const k = eio(u / 0.15); return [0, lp(SRC_Y - 0.2, TOPY + 0.05, k), lp(0, HW_TOP + FACE, k)]; }
   if (u < 0.85) { const y = lp(TOPY + 0.05, BOTY, (u - 0.15) / 0.7); return [0, y, hwAt(Math.min(TOPY, y)) + FACE]; }
-  const k = (u - 0.85) / 0.15; return [lp(0, WK[0], k), lp(BOTY, WK[1], k) + Math.sin(k * Math.PI) * 0.25, lp(HW_BOT + FACE, WK[2], k)];
+  /* dernier tronçon : contourne la base par l'avant droit jusqu'au travailleur */
+  const k = (u - 0.85) / 0.15, a = (1 - k) * (1 - k), b = 2 * (1 - k) * k, c = k * k;
+  const C: V3 = [1.6, BOTY + 0.1, 0.9];
+  return [b * C[0] + c * WK[0], a * BOTY + b * C[1] + c * WK[1] + Math.sin(k * Math.PI) * 0.25, a * (HW_BOT + FACE) + b * C[2] + c * WK[2]];
 };
 /** u où la particule atteint la hauteur y le long de la face */
 const uAtY = (y: number) => 0.15 + 0.7 * (TOPY + 0.05 - y) / (TOPY + 0.05 - BOTY);
@@ -254,16 +263,26 @@ const Flow: React.FC<{t: number; m: Mats}> = ({t, m}) => {
     return <mesh key={i} geometry={geo} material={m.particle} position={[x + sx * k, y, z + sz]} scale={0.036 * on} />;
   })}</>;
 };
-/** travailleur stylisé au pied de la pyramide : c'est lui que les mesures protègent */
-const Worker: React.FC<{m: Mats; t: number}> = ({m, t}) => {
-  const k = eo(pg(t, P3.start + 0.4, P3.start + 1.2));
+/** apparition de l'homme réel au pied de la pyramide */
+const manIn = (t: number) => eo(pg(t, P3.start + 0.4, P3.start + 1.2));
+/** il s'efface pendant la vue éclatée (cadrée haut, il n'y laisserait dépasser que sa tête) et revient avec la remontée */
+const manVis = (t: number) => manIn(t) * (1 - pg(t, P3.exp0 - 0.5, P3.exp0 - 0.1) * (1 - pg(t, P3.back0 + 0.2, P3.back1 + 0.1)));
+/** ombre de l'homme réel : un volume invisible qui ne projette que son ombre, et une ombre de contact sous les pieds */
+const contactTex = (() => { let tx: THREE.CanvasTexture | null = null; return () => {
+  if (tx) return tx;
+  const c = document.createElement('canvas'); c.width = 256; c.height = 256; const g = c.getContext('2d')!;
+  const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, 'rgba(20,22,28,0.55)'); gr.addColorStop(0.55, 'rgba(20,22,28,0.25)'); gr.addColorStop(1, 'rgba(20,22,28,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+  tx = new THREE.CanvasTexture(c); return tx;
+}; })();
+const WorkerShadow: React.FC<{t: number}> = ({t}) => {
+  const ghost = useMemo(() => new THREE.MeshBasicMaterial({colorWrite: false, depthWrite: false}), []);
+  const contact = useMemo(() => new THREE.MeshBasicMaterial({map: contactTex(), transparent: true, depthWrite: false}), []);
+  const k = manVis(t);
   if (k <= 0) return null;
-  return <group position={WK0} rotation={[0, -0.6, 0]} scale={k * 0.95}>
-    {[-0.09, 0.09].map((x) => <Box key={x} s={[0.12, 0.62, 0.14]} p={[x, 0.31, 0]} m={m.worker} />)}
-    <Box s={[0.36, 0.5, 0.2]} p={[0, 0.87, 0]} m={m.vest} />
-    {[-0.24, 0.24].map((x) => <Box key={`a${x}`} s={[0.1, 0.46, 0.12]} p={[x, 0.86, 0]} m={m.worker} />)}
-    <mesh position={[0, 1.27, 0]} material={m.skin} castShadow><sphereGeometry args={[0.13, 20, 14]} /></mesh>
-    <mesh position={[0, 1.34, 0]} material={m.helmet} castShadow><sphereGeometry args={[0.15, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2]} /></mesh>
+  return <group position={WK0}>
+    <mesh position={[0, MAN_H / 2, 0]} material={ghost} castShadow scale={[1, k, 1]}><capsuleGeometry args={[0.2, MAN_H - 0.4, 6, 12]} /></mesh>
+    <mesh position={[0, 0.004, 0]} rotation={[-Math.PI / 2, 0, -0.6]} material={contact} scale={[0.95 * k, 0.6 * k, 1]}><planeGeometry args={[1, 1]} /></mesh>
   </group>;
 };
 
@@ -321,7 +340,7 @@ const Scene: React.FC<{t: number}> = ({t}) => {
   return <><Setup /><CameraRig t={t} /><Lights /><Decor m={m} />
     {LV.map((_, i) => <Ghost key={`g${i}`} i={i} t={t} m={m} />)}
     {LV.map((_, i) => <Slab key={i} i={i} t={t} m={m} />)}
-    <Landing t={t} m={m} /><SrcHalo t={t} m={m} /><DangerSource t={t} m={m} /><Flow t={t} m={m} /><Worker m={m} t={t} />
+    <Landing t={t} m={m} /><SrcHalo t={t} m={m} /><DangerSource t={t} m={m} /><Flow t={t} m={m} /><WorkerShadow t={t} />
   </>;
 };
 
@@ -342,11 +361,32 @@ export const slabEdge = (t: number, i: number, side: 1 | -1): [number, number] =
 /** dessous (pointe basse, au centre) du bloc i */
 export const slabBottom = (t: number, i: number): [number, number] => projAt(t)([0, slabY(t, i) - H / 2, hwAt(slabMid(i))]);
 export const srcScreen = (t: number): [number, number] => projAt(t)([0, SRC_Y + lift(t) + expK(t) * (EXY[0] + 0.1) + 0.32, 0]);
-export const workerScreen = (t: number): [number, number] => projAt(t)([WK0[0], 1.5, WK0[2]]);
+export const workerScreen = (t: number): [number, number] => projAt(t)([WK0[0], MAN_H + 0.05, WK0[2]]);
+/** part du flux du danger qui atteint le travailleur (1 sans protection ; diminue d'autant plus que le niveau posé est haut) */
+const hitAt = (t: number) => {
+  const on = pg(t, P3.start + 1.2, P3.start + 2.0) * (1 - pg(t, P3.exp0 - 0.6, P3.exp0 - 0.2)) + pg(t, P3.back1, P3.back1 + 0.4);
+  const j = activeLv(t);
+  return Math.min(1, on) * (j >= 0 ? 1 - STOP[j] : 1);
+};
+/** l'homme réel (vidéo détourée, lue en aller-retour pour éviter tout saut), posé à son emplacement au sol et à l'échelle de la scène */
+const RealWorker: React.FC<{t: number}> = ({t}) => {
+  const k = manIn(t), v = manVis(t);
+  if (v <= 0) return null;
+  const pr = projAt(t);
+  const [fx, fy] = pr([WK0[0], 0, WK0[2]]);
+  const [, hy] = pr([WK0[0], MAN_H, WK0[2]]);
+  const h = fy - hy, w = h * MAN_AR;
+  const n = Math.floor(t * 24) % 240, idx = n <= 120 ? n : 240 - n;
+  const hit = hitAt(t) * (0.78 + 0.22 * Math.sin(t * 9));
+  return <Img src={staticFile(`hierarchie-mesures-prevention/travailleur-reel/h${String(idx).padStart(3, '0')}.webp`)}
+    style={{position: 'absolute', left: fx - w / 2, top: fy - h + (1 - k) * 24, width: w, height: h, opacity: v,
+      filter: `drop-shadow(0 0 ${(6 + 10 * hit).toFixed(1)}px rgba(255,40,40,${(0.85 * hit).toFixed(3)})) drop-shadow(0 0 3px rgba(255,60,60,${(0.6 * hit).toFixed(3)}))`}} />;
+};
 /** le canevas 3D plein cadre (fond dégradé de l'atelier + scène) */
 export const Pyramide3D: React.FC<{ts: number}> = ({ts: t}) => <>
   <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, background: 'linear-gradient(180deg, #CFE3F7 0%, #EEF3F8 55%, #C9CFD7 100%)'}} />
   <ThreeCanvas width={1080} height={1920} shadows camera={{position: [6, 4, 10], fov: FOV, near: 0.1, far: 200}} gl={{antialias: true, preserveDrawingBuffer: true}}>
     <Scene t={t} />
   </ThreeCanvas>
+  <RealWorker t={t} />
 </>;
