@@ -1,6 +1,6 @@
 {
  "generated": "build-library.mjs — ne pas éditer",
- "count": 275,
+ "count": 276,
  "items": [
   {
    "section": "templates",
@@ -7043,6 +7043,45 @@
    ],
    "hash": "2bbef592177c",
    "path": "assets/trois-types-processus/index.md",
+   "preview": null
+  },
+  {
+   "section": "assets",
+   "slug": "valeur-securite-travailleur",
+   "name": "Capsule « Combien vaut réellement la sécurité d'un travailleur ? » (1 min 14) — travailleur réel détouré, famille dessinée reliée à lui, trajet domicile-travail du matin au soir, balance en volume qui plonge sous l'accident et se rééquilibre par la prévention, grille des priorités",
+   "description": "\"Capsule pédagogique sur la voix fournie, où chaque phrase est matérialisée. Accroche : travailleur réel détouré avec une étiquette de prix « ? » qui se balance ; trois lignes qui se cochent (machine remplacée, bâtiment fissuré réparé, chariot qui reçoit des équipements) ; puis la clé qui s'approche du travailleur est barrée et le tracé cardiaque d'un moniteur s'aplatit sur « mortel », étiquette « IRREMPLAÇABLE ». Explication : le travailleur s'écarte et révèle « UNE PERSONNE » (silhouette dorée) ; père, mère, frère, sœur, fils, fille dessinés (peaux foncées) reliés à son médaillon par des traits pointillés au fil des mots ; schéma du trajet domicile → travail (personnage qui marche, « LE MATIN ») puis ciel du soir, lune, famille sur le pas de la porte, flèche de retour « LE SOIR ». Séquence en volume de 33 s (`Balance3D.tsx`, modèle `testPompe3D`) : balance à plateaux montée pièce par pièce dans l'atelier (socle, colonne qui pousse, fléau, aiguille devant un cadran à zones, plateaux suspendus), pièces de monnaie « DE SIMPLES DÉPENSES ? » barrées, blocs ACCIDENT, FAMILLE, ENTREPRISE, HUMAINES, ÉCONOMIQUES qui tombent sur le plateau de droite (oscillation amortie à chaque charge, cote verticale « DÉSÉQUILIBRE »), puis PRÉVENTION, casque, cône et gyrophare sur le plateau de gauche jusqu'à l'équilibre ; l'accident se dissout en éclats ; vue éclatée verticale (exigence organisationnelle / humaine / professionnelle) et remontée. Panneaux sous le volume : « Ce que peut entraîner un accident grave » (cases aux couleurs des blocs) et « Agir avant l'accident » (quatre actions cochées). Terrain : photo d'équipe sous un dôme de protection, « LES FEMMES » / « LES HOMMES », tuiles Performante + Qui protège → Sa réussite. Audit : grille des priorités (situation d'exemple), l'opérationnel « PEUT ATTENDRE », la sécurité humaine passe en tête, « JAMAIS », tampon « JAMAIS SACRIFIÉE ».\"",
+   "quand": "Capsule de sensibilisation sur la valeur humaine de la sécurité, le coût des accidents, l'arbitrage « dépense ou investissement », la priorité donnée à la sécurité sur la production, ou tout sujet où il faut peser deux choses l'une contre l'autre (balance en volume qui penche puis se rééquilibre) et relier une personne à son entourage.",
+   "component": "src/valeurSecuriteTravailleur/ValeurSecuriteTravailleur.tsx",
+   "demo": "Demo-ValeurSecuriteTravailleur",
+   "audio": null,
+   "tags": [
+    "valeur de la sécurité",
+    "accident du travail",
+    "accident mortel",
+    "famille",
+    "prévention",
+    "équipements de protection individuelle",
+    "situations dangereuses",
+    "droit d'alerte",
+    "sécurité non négociable",
+    "priorités",
+    "performance",
+    "balance",
+    "équilibre",
+    "L4121-1",
+    "L4121-2",
+    "L4131-1",
+    "R4321-4",
+    "L452-1",
+    "ISO 45001",
+    "OIT",
+    "3D",
+    "three.js",
+    "vue éclatée",
+    "voix fournie"
+   ],
+   "hash": "09e4a13c9c16",
+   "path": "assets/valeur-securite-travailleur/index.md",
    "preview": null
   },
   {
