@@ -20,6 +20,8 @@ export type OptionsPremium = {
   couverture: {lignes: React.ReactNode; sous?: string};
   /** schémas dessinés à la main (à la place d'une illustration) : temps.schema = clé */
   schemas?: Record<string, Schema>;
+  /** false : pas de musique de fond (conclusion comprise) */
+  musique?: boolean;
 };
 /** Un schéma met ses tracés et textes dans la file de la main (temps disponible : budget, à partir de y) et renvoie son rendu. */
 export type Schema = (q: FileMain, y: number, budget: number) => React.ReactNode;
@@ -157,7 +159,7 @@ export const CapsulePremium: React.FC<{d: DonneesCapsule; o: OptionsPremium}> = 
         <Conclusion />
       </Sequence>
       <Audio src={staticFile(o.voix)} />
-      <Audio src={staticFile('musique-promo.m4a')} loop volume={(f) => interpolate(f, [0, s(FIN), s(FIN + 1), s(END - 1), s(END)], [0.04, 0.04, 0.14, 0.14, 0], {extrapolateRight: 'clamp'})} />
+      {o.musique !== false && <Audio src={staticFile('musique-promo.m4a')} loop volume={(f) => interpolate(f, [0, s(FIN), s(FIN + 1), s(END - 1), s(END)], [0.04, 0.04, 0.14, 0.14, 0], {extrapolateRight: 'clamp'})} />}
       <SoundDesign cues={sfx} />
       <Texture />
     </AbsoluteFill>
