@@ -1,6 +1,6 @@
 {
  "generated": "build-library.mjs — ne pas éditer",
- "count": 274,
+ "count": 275,
  "items": [
   {
    "section": "templates",
@@ -2240,6 +2240,43 @@
    ],
    "hash": "930d052517c3",
    "path": "assets/duerp-pdp-ppsps/index.md",
+   "preview": null
+  },
+  {
+   "section": "assets",
+   "slug": "eau-de-javel-melanges",
+   "name": "Capsule « Eau de Javel : les erreurs à ne jamais faire » (1 min 16) — flacons qui glissent, se croisent et s'écartent, mélanges versés en volume dans un seau avec nuages de gaz, transvasement dans une bouteille alimentaire, bonnes pratiques et réflexes d'exposition",
+   "description": "\"Capsule pédagogique dynamique sur la voix fournie, construite sur des translations, des écarts cotés, des schémas et des démonstrations. Accroche : flacons de Javel et de détartrant qui glissent vers un seau, s'inclinent, se croisent puis sont repoussés (croix, cote « NE JAMAIS MÉLANGER », anneau sur le flacon), cartes Désinfection / Nettoyage. Explication : jauge de danger qui bascule, équation Javel + produits inconnus → « Réaction dangereuse ». Séquence en volume de 35 s (`Javel3D.tsx`, modèle `testPompe3D`) : flacon de Javel monté pièce par pièce (corps, étiquette qui glisse, bouchon), plan de travail carrelé, seau qui tombe, versements successifs (flux de gouttes, niveau qui monte) avec nuage jaune-vert de chlore gazeux puis nuage blanchâtre de chloramines, bouteille alimentaire remplie sans étiquette, flacon qui pivote pour montrer le mode d'emploi, rangée de trois flacons séparés par des cloisons ≠, vue éclatée verticale (bouchon fermé ✓, étiquette identifiée ✓, flacon d'origine ✓) ; étiquettes reliées aux points projetés, panneau d'équation sous le volume (Javel + acide → chlore gazeux, Javel + ammoniaque → chloramines, Javel → bouteille alimentaire = ?), bonnes pratiques (photo de lecture d'étiquette, mention EUH206 citée). Ventilation : pièce dessinée avec fenêtre qui s'ouvre, air neuf, extraction, vapeurs emportées, tuiles d'EPI. Réflexes : zone exposée, personnage qui tousse puis sort, zone « à l'écart » cotée, retour barré, téléphone qui sonne, trois étapes. Terrain : photo industrielle qui se réduit, maison en coupe qui glisse, « aussi ». Audit : placard ménager dessiné avec trois écarts numérotés, grille « situation d'exemple » barrée et tampon « ÉCART ». Décor complet du modèle (couverture, en-tête PDCA, coins Deming, métro à neuf stations, bandeaux CLP / REACH / Code du travail, iris de Deming, fuites de lumière, néon, mots-chocs, sous-titres à mot-clé).\"",
+   "quand": "Capsule sur un produit chimique du quotidien ou de l'atelier, une incompatibilité de stockage ou de mélange, un transvasement interdit, ou tout sujet où il faut montrer des objets qui se rapprochent, se croisent puis s'écartent (translations, cotes d'écart) et une réaction en volume avec nuage de gaz.",
+   "component": "src/eauJavelMelanges/EauJavelMelanges.tsx",
+   "demo": "Demo-EauJavelMelanges",
+   "audio": null,
+   "tags": [
+    "eau de Javel",
+    "hypochlorite de sodium",
+    "mélange de produits",
+    "chlore gazeux",
+    "chloramines",
+    "ammoniaque",
+    "détartrant",
+    "transvasement",
+    "bouteille alimentaire",
+    "EUH206",
+    "CLP",
+    "REACH",
+    "FDS",
+    "ventilation",
+    "exposition accidentelle",
+    "3D",
+    "three.js",
+    "vue éclatée",
+    "translation",
+    "écart",
+    "cote",
+    "voix fournie"
+   ],
+   "hash": "0e4e994d5f63",
+   "path": "assets/eau-de-javel-melanges/index.md",
    "preview": null
   },
   {

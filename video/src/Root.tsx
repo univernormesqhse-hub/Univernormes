@@ -406,6 +406,7 @@ import {HaccpMaitriseSanitaire, HACCP_MAITRISE_SANITAIRE_FRAMES} from './haccpMa
 import {SncTikTok, SNC_TIKTOK_FRAMES} from './sncTikTok/SncTikTok';
 import {IshikawaChantier, ISHIKAWA_CHANTIER_FRAMES} from './ishikawaChantier/IshikawaChantier';
 import {HierarchieMesuresPrevention, HIERARCHIE_MESURES_PREVENTION_FRAMES} from './hierarchieMesuresPrevention/HierarchieMesuresPrevention';
+import {EauJavelMelanges, EAU_JAVEL_MELANGES_FRAMES} from './eauJavelMelanges/EauJavelMelanges';
 import {NeufPictogrammesSghMetro, NEUF_PICTOGRAMMES_SGH_METRO_FRAMES} from './neufPictogrammesSghMetro/NeufPictogrammesSghMetro';
 import {ManagerQhseRolesMetro, MANAGER_QHSE_ROLES_METRO_FRAMES} from './managerQhseRolesMetro/ManagerQhseRolesMetro';
 import {PreventeurSanteSecuriteMetro, PREVENTEUR_SANTE_SECURITE_METRO_FRAMES} from './preventeurSanteSecuriteMetro/PreventeurSanteSecuriteMetro';
@@ -849,6 +850,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="SncTikTok" component={SncTikTok} durationInFrames={SNC_TIKTOK_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="IshikawaChantier" component={IshikawaChantier} durationInFrames={ISHIKAWA_CHANTIER_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="HierarchieMesuresPrevention" component={HierarchieMesuresPrevention} durationInFrames={HIERARCHIE_MESURES_PREVENTION_FRAMES} fps={FPS} width={1080} height={1920} />
+    <Composition id="EauJavelMelanges" component={EauJavelMelanges} durationInFrames={EAU_JAVEL_MELANGES_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="NeufPictogrammesSghMetro" component={NeufPictogrammesSghMetro} durationInFrames={NEUF_PICTOGRAMMES_SGH_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="ManagerQhseRolesMetro" component={ManagerQhseRolesMetro} durationInFrames={MANAGER_QHSE_ROLES_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="PreventeurSanteSecuriteMetro" component={PreventeurSanteSecuriteMetro} durationInFrames={PREVENTEUR_SANTE_SECURITE_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
