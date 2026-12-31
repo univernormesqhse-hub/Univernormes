@@ -444,7 +444,7 @@ const BANDS: [number, number, Ref[], string][] = [
   [o(P3.lv[4]) + 1.2, o(69.59) - 0.8, [['Code du travail', 'Art. R4323-91', 'EPI appropriés aux risques à prévenir'], ['ISO 45001', 'ISO 45001:2018, § 8.1.2 e)', 'EPI adéquats, en dernier niveau de la hiérarchie']], 'Fiches de remise des EPI'],
   [o(69.59) + 1.2, OUTRO_AT - 0.2, [['ISO 45001', 'ISO 45001:2018, § 9.2', 'Audit interne'], ['Code du travail', 'Art. L4121-1', "Obligation de sécurité de l'employeur"]], "Plan d'actions de prévention hiérarchisé"],
 ];
-const IRIS: [number, string, string, string, number][] = [[o(IR.a1), '01', "Pas la même efficacité", '', 0], [o(IR.a2), '02', 'Un modèle reconnu', '', 1], [o(IR.a3), '03', 'Les cinq niveaux, en 3D', '', 2],
+const IRIS: [number, string, string, string, number][] = [[o(IR.a1), '01', "Pas la même efficacité", '', 0], [o(IR.a2), '02', 'Un modèle reconnu', '', 1], [o(IR.a3), '03', 'Les cinq niveaux', '', 2],
   [o(IR.a4), '04', 'Le bon réflexe', '', 3]];
 const LEAK = [IR.a1, IR.a2, IR.a3, ...P3.lv, 61.94, IR.a4, 75.85, IR.a5];
 const NEON: [number, string][] = [[8.9, NV], [15.9, GR], [23.0, NV], ...P3.lv.map((a, i) => [a + 0.2, LC[i]] as [number, string]), [62.2, GR], [70.6, RED], [76.0, GR], [81.2, GR]];
@@ -465,7 +465,7 @@ const Cover: React.FC = () => <CoverWipe>
       <text x={540} y={(y0 + y1) / 2 + f * 0.36} textAnchor="middle" fontFamily={SERIF} fontWeight={800} fontSize={f} fill={lv.fg}>{nm}</text>
     </g>; })}
   </svg>
-  <div style={{position: 'absolute', left: 0, right: 0, top: 1460, textAlign: 'center', fontFamily: SERIF, fontWeight: 700, fontSize: 34, color: '#7E8796'}}>5 niveaux · <span style={{color: GOLD}}>montrés en 3D</span> · des exemples concrets</div>
+  <div style={{position: 'absolute', left: 0, right: 0, top: 1460, textAlign: 'center', fontFamily: SERIF, fontWeight: 700, fontSize: 34, color: '#7E8796'}}>5 niveaux · <span style={{color: GOLD}}>des exemples concrets</span></div>
 </CoverWipe>;
 
 /* ═════════════ fin : « Formez vos équipes avec UNIVERSNORMES » ═════════════ */

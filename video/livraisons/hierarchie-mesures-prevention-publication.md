@@ -35,7 +35,7 @@ Les exemples du panneau, niveau par niveau :
 | EPI | casque, gants, lunettes, chaussures, protection respiratoire |
 
 **Décor du modèle UNIVERSNORMES**
-- Couverture : logo, « Santé et sécurité au travail », titre, pastille rouge « Les EPI, pas la meilleure solution » et pyramide inversée à cinq niveaux.
+- Couverture : logo, « Santé et sécurité au travail », titre, pastille rouge « Les EPI, pas la meilleure solution », pyramide inversée à cinq niveaux et la ligne « 5 niveaux · des exemples concrets ».
 - En-tête complet :
   - logo ;
   - chapitre de la séquence (« ACCROCHE », « EXPLICATION », « EXIGENCES », « SCHÉMA 3D · 1 · ÉLIMINATION »…, « AUDIT », « MÉTHODE », « TERRAIN ») ;
@@ -82,7 +82,7 @@ Références : ISO 45001:2018 § 8.1.2 ; Code du travail, art. L4121-1 et L4121-
 ## Chapitres
 0:00 Les EPI, la meilleure solution ?
 0:10 Pas la même efficacité : un modèle reconnu
-0:23 Élimination et substitution (en 3D)
+0:23 Élimination et substitution
 0:37 Protection collective
 0:47 Mesures administratives
 0:55 Les EPI
