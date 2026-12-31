@@ -26,6 +26,7 @@ import {MatriceWb, MATRICEWB_FRAMES} from './matricewb/MatriceWb';
 import {Permis8Wb, PERMIS8WB_FRAMES} from './permis8wb/Permis8Wb';
 import {SupWb, SUPWB_FRAMES} from './supwb/SupWb';
 import {CultureJuste, CULTUREJUSTE_FRAMES} from './culturejuste/CultureJuste';
+import {CinqS, CINQS_FRAMES} from './cinqs/CinqS';
 import {NormesClimat, NORMESCLIMAT_FRAMES} from './normesclimat/NormesClimat';
 import {InductionCourte, INDUCTION2_FRAMES} from './induction2/InductionCourte';
 import {NeufPrincipes, PRINCIPES_FRAMES} from './principes/NeufPrincipes';
@@ -285,6 +286,7 @@ export const RemotionRoot: React.FC = () => (
   <Composition id="Permis8Whiteboard" component={Permis8Wb} durationInFrames={PERMIS8WB_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="SuperviseurWhiteboard" component={SupWb} durationInFrames={SUPWB_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="CultureJuste" component={CultureJuste} durationInFrames={CULTUREJUSTE_FRAMES} fps={FPS} width={1080} height={1920} />
+  <Composition id="CinqSWhiteboard" component={CinqS} durationInFrames={CINQS_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="ResponsableHseTB" component={ResponsableHse} durationInFrames={RESPONSABLEHSE_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="QhseDemarcheTB" component={QhseDemarche} durationInFrames={QHSEDEMARCHE_FRAMES} fps={FPS} width={1080} height={1920} />
   <Composition id="Iso45001TB" component={Iso45001TB} durationInFrames={ISO45001TB_FRAMES} fps={FPS} width={1080} height={1920} />
