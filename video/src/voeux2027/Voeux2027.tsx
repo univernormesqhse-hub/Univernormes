@@ -3,7 +3,7 @@
 import React, {useCallback, useContext, useEffect, useState} from 'react';
 import {AbsoluteFill, Audio, Img, Sequence, continueRender, delayRender, staticFile, useCurrentFrame} from 'remotion';
 import {
-  CanvasLayer, Confetti, Dust, FIG, FPS, GOLD, H, IVORY, JADE, MIST, ORANGE, Shell, Sky, UNB, W,
+  CanvasLayer, Confetti, Dust, FPS, GOLD, H, IVORY, JADE, MIST, ORANGE, SANS, SERIF, Shell, Sky, W,
   buildMillesime, clamp, drawFireworks, drawMillesime, eo, fontsReady, Millesime, ss, useFonts,
 } from './fx';
 
@@ -63,7 +63,7 @@ const Line: React.FC<{w: Wv[]; style?: (s: string, i: number) => React.CSSProper
   </>
 );
 const Block: React.FC<{y: number; children: React.ReactNode; style?: React.CSSProperties; opacity?: number}> = ({y, children, style, opacity = 1}) => (
-  <div style={{position: 'absolute', left: 60, right: 60, top: y, fontFamily: FIG, color: IVORY, textAlign: 'center', filter: SHADOW, opacity, ...style}}>{children}</div>
+  <div style={{position: 'absolute', left: 60, right: 60, top: y, fontFamily: SANS, color: IVORY, textAlign: 'center', filter: SHADOW, opacity, ...style}}>{children}</div>
 );
 const gold = () => gradText(GRAD_GOLD);
 
@@ -99,11 +99,11 @@ const Countdown: React.FC = () => {
         <circle cx={540} cy={900} r={R + wv * 430} fill="none" stroke={GOLD} strokeWidth={2 + 10 * (1 - wv)} opacity={0.6 * (1 - wv)} />
         <circle cx={540} cy={900} r={R * 0.92 + wv * 250} fill="none" stroke={IVORY} strokeWidth={3} opacity={0.35 * (1 - wv)} />
       </svg>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 900 - 260, height: 520, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: UNB, fontWeight: 800, fontSize: 400, lineHeight: 1, color: IVORY, textShadow: '0 0 46px rgba(247,198,82,0.55), 0 8px 22px rgba(0,0,0,0.5)', opacity: pin * (1 - pout), transform: `scale(${1.22 - 0.22 * pin - 0.1 * pout})`}}>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 900 - 260, height: 520, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: SERIF, fontWeight: 500, fontSize: 470, lineHeight: 1, color: IVORY, textShadow: '0 0 46px rgba(247,198,82,0.55), 0 8px 22px rgba(0,0,0,0.5)', opacity: pin * (1 - pout), transform: `scale(${1.22 - 0.22 * pin - 0.1 * pout})`}}>
         {5 - i}
       </div>
-      <Block y={1330} opacity={cap} style={{fontSize: 48, fontWeight: 600, transform: `translateY(${(1 - cap) * 20}px)`}}>
-        Dans quelques secondes : <span style={{fontFamily: UNB, fontWeight: 800, ...gold()}}>2027</span>
+      <Block y={1330} opacity={cap} style={{fontSize: 44, fontWeight: 400, letterSpacing: '0.06em', transform: `translateY(${(1 - cap) * 20}px)`}}>
+        Dans quelques secondes : <span style={{fontFamily: SERIF, fontWeight: 600, fontStyle: 'italic', fontSize: 56, letterSpacing: 0, ...gold()}}>2027</span>
       </Block>
     </AbsoluteFill>
   );
@@ -137,13 +137,13 @@ const BonneAnnee: React.FC = () => {
   const t = useT();
   return (
     <AbsoluteFill>
-      <Spaced text="BONNE ANNÉE" t0={7.55} step={0.055} gap="0.36em" style={{top: 520, fontFamily: UNB, fontWeight: 700, fontSize: 60}} />
-      <Block y={1120} opacity={1 - clamp((t - 10.98) / 0.25)} style={{fontSize: 50, fontWeight: 600, lineHeight: 1.28}}>
+      <Spaced text="BONNE ANNÉE" t0={7.55} step={0.055} gap="0.55em" style={{top: 524, fontFamily: SANS, fontWeight: 500, fontSize: 54}} />
+      <Block y={1120} opacity={1 - clamp((t - 10.98) / 0.25)} style={{fontSize: 48, fontWeight: 400, lineHeight: 1.3}}>
         <Line w={SUB1[0]} />
         <br />
         <Line w={SUB1[1]} />
       </Block>
-      <Block y={1120} style={{fontSize: 52, fontWeight: 800, lineHeight: 1.28}}>
+      <Block y={1120} style={{fontFamily: SERIF, fontStyle: 'italic', fontSize: 58, fontWeight: 600, lineHeight: 1.18}}>
         <Line w={SUB2[0]} style={gold} />
         <br />
         <Line w={SUB2[1]} style={gold} />
@@ -180,8 +180,8 @@ const Badge: React.FC<{x: number; at: number; at2: number; iso: string; c: strin
   const p2 = eo((t - (V + at2 - LEAD)) / 0.35);
   return (
     <div style={{position: 'absolute', left: x, top: 1440, width: 430, height: 200, borderRadius: 30, border: `3px solid ${c}`, background: 'rgba(12,24,58,0.78)', boxShadow: `0 0 30px ${c}40, 0 14px 30px rgba(0,0,0,0.45)`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 10, opacity: p, transform: `translateY(${(1 - p) * 40}px) scale(${0.9 + 0.1 * p})`}}>
-      <div style={{fontFamily: UNB, fontWeight: 700, fontSize: 52, color: c, lineHeight: 1}}>{iso}</div>
-      <div style={{fontFamily: FIG, fontWeight: 600, fontSize: 36, color: IVORY, opacity: p2, transform: `translateY(${(1 - p2) * 12}px)`}}>version 2026</div>
+      <div style={{fontFamily: SERIF, fontWeight: 700, fontSize: 60, color: c, lineHeight: 1}}>{iso}</div>
+      <div style={{fontFamily: SANS, fontWeight: 400, fontSize: 34, letterSpacing: '0.06em', color: IVORY, opacity: p2, transform: `translateY(${(1 - p2) * 12}px)`}}>version 2026</div>
     </div>
   );
 };
@@ -190,10 +190,10 @@ const Themes: React.FC = () => {
   const tag = eo((t - (V + 14.36 - LEAD)) / 0.4);
   return (
     <AbsoluteFill>
-      <Block y={210} style={{fontFamily: UNB, fontWeight: 700, fontSize: 50}}>
+      <Block y={196} style={{fontFamily: SERIF, fontWeight: 600, fontSize: 64}}>
         <Line w={[['Cette', 7.64], ['année', 7.94], ['encore,', 8.2]]} />
       </Block>
-      <Block y={292} style={{fontSize: 42, fontWeight: 500, color: MIST}}>
+      <Block y={294} style={{fontSize: 38, fontWeight: 400, color: MIST, letterSpacing: '0.08em'}}>
         <Line w={[['nous', 8.74], ['avons', 8.9], ['parlé', 9.1], ['de', 9.42]]} />
       </Block>
       <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
@@ -224,14 +224,14 @@ const Themes: React.FC = () => {
         const p = eo((t - (V + n.at - LEAD)) / 0.45);
         return (
           <div key={i} style={{position: 'absolute', left: n.x - 250, width: 500, top: n.y + 48, display: 'flex', justifyContent: 'center', opacity: p, transform: `translateY(${(1 - p) * 20}px)`}}>
-            <div style={{display: 'flex', alignItems: 'center', gap: 14, padding: '12px 26px 12px 18px', borderRadius: 40, background: 'rgba(12,24,58,0.85)', border: `2px solid ${n.c}88`, boxShadow: '0 10px 24px rgba(0,0,0,0.4)', fontFamily: FIG, fontWeight: 700, fontSize: 36, color: IVORY, whiteSpace: 'nowrap'}}>
+            <div style={{display: 'flex', alignItems: 'center', gap: 14, padding: '12px 26px 12px 18px', borderRadius: 40, background: 'rgba(12,24,58,0.85)', border: `2px solid ${n.c}88`, boxShadow: '0 10px 24px rgba(0,0,0,0.4)', fontFamily: SANS, fontWeight: 500, fontSize: 35, color: IVORY, whiteSpace: 'nowrap'}}>
               <Ico k={n.ic} c={n.c} />
               {n.k}
             </div>
           </div>
         );
       })}
-      <div style={{position: 'absolute', left: 0, right: 0, top: 1378, textAlign: 'center', fontFamily: FIG, fontWeight: 800, fontSize: 30, letterSpacing: '0.2em', color: JADE, opacity: tag}}>NOUVELLES VERSIONS</div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1378, textAlign: 'center', fontFamily: SANS, fontWeight: 500, fontSize: 28, letterSpacing: '0.42em', paddingLeft: '0.42em', color: JADE, opacity: tag}}>NOUVELLES VERSIONS</div>
       <Badge x={85} at={14.72} at2={15.7} iso="ISO 9001" c={GOLD} />
       <Badge x={565} at={17.1} at2={18.22} iso="ISO 14001" c={JADE} />
     </AbsoluteFill>
@@ -278,15 +278,15 @@ const Comportements: React.FC = () => {
   return (
     <AbsoluteFill>
       <Ambiance src="audit-inspection-env-epure/photos/photo-usine-agro.jpg" pos="60% 50%" a={26.05} b={35.5} zoom={[1.06, 1.15]} pan={[34, -34]} origin="50% 50%" filter="brightness(0.6) saturate(0.85) blur(1.2px)" tint="linear-gradient(180deg, rgba(3,6,15,0.9) 0%, rgba(10,21,51,0.6) 34%, rgba(10,21,51,0.5) 62%, rgba(3,6,15,0.92) 100%)" warm="radial-gradient(ellipse 75% 38% at 88% 14%, rgba(255,158,61,0.34), rgba(255,158,61,0) 70%)" />
-      <Block y={300} style={{fontFamily: UNB, fontWeight: 600, fontSize: 36, color: JADE}}>
+      <Block y={304} style={{fontFamily: SANS, fontWeight: 500, fontSize: 30, color: JADE, textTransform: 'uppercase', letterSpacing: '0.24em'}}>
         <Line w={[['Une', 19.76], ['idée', 20.1], ['est', 20.38], ['revenue', 20.62], ['sans', 20.78], ['cesse', 21.14]]} />
       </Block>
-      <Block y={500} opacity={subj} style={{fontSize: 56, fontWeight: 700, lineHeight: 1.3}}>
+      <Block y={500} opacity={subj} style={{fontFamily: SERIF, fontSize: 60, fontWeight: 500, lineHeight: 1.25}}>
         <Line w={[['La', 21.82], ['qualité,', 22.06], ['la', 22.68], ['santé,', 22.98]]} />
         <br />
-        <Line w={[['la', 23.56], ['sécurité', 23.8], ['et', 24.22], ["l'environnement", 24.7]]} />
+        <Line w={[['la', 23.56], ['sécurité', 23.8], ['et', 24.22], ["l’environnement", 24.7]]} />
       </Block>
-      <Block y={720 - up} style={{fontSize: 56, fontWeight: 700, lineHeight: 1.3}}>
+      <Block y={720 - up} style={{fontFamily: SERIF, fontSize: 60, fontWeight: 500, lineHeight: 1.25}}>
         <Line w={[['ne', 25.34], ['sont', 25.62], ['pas', 25.82], ['des', 26.1]]} />{' '}
         <Wd at={26.24}>
           <Strike at={V + 26.5}>documents</Strike>,
@@ -294,14 +294,14 @@ const Comportements: React.FC = () => {
         <br />
         <Line w={[['ce', 26.74], ['sont', 27.04], ['des', 27.28]]} />{' '}
         <Wd at={27.52}>
-          <span style={{...gold(), filter: `drop-shadow(0 0 ${6 + 16 * g}px rgba(247,198,82,${0.35 + 0.45 * g}))`}}>comportements</span>.
+          <span style={{...gold(), fontStyle: 'italic', fontWeight: 700, filter: `drop-shadow(0 0 ${6 + 16 * g}px rgba(247,198,82,${0.35 + 0.45 * g}))`}}>comportements</span>.
         </Wd>
       </Block>
       <div style={{position: 'absolute', left: 60, right: 60, top: 1010 - up * 0.4, display: 'flex', justifyContent: 'center', gap: 14}}>
         {CHIPS.map((c, i) => {
           const p = eo((t - (V + c.at - LEAD)) / 0.4);
           return (
-            <div key={i} style={{display: 'flex', alignItems: 'center', gap: 10, padding: '12px 20px', borderRadius: 40, background: 'rgba(12,24,58,0.85)', border: `2px solid ${c.c}`, fontFamily: FIG, fontWeight: 700, fontSize: 32, color: IVORY, opacity: p, transform: `translateY(${(1 - p) * 24}px) scale(${0.85 + 0.15 * p})`, boxShadow: '0 10px 24px rgba(0,0,0,0.45)'}}>
+            <div key={i} style={{display: 'flex', alignItems: 'center', gap: 10, padding: '12px 20px', borderRadius: 40, background: 'rgba(12,24,58,0.85)', border: `2px solid ${c.c}`, fontFamily: SANS, fontWeight: 500, fontSize: 31, color: IVORY, opacity: p, transform: `translateY(${(1 - p) * 24}px) scale(${0.85 + 0.15 * p})`, boxShadow: '0 10px 24px rgba(0,0,0,0.45)'}}>
               <span style={{width: 14, height: 14, borderRadius: 7, background: c.c, boxShadow: `0 0 10px ${c.c}`}} />
               {c.k}
             </div>
@@ -320,7 +320,7 @@ const VoiciVoeux: React.FC = () => {
       <Ambiance src="rhse-gen/casque-extincteur.jpg" pos="21% 50%" a={34.6} b={38.3} zoom={[1.0, 1.14]} pan={[0, 0]} origin="50% 56%" filter="brightness(0.72) saturate(1.08) sepia(0.18)" tint="linear-gradient(180deg, rgba(3,6,15,0.9) 0%, rgba(10,21,51,0.55) 40%, rgba(10,21,51,0.2) 62%, rgba(3,6,15,0.78) 100%)" warm="radial-gradient(ellipse 80% 45% at 50% 58%, rgba(247,198,82,0.38), rgba(247,198,82,0) 70%)" />
       <Dust t={t} opacity={0.9} />
       <Confetti t={t} t0={34.0} />
-      <Block y={400} style={{fontFamily: UNB, fontWeight: 800, fontSize: 78, lineHeight: 1.16}}>
+      <Block y={400} style={{fontFamily: SERIF, fontStyle: 'italic', fontWeight: 600, fontSize: 98, lineHeight: 1.08}}>
         <Line w={[['Pour', 28.2], ['2027,', 28.7]]} style={gold} />
         <br />
         <Line w={[['voici', 29.6], ['nos', 30.08], ['vœux', 30.3]]} style={gold} />
@@ -333,14 +333,14 @@ const VoiciVoeux: React.FC = () => {
 type Voeu = {n: number; a: number; b: number; title: string; icon: {d: string; fill?: boolean}[]; l1: Wv[]; l2: Wv[]};
 const VOEUX: Voeu[] = [
   {
-    n: 1, a: 37.85, b: 41.3, title: "L'engagement par les actes",
+    n: 1, a: 37.85, b: 41.3, title: "L’engagement par les actes",
     icon: [
       {d: 'M14 172 L78 82 L102 114 L130 66 L186 172 Z'},
       {d: 'M117 88 L130 66 L143 88'},
       {d: 'M130 66 L130 20'},
       {d: 'M130 22 L170 34 L130 47 Z', fill: true},
     ],
-    l1: [['Que', 30.64], ['la', 31.0], ['direction', 31.1], ["s'engage", 31.38], ['par', 31.88], ['des', 32.18], ['actes,', 32.34]],
+    l1: [['Que', 30.64], ['la', 31.0], ['direction', 31.1], ["s’engage", 31.38], ['par', 31.88], ['des', 32.18], ['actes,', 32.34]],
     l2: [['pas', 32.84], ['seulement', 33.1], ['par', 33.38], ['des', 33.64], ['signatures.', 33.78]],
   },
   {
@@ -351,7 +351,7 @@ const VOEUX: Voeu[] = [
       {d: 'M114 100 A14 14 0 1 1 86 100 A14 14 0 1 1 114 100', fill: true},
       {d: 'M100 36 V16 M56 48 L44 30 M144 48 L156 30'},
     ],
-    l1: [['Que', 34.48], ['chaque', 34.92], ['risque', 35.14], ['soit', 35.46], ['vu', 35.76], ['avant', 36.02], ["d'arriver,", 36.4]],
+    l1: [['Que', 34.48], ['chaque', 34.92], ['risque', 35.14], ['soit', 35.46], ['vu', 35.76], ['avant', 36.02], ["d’arriver,", 36.4]],
     l2: [['et', 36.84], ['chaque', 37.14], ['opportunité', 37.42], ['saisie', 38.26], ['à', 38.78], ['temps.', 38.86]],
   },
   {
@@ -380,7 +380,7 @@ const VoeuScene: React.FC<{v: Voeu}> = ({v}) => {
   const pt = eo((t - (v.a - 0.15)) / 0.45);
   return (
     <AbsoluteFill>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 250, textAlign: 'center', fontFamily: UNB, fontWeight: 900, fontSize: 1000, lineHeight: 1, color: 'transparent', WebkitTextStroke: '5px rgba(255,246,224,0.55)', opacity: 0.16 * p0, transform: `scale(${1.1 - 0.1 * p0})`}}>{v.n}</div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 170, textAlign: 'center', fontFamily: SERIF, fontWeight: 400, fontSize: 1100, lineHeight: 1, color: 'transparent', WebkitTextStroke: '4px rgba(255,246,224,0.6)', opacity: 0.18 * p0, transform: `scale(${1.1 - 0.1 * p0})`}}>{v.n}</div>
       <svg width={320} height={320} viewBox="0 0 200 200" style={{position: 'absolute', left: 380, top: 430, overflow: 'visible', filter: 'drop-shadow(0 0 14px rgba(247,198,82,0.45))'}}>
         <defs>
           <radialGradient id={`v27ic${v.n}`}>
@@ -396,10 +396,10 @@ const VoeuScene: React.FC<{v: Voeu}> = ({v}) => {
           );
         })}
       </svg>
-      <Block y={838} opacity={pt} style={{fontFamily: UNB, fontWeight: 700, fontSize: 48, whiteSpace: 'nowrap', transform: `translateY(${(1 - pt) * 20}px)`}}>
+      <Block y={838} opacity={pt} style={{fontFamily: SERIF, fontWeight: 600, fontSize: 60, whiteSpace: 'nowrap', transform: `translateY(${(1 - pt) * 20}px)`}}>
         <span style={gold()}>{v.title}</span>
       </Block>
-      <Block y={940} style={{fontSize: 42, fontWeight: 500, lineHeight: 1.32}}>
+      <Block y={948} style={{fontSize: 42, fontWeight: 400, lineHeight: 1.34}}>
         <Line w={v.l1} />
         <br />
         <Line w={v.l2} />
@@ -422,18 +422,18 @@ const Final: React.FC = () => {
   const glow = ss(58.7, 59.1, t) * (0.6 + 0.4 * Math.sin(t * 4));
   return (
     <AbsoluteFill>
-      <Block y={820} opacity={merci} style={{fontSize: 46, fontWeight: 600, lineHeight: 1.32}}>
+      <Block y={820} opacity={merci} style={{fontSize: 46, fontWeight: 400, lineHeight: 1.34}}>
         <Line w={[['Merci', 45.26], ['à', 45.8], ['celles', 45.98], ['et', 46.34], ['ceux', 46.44], ['qui', 46.56], ['apprennent,', 46.76]]} />
         <br />
         <Line w={[['partagent', 47.36], ['et', 48.1], ['se', 48.2], ['questionnent', 48.3], ['avec', 48.88], ['nous.', 49.02]]} />
       </Block>
-      <Block y={690} style={{fontFamily: UNB, fontWeight: 800, fontSize: 74, lineHeight: 1.2}}>
+      <Block y={680} style={{fontFamily: SERIF, fontWeight: 600, fontSize: 90, lineHeight: 1.1}}>
         <Line w={[['Que', 49.32], ['2027', 49.66], ['soit', 50.28]]} />
         <br />
         <Line w={[['une', 50.68], ['année', 50.9], ['de', 51.12]]} />
         <br />
         <span style={{filter: `drop-shadow(0 0 ${4 + 18 * glow}px rgba(247,198,82,${0.3 + 0.4 * glow}))`}}>
-          <Wd at={51.26} style={gradText(GRAD_PD1)}>progrès</Wd> <Wd at={51.7} style={gradText(GRAD_PD2)}>durable&nbsp;!</Wd>
+          <Wd at={51.26} style={{...gradText(GRAD_PD1), fontStyle: 'italic'}}>progrès</Wd> <Wd at={51.7} style={{...gradText(GRAD_PD2), fontStyle: 'italic'}}>durable&nbsp;!</Wd>
         </span>
       </Block>
     </AbsoluteFill>
@@ -448,12 +448,12 @@ const Signature: React.FC = () => {
   const bar = eo((t - (V + 53.2)) / 0.6);
   return (
     <AbsoluteFill>
-      <Spaced text="BONNE ANNÉE 2027" t0={58.9} step={0.04} gap="0.16em" style={{top: 600, fontFamily: UNB, fontWeight: 600, fontSize: 46}} />
-      <div style={{position: 'absolute', left: 0, right: 0, top: 790, textAlign: 'center', fontFamily: UNB, fontWeight: 800, fontSize: 80, color: IVORY, filter: SHADOW, clipPath: `inset(-20px ${100 - wipe * 100}% -20px 0)`, letterSpacing: '0.01em'}}>UNIVERSNORMES</div>
+      <Spaced text="BONNE ANNÉE 2027" t0={58.9} step={0.04} gap="0.42em" style={{top: 604, fontFamily: SANS, fontWeight: 500, fontSize: 40}} />
+      <div style={{position: 'absolute', left: 0, right: 0, top: 790, textAlign: 'center', fontFamily: SANS, fontWeight: 500, fontSize: 74, color: IVORY, filter: SHADOW, clipPath: `inset(-20px ${100 - wipe * 100}% -20px 0)`, letterSpacing: '0.16em', paddingLeft: '0.16em'}}>UNIVERSNORMES</div>
       <div style={{position: 'absolute', left: 540 - 230 * bar, width: 460 * bar, top: 900, height: 4, borderRadius: 2, background: `linear-gradient(90deg, ${GOLD}00, ${GOLD}, ${GOLD}00)`}} />
-      <div style={{position: 'absolute', left: 0, right: 0, top: 928, textAlign: 'center', fontFamily: UNB, fontWeight: 700, fontSize: 54, color: JADE, letterSpacing: '0.5em', paddingLeft: '0.5em', opacity: q, transform: `translateY(${(1 - q) * 16}px)`, filter: 'drop-shadow(0 0 14px rgba(61,220,151,0.45))'}}>QHSE</div>
-      <Block y={1090} style={{fontSize: 46, fontWeight: 500, lineHeight: 1.32, color: IVORY}}>
-        <Line w={[['Des', 54.24], ['normes', 54.54], ["aujourd'hui,", 54.92]]} />
+      <div style={{position: 'absolute', left: 0, right: 0, top: 928, textAlign: 'center', fontFamily: SANS, fontWeight: 500, fontSize: 44, color: JADE, letterSpacing: '0.7em', paddingLeft: '0.7em', opacity: q, transform: `translateY(${(1 - q) * 16}px)`, filter: 'drop-shadow(0 0 14px rgba(61,220,151,0.45))'}}>QHSE</div>
+      <Block y={1090} style={{fontFamily: SERIF, fontStyle: 'italic', fontSize: 52, fontWeight: 500, lineHeight: 1.22, color: IVORY}}>
+        <Line w={[['Des', 54.24], ['normes', 54.54], ["aujourd’hui,", 54.92]]} />
         <br />
         <Line w={[['un', 55.38], ['avenir', 55.74], ['durable', 56.18], ['demain.', 56.48]]} style={(s) => (s === 'durable' || s === 'demain.' ? {color: GOLD} : undefined)} />
       </Block>

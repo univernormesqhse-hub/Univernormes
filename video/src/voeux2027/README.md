@@ -1,10 +1,11 @@
 # Vœux 2027 — motion design vertical
 
 Composition Remotion `Voeux2027` : 1080 × 1920 (9:16), 30 images/s, 1965 images (1 min 05,5).
-Tout est dessiné en code (SVG, canvas, CSS). Les polices Unbounded (titres) et Figtree (texte) sont des
-fichiers Google Fonts enregistrés dans `public/voeux-2027/fonts/`, donc le rendu ne dépend d'aucun
-téléchargement. La voix d'origine est `public/voix-voeux-2027.mp3`. Elle démarre à 6,9 s, juste après
-le compte à rebours. Il n'y a pas de musique, seulement des bruitages discrets de `public/sfx/`.
+Tout est dessiné en code (SVG, canvas, CSS). Deux polices de maison de luxe, enregistrées depuis Google Fonts dans `public/voeux-2027/fonts/`, si bien que le rendu ne dépend d'aucun téléchargement :
+- Bodoni Moda, une Didone à fort contraste, pour les titres, le millésime et les chiffres, avec de l'italique doré sur les mots forts ;
+- Jost, une géométrique de la famille Futura, pour le texte et les capitales très espacées (logo, BONNE ANNÉE).
+
+La voix d'origine est `public/voix-voeux-2027.mp3`. Elle démarre à 6,9 s, juste après le compte à rebours. Il n'y a pas de musique, seulement des bruitages discrets de `public/sfx/`.
 
 ## Fichiers
 

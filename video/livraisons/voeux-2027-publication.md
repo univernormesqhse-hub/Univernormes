@@ -7,7 +7,7 @@ La vidéo est montée sur la voix off fournie, qui dure 57 s. La voix démarre �
 Le style :
 - fond bleu nuit en dégradé radial, avec des étoiles qui scintillent ;
 - feux d'artifice or, orange et vert jade ;
-- titres en Unbounded, textes en Figtree ;
+- typographie de maison de luxe : titres, millésime et chiffres en Bodoni Moda (Didone à fort contraste, italique doré sur les mots forts), texte et logo en Jost (géométrique de la famille Futura, capitales très espacées) ;
 - mouvements fluides, texte toujours lisible, au plus trois lignes par écran.
 
 Tout est dessiné en code. Seuls les deux plans d'ambiance viennent de la banque d'images du projet : l'usine agroalimentaire et le casque de chantier. Ils sont étalonnés en bleu nuit et lumière chaude. Aucune image n'a été générée, et aucune marque ni aucun logo de tiers n'apparaît.
@@ -24,7 +24,7 @@ Tout est dessiné en code. Seuls les deux plans d'ambiance viennent de la banque
 | Voici nos vœux | « Pour 2027, voici nos vœux » en or, sur un casque de chantier en lumière dorée, avec des confettis et de la poussière de lumière. La caméra avance lentement. |
 | Les quatre vœux | Pour chaque vœu : un grand numéro en contour, une icône tracée trait par trait, un titre en or, la phrase complète et quatre points de progression. Les vœux : l'engagement par les actes (drapeau sur un sommet), voir avant et saisir à temps (œil), changer en planifiant (flèche circulaire avec coche), la sécurité avant tout (bouclier avec coche). |
 | Merci | « Merci à celles et ceux qui apprennent, partagent et se questionnent avec nous. », puis en grand « Que 2027 soit une année de progrès durable ! », avec « progrès durable » en dégradé or, orange et vert. Grand final de feux d'artifice. |
-| Signature | « BONNE ANNÉE 2027 », le logo textuel UNIVERSNORMES avec QHSE en vert, puis le slogan « Des normes aujourd'hui, un avenir durable demain. » |
+| Signature | « BONNE ANNÉE 2027 », le logo textuel UNIVERSNORMES en capitales espacées avec QHSE en vert, puis le slogan « Des normes aujourd'hui, un avenir durable demain. » |
 
 ## Titre
 Bonne année 2027 : nos vœux QHSE

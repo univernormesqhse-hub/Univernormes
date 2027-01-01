@@ -11,8 +11,8 @@ export const ORANGE = '#FF9E3D';
 export const JADE = '#3DDC97';
 export const IVORY = '#FFF6E0';
 export const MIST = '#A9B4CE';
-export const UNB = "'Unbounded', sans-serif";
-export const FIG = "'Figtree', sans-serif";
+export const SERIF = "'Bodoni Moda', serif"; // Didone des maisons de luxe (titres, millésime, chiffres)
+export const SANS = "'Jost', sans-serif"; // géométrique de la famille Futura (texte, capitales espacées)
 
 export const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const eo = (p: number) => 1 - Math.pow(1 - clamp(p), 3);
@@ -33,13 +33,14 @@ export const hash = (a: number, b = 0) => {
   return (h >>> 0) / 4294967296;
 };
 
-// ---------- Polices (fichiers locaux dans public/voeux-2027/fonts) ----------
+// ---------- Polices Google Fonts enregistrées dans public/voeux-2027/fonts (Bodoni Moda, Jost) ----------
 let fontPromise: Promise<void> | null = null;
 export const fontsReady = () => {
   if (!fontPromise) {
     const faces = [
-      new FontFace('Unbounded', `url(${staticFile('voeux-2027/fonts/unbounded-latin.woff2')}) format('woff2')`, {weight: '200 900'}),
-      new FontFace('Figtree', `url(${staticFile('voeux-2027/fonts/figtree-latin.woff2')}) format('woff2')`, {weight: '300 900'}),
+      new FontFace('Bodoni Moda', `url(${staticFile('voeux-2027/fonts/bodoni-moda-latin.woff2')}) format('woff2')`, {weight: '400 900'}),
+      new FontFace('Bodoni Moda', `url(${staticFile('voeux-2027/fonts/bodoni-moda-italic-latin.woff2')}) format('woff2')`, {weight: '400 900', style: 'italic'}),
+      new FontFace('Jost', `url(${staticFile('voeux-2027/fonts/jost-latin.woff2')}) format('woff2')`, {weight: '100 900'}),
     ];
     fontPromise = Promise.all(faces.map((f) => f.load()))
       .then((l) => l.forEach((f) => document.fonts.add(f)))
@@ -197,16 +198,16 @@ const sampleText = (txt: string, cy: number, fs: number) => {
   c.width = W;
   c.height = h;
   const ctx = c.getContext('2d')!;
-  ctx.font = `800 ${fs}px Unbounded`;
+  ctx.font = `700 ${fs}px 'Bodoni Moda'`;
   ctx.fillStyle = '#fff';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(txt, W / 2, h / 2);
   const d = ctx.getImageData(0, 0, W, h).data;
   const pts: number[] = [];
-  const step = 7;
+  const step = 6;
   for (let y = 0; y < h; y += step)
-    for (let x = 0; x < W; x += step) if (d[(y * W + x) * 4 + 3] > 150) pts.push(x + (hash(x, y) - 0.5) * 3, y - h / 2 + cy + (hash(y, x) - 0.5) * 3);
+    for (let x = 0; x < W; x += step) if (d[(y * W + x) * 4 + 3] > 120) pts.push(x + (hash(x, y) - 0.5) * 3, y - h / 2 + cy + (hash(y, x) - 0.5) * 3);
   return pts;
 };
 const shuffle = (pts: number[], seed: number) => {
@@ -220,10 +221,10 @@ const shuffle = (pts: number[], seed: number) => {
 };
 export const buildMillesime = (cy: number): Millesime => {
   const probe = document.createElement('canvas').getContext('2d')!;
-  let fs = 300;
-  probe.font = `800 ${fs}px Unbounded`;
+  let fs = 380;
+  probe.font = `700 ${fs}px 'Bodoni Moda'`;
   const w = Math.max(probe.measureText('2026').width, probe.measureText('2027').width);
-  if (w > 930) fs = (fs * 930) / w;
+  if (w > 900) fs = (fs * 900) / w;
   const A = shuffle(sampleText('2026', cy, fs), 7);
   const B = shuffle(sampleText('2027', cy, fs), 11);
   const n = Math.max(A.length, B.length) / 2;
@@ -301,7 +302,7 @@ export const drawMillesime = (ctx: CanvasRenderingContext2D, m: Millesime, t: nu
         o = 0.78 + 0.22 * Math.sin(t * 4 + i * 0.7);
       }
     }
-    const r = 7 + h1 * 5;
+    const r = 5 + h1 * 4;
     ctx.globalAlpha = o * alpha;
     ctx.drawImage(sprite(cols[i % cols.length]), x - r, y - r, r * 2, r * 2);
   }
