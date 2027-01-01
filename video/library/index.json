@@ -1,6 +1,6 @@
 {
  "generated": "build-library.mjs — ne pas éditer",
- "count": 276,
+ "count": 277,
  "items": [
   {
    "section": "templates",
@@ -7144,6 +7144,41 @@
    "hash": "0f5ed7b0d885",
    "path": "assets/vingt-etapes-iso9001/index.md",
    "preview": "assets/vingt-etapes-iso9001/preview.mp4"
+  },
+  {
+   "section": "assets",
+   "slug": "voeux-2027",
+   "name": "Vœux 2027 (1 min 06) — compte à rebours dans un anneau doré, particules dorées qui forment 2026, explosent puis forment 2027, feux d'artifice calculés image par image, quatre vœux à icône tracée, signature UNIVERSNORMES QHSE",
+   "description": "\"Vidéo de vœux verticale en motion design, calée sur la voix fournie (décalée de 6,9 s pour le compte à rebours). Fond bleu nuit en dégradé radial (#10204A →",
+   "quand": "Vœux de nouvelle année, annonce de millésime, compte à rebours, célébration d'un anniversaire ou d'un jalon, remerciements à une communauté, ou tout passage festif qui demande des feux d'artifice, des particules qui forment un texte ou des vœux listés avec icônes.",
+   "component": "src/voeux2027/Voeux2027.tsx",
+   "demo": "Demo-Voeux2027",
+   "audio": null,
+   "tags": [
+    "vœux",
+    "nouvelle année",
+    "2027",
+    "bonne année",
+    "compte à rebours",
+    "feux d'artifice",
+    "particules",
+    "confettis",
+    "étoiles",
+    "motion design",
+    "Unbounded",
+    "Figtree",
+    "QHSE",
+    "culture sécurité",
+    "leadership",
+    "ISO 9001",
+    "ISO 14001",
+    "comportements",
+    "progrès durable",
+    "voix fournie"
+   ],
+   "hash": "7a8f69395b2a",
+   "path": "assets/voeux-2027/index.md",
+   "preview": null
   },
   {
    "section": "assets",

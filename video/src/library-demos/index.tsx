@@ -118,6 +118,7 @@ import {IshikawaChantier} from '../ishikawaChantier/IshikawaChantier';
 import {HierarchieMesuresPrevention} from '../hierarchieMesuresPrevention/HierarchieMesuresPrevention';
 import {EauJavelMelanges} from '../eauJavelMelanges/EauJavelMelanges';
 import {ValeurSecuriteTravailleur} from '../valeurSecuriteTravailleur/ValeurSecuriteTravailleur';
+import {Voeux2027} from '../voeux2027/Voeux2027';
 import {NeufPictogrammesSghMetro} from '../neufPictogrammesSghMetro/NeufPictogrammesSghMetro';
 import {ManagerQhseRolesMetro} from '../managerQhseRolesMetro/ManagerQhseRolesMetro';
 import {PreventeurSanteSecuriteMetro} from '../preventeurSanteSecuriteMetro/PreventeurSanteSecuriteMetro';
@@ -517,6 +518,7 @@ const DEMOS: {id: string; C: React.FC; at: number; dur: number}[] = [
   {id: 'Demo-HierarchieMesuresPrevention', C: HierarchieMesuresPrevention, at: 24.0, dur: 20.0},
   {id: 'Demo-EauJavelMelanges', C: EauJavelMelanges, at: 19.0, dur: 20.0},
   {id: 'Demo-ValeurSecuriteTravailleur', C: ValeurSecuriteTravailleur, at: 30.0, dur: 20.0},
+  {id: 'Demo-Voeux2027', C: Voeux2027, at: 4.0, dur: 12.0},
 ];
 
 export const LibraryDemos: React.FC = () => (
