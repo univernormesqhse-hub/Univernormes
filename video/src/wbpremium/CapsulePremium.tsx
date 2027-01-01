@@ -22,6 +22,10 @@ export type OptionsPremium = {
   schemas?: Record<string, Schema>;
   /** false : pas de musique de fond (conclusion comprise) */
   musique?: boolean;
+  /** palette du texte (défaut : marine / orange / graphite) */
+  couleurs?: {titre: string; accent: string; texte: string; souligne: string; rubrique?: string};
+  /** true : les illustrations restent au trait noir (pas de colorisation) */
+  traitSeul?: boolean;
 };
 /** Un schéma met ses tracés et textes dans la file de la main (temps disponible : budget, à partir de y) et renvoie son rendu. */
 export type Schema = (q: FileMain, y: number, budget: number) => React.ReactNode;
@@ -92,17 +96,17 @@ const TempsPremium: React.FC<{t: TempsPremiumData; i: number; n: number; d: Donn
   return (
     <AbsoluteFill>
       <Zoom duree={dur}>
-        <div style={{position: 'absolute', left: 60, top: 205, fontFamily: MAIN_LEVEE, fontWeight: 700, fontSize: 36, color: C.vert}}>{d.rubrique}</div>
+        <div style={{position: 'absolute', left: 60, top: 205, fontFamily: MAIN_LEVEE, fontWeight: 700, fontSize: 36, color: o.couleurs?.rubrique ?? C.vert}}>{d.rubrique}</div>
         <div style={{position: 'absolute', right: 60, top: 205, fontFamily: MAIN_LEVEE, fontWeight: 700, fontSize: 36, color: '#9A9A96'}}>
           {String(i + 1).padStart(2, '0')}/{String(n).padStart(2, '0')}
         </div>
-        <Ecrit w={ti} c={C.navy} accent={C.orange} />
-        <Trace d={so} at={aSo} duree={0.3} c={C.orange} ep={8} />
-        {li && <Ecrit w={li} c={C.graphite} accent={C.orange} />}
-        {dess && ch && <Dessin id={`${d.dossier}-p${i}`} trait={`${chemin}-trait.png`} couleur={`${chemin}-couleur.png`} chemin={ch} at={dess.a} duree={dureeD} couleurA={dess.couleurA} x={geo.x} y={geo.y} largeur={geo.w} sansMain />}
+        <Ecrit w={ti} c={o.couleurs?.titre ?? C.navy} accent={o.couleurs?.accent ?? C.orange} />
+        <Trace d={so} at={aSo} duree={0.3} c={o.couleurs?.souligne ?? C.orange} ep={8} />
+        {li && <Ecrit w={li} c={o.couleurs?.texte ?? C.graphite} accent={o.couleurs?.accent ?? C.orange} />}
+        {dess && ch && <Dessin id={`${d.dossier}-p${i}`} trait={`${chemin}-trait.png`} couleur={`${chemin}-couleur.png`} chemin={ch} at={dess.a} duree={dureeD} couleurA={o.traitSeul ? 1e6 : dess.couleurA} x={geo.x} y={geo.y} largeur={geo.w} sansMain />}
         {rendSchema}
         {geoF && (
-          <Img src={staticFile(`${chemin}-couleur.png`)} style={{position: 'absolute', left: geoF.x, top: geoF.y, width: geoF.w, height: geoF.h, opacity: interpolate(tNow, [aF, aF + 0.5], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}), transform: `scale(${interpolate(tNow, [aF, aF + 0.5], [0.94, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})})`}} />
+          <Img src={staticFile(`${chemin}-${o.traitSeul ? 'trait' : 'couleur'}.png`)} style={{position: 'absolute', left: geoF.x, top: geoF.y, width: geoF.w, height: geoF.h, opacity: interpolate(tNow, [aF, aF + 0.5], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}), transform: `scale(${interpolate(tNow, [aF, aF + 0.5], [0.94, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})})`}} />
         )}
         <MainUnique q={q} />
       </Zoom>
