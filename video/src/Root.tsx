@@ -410,6 +410,7 @@ import {EauJavelMelanges, EAU_JAVEL_MELANGES_FRAMES} from './eauJavelMelanges/Ea
 import {ValeurSecuriteTravailleur, VALEUR_SECURITE_TRAVAILLEUR_FRAMES} from './valeurSecuriteTravailleur/ValeurSecuriteTravailleur';
 import {Voeux2027, VOEUX_2027_FRAMES} from './voeux2027/Voeux2027';
 import {MetiersHse, METIERS_HSE_FRAMES} from './metiersHse/MetiersHse';
+import {CinqPourquoiOrigine, CINQ_POURQUOI_ORIGINE_FRAMES} from './cinqPourquoiOrigine/CinqPourquoiOrigine';
 import {NeufPictogrammesSghMetro, NEUF_PICTOGRAMMES_SGH_METRO_FRAMES} from './neufPictogrammesSghMetro/NeufPictogrammesSghMetro';
 import {ManagerQhseRolesMetro, MANAGER_QHSE_ROLES_METRO_FRAMES} from './managerQhseRolesMetro/ManagerQhseRolesMetro';
 import {PreventeurSanteSecuriteMetro, PREVENTEUR_SANTE_SECURITE_METRO_FRAMES} from './preventeurSanteSecuriteMetro/PreventeurSanteSecuriteMetro';
@@ -857,6 +858,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ValeurSecuriteTravailleur" component={ValeurSecuriteTravailleur} durationInFrames={VALEUR_SECURITE_TRAVAILLEUR_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="Voeux2027" component={Voeux2027} durationInFrames={VOEUX_2027_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="MetiersHse" component={MetiersHse} durationInFrames={METIERS_HSE_FRAMES} fps={FPS} width={1080} height={1920} />
+    <Composition id="CinqPourquoiOrigine" component={CinqPourquoiOrigine} durationInFrames={CINQ_POURQUOI_ORIGINE_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="NeufPictogrammesSghMetro" component={NeufPictogrammesSghMetro} durationInFrames={NEUF_PICTOGRAMMES_SGH_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="ManagerQhseRolesMetro" component={ManagerQhseRolesMetro} durationInFrames={MANAGER_QHSE_ROLES_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="PreventeurSanteSecuriteMetro" component={PreventeurSanteSecuriteMetro} durationInFrames={PREVENTEUR_SANTE_SECURITE_METRO_FRAMES} fps={FPS} width={1080} height={1920} />
