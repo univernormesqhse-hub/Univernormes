@@ -4,7 +4,7 @@
  * blanc, gris technique, posée sur l'arrière-plan crème #F3EEE6 de la vidéo de référence (cadres en retrait, lumière douce).
  * Modèle UNIVERSNORMES conservé : logo, chapitre de séquence, panneau PDCA, bordure barrière, roues de Deming, ligne de
  * métro, bandeaux de références, sous-titres à mot-clé, barre de progression, carte de fin WhatsApp · UNIVERSNORMES.
- * Storyboard horodaté : livraisons/cinq-pourquoi-origine-storyboard.md.
+ * Storyboard horodaté : livraisons/cinq-pourquoi-premium-storyboard.md.
  *   0 accroche      la machine à l'arrêt, « quelle est sa véritable origine ? », carte titre « LES 5 POURQUOI »
  *   1 explication   l'escalier des cinq « pourquoi ? », du problème à l'origine
  *   2-3 terrain/schéma  la pompe en volume : la modification de l'équipement, le symptôme, l'éclaté jusqu'à la cause
@@ -26,7 +26,7 @@ const P = 0.5; // la voix démarre à 0,5 s (première image affichée)
 const o = (v: number) => v + P;
 const useS = () => useT() - P;
 const OUTRO_AT = o(54.0);
-export const CINQ_POURQUOI_ORIGINE_FRAMES = Math.round((OUTRO_AT + 4.0) * 30);
+export const CINQ_POURQUOI_PREMIUM_FRAMES = Math.round((OUTRO_AT + 4.0) * 30);
 const TRACK = 60 / 30; // resserrement des lettres en 60 images (vidéo de référence)
 
 /* ═════════════ identité ═════════════ */
@@ -42,7 +42,7 @@ const SHADOW = '0 18px 40px rgba(14,42,92,0.16), 0 3px 8px rgba(14,42,92,0.08)';
 let fontPromise: Promise<void> | null = null;
 const fontsReady = () => {
   if (!fontPromise) {
-    const f = new FontFace('Jost', `url(${staticFile('cinq-pourquoi-origine/fonts/jost-latin.woff2')}) format('woff2')`, {weight: '100 900'});
+    const f = new FontFace('Jost', `url(${staticFile('cinq-pourquoi-premium/fonts/jost-latin.woff2')}) format('woff2')`, {weight: '100 900'});
     fontPromise = f.load().then((x) => { document.fonts.add(x); }).then(() => document.fonts.ready).then(() => undefined);
   }
   return fontPromise;
@@ -538,7 +538,7 @@ const CUES: {at: number; s: string; v: number; dur?: number}[] = [
   {at: 44.75, s: 'soft-whoosh', v: 0.55, dur: 1.5}, {at: 47.3, s: 'sfx/pop', v: 0.45}, {at: 48.05, s: 'deep-hit', v: 0.4, dur: 2}, {at: 51.3, s: 'stylo', v: 0.4, dur: 0.5}, {at: 52.2, s: 'riser', v: 0.35, dur: 2},
 ];
 
-export const CinqPourquoiOrigine: React.FC = () => {
+export const CinqPourquoiPremium: React.FC = () => {
   useFonts();
   return <AbsoluteFill style={{background: BG, fontFamily: FONT}}>
     <Light />
@@ -551,7 +551,7 @@ export const CinqPourquoiOrigine: React.FC = () => {
     <Progress />
     <Cover />
     <HazardFrame />
-    <Sequence from={0} layout="none"><Audio src={staticFile('voix-cinq-pourquoi-origine.m4a')} /></Sequence>
+    <Sequence from={0} layout="none"><Audio src={staticFile('voix-cinq-pourquoi-premium.m4a')} /></Sequence>
     <SoundDesign cues={[...CUES.map((c) => ({...c, at: o(c.at), v: c.v * SFX_GAIN})), {at: OUTRO_AT + 0.3, s: 'signature-marque', v: 0.6, dur: 3.5}]} />
   </AbsoluteFill>;
 };

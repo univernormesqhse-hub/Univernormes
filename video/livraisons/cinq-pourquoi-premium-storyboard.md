@@ -1,4 +1,4 @@
-# Storyboard — « Les 5 pourquoi » (capsule `cinq-pourquoi-origine`)
+# Storyboard — « Les 5 pourquoi » (capsule `cinq-pourquoi-premium`)
 
 Conducteur : la voix ElevenLabs du 30 décembre 2026 (« Idriss – Chill »), 53,9 s, conservée intégralement, sans coupe ni reformulation.
 Format : 1080 × 1920, 30 images/s. La voix démarre à 0,5 s (le temps d'afficher la première image) ; la carte de fin UNIVERSNORMES (4 s) suit la dernière phrase.
