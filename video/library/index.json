@@ -1,6 +1,6 @@
 {
  "generated": "build-library.mjs — ne pas éditer",
- "count": 278,
+ "count": 279,
  "items": [
   {
    "section": "templates",
@@ -1211,6 +1211,50 @@
    "hash": "b819fe33de04",
    "path": "assets/checklist-dechiree/index.md",
    "preview": "assets/checklist-dechiree/preview.mp4"
+  },
+  {
+   "section": "assets",
+   "slug": "cinq-pourquoi-premium",
+   "name": "Capsule « La méthode des 5 pourquoi » (59 s) — motion design premium sur fond crème, escalier des pourquoi, pompe en volume (pièce modifiée, symptôme, éclaté jusqu'à la cause), « 5 » monumental, grille de contrôle, iceberg symptôme / cause profonde",
+   "description": "\"Capsule construite sur la voix fournie selon un « prompt maître » de direction artistique. Identité bleu nuit",
+   "quand": "Capsule de méthode (analyse des causes, résolution de problèmes, amélioration continue), toute vidéo « premium » sur fond clair en bleu nuit et jaune, passage du symptôme à la cause (iceberg), démarche en étapes qui s'élève (escalier), pièce modifiée ou défaillante à montrer en volume.",
+   "component": "src/cinqPourquoiPremium/CinqPourquoiPremium.tsx",
+   "demo": "Demo-CinqPourquoiPremium",
+   "audio": null,
+   "tags": [
+    "5 pourquoi",
+    "5 why",
+    "analyse des causes",
+    "cause racine",
+    "cause profonde",
+    "iceberg",
+    "escalier",
+    "action corrective",
+    "maîtrise documentaire",
+    "gestion des modifications",
+    "ISO 9001",
+    "ISO 45001",
+    "ISO 22000",
+    "amélioration continue",
+    "motion design",
+    "fond crème",
+    "bleu nuit",
+    "jaune",
+    "Jost",
+    "letter-spacing",
+    "mask reveal",
+    "parallaxe",
+    "flou de profondeur",
+    "transitions",
+    "3D",
+    "three.js",
+    "vue éclatée",
+    "pompe",
+    "voix fournie"
+   ],
+   "hash": "7e739e6f2a37",
+   "path": "assets/cinq-pourquoi-premium/index.md",
+   "preview": null
   },
   {
    "section": "assets",
