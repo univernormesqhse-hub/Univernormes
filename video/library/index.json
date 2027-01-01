@@ -1,6 +1,6 @@
 {
  "generated": "build-library.mjs — ne pas éditer",
- "count": 277,
+ "count": 278,
  "items": [
   {
    "section": "templates",
@@ -4163,6 +4163,48 @@
    "hash": "af5c79ed4f0f",
    "path": "assets/methodes-inductives-deductives/index.md",
    "preview": "assets/methodes-inductives-deductives/preview.mp4"
+  },
+  {
+   "section": "assets",
+   "slug": "metiers-hse",
+   "name": "Capsule « Métiers HSE : quelle est la différence ? » (2 min 25) — trois duels de métiers (cartes face à face, narrateur qui désigne, médaillon VS), loupe sur le terrain, roue du système de management ISO 45001, tournée terrain cochée, pompe en volume avec carter et arrêt d'urgence, jauges d'exposition",
+   "description": "\"Capsule pédagogique sur la voix fournie, inspirée du format « deux métiers face à face ». Pour chaque duel : titre « DUEL n / 3 », deux grandes cartes photo (la carte dont parle la voix en couleur avec anneau et halo, l'autre grisée et réduite), médaillon doré « VS » qui devient un « ? » rouge à la question, narrateur détouré qui se retourne vers la carte active, bulle « Quelle est la différence ? », progression des trois duels ; au second passage de la voix les cartes pivotent. Puis les cartes se réduisent (FLIP) en barre compacte en haut, avec une étiquette-résumé qui s'y pose à la fin de chaque métier. Inspecteur : quatre photos balayées par une loupe dessinée (terrain, équipements, installations, activités), flèche « POUR IDENTIFIER », trois cartes rouges (conditions dangereuses, comportements dangereux, non-conformités). Auditeur : roue des chapitres 4 à 10 de l'ISO 45001 qui s'allume secteur par secteur sous un balayage radar, centre « SYSTÈME DE MANAGEMENT HSE », puis quatre critères d'audit reliés par des pointillés animés. Officier : photo de site industriel, trajet doré entre cinq repères suivi par le médaillon de l'officier, liste de cinq missions cochées. Ingénieur, séquence en volume de 19 s (`Pompe3D.tsx`, modèle `testPompe3D`) : montage pièce par pièce, marche, halo rouge sur l'accouplement à nu et jauge de risque (situation d'exemple), carter posé (halo vert), arrêt d'urgence qui tombe, vue éclatée verticale sur plan quadrillé « dès la conception », remontée, trois recommandations (exemples). Santé au travail : tracé cardiaque, quatre missions en tuiles, cadre « Selon ses compétences et prérogatives ». Hygiéniste : chevrons identifier / évaluer / maîtriser, facteurs environnementaux, cinq cartes à jauge sans valeur chiffrée (bruit, agents chimiques, contaminants dans l'air, stress thermique, contraintes ergonomiques).\"",
+   "quand": "Capsule qui compare deux notions, deux métiers ou deux fonctions (« X ou Y : quelle différence ? »), présentation des métiers HSE / QHSE, orientation professionnelle, fiches de poste, ou tout sujet construit en duels successifs avec une carte active et une carte grisée.",
+   "component": "src/metiersHse/MetiersHse.tsx",
+   "demo": "Demo-MetiersHse",
+   "audio": null,
+   "tags": [
+    "métiers HSE",
+    "inspecteur HSE",
+    "auditeur HSE",
+    "officier HSE",
+    "ingénieur HSE",
+    "santé au travail",
+    "hygiéniste industriel",
+    "duel",
+    "comparaison",
+    "quelle différence",
+    "cartes face à face",
+    "narrateur",
+    "VS",
+    "FLIP",
+    "loupe",
+    "ISO 45001",
+    "ISO 19011",
+    "ISO 12100",
+    "audit",
+    "système de management",
+    "engineering controls",
+    "exposition professionnelle",
+    "jauges",
+    "3D",
+    "three.js",
+    "vue éclatée",
+    "voix fournie"
+   ],
+   "hash": "005e165fe321",
+   "path": "assets/metiers-hse/index.md",
+   "preview": null
   },
   {
    "section": "assets",
