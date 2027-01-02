@@ -51,8 +51,8 @@ const OP: V3 = [0.42, 0, -0.32];          // opérateur, derrière la poutre, fa
 const G: V3 = [0.75, 0, 0.1];             // centre de la zone à risque (aplomb du point de coupe)
 const RING = 2.2;
 const PAL: V3 = [-0.45, 0, -1.4];         // palette de bois (protégée par la bâche)
-const CAR0: V3 = [2.0, 0, -0.95], CAR1: V3 = [5.2, 0, -2.4]; // cartons, sortis de la zone
-const EXT: V3 = [2.12, 0, -1.02];         // extincteur à portée, au pied de la personne de surveillance
+const CAR0: V3 = [2.1, 0, -0.35], CAR1: V3 = [5.2, 0, -2.4]; // cartons, sortis de la zone
+const EXT: V3 = [1.54, 0, -0.66];         // extincteur à portée, entre le point de coupe et la personne de surveillance
 const WAT: V3 = [1.85, 0, -1.3];          // personne de surveillance, en retrait à droite du point de coupe
 const EL = {c: [0.35, 0, 0.05] as V3, rx: 2.9, rz: 2.2, a0: 2.75, a1: 2.0}; // tour des lieux (ellipse), de a0 vers a1
 const elP = (a: number): V3 => [EL.c[0] + EL.rx * Math.cos(a), 0, EL.c[2] + EL.rz * Math.sin(a)];
@@ -94,13 +94,15 @@ const tipW = (t: number): V3 => {
   const k = (C[2] - ZB) / (C[2] - T[2]);
   return [C[0] + k * (T[0] - C[0]), C[1] + k * (T[1] - C[1]), ZB];
 };
-/* personne responsable : elle arrive en marchant (images 0 → 39), écrit sur son porte-bloc (aller-retour 0 → 13),
-   puis refait le tour des lieux en marchant sur le tracé de visite, et s'arrête pour noter */
+/* personne responsable : elle arrive en marchant pendant la vue éclatée (images 0 → 39 ; dans ce clip le bas de l'image
+   coupe ses chaussures, ses pieds restent donc sous le bandeau du bas), puis s'arrête près du tracé de visite et écrit
+   sur son porte-bloc (aller-retour 0 → 13), chaussures entières, pendant que le tracé se dessine */
 const WALK = 40 / 24;
-const W1 = Q.resp, W2 = Q.walk;
-const raIdx = (t: number) => Math.min(39, Math.max(0, Math.floor((t - (t >= W2 ? W2 : W1)) * 24)));
-const rbIdx = (t: number) => { const c = Math.max(0, Math.floor((t - (t >= W2 ? W2 + WALK : W1 + WALK)) * 24)) % 26; return c < 13 ? c : 26 - c; };
-const respFoot = (t: number): V3 => elP(t < W2 ? lp(3.1, 2.6, pg(t, W1, W1 + WALK)) : lp(2.6, 1.75, pg(t, W2, W2 + WALK)));
+const W1 = Q.resp;
+const R_FROM: V3 = [-1.9, 0, 0.6], R_AT: V3 = [-0.8, 0, 1.7];
+const raIdx = (t: number) => Math.min(39, Math.max(0, Math.floor((t - W1) * 24)));
+const rbIdx = (t: number) => { const c = Math.max(0, Math.floor((t - W1 - WALK) * 24)) % 26; return c < 13 ? c : 26 - c; };
+const respFoot = (t: number): V3 => mix(R_FROM, R_AT, pg(t, W1, W1 + WALK));
 
 /* ═════════════ caméra (un seul mouvement principal à la fois) ═════════════ */
 export const camAt = (t: number): {pos: V3; tgt: V3} => {
@@ -150,6 +152,7 @@ const useMats = () => useMemo(() => ({
   dark: new THREE.MeshStandardMaterial({color: '#2E2D2A', roughness: 0.55, metalness: 0.3}),
   steel: new THREE.MeshStandardMaterial({color: '#DCDAD4', roughness: 0.2, metalness: 0.95}),
   iron: new THREE.MeshStandardMaterial({color: '#8C8F94', roughness: 0.42, metalness: 0.85}),
+  bac: new THREE.MeshStandardMaterial({color: '#6F757C', roughness: 0.62, metalness: 0.55}),
   bronze: new THREE.MeshStandardMaterial({color: '#C2954F', roughness: 0.25, metalness: 0.9}),
   rubber: new THREE.MeshStandardMaterial({color: '#1E1D1A', roughness: 0.85}),
   o2body: new THREE.MeshPhysicalMaterial({color: '#3A3F46', roughness: 0.35, metalness: 0.2, clearcoat: 0.7}),
@@ -364,7 +367,7 @@ const People: React.FC<{t: number}> = ({t}) => {
   const r = pg(t, Q.resp, Q.resp + 0.35);
   /* fondu court entre la marche et l'arrêt (porte-bloc) */
   const X = 0.1;
-  const st = t < W2 ? pg(t, W1 + WALK - X, W1 + WALK + X) * (1 - pg(t, W2 - X, W2 + X)) : pg(t, W2 + WALK - X, W2 + WALK + X);
+  const st = pg(t, W1 + WALK - X, W1 + WALK + X);
   const foot = respFoot(t);
   return <>
     {op > 0 && <Cutout sp={SP.op} idx={opIdx(t)} foot={OP} o={op} />}
@@ -394,6 +397,21 @@ const Zone: React.FC<{t: number}> = ({t}) => {
       {[-0.68, 0.68].map((x) => <group key={x} position={[x, 0, 0]}>
         <Box s={[0.08, 0.05, 0.52]} p={[0, 0.515, 0]} m={m.navy} />
         {[-0.2, 0.2].map((z) => <Box key={z} s={[0.04, 0.5, 0.04]} p={[0, 0.25, z]} r={[z > 0 ? -0.18 : 0.18, 0, 0]} m={m.navy} />)}
+      </group>)}
+    </group>
+    {/* bac à chutes en tôle sous le point de coupe (il masque le bas des jambes de l'opérateur, comme le tréteau du clip) */}
+    <group position={[0.69, 0, -0.075]}>
+      <Box s={[0.94, 0.02, 0.23]} p={[0, 0.01, 0]} m={m.iron} />
+      <Box s={[0.94, 0.46, 0.015]} p={[0, 0.23, 0.108]} m={m.bac} /><Box s={[0.94, 0.46, 0.015]} p={[0, 0.23, -0.108]} m={m.bac} />
+      {[-0.462, 0.462].map((x) => <Box key={x} s={[0.015, 0.46, 0.23]} p={[x, 0.23, 0]} m={m.bac} />)}
+      <Box s={[0.97, 0.018, 0.026]} p={[0, 0.465, 0.11]} m={m.iron} /><Box s={[0.97, 0.018, 0.026]} p={[0, 0.465, -0.11]} m={m.iron} />
+      <Box s={[0.34, 0.012, 0.11]} p={[-0.18, 0.41, 0.02]} r={[0.5, 0.3, 0.2]} m={m.iron} /><Box s={[0.22, 0.012, 0.09]} p={[0.22, 0.42, -0.02]} r={[-0.4, -0.5, 0]} m={m.iron} />
+    </group>
+    {/* profilés en acier posés au sol devant la personne de surveillance (ils masquent le bas de ses jambes, comme la poutre du clip) */}
+    <group position={add(WAT, [NZ[0] * 0.2, 0, NZ[2] * 0.2])} rotation={[0, YAW, 0]}>
+      {[-0.5, 0.48].map((x) => <Box key={x} s={[0.09, 0.06, 0.34]} p={[x, 0.03, 0]} m={m.wood2} />)}
+      {([[-0.075, 0.06, 1.42, 0], [0.075, 0.06, 1.36, 0.03], [0.0, 0.21, 1.3, -0.04]] as [number, number, number, number][]).map(([z, y, L, x], i) => <group key={i} position={[x, y, z]}>
+        <Box s={[L, 0.018, 0.13]} p={[0, 0.009, 0]} m={m.iron} /><Box s={[L, 0.018, 0.13]} p={[0, 0.141, 0]} m={m.iron} /><Box s={[L, 0.114, 0.014]} p={[0, 0.075, 0]} m={m.iron} />
       </group>)}
     </group>
     {/* palette de bois, puis bâche ignifugée */}

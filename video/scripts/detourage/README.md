@@ -14,4 +14,6 @@ Méthode utilisée pour la capsule « Le permis de feu » (`src/permisFeuVisite/
    (hauteur de la personne en px, largeur et hauteur de l'image, marge sous les pieds ; `meta.json` donne l'échelle et le décalage par image).
 5. Copier `spr/f*.webp` dans `public/<capsule>/persos/<nom>/`, puis déclarer la séquence dans `SP` (`W`, `H`, `ax`, `ay` = point des pieds, `k` = mètres par pixel).
 
+**Pieds** : vérifier le bas de chaque silhouette avant de l'utiliser. Si le clip ne montre pas les pieds (cachés par un objet, coupés par le bord de l'image), les cacher dans la scène derrière un objet réel du décor (bac, pile de profilés, établi, palette), ou cadrer sous un bandeau. Jamais de jambe coupée net ni de chaussure floue à l'image.
+
 Dépendances Python : numpy, scipy, Pillow.
