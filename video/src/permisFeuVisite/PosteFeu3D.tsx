@@ -10,12 +10,15 @@
  *   4. « pendant » : le chalumeau s'allume, gerbe d'étincelles ; « après » : flamme coupée, la coupe reste chaude ;
  *   5. « délivré par une personne responsable » : le poste s'éclate à la verticale (format 9:16), puis se remonte ;
  *   6. « qui a vu les lieux » : la personne responsable fait le tour de la zone, caméra en orbite.
+ * Les trois personnes (opérateur, surveillance, personne responsable) sont des prises de vue réelles détourées
+ * (séquences WebP transparentes dans public/permis-feu-visite/persos/), plaquées dans la scène sur des plans verticaux
+ * orientés vers la caméra, avec ombre au sol ; la flamme et les étincelles suivent la buse du vrai chalumeau.
  * Tous les temps sont en temps de la voix (`ts`). Situation d'exemple, aucune valeur chiffrée.
  */
 import React, {useLayoutEffect, useMemo} from 'react';
 import {useThree} from '@react-three/fiber';
 import {ThreeCanvas} from '@remotion/three';
-import {AbsoluteFill} from 'remotion';
+import {AbsoluteFill, continueRender, delayRender, staticFile} from 'remotion';
 import * as THREE from 'three';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 
@@ -44,18 +47,60 @@ const FLY = 0.3;
 
 /* ═════════════ implantation (mètres) ═════════════ */
 const K: V3 = [-1.6, 0, -0.5];            // chariot porte-bouteilles
-const OP: V3 = [0.75, 0, 0.9];            // opérateur (regarde vers -z)
-const TR: V3 = [0.75, 1.1, 0.5];          // arrière du chalumeau (dans les mains)
-const TIP: V3 = [0.75, 0.8, 0.1];         // buse, au bord de l'aile de la poutre
+const OP: V3 = [0.42, 0, -0.32];          // opérateur, derrière la poutre, face à la caméra
 const G: V3 = [0.75, 0, 0.1];             // centre de la zone à risque (aplomb du point de coupe)
 const RING = 2.2;
 const PAL: V3 = [-0.45, 0, -1.4];         // palette de bois (protégée par la bâche)
 const CAR0: V3 = [2.0, 0, -0.95], CAR1: V3 = [5.2, 0, -2.4]; // cartons, sortis de la zone
-const EXT: V3 = [1.5, 0, 0.72];           // extincteur à portée
-const WAT: V3 = [2.45, 0, 1.6];           // personne de surveillance
+const EXT: V3 = [2.12, 0, -1.02];         // extincteur à portée, au pied de la personne de surveillance
+const WAT: V3 = [1.85, 0, -1.3];          // personne de surveillance, en retrait à droite du point de coupe
 const EL = {c: [0.35, 0, 0.05] as V3, rx: 2.9, rz: 2.2, a0: 2.75, a1: 2.0}; // tour des lieux (ellipse), de a0 vers a1
 const elP = (a: number): V3 => [EL.c[0] + EL.rx * Math.cos(a), 0, EL.c[2] + EL.rz * Math.sin(a)];
-const DIR = new THREE.Vector3(TIP[0] - TR[0], TIP[1] - TR[1], TIP[2] - TR[2]).normalize();
+const DIR = new THREE.Vector3(0.05, -1, 0.08).normalize(); // buse tournée vers le bas, sur l'aile de la poutre
+
+/* ═════════════ personnes réelles détourées ═════════════ */
+const YAW = (25 * Math.PI) / 180;         // plans tournés vers la caméra (azimut moyen de la séquence)
+const UX: V3 = [Math.cos(YAW), 0, -Math.sin(YAW)];
+const NZ: V3 = [Math.sin(YAW), 0, Math.cos(YAW)];
+type Spr = {dir: string; W: number; H: number; ax: number; ay: number; k: number};
+const SP = {
+  op: {dir: 'operateur', W: 340, H: 560, ax: 170, ay: 540, k: 1.75 / 480},
+  wa: {dir: 'surveillant', W: 260, H: 520, ax: 130, ay: 500, k: 1.78 / 460},
+  ra: {dir: 'resp-a', W: 380, H: 840, ax: 190, ay: 810, k: 1.68 / 760},
+  rb: {dir: 'resp-b', W: 380, H: 840, ax: 190, ay: 810, k: 1.68 / 760},
+};
+/** point du plan (pixels de l'image détourée) → monde */
+const onPlane = (foot: V3, sp: Spr, px: number, py: number, fwd = 0): V3 => {
+  const u = (px - sp.ax) * sp.k, v = (sp.ay - py) * sp.k;
+  return [foot[0] + UX[0] * u + NZ[0] * fwd, foot[1] + v, foot[2] + UX[2] * u + NZ[2] * fwd];
+};
+/* opérateur : premier passage complet, puis aller-retour sur les images 80 → 120 (mains stables sur le chalumeau) */
+const opIdx = (t: number) => {
+  const e = Math.max(0, (t - Q.chalumeau) * 24);
+  if (e < 120) return Math.floor(e);
+  const c = Math.floor(e - 120) % 80;
+  return c < 40 ? 120 - c : 80 + (c - 40);
+};
+const TIPK: [number, number, number][] = [[0, 305, 335], [15, 326, 313], [30, 317, 314], [60, 289, 375], [80, 289, 385], [100, 301, 390], [120, 286, 378]];
+const tipPx = (i: number): [number, number] => {
+  for (let j = 1; j < TIPK.length; j++) if (i <= TIPK[j][0]) { const [a, ax, ay] = TIPK[j - 1], [b, bx, by] = TIPK[j]; const k = (i - a) / (b - a); return [lp(ax, bx, k), lp(ay, by, k)]; }
+  return [TIPK[TIPK.length - 1][1], TIPK[TIPK.length - 1][2]];
+};
+/** buse du vrai chalumeau : point de l'image détourée, ramené le long du rayon de la caméra jusqu'à l'aplomb de la poutre
+ *  (la flamme reste collée à la buse à l'écran et lèche l'aile de la poutre) */
+const ZB = -0.03;
+const tipW = (t: number): V3 => {
+  const [x, y] = tipPx(opIdx(t)); const T = onPlane(OP, SP.op, x, y); const C = camAt(t).pos;
+  const k = (C[2] - ZB) / (C[2] - T[2]);
+  return [C[0] + k * (T[0] - C[0]), C[1] + k * (T[1] - C[1]), ZB];
+};
+/* personne responsable : elle arrive en marchant (images 0 → 39), écrit sur son porte-bloc (aller-retour 0 → 13),
+   puis refait le tour des lieux en marchant sur le tracé de visite, et s'arrête pour noter */
+const WALK = 40 / 24;
+const W1 = Q.resp, W2 = Q.walk;
+const raIdx = (t: number) => Math.min(39, Math.max(0, Math.floor((t - (t >= W2 ? W2 : W1)) * 24)));
+const rbIdx = (t: number) => { const c = Math.max(0, Math.floor((t - (t >= W2 ? W2 + WALK : W1 + WALK)) * 24)) % 26; return c < 13 ? c : 26 - c; };
+const respFoot = (t: number): V3 => elP(t < W2 ? lp(3.1, 2.6, pg(t, W1, W1 + WALK)) : lp(2.6, 1.75, pg(t, W2, W2 + WALK)));
 
 /* ═════════════ caméra (un seul mouvement principal à la fois) ═════════════ */
 export const camAt = (t: number): {pos: V3; tgt: V3} => {
@@ -64,18 +109,18 @@ export const camAt = (t: number): {pos: V3; tgt: V3} => {
   let tg: V3 = [-1.1, 0.85, -0.35];
   /* « Exemple » : plan large de la zone */
   const a = eio(pg(t, Q.wide, Q.wide + 0.9));
-  r = lp(r, 16, a); az = lp(az, 18, a); el = lp(el, 36, a); tg = mix(tg, [0.3, 0.35, -0.05], a);
+  r = lp(r, 16, a); az = lp(az, 18, a); el = lp(el, 27, a); tg = mix(tg, [0.3, 0.45, -0.05], a);
   az += 7 * eio(pg(t, Q.wide + 0.9, Q.fire - 0.2)); // dérive lente pendant les mesures
   /* « pendant » : approche de la découpe */
   const b = eio(pg(t, Q.fire - 0.25, Q.fire + 0.55));
-  r = lp(r, 10, b); az = lp(az, 30, b); el = lp(el, 20, b); tg = mix(tg, [1.1, 0.75, 0.35], b);
+  r = lp(r, 10.8, b); az = lp(az, 26, b); el = lp(el, 18, b); tg = mix(tg, [1.45, 0.85, -0.15], b);
   /* vue éclatée verticale du poste */
   const c = eio(pg(t, Q.up, Q.up + 0.8));
   r = lp(r, 13.6, c); az = lp(az, 36, c); el = lp(el, 13, c); tg = mix(tg, [-1.6, 1.8, -0.5], c);
   /* remontée, puis orbite pendant le tour des lieux */
   const d = eio(pg(t, Q.back, Q.endBack));
-  r = lp(r, 16, d); az = lp(az, 10, d); el = lp(el, 33, d); tg = mix(tg, [0.3, 0.35, 0.15], d);
-  az += 36 * eio(pg(t, Q.endBack, Q.orbitEnd));
+  r = lp(r, 16, d); az = lp(az, 10, d); el = lp(el, 26, d); tg = mix(tg, [0.3, 0.45, 0.15], d);
+  az -= 30 * eio(pg(t, Q.endBack, Q.orbitEnd)); // l'orbite accompagne la personne responsable sur le tracé de visite
   const A = (az * Math.PI) / 180, E = (el * Math.PI) / 180;
   return {pos: [tg[0] + r * Math.cos(E) * Math.sin(A), tg[1] + r * Math.sin(E), tg[2] + r * Math.cos(E) * Math.cos(A)], tgt: tg};
 };
@@ -199,9 +244,11 @@ const Kit: React.FC<{t: number}> = ({t}) => {
 };
 
 /* ═════════════ flexibles (oxygène bleu, acétylène rouge) et chalumeau ═════════════ */
+/** les flexibles rejoignent ceux que tient l'opérateur (ils pendent à gauche de ses jambes) */
+const HOSE_END = onPlane(OP, SP.op, 118, 455, 0.03);
 const hoseCurve = (dx: number, dj: number) => new THREE.CatmullRomCurve3([
-  [K[0] + dx, 1.42, K[2] + 0.13], [K[0] + dx, 0.9, K[2] + 0.32], [-1.15 + dj, 0.03, 0.15], [-0.3, 0.03, 0.72 + dj], [0.32, 0.03, 1.05 + dj],
-  [0.55, 0.5, 0.92], [0.7, 0.98, 0.66 + dj * 0.5], [TR[0] + dj, TR[1], TR[2] + 0.04],
+  [K[0] + dx, 1.42, K[2] + 0.13], [K[0] + dx, 0.9, K[2] + 0.32], [-1.15 + dj, 0.03, 0.1], [-0.55, 0.03, -0.1 + dj],
+  [HOSE_END[0] - 0.4, 0.03, HOSE_END[2] + 0.06 + dj * 0.5], [HOSE_END[0] - 0.08 + dj, 0.1, HOSE_END[2] + 0.02], [HOSE_END[0] + dj * 0.6, HOSE_END[1], HOSE_END[2]],
 ].map((p) => new THREE.Vector3(...(p as V3))), false, 'catmullrom', 0.4);
 const Hoses: React.FC<{t: number}> = ({t}) => {
   const geo = useMemo(() => [new THREE.TubeGeometry(hoseCurve(-0.16, -0.035), 160, 0.018, 10), new THREE.TubeGeometry(hoseCurve(0.16, 0.035), 160, 0.018, 10)], []);
@@ -212,43 +259,30 @@ const Hoses: React.FC<{t: number}> = ({t}) => {
   mat.forEach((mm) => { mm.opacity = o; mm.depthWrite = o > 0.99; });
   return <group position={[0, (1 - q) * 1.0, 0]}>{geo.map((g, i) => <mesh key={i} geometry={g} material={mat[i]} castShadow />)}</group>;
 };
-const Torch: React.FC<{t: number}> = ({t}) => {
-  const m = useMats();
-  const quat = useMemo(() => new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, -1), DIR), []);
-  if (t < Q.chalumeau) return null;
-  const q = eo(pg(t, Q.chalumeau, Q.chalumeau + FLY));
-  const len = new THREE.Vector3(TIP[0] - TR[0], TIP[1] - TR[1], TIP[2] - TR[2]).length();
-  return <group position={[TR[0], TR[1] + (1 - q) * 0.8, TR[2]]} quaternion={quat} scale={lp(0.85, 1, q)}>
-    <CylZ r={0.024} l={len * 0.62} p={[0, 0, -len * 0.31]} m={m.steel} />
-    <CylZ r={0.03} l={0.06} p={[0, 0, -0.02]} m={m.dark} />
-    <CylX r={0.014} l={0.04} p={[-0.035, 0, -0.08]} m={m.navy} /><CylX r={0.014} l={0.04} p={[0.035, 0, -0.08]} m={m.red} />
-    <CylZ r={0.016} l={len * 0.36} p={[0, 0, -len * 0.8]} m={m.bronze} />
-    <CylZ r={0.011} l={0.04} p={[0, 0, -len + 0.02]} m={m.bronze} />
-  </group>;
-};
 
 /* ═════════════ mise en marche : flamme, étincelles, coupe chaude, fumée ═════════════ */
 const fireO = (t: number) => pg(t, Q.fire, Q.fire + 0.12) * (1 - pg(t, Q.off, Q.off + 0.12));
 const Flame: React.FC<{t: number}> = ({t}) => {
   const mats = useMemo(() => ({
     core: new THREE.MeshBasicMaterial({color: '#E8F6FF', toneMapped: false}),
-    blue: new THREE.MeshBasicMaterial({color: '#5FA8FF', transparent: true, opacity: 0.55, toneMapped: false, depthWrite: false}),
+    blue: new THREE.MeshBasicMaterial({color: '#5FA8FF', transparent: true, opacity: 0.7, toneMapped: false, depthWrite: false}),
     hot: new THREE.MeshBasicMaterial({color: '#FFC46B', toneMapped: false}),
   }), []);
   const quat = useMemo(() => new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, -1, 0), DIR), []);
   const o = fireO(t);
   if (o <= 0) return null;
   const f = 1 + 0.09 * Math.sin(t * 61) + 0.05 * Math.sin(t * 37);
+  const TIP = tipW(t);
   const at = (d: number): V3 => [TIP[0] + DIR.x * d, TIP[1] + DIR.y * d, TIP[2] + DIR.z * d];
   return <>
-    <mesh position={at(0.03)} quaternion={quat} scale={[o, o * f, o]} material={mats.core}><coneGeometry args={[0.011, 0.06, 16]} /></mesh>
-    <mesh position={at(0.08)} quaternion={quat} scale={[o, o * f, o]} material={mats.blue}><coneGeometry args={[0.026, 0.16, 16]} /></mesh>
+    <mesh position={at(0.03)} quaternion={quat} scale={[o, o * f, o]} material={mats.core}><coneGeometry args={[0.013, 0.08, 16]} /></mesh>
+    <mesh position={at(0.1)} quaternion={quat} scale={[o, o * f, o]} material={mats.blue}><coneGeometry args={[0.036, 0.22, 16]} /></mesh>
     <mesh position={at(0.06)} scale={o * f} material={mats.hot}><sphereGeometry args={[0.026, 14, 10]} /></mesh>
     <pointLight position={at(0.06)} color="#FF9A3C" intensity={3.2 * o * f} distance={4} decay={2} />
   </>;
 };
 const SPARKS = Array.from({length: 80}, (_, i) => {
-  const v = new THREE.Vector3((fr(i * 78.233) - 0.5) * 1.8, -0.15 + (fr(i * 37.719) - 0.5) * 1.0, -1).normalize().multiplyScalar(1.5 + 1.3 * fr(i * 12.9898));
+  const v = new THREE.Vector3((fr(i * 78.233) - 0.5) * 1.8, -0.15 + (fr(i * 37.719) - 0.5) * 1.0, 1).normalize().multiplyScalar(1.5 + 1.3 * fr(i * 12.9898));
   return {v, ph: fr(i * 4.581)};
 });
 const Sparks: React.FC<{t: number}> = ({t}) => {
@@ -260,6 +294,7 @@ const Sparks: React.FC<{t: number}> = ({t}) => {
     const age = (((t - Q.fire) + ph * L) % L + L) % L;
     const born = t - age;
     if (born < Q.fire || born > Q.off) return null;
+    const TIP = tipW(born);
     const y = Math.max(0.012, TIP[1] + v.y * age - 0.5 * g * age * age);
     const p: V3 = [TIP[0] + v.x * age, y, TIP[2] + v.z * age];
     const vel = new THREE.Vector3(v.x, y <= 0.013 ? 0 : v.y - g * age, v.z);
@@ -274,55 +309,68 @@ const Kerf: React.FC<{t: number}> = ({t}) => {
   const o = pg(t, Q.fire + 0.2, Q.fire + 0.5) * (1 - pg(t, Q.off + 0.2, Q.off + 1.6));
   const s = pg(t, Q.off, Q.off + 0.3) * (1 - pg(t, Q.off + 1.0, Q.off + 1.8));
   if (o <= 0 && s <= 0) return null;
-  mat.opacity = o; smoke.opacity = 0.45 * s;
+  mat.opacity = o; smoke.opacity = 0.28 * s;
+  const TIP = tipW(Math.min(t, Q.off));
   return <>
-    {o > 0 && <mesh position={[TIP[0], 0.782, 0.03]} material={mat}><boxGeometry args={[0.025, 0.008, 0.08]} /></mesh>}
-    {s > 0 && Array.from({length: 6}, (_, i) => { const k = ((t - Q.off) * 0.6 + i / 6) % 1; return <mesh key={i} position={[TIP[0] + 0.05 * Math.sin(i * 2.3 + t), 0.8 + k * 0.7, 0.03 + 0.04 * Math.cos(i * 1.7)]} scale={0.05 + k * 0.09} material={smoke}><sphereGeometry args={[1, 12, 8]} /></mesh>; })}
+    {o > 0 && <mesh position={[TIP[0] + 0.01, 0.772, ZB]} material={mat}><boxGeometry args={[0.03, 0.008, 0.1]} /></mesh>}
+    {s > 0 && Array.from({length: 6}, (_, i) => { const k = ((t - Q.off) * 0.6 + i / 6) % 1; return <mesh key={i} position={[TIP[0] + 0.05 * Math.sin(i * 2.3 + t), 0.79 + k * 0.45, ZB + 0.04 * Math.cos(i * 1.7)]} scale={0.03 + k * 0.06} material={smoke}><sphereGeometry args={[1, 12, 8]} /></mesh>; })}
   </>;
 };
 
-/* ═════════════ personnages (opérateur, surveillance, personne responsable) ═════════════ */
-type Pose = 'stand' | 'torch' | 'clip';
-const Person: React.FC<{p: V3; ry: number; suit: THREE.Material; vest?: THREE.Material; helmet: THREE.Material; pose?: Pose; walk?: number; visor?: boolean; s?: number}> = ({p, ry, suit, vest, helmet, pose = 'stand', walk, visor, s = 1}) => {
-  const m = useMats();
-  const sw = walk !== undefined ? Math.sin(walk) * 0.42 : 0;
-  return <group position={p} rotation={[0, ry, 0]} scale={s}>
-    {[-1, 1].map((sd) => <group key={sd} position={[sd * 0.1, 0.82, 0]} rotation={[sd * sw, 0, 0]}>
-      <mesh position={[0, -0.4, 0]} material={suit} castShadow><capsuleGeometry args={[0.075, 0.62, 6, 14]} /></mesh>
-      <mesh position={[0, -0.78, 0.04]} material={m.dark} castShadow><boxGeometry args={[0.13, 0.07, 0.25]} /></mesh>
-    </group>)}
-    <mesh position={[0, 1.15, 0]} scale={[1, 1, 0.62]} material={vest ?? suit} castShadow><capsuleGeometry args={[0.2, 0.34, 8, 18]} /></mesh>
-    {vest && [1.06, 1.22].map((y) => <mesh key={y} position={[0, y, 0]} scale={[1, 1, 0.64]} material={m.white}><cylinderGeometry args={[0.203, 0.203, 0.03, 28, 1, true]} /></mesh>)}
-    {[-1, 1].map((sd) => {
-      const rx = pose === 'torch' ? -0.95 : pose === 'clip' && sd > 0 ? -1.05 : -sd * sw;
-      const rz = pose === 'torch' ? -sd * 0.3 : pose === 'clip' && sd > 0 ? -0.35 : sd * 0.08;
-      return <group key={sd} position={[sd * 0.25, 1.42, 0]} rotation={[rx, 0, rz]}>
-        <mesh position={[0, -0.27, 0]} material={suit} castShadow><capsuleGeometry args={[0.055, 0.42, 6, 12]} /></mesh>
-        <mesh position={[0, -0.53, 0]} material={pose === 'torch' ? m.dark : m.skin} castShadow><sphereGeometry args={[0.055, 12, 10]} /></mesh>
-        {pose === 'clip' && sd > 0 && <group position={[0, -0.5, 0.08]} rotation={[1.05, 0, 0]}><Box s={[0.22, 0.3, 0.015]} p={[0, 0, 0]} m={m.white} /><Box s={[0.08, 0.03, 0.02]} p={[0, 0.14, 0.01]} m={m.dark} /></group>}
-      </group>;
-    })}
-    <CylY r={0.05} l={0.08} p={[0, 1.54, 0]} m={m.skin} />
-    <mesh position={[0, 1.66, 0]} material={m.skin} castShadow><sphereGeometry args={[0.115, 24, 18]} /></mesh>
-    <mesh position={[0, 1.69, 0]} material={helmet} castShadow><sphereGeometry args={[0.13, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2]} /></mesh>
-    <mesh position={[0, 1.69, 0.03]} material={helmet} castShadow><cylinderGeometry args={[0.155, 0.155, 0.015, 28]} /></mesh>
-    {visor && <Box s={[0.2, 0.06, 0.05]} p={[0, 1.66, 0.1]} m={m.glass} />}
+/* ═════════════ personnes réelles détourées (opérateur, surveillance, personne responsable) ═════════════ */
+/** image détourée courante : chargée à chaque image du rendu (delayRender), puis la scène est redessinée */
+const useCutout = (dir: string, idx: number) => {
+  const {advance} = useThree();
+  const mat = useMemo(() => new THREE.MeshBasicMaterial({transparent: true, alphaTest: 0.04, toneMapped: false, side: THREE.DoubleSide}), []);
+  const depth = useMemo(() => new THREE.MeshDepthMaterial({depthPacking: THREE.RGBADepthPacking, alphaTest: 0.5, side: THREE.DoubleSide}), []);
+  const src = staticFile(`permis-feu-visite/persos/${dir}/f${String(idx).padStart(3, '0')}.webp`);
+  useLayoutEffect(() => {
+    const h = delayRender(`personne détourée ${dir} ${idx}`);
+    let open = true;
+    const done = () => { if (open) { open = false; continueRender(h); } };
+    const img = new Image();
+    img.onload = () => {
+      if (!open) return;
+      const tx = new THREE.Texture(img); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4; tx.needsUpdate = true;
+      const old = mat.map; mat.map = tx; depth.map = tx; mat.needsUpdate = true; depth.needsUpdate = true; old?.dispose();
+      advance(performance.now());
+      done();
+    };
+    img.onerror = done;
+    img.src = src;
+    return done;
+  }, [src, dir, idx, mat, depth, advance]);
+  return {mat, depth};
+};
+const blobTex = (() => { let tx: THREE.CanvasTexture | null = null; return () => {
+  if (tx) return tx;
+  const c = document.createElement('canvas'); c.width = 128; c.height = 128; const g = c.getContext('2d')!;
+  const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(60,45,30,0.55)'); gr.addColorStop(0.55, 'rgba(60,45,30,0.25)'); gr.addColorStop(1, 'rgba(60,45,30,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 128, 128); tx = new THREE.CanvasTexture(c); return tx;
+}; })();
+const Cutout: React.FC<{sp: Spr; idx: number; foot: V3; o: number; sy?: number}> = ({sp, idx, foot, o, sy = 1}) => {
+  const {mat, depth} = useCutout(sp.dir, idx);
+  const geo = useMemo(() => { const g = new THREE.PlaneGeometry(sp.W * sp.k, sp.H * sp.k); g.translate((sp.W / 2 - sp.ax) * sp.k, (sp.ay - sp.H / 2) * sp.k, 0); return g; }, [sp]);
+  const blob = useMemo(() => new THREE.MeshBasicMaterial({map: blobTex(), transparent: true, depthWrite: false, toneMapped: false}), []);
+  mat.opacity = o; blob.opacity = o;
+  return <group position={foot} rotation={[0, YAW, 0]}>
+    <mesh geometry={geo} material={mat} customDepthMaterial={depth} castShadow scale={[1, sy, 1]} />
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.006, 0.02]} material={blob} scale={[0.95, 0.45, 1]}><planeGeometry args={[1, 1]} /></mesh>
   </group>;
 };
 const People: React.FC<{t: number}> = ({t}) => {
-  const m = useMats();
-  const w = eo(pg(t, Q.watch, Q.watch + 0.4));
-  const r = eo(pg(t, Q.resp, Q.resp + 0.4));
-  const wk = eio(pg(t, Q.walk, Q.orbitEnd - 0.3));
-  const a = lp(EL.a0, EL.a1, wk);
-  const rp = elP(a);
-  const tan = Math.atan2(-EL.rx * Math.sin(a), EL.rz * Math.cos(a)); // direction de marche (angle décroissant)
-  const faceKit = Math.atan2(K[0] - rp[0], K[2] - rp[2]);
-  const ry = wk > 0.02 ? lp(faceKit, tan + Math.PI, Math.min(1, wk * 6)) : faceKit;
+  const op = pg(t, Q.chalumeau, Q.chalumeau + 0.3);
+  const w = pg(t, Q.watch, Q.watch + 0.35);
+  const r = pg(t, Q.resp, Q.resp + 0.35);
+  /* fondu court entre la marche et l'arrêt (porte-bloc) */
+  const X = 0.1;
+  const st = t < W2 ? pg(t, W1 + WALK - X, W1 + WALK + X) * (1 - pg(t, W2 - X, W2 + X)) : pg(t, W2 + WALK - X, W2 + WALK + X);
+  const foot = respFoot(t);
   return <>
-    <Person p={OP} ry={Math.PI} suit={m.suit} helmet={m.yellow} pose="torch" visor />
-    {w > 0 && <Person p={WAT} ry={Math.atan2(G[0] - WAT[0], G[2] - WAT[2])} suit={m.suit} vest={m.orange} helmet={m.yellow} s={lp(0.6, 1, w)} />}
-    {r > 0 && <Person p={rp} ry={ry} suit={m.grey} vest={m.yellow} helmet={m.white} pose={wk > 0.02 && wk < 0.98 ? 'stand' : 'clip'} walk={wk > 0.02 && wk < 0.98 ? (t - Q.walk) * 9 : undefined} s={lp(0.6, 1, r)} />}
+    {op > 0 && <Cutout sp={SP.op} idx={opIdx(t)} foot={OP} o={op} />}
+    {w > 0 && <Cutout sp={SP.wa} idx={0} foot={WAT} o={w} sy={1 + 0.004 * Math.sin(t * 2.2)} />}
+    {r > 0 && st < 1 && <Cutout sp={SP.ra} idx={raIdx(t)} foot={foot} o={r * (1 - st)} />}
+    {r > 0 && st > 0 && <Cutout sp={SP.rb} idx={rbIdx(t)} foot={foot} o={r * st} />}
   </>;
 };
 
@@ -447,8 +495,8 @@ const Seen: React.FC<{x: number; y: number; o: number}> = ({x, y, o}) => o <= 0 
 /* ═════════════ composition de la séquence ═════════════ */
 const MONTAGE: {id: string; l: string; at: number; w: (t: number) => V3; side: 1 | -1}[] = [
   ...KIT.map((p) => ({id: p.id, l: p.l, at: p.at, w: (t: number) => kitW(t, p.id), side: p.side})),
-  {id: 'flexibles', l: 'Flexibles', at: Q.flexibles, w: () => [-0.55, 0.04, 0.62] as V3, side: 1},
-  {id: 'chalumeau', l: 'Chalumeau', at: Q.chalumeau, w: () => mix(TR, TIP, 0.45), side: 1},
+  {id: 'flexibles', l: 'Flexibles', at: Q.flexibles, w: () => [-0.62, 0.04, -0.08] as V3, side: 1},
+  {id: 'chalumeau', l: 'Chalumeau', at: Q.chalumeau, w: (t: number) => tipW(t), side: 1},
 ];
 export const PosteFeu3D: React.FC<{ts: number}> = ({ts: t}) => {
   const proj = useProj(t);
@@ -460,13 +508,11 @@ export const PosteFeu3D: React.FC<{ts: number}> = ({ts: t}) => {
   const [ex, ey] = P(add(EXT, [0, 0.72, 0]));
   const [wx, wy] = P(add(WAT, [0, 1.85, 0]));
   const [rx, ry] = P(add(G, [RING * Math.cos(0.5), 0, RING * Math.sin(0.5)]));
-  const [tx, ty] = P(mix(TR, TIP, 0.9));
-  const wk = eio(pg(t, Q.walk, Q.orbitEnd - 0.3));
-  const rp = elP(lp(EL.a0, EL.a1, wk));
-  const [px, py] = P(add(rp, [0, 1.9, 0]));
+  const [tx, ty] = P(tipW(t));
+  const [px, py] = P(add(respFoot(t), [0, 1.85, 0]));
   return <AbsoluteFill style={{background: 'linear-gradient(180deg, #EFE8DC 0%, #F3EEE6 55%, #E3DACB 100%)'}}>
     <ThreeCanvas width={1080} height={1920} shadows camera={{position: [6, 4, 10], fov: FOV, near: 0.1, far: 200}} gl={{antialias: true, preserveDrawingBuffer: true}}>
-      <Setup /><CameraRig t={t} /><Lights /><Decor /><Zone t={t} /><Kit t={t} /><Hoses t={t} /><Torch t={t} /><People t={t} /><Flame t={t} /><Sparks t={t} /><Kerf t={t} />
+      <Setup /><CameraRig t={t} /><Lights /><Decor /><Zone t={t} /><Kit t={t} /><Hoses t={t} /><People t={t} /><Flame t={t} /><Sparks t={t} /><Kerf t={t} />
     </ThreeCanvas>
     {/* montage pièce par pièce */}
     {MONTAGE.map((p, i) => { const nx = MONTAGE[i + 1]?.at ?? Q.wide; const [x, y] = P(p.w(t)); return <Label key={p.id} x={x} y={y} side={p.side} o={lab(p.at + FLY * 0.5, Math.max(nx + 0.45, p.at + 0.8), 0.2)} fs={28} len={100}>{p.l}</Label>; })}
@@ -476,10 +522,10 @@ export const PosteFeu3D: React.FC<{ts: number}> = ({ts: t}) => {
     <Label x={bx} y={by} side={-1} o={lab(Q.proteger + 0.45, Q.ext - 0.1)} len={110}>Bâche ignifugée</Label>
     <Label x={ex} y={ey} side={1} o={lab(Q.ext + 0.35, Q.watch - 0.1)} len={90}>Extincteur à portée</Label>
     <Label x={wx} y={wy} side={1} o={lab(Q.watch + 0.4, Q.resp - 0.3)} c={YEL} tc={NAVY} len={70} fs={28}>Surveillance</Label>
-    <Label x={tx} y={ty} side={-1} o={lab(Q.fire + 0.15, Q.off + 0.9)} c={NAVY} len={110} fs={28}>{t < Q.off ? 'Pendant le travail' : 'Après le travail'}</Label>
+    <Label x={tx} y={ty} side={-1} o={lab(Q.fire + 0.15, Q.off + 0.9)} c={NAVY} len={40} fs={28}>{t < Q.off ? 'Pendant le travail' : 'Après le travail'}</Label>
     {/* vue éclatée : le poste pièce par pièce (étiquettes à droite, la personne responsable à gauche) */}
     {KIT.map((p, i) => { const [x, y] = P(kitW(t, p.id)); return <Label key={`e${p.id}`} x={x} y={y} side={1} fs={26} len={90} o={pg(t, Q.exp + 0.75 + i * 0.1, Q.exp + 1.05 + i * 0.1) * (exo > 0 ? 1 : 0)}>{p.l}</Label>; })}
-    <Label x={px} y={py} side={-1} o={lab(30.1, Q.end - 0.1)} c={YEL} tc={NAVY} len={80} fs={28}>Personne responsable</Label>
+    <Label x={px} y={py} side={-1} o={lab(30.1, 31.9)} c={YEL} tc={NAVY} len={80} fs={28}>Personne responsable</Label>
     {/* ce que la personne responsable a vu sur place */}
     {([[P(add(PAL, [0, 0.42, 0])), 31.45], [P(add(EXT, [0, 0.8, 0])), 31.65], [P(add(WAT, [0, 2.05, 0])), 31.85], [P(add(K, [0, 1.75, 0])), 32.05]] as [[number, number], number][]).map(([[x, y], at], i) => <Seen key={i} x={x} y={y} o={pg(t, at, at + 0.35) * (1 - pg(t, Q.end, Q.end + 0.3))} />)}
   </AbsoluteFill>;

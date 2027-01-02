@@ -10,9 +10,9 @@ Direction artistique (modèle premium de la capsule « Les 5 pourquoi ») :
 
 Storyboard horodaté : [permis-feu-visite-storyboard.md](permis-feu-visite-storyboard.md).
 
-La séquence « schéma » et « terrain » dure 15 s. On y voit en volume, dans un atelier aux tons crème, un poste d'oxycoupage qui se monte pièce par pièce : chariot, bouteilles d'oxygène et d'acétylène, chaîne de maintien, détendeurs, clapets anti-retour, flexibles, chalumeau. La zone se prépare ensuite au fil de la voix : matériaux inflammables retirés, bâche ignifugée, extincteur à portée, personne de surveillance. La découpe a lieu sous surveillance, pendant et après le travail. Le poste s'éclate à la verticale puis se remonte, et la personne responsable fait le tour des lieux.
+La séquence « schéma » et « terrain » dure 15 s. On y voit en volume, dans un atelier aux tons crème, un poste d'oxycoupage qui se monte pièce par pièce : chariot, bouteilles d'oxygène et d'acétylène, chaîne de maintien, détendeurs, clapets anti-retour, flexibles, chalumeau. Trois personnes réelles, détourées depuis vos clips vidéo, prennent place dans la scène : l'opérateur, chalumeau en main derrière la poutre, la personne de surveillance à côté de l'extincteur, et la personne responsable, porte-bloc en main. La zone se prépare ensuite au fil de la voix : matériaux inflammables retirés, bâche ignifugée, extincteur à portée, personne de surveillance. La découpe a lieu sous surveillance : la flamme et les étincelles partent de la buse du chalumeau de l'opérateur pendant le travail, puis la coupe fume après. Le poste s'éclate à la verticale puis se remonte, et la personne responsable fait le tour des lieux en marchant sur le tracé de visite.
 
-Aucune image n'a été générée : les quatre photos viennent du stock du projet, le reste est dessiné en code. Aucune marque ni aucun logo de tiers n'apparaît.
+Aucune image n'a été générée ici : les quatre photos viennent du stock du projet, les trois personnes viennent des clips vidéo fournis (détourées, seules les personnes sont gardées), le reste est dessiné en code. Aucune marque ni aucun logo de tiers n'apparaît.
 
 **Le déroulé**
 
@@ -21,8 +21,8 @@ Aucune image n'a été générée : les quatre photos viennent du stock du proje
 | Accroche | Trois photos révélées au mot : SOUDER, MEULER, DÉCOUPER (au chalumeau). Pastilles « ÉTINCELLES » ou « CHALEUR », puis « Dans une zone à » et « RISQUE D'INCENDIE » en rouge. Les photos se floutent sous un panneau bleu nuit : « PERMIS DE FEU », et une flamme. |
 | Explication | « UN DOCUMENT » qui oblige à « RÉFLÉCHIR » → « AVANT » → « AGIR ». |
 | Exigences | La fiche « PERMIS DE FEU » (modèle simplifié) se remplit au mot : OÙ, QUAND, PAR QUI, puis MOYENS DE PRÉVENTION surligné. |
-| Schéma | Le poste d'oxycoupage se monte pièce par pièce, avec ses étiquettes. La zone à risque se trace au sol ; les cartons sortent, la bâche ignifugée couvre la palette, l'extincteur se pose, la personne de surveillance prend place. Découpe : flamme et étincelles « pendant le travail », coupe qui fume « après le travail ». |
-| Terrain | La personne responsable arrive, le poste s'éclate à la verticale puis se remonte. À « qui a vu les lieux », elle fait le tour de la zone et chaque mesure vue se coche. |
+| Schéma | Le poste d'oxycoupage se monte pièce par pièce, avec ses étiquettes. La zone à risque se trace au sol ; les cartons sortent, la bâche ignifugée couvre la palette, l'extincteur se pose, la personne de surveillance prend place. L'opérateur (personne réelle) découpe la poutre : flamme et étincelles à la buse « pendant le travail », coupe qui fume « après le travail ». |
+| Terrain | La personne responsable (personne réelle, porte-bloc) arrive, le poste s'éclate à la verticale puis se remonte. À « qui a vu les lieux », elle marche sur le tracé de visite et chaque mesure vue se coche. |
 | Audit | « À RETENIR » : un permis signé au bureau. Fiche de contrôle : « Signature » cochée, « Visite des lieux » barrée ; la photo du terrain est barrée. Tampon « QU'UN PAPIER ». |
 | Méthode | Photo d'une visite de terrain (situation d'exemple). « UN BON PERMIS commence par UNE VISITE. », étapes 1 VISITE → 2 MESURES → 3 SIGNATURE. |
 
